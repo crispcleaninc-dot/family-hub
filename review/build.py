@@ -1,0 +1,20 @@
+# Rebuilds the series section of the review page from the folders here (Nov 28 2026).
+import os, re
+H = os.path.dirname(os.path.abspath(__file__))
+S = [('windows-of-grace', 'Windows of Grace', "From Joel Osteen's message “Windows of Grace.”"),
+     ('power-of-the-tongue', 'Power of the Tongue', "From Joel Osteen's message “Say So.” Proverbs 6:2 and 18:21."),
+     ('fresh-anointing', 'A Fresh Anointing', "From Joel Osteen's message “A Fresh Anointing.”")]
+out = ''
+for d, t, n in S:
+    p = os.path.join(H, d)
+    if not os.path.isdir(p): continue
+    vs = sorted([f for f in os.listdir(p) if f.endswith('.mp4')], key=lambda f: int(re.findall(r'(\d+)\.mp4', f)[0]))
+    if not vs: continue
+    out += '<h2>%s: Faith &amp; Findings / YouTube Shorts (%d videos, your voice)</h2><p class="note">%s Each ends by pointing to his full message on his own channel.</p><div class="grid">' % (t, len(vs), n)
+    for f in vs:
+        k = re.findall(r'(\d+)\.mp4', f)[0]
+        out += '<div class="v"><b>Part %s</b><video controls preload="metadata" src="%s/%s"></video></div>' % (k, d, f)
+    out += '</div>'
+idx = os.path.join(H, 'index.html'); s = open(idx).read()
+s = re.sub(r'<div id="series">.*?</div><!--/series-->|<div id="series"></div>', '<div id="series">' + out + '</div><!--/series-->', s, flags=re.S)
+open(idx, 'w').write(s); print('ok', len(out))
