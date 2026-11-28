@@ -1,0 +1,8 @@
+img ok
+mot zerogpu-aoti/wan2-2-fp8da-aoti-faster No GPU was available after 60s. <a style="white-space: nowrap;text-underline-offset: 2px;color: var(--body-text-color)" href="https://huggingface.co/join">Create a free account</a>
+mot zerogpu-aoti/wan2-2-fp8da-aoti-faster Client error '403 Forbidden' for url 'https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space/gradio_api/file=/tmp/gradio/9ff5edc0e68f4910b139f3fb9bd8cbb7dce8f42f0223180fe72f4c185b6
+mot r3gm/wan2-2-fp8da-aoti-preview2 No value provided for required argument: last_image
+mot r3gm/wan2-2-fp8da-aoti-preview2 No value provided for required argument: last_image
+mot zerogpu-aoti/wan2-2-fp8da-aoti The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+mot zerogpu-aoti/wan2-2-fp8da-aoti The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+mot ok linoyts/wan2-2-i2v-rCM
