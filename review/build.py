@@ -7,10 +7,11 @@ S = [('windows-of-grace', 'Windows of Grace', "From Joel Osteen's message “Win
 out = ''
 for d, t, n in S:
     p = os.path.join(H, d)
-    if not os.path.isdir(p): continue
+    if not os.path.isdir(p):
+        out += '<h2>%s</h2><p class="note">Full-motion version (real moving people in every shot, your voice) is being made now. It will appear here when ready.</p>' % t; continue
     vs = sorted([f for f in os.listdir(p) if f.endswith('.mp4')], key=lambda f: int(re.findall(r'(\d+)\.mp4', f)[0]))
     if not vs: continue
-    out += '<h2>%s: Faith &amp; Findings / YouTube Shorts (%d cinematic videos, your voice)</h2><p class="note">%s Each ends by pointing to his full message on his own channel.</p><div class="grid">' % (t, len(vs), n)
+    out += '<h2>%s: Faith &amp; Findings / YouTube Shorts (%d videos, your voice)</h2><p class="note">%s Each ends by pointing to his full message on his own channel.</p><div class="grid">' % (t, len(vs), n)
     for f in vs:
         k = re.findall(r'(\d+)\.mp4', f)[0]
         out += '<div class="v"><b>Part %s</b><video controls preload="metadata" src="%s/%s"></video></div>' % (k, d, f)
