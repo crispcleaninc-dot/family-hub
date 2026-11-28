@@ -1,5 +1,5 @@
-name: hv-wog
-on: { push: { branches: [hv-wog] } }
+name: hv-pot
+on: { push: { branches: [hv-pot] } }
 permissions: { contents: write }
 jobs:
   v:
@@ -15,4 +15,4 @@ jobs:
       - if: always()
         run: |
           git config user.name "hv"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan hv-wog-out-${{ matrix.k }} && git rm -rq --cached . && mkdir -p out && touch out/.keep && git add -f out && git commit -qm o && git push -f origin hv-wog-out-${{ matrix.k }}
+          git checkout --orphan hv-pot-out-${{ matrix.k }} && git rm -rq --cached . && mkdir -p out && touch out/.keep && git add -f out && git commit -qm o && git push -f origin hv-pot-out-${{ matrix.k }}
