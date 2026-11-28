@@ -1,5 +1,5 @@
-name: v2-batch1
-on: { push: { branches: [v2-batch1] } }
+name: v2-batch1f5
+on: { push: { branches: [v2-batch1f5] } }
 permissions: { contents: write }
 jobs:
   f5:
@@ -16,42 +16,3 @@ jobs:
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
           git checkout --orphan b1-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b1-${{ matrix.ep }}-f5-${{ matrix.k }}
-  tts:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { ep: ["othniel", "archers", "deborah", "david"] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: mkdir -p out; pip install -q edge-tts faster-whisper && EP=${{ matrix.ep }} python3 ep/tts.py > out/tts_log.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b1-${{ matrix.ep }}-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b1-${{ matrix.ep }}-tts
-  img:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "othniel", "s": "c01"}, {"ep": "othniel", "s": "c02"}, {"ep": "othniel", "s": "c03"}, {"ep": "othniel", "s": "c04"}, {"ep": "othniel", "s": "c05"}, {"ep": "othniel", "s": "c06"}, {"ep": "othniel", "s": "c07"}, {"ep": "othniel", "s": "c08"}, {"ep": "othniel", "s": "c09"}, {"ep": "othniel", "s": "c10"}, {"ep": "othniel", "s": "c11"}, {"ep": "othniel", "s": "c12"}, {"ep": "archers", "s": "c01"}, {"ep": "archers", "s": "c02"}, {"ep": "archers", "s": "c03"}, {"ep": "archers", "s": "c04"}, {"ep": "archers", "s": "c05"}, {"ep": "archers", "s": "c06"}, {"ep": "archers", "s": "c07"}, {"ep": "archers", "s": "c08"}, {"ep": "archers", "s": "c09"}, {"ep": "archers", "s": "c10"}, {"ep": "archers", "s": "c11"}, {"ep": "deborah", "s": "c01"}, {"ep": "deborah", "s": "c02"}, {"ep": "deborah", "s": "c03"}, {"ep": "deborah", "s": "c04"}, {"ep": "deborah", "s": "c05"}, {"ep": "deborah", "s": "c06"}, {"ep": "deborah", "s": "c07"}, {"ep": "deborah", "s": "c08"}, {"ep": "deborah", "s": "c09"}, {"ep": "deborah", "s": "c10"}, {"ep": "deborah", "s": "c11"}, {"ep": "deborah", "s": "c12"}, {"ep": "david", "s": "c01"}, {"ep": "david", "s": "c02"}, {"ep": "david", "s": "c03"}, {"ep": "david", "s": "c04"}, {"ep": "david", "s": "c05"}, {"ep": "david", "s": "c06"}, {"ep": "david", "s": "c07"}, {"ep": "david", "s": "c08"}, {"ep": "david", "s": "c09"}, {"ep": "david", "s": "c10"}, {"ep": "david", "s": "c11"}] } }
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b1-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b1-${{ matrix.ep }}-img-${{ matrix.s }}
-  i2v:
-    needs: img
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "othniel", "s": "c01"}, {"ep": "othniel", "s": "c02"}, {"ep": "othniel", "s": "c03"}, {"ep": "othniel", "s": "c04"}, {"ep": "othniel", "s": "c05"}, {"ep": "othniel", "s": "c06"}, {"ep": "othniel", "s": "c07"}, {"ep": "othniel", "s": "c08"}, {"ep": "othniel", "s": "c09"}, {"ep": "othniel", "s": "c10"}, {"ep": "othniel", "s": "c11"}, {"ep": "othniel", "s": "c12"}, {"ep": "archers", "s": "c01"}, {"ep": "archers", "s": "c02"}, {"ep": "archers", "s": "c03"}, {"ep": "archers", "s": "c04"}, {"ep": "archers", "s": "c05"}, {"ep": "archers", "s": "c06"}, {"ep": "archers", "s": "c07"}, {"ep": "archers", "s": "c08"}, {"ep": "archers", "s": "c09"}, {"ep": "archers", "s": "c10"}, {"ep": "archers", "s": "c11"}, {"ep": "deborah", "s": "c01"}, {"ep": "deborah", "s": "c02"}, {"ep": "deborah", "s": "c03"}, {"ep": "deborah", "s": "c04"}, {"ep": "deborah", "s": "c05"}, {"ep": "deborah", "s": "c06"}, {"ep": "deborah", "s": "c07"}, {"ep": "deborah", "s": "c08"}, {"ep": "deborah", "s": "c09"}, {"ep": "deborah", "s": "c10"}, {"ep": "deborah", "s": "c11"}, {"ep": "deborah", "s": "c12"}, {"ep": "david", "s": "c01"}, {"ep": "david", "s": "c02"}, {"ep": "david", "s": "c03"}, {"ep": "david", "s": "c04"}, {"ep": "david", "s": "c05"}, {"ep": "david", "s": "c06"}, {"ep": "david", "s": "c07"}, {"ep": "david", "s": "c08"}, {"ep": "david", "s": "c09"}, {"ep": "david", "s": "c10"}, {"ep": "david", "s": "c11"}] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: |
-          mkdir -p img; git fetch -q origin b1-${{ matrix.ep }}-img-${{ matrix.s }} && git archive FETCH_HEAD out | tar -x -C img --strip-components=1 || true
-          pip install -q gradio_client; EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/i2v.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b1-${{ matrix.ep }}-mot-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b1-${{ matrix.ep }}-mot-${{ matrix.s }}
