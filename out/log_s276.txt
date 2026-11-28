@@ -1,0 +1,18 @@
+s276 /generate_video ['input_image', 'prompt', 'steps', 'negative_prompt', 'duration_seconds', 'seed', 'randomize_seed']
+s276 zerogpu-aoti/wan2-2-fp8da-aoti-faster fail0 You have exceeded your ZeroGPU quota (68s requested vs. 40s left). Try again in 0:58:13. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+s276 /generate_video ['input_image', 'prompt', 'steps', 'negative_prompt', 'duration_seconds', 'seed', 'randomize_seed']
+s276 zerogpu-aoti/wan2-2-fp8da-aoti-faster fail1 You have exceeded your ZeroGPU quota (68s requested vs. 40s left). Try again in 0:57:56. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+s276 /generate_video ['input_image', 'prompt', 'steps', 'negative_prompt', 'duration_seconds', 'seed', 'randomize_seed']
+s276 r3gm/wan2-2-fp8da-aoti-preview2 fail0 No value provided for required argument: last_image
+s276 /generate_video ['input_image', 'prompt', 'steps', 'negative_prompt', 'duration_seconds', 'seed', 'randomize_seed']
+s276 r3gm/wan2-2-fp8da-aoti-preview2 fail1 No value provided for required argument: last_image
+s276 zerogpu-aoti/wan2-2-fp8da-aoti fail0 The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+s276 zerogpu-aoti/wan2-2-fp8da-aoti fail1 The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+s276 /generate_video ['input_image', 'prompt', 'steps', 'negative_prompt', 'duration_seconds', 'seed', 'randomize_seed']
+s276 linoyts/wan2-2-i2v-rCM fail0 You have exceeded your ZeroGPU quota (68s requested vs. 40s left). Try again in 0:56:38. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+s276 /generate_video ['input_image', 'prompt', 'steps', 'negative_prompt', 'duration_seconds', 'seed', 'randomize_seed']
+s276 linoyts/wan2-2-i2v-rCM fail1 You have exceeded your ZeroGPU quota (68s requested vs. 40s left). Try again in 0:56:21. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+s276 /generate_video ['input_image', 'prompt', 'negative_prompt', 'duration_seconds', 'steps', 'seed', 'randomize_seed']
+s276 KingNish/wan2-2-fast fail0 You have exceeded your ZeroGPU quota (75s requested vs. 40s left). Try again in 0:56:05. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+s276 /generate_video ['input_image', 'prompt', 'negative_prompt', 'duration_seconds', 'steps', 'seed', 'randomize_seed']
+s276 KingNish/wan2-2-fast fail1 You have exceeded your ZeroGPU quota (75s requested vs. 40s left). Try again in 0:55:48. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
