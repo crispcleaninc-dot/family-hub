@@ -10,7 +10,7 @@ for d, t, n in S:
     if not os.path.isdir(p): continue
     vs = sorted([f for f in os.listdir(p) if f.endswith('.mp4')], key=lambda f: int(re.findall(r'(\d+)\.mp4', f)[0]))
     if not vs: continue
-    out += '<h2>%s: Faith &amp; Findings / YouTube Shorts (%d videos, your voice)</h2><p class="note">%s Each ends by pointing to his full message on his own channel.</p><div class="grid">' % (t, len(vs), n)
+    out += '<h2>%s: Faith &amp; Findings / YouTube Shorts (%d cinematic videos, your voice)</h2><p class="note">%s Each ends by pointing to his full message on his own channel.</p><div class="grid">' % (t, len(vs), n)
     for f in vs:
         k = re.findall(r'(\d+)\.mp4', f)[0]
         out += '<div class="v"><b>Part %s</b><video controls preload="metadata" src="%s/%s"></video></div>' % (k, d, f)
