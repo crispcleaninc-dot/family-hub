@@ -9,7 +9,7 @@ for a in range(5):
 for k, p in enumerate(S):
     for a in range(4):
         try:
-            r = c.predict(prompt=p + STYLE, seed=7700 + k, randomize_seed=False, width=768, height=1344, num_inference_steps=4, api_name="/infer")
+            r = c.predict(prompt=p + STYLE, seed=7710 + k, randomize_seed=False, width=768, height=1344, num_inference_steps=4, api_name="/infer")
             f = r[0] if isinstance(r, (list, tuple)) else r
             shutil.copy(f, f'out/{rid}_{k}.webp'); log.append(f'{rid}_{k} ok'); break
         except Exception as e:
