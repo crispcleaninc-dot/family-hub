@@ -1,0 +1,15 @@
+name: uns
+on: { push: { branches: [uns-photos] } }
+permissions: { contents: write }
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out
+          while read id; do curl -sfL "https://images.unsplash.com/$id?auto=format&fit=crop&q=82&w=1920&h=1080&fm=jpg" -o "out/$id.jpg" || echo "fail $id" >> out/fail.txt; done < ids.txt
+          ls out | wc -l
+      - run: |
+          git config user.name "u"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan uns-out && git rm -rq --cached . && git add -f out P.json && git commit -qm photos && git push -f origin uns-out
