@@ -1,49 +1,23 @@
-name: v2-batch3b
-on: { push: { branches: [v2-batch3b] } }
+name: v2-batch3c
+on: { push: { branches: [v2-batch3c] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "slingers", "k": "en0"}, {"ep": "moses", "k": "en0"}, {"ep": "rahab", "k": "en0"}] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
-  tts:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { ep: ["slingers", "moses", "rahab"] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: mkdir -p out; pip install -q edge-tts faster-whisper && EP=${{ matrix.ep }} python3 ep/tts.py > out/tts_log.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-tts
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "slingers", "s": "c01"}, {"ep": "slingers", "s": "c02"}, {"ep": "slingers", "s": "c03"}, {"ep": "slingers", "s": "c04"}, {"ep": "slingers", "s": "c05"}, {"ep": "slingers", "s": "c06"}, {"ep": "slingers", "s": "c07"}, {"ep": "slingers", "s": "c08"}, {"ep": "slingers", "s": "c09"}, {"ep": "slingers", "s": "c10"}, {"ep": "slingers", "s": "c11"}, {"ep": "slingers", "s": "c12"}, {"ep": "moses", "s": "c01"}, {"ep": "moses", "s": "c02"}, {"ep": "moses", "s": "c03"}, {"ep": "moses", "s": "c04"}, {"ep": "moses", "s": "c05"}, {"ep": "moses", "s": "c06"}, {"ep": "moses", "s": "c07"}, {"ep": "moses", "s": "c08"}, {"ep": "moses", "s": "c09"}, {"ep": "moses", "s": "c10"}, {"ep": "moses", "s": "c11"}, {"ep": "moses", "s": "c12"}, {"ep": "rahab", "s": "c01"}, {"ep": "rahab", "s": "c02"}, {"ep": "rahab", "s": "c03"}, {"ep": "rahab", "s": "c04"}, {"ep": "rahab", "s": "c05"}, {"ep": "rahab", "s": "c06"}, {"ep": "rahab", "s": "c07"}, {"ep": "rahab", "s": "c08"}, {"ep": "rahab", "s": "c09"}, {"ep": "rahab", "s": "c10"}, {"ep": "rahab", "s": "c11"}, {"ep": "rahab", "s": "c12"}] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { include: [{"ep": "fe2", "s": "fe2_a"}, {"ep": "fl3", "s": "fl3_f"}, {"ep": "hw10", "s": "hw10_b"}, {"ep": "hw13", "s": "hw13_b"}, {"ep": "hw8", "s": "hw8_c"}, {"ep": "hw9", "s": "hw9_b"}, {"ep": "hw9", "s": "hw9_c"}, {"ep": "moses", "s": "c04"}, {"ep": "moses", "s": "c08"}, {"ep": "moses", "s": "c09"}, {"ep": "rahab", "s": "c05"}, {"ep": "rahab", "s": "c09"}, {"ep": "slingers", "s": "c09"}, {"ep": "slingers", "s": "c12"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client; SEED=4401 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-img-${{ matrix.s }}
+          ls out/*.webp >/dev/null 2>&1 || exit 0; git checkout --orphan b2-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-img-${{ matrix.s }}
   i2v:
     needs: img
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "slingers", "s": "c01"}, {"ep": "slingers", "s": "c02"}, {"ep": "slingers", "s": "c03"}, {"ep": "slingers", "s": "c04"}, {"ep": "slingers", "s": "c05"}, {"ep": "slingers", "s": "c06"}, {"ep": "slingers", "s": "c07"}, {"ep": "slingers", "s": "c08"}, {"ep": "slingers", "s": "c09"}, {"ep": "slingers", "s": "c10"}, {"ep": "slingers", "s": "c11"}, {"ep": "slingers", "s": "c12"}, {"ep": "moses", "s": "c01"}, {"ep": "moses", "s": "c02"}, {"ep": "moses", "s": "c03"}, {"ep": "moses", "s": "c04"}, {"ep": "moses", "s": "c05"}, {"ep": "moses", "s": "c06"}, {"ep": "moses", "s": "c07"}, {"ep": "moses", "s": "c08"}, {"ep": "moses", "s": "c09"}, {"ep": "moses", "s": "c10"}, {"ep": "moses", "s": "c11"}, {"ep": "moses", "s": "c12"}, {"ep": "rahab", "s": "c01"}, {"ep": "rahab", "s": "c02"}, {"ep": "rahab", "s": "c03"}, {"ep": "rahab", "s": "c04"}, {"ep": "rahab", "s": "c05"}, {"ep": "rahab", "s": "c06"}, {"ep": "rahab", "s": "c07"}, {"ep": "rahab", "s": "c08"}, {"ep": "rahab", "s": "c09"}, {"ep": "rahab", "s": "c10"}, {"ep": "rahab", "s": "c11"}, {"ep": "rahab", "s": "c12"}] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { include: [{"ep": "fe2", "s": "fe2_a"}, {"ep": "fl3", "s": "fl3_f"}, {"ep": "hw10", "s": "hw10_b"}, {"ep": "hw13", "s": "hw13_b"}, {"ep": "hw8", "s": "hw8_c"}, {"ep": "hw9", "s": "hw9_b"}, {"ep": "hw9", "s": "hw9_c"}, {"ep": "moses", "s": "c04"}, {"ep": "moses", "s": "c08"}, {"ep": "moses", "s": "c09"}, {"ep": "rahab", "s": "c05"}, {"ep": "rahab", "s": "c09"}, {"ep": "slingers", "s": "c09"}, {"ep": "slingers", "s": "c12"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
