@@ -1,0 +1,17 @@
+name: long-render
+on: { push: { branches: [long-render] } }
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q pillow
+      - run: SHARD=${{ matrix.k }}/24 ./get.sh
+      - run: mkdir -p out && SHARD=${{ matrix.k }}/24 GF=$PWD/fonts/ python3 tools/make_reels_long.py img seg > out/log${{ matrix.k }}.txt 2>&1 || true; mv seg/s*.mp4 out/ 2>/dev/null; tail -3 out/log${{ matrix.k }}.txt
+      - if: always()
+        run: |
+          git config user.name "lr"; git config user.email "noreply@anthropic.com"
+          mkdir -p out && touch out/.keep && git checkout --orphan lr-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin lr-${{ matrix.k }}
