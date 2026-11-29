@@ -3,7 +3,7 @@ import json, os, time, shutil, urllib.parse, urllib.request
 sid = os.environ['SHOT']; p = json.load(open('gen/shots3.json'))[sid]
 STYLE = (", epic biblical movie film still, cinematic anamorphic composition with clear foreground, midground and background layers, "
          "dramatic volumetric light, atmospheric haze, rich warm color grade, photorealistic, realistic hands and faces, "
-         "historically accurate ancient Near East, modest dignified clothing, no text, no watermark")
+         "historically accurate ancient Near East, modest dignified clothing, no text, no watermark, no modern objects, no aircraft, no letterbox bars")
 os.makedirs('out', exist_ok=True); log = []; c = None
 try:
     from gradio_client import Client
