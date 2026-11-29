@@ -1,11 +1,49 @@
-name: v2-batch3e
-on: { push: { branches: [v2-batch3e] } }
+name: v2-batch4
+on: { push: { branches: [v2-batch4] } }
 permissions: { contents: write }
 jobs:
-  i2v:
+  f5:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { include: [{"ep": "hw8", "s": "hw8_c"}, {"ep": "hw11", "s": "hw11_c"}, {"ep": "hw12", "s": "hw12_a"}, {"ep": "hw12", "s": "hw12_c"}, {"ep": "slingers", "s": "c07"}, {"ep": "slingers", "s": "c01"}, {"ep": "slingers", "s": "c03"}, {"ep": "moses", "s": "c03"}, {"ep": "moses", "s": "c12"}] } }
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { include: [{"ep": "tobit", "k": "en0"}, {"ep": "tobit", "k": "en1"}, {"ep": "tobit", "k": "en2"}, {"ep": "tobit", "k": "en3"}, {"ep": "tobit", "k": "en4"}, {"ep": "tobit", "k": "en5"}, {"ep": "tobit", "k": "en6"}, {"ep": "tobit", "k": "en7"}, {"ep": "tobit", "k": "en8"}, {"ep": "tobit", "k": "en9"}, {"ep": "tobit", "k": "en10"}, {"ep": "tobit", "k": "en11"}] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
+  tts:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { ep: ["tobit"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: mkdir -p out; pip install -q edge-tts faster-whisper && EP=${{ matrix.ep }} python3 ep/tts.py > out/tts_log.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-tts
+  img:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 10, matrix: { include: [{"ep": "tobit", "s": "c01"}, {"ep": "tobit", "s": "c02"}, {"ep": "tobit", "s": "c03"}, {"ep": "tobit", "s": "c04"}, {"ep": "tobit", "s": "c05"}, {"ep": "tobit", "s": "c06"}, {"ep": "tobit", "s": "c07"}, {"ep": "tobit", "s": "c08"}, {"ep": "tobit", "s": "c09"}, {"ep": "tobit", "s": "c10"}, {"ep": "tobit", "s": "c11"}, {"ep": "tobit", "s": "c12"}, {"ep": "tobit", "s": "c13"}, {"ep": "tobit", "s": "c14"}, {"ep": "tobit", "s": "c15"}, {"ep": "tobit", "s": "c16"}, {"ep": "tobit", "s": "c17"}, {"ep": "tobit", "s": "c18"}, {"ep": "tobit", "s": "c19"}, {"ep": "tobit", "s": "c20"}] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client; SEED=6601 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          ls out/*.webp >/dev/null 2>&1 || exit 0; git checkout --orphan b2-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-img-${{ matrix.s }}
+  i2v:
+    needs: img
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, max-parallel: 10, matrix: { include: [{"ep": "tobit", "s": "c01"}, {"ep": "tobit", "s": "c02"}, {"ep": "tobit", "s": "c03"}, {"ep": "tobit", "s": "c04"}, {"ep": "tobit", "s": "c05"}, {"ep": "tobit", "s": "c06"}, {"ep": "tobit", "s": "c07"}, {"ep": "tobit", "s": "c08"}, {"ep": "tobit", "s": "c09"}, {"ep": "tobit", "s": "c10"}, {"ep": "tobit", "s": "c11"}, {"ep": "tobit", "s": "c12"}, {"ep": "tobit", "s": "c13"}, {"ep": "tobit", "s": "c14"}, {"ep": "tobit", "s": "c15"}, {"ep": "tobit", "s": "c16"}, {"ep": "tobit", "s": "c17"}, {"ep": "tobit", "s": "c18"}, {"ep": "tobit", "s": "c19"}, {"ep": "tobit", "s": "c20"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -13,13 +51,12 @@ jobs:
       - run: |
           mkdir -p img; git fetch -q origin b2-${{ matrix.ep }}-img-${{ matrix.s }} && git archive FETCH_HEAD out | tar -x -C img --strip-components=1 || true
           pip install -q gradio_client
-          for a in 1 2 3 4 5 6 7 8 9 10 11; do
+          for a in 1 2 3 4 5 6; do
             EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/i2v.py || true
             if ls out/${{ matrix.s }}.mp4 >/dev/null 2>&1; then break; fi
-            echo "attempt $a: no clip yet, waiting 30 min for GPU quota"; sleep 1800
+            sleep 600
           done
       - if: always()
         run: |
-          ls out/*.mp4 >/dev/null 2>&1 || exit 0
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
           git checkout --orphan b2-${{ matrix.ep }}-mot-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-mot-${{ matrix.s }}
