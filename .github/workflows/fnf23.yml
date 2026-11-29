@@ -1,0 +1,19 @@
+name: fnf-fl3
+on: { push: { branches: [fnf-fl3] } }
+permissions: { contents: write }
+jobs:
+  img:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { shot: [fl3_d, fl3_e, fl3_f, fl3_g, fl3_h, fl4_d, fl4_e, fl4_f, fl4_g, fl4_h, fl5_d, fl5_e, fl5_f, fl5_g, fl5_h, fl6_d, fl6_e, fl6_f, fl6_g, fl6_h] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q gradio_client && pip install -q torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==4.46.3 pillow numpy
+      - run: mkdir -p out; SHOT=${{ matrix.shot }} python3 gen/img3.py || true
+      - run: python3 gen/depth.py || true
+      - if: always()
+        run: |
+          git config user.name "fnf"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan fnf-out-ifl-${{ matrix.shot }} && git rm -rqf --cached . && git add -f out && git commit -qm o && git push -f origin fnf-out-ifl-${{ matrix.shot }}
