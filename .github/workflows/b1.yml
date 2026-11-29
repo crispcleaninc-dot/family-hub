@@ -1,31 +1,25 @@
-name: v2-batch3c
-on: { push: { branches: [v2-batch3c] } }
+name: v2-batch3e
+on: { push: { branches: [v2-batch3e] } }
 permissions: { contents: write }
 jobs:
-  img:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { include: [{"ep": "fe2", "s": "fe2_a"}, {"ep": "fl3", "s": "fl3_f"}, {"ep": "hw10", "s": "hw10_b"}, {"ep": "hw13", "s": "hw13_b"}, {"ep": "hw8", "s": "hw8_c"}, {"ep": "hw9", "s": "hw9_b"}, {"ep": "hw9", "s": "hw9_c"}, {"ep": "moses", "s": "c04"}, {"ep": "moses", "s": "c08"}, {"ep": "moses", "s": "c09"}, {"ep": "rahab", "s": "c05"}, {"ep": "rahab", "s": "c09"}, {"ep": "slingers", "s": "c09"}, {"ep": "slingers", "s": "c12"}] } }
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=4401 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          ls out/*.webp >/dev/null 2>&1 || exit 0; git checkout --orphan b2-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-img-${{ matrix.s }}
   i2v:
-    needs: img
-    if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { include: [{"ep": "fe2", "s": "fe2_a"}, {"ep": "fl3", "s": "fl3_f"}, {"ep": "hw10", "s": "hw10_b"}, {"ep": "hw13", "s": "hw13_b"}, {"ep": "hw8", "s": "hw8_c"}, {"ep": "hw9", "s": "hw9_b"}, {"ep": "hw9", "s": "hw9_c"}, {"ep": "moses", "s": "c04"}, {"ep": "moses", "s": "c08"}, {"ep": "moses", "s": "c09"}, {"ep": "rahab", "s": "c05"}, {"ep": "rahab", "s": "c09"}, {"ep": "slingers", "s": "c09"}, {"ep": "slingers", "s": "c12"}] } }
+    timeout-minutes: 355
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { include: [{"ep": "hw8", "s": "hw8_c"}, {"ep": "hw11", "s": "hw11_c"}, {"ep": "hw12", "s": "hw12_a"}, {"ep": "hw12", "s": "hw12_c"}, {"ep": "slingers", "s": "c07"}, {"ep": "slingers", "s": "c01"}, {"ep": "slingers", "s": "c03"}, {"ep": "moses", "s": "c03"}, {"ep": "moses", "s": "c12"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: |
           mkdir -p img; git fetch -q origin b2-${{ matrix.ep }}-img-${{ matrix.s }} && git archive FETCH_HEAD out | tar -x -C img --strip-components=1 || true
-          pip install -q gradio_client; EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/i2v.py || true
+          pip install -q gradio_client
+          for a in 1 2 3 4 5 6 7 8 9 10 11; do
+            EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/i2v.py || true
+            if ls out/${{ matrix.s }}.mp4 >/dev/null 2>&1; then break; fi
+            echo "attempt $a: no clip yet, waiting 30 min for GPU quota"; sleep 1800
+          done
       - if: always()
         run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 0
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
           git checkout --orphan b2-${{ matrix.ep }}-mot-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-mot-${{ matrix.s }}
