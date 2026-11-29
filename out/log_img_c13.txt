@@ -1,0 +1,5 @@
+c13 fail0 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c13 fail1 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c13 fail2 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c13 fail3 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c13 ok
