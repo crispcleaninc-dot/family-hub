@@ -1,0 +1,10 @@
+fl4_e_7201 try0 
+fl4_e_7201 try1 You have exceeded your ZeroGPU quota (105s requested vs. 75s left). Try again in 23:59:09. Authenticate with a Hugging Face token for more quota - https://huggi
+fl4_e_7201 try2 You have exceeded your ZeroGPU quota (105s requested vs. 75s left). Try again in 23:58:38. Authenticate with a Hugging Face token for more quota - https://huggi
+fl4_e_7201 poll0 HTTP Error 503: Service Unavailable
+fl4_e_7201 poll1 HTTP Error 402: Payment Required
+fl4_e_7201 poll2 HTTP Error 402: Payment Required
+fl4_e_7202 try0 You have exceeded your ZeroGPU quota (105s requested vs. 64s left). Try again in 23:57:05. Authenticate with a Hugging Face token for more quota - https://huggi
+fl4_e_7202 try1 You have exceeded your ZeroGPU quota (105s requested vs. 64s left). Try again in 23:56:34. Authenticate with a Hugging Face token for more quota - https://huggi
+fl4_e_7202 try2 You have exceeded your ZeroGPU quota (105s requested vs. 64s left). Try again in 23:56:04. Authenticate with a Hugging Face token for more quota - https://huggi
+fl4_e_7202 poll ok
