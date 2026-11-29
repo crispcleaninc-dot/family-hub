@@ -1,0 +1,152 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.4.1+cpu
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Seven hundred men who never missed. And they fought on the wrong side.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [07:20<00:00, 440.51s/it]100%|██████████| 1/1 [07:20<00:00, 440.51s/it]
+n01 ok 441
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 This is the last episode of The Left-Handed. We've seen Ehud, and the archers who came to David. Tonight, the slingers of Benjamin.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [10:38<00:00, 638.62s/it]100%|██████████| 1/1 [10:38<00:00, 638.62s/it]
+n02 ok 639
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 After a terrible crime in the town of Gibeah, all the tribes of Israel gathered against the guilty men. They sent word to the tribe of Benjamin.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [11:18<00:00, 678.02s/it]100%|██████████| 1/1 [11:18<00:00, 678.02s/it]
+n03 ok 678
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 But the children of Benjamin would not hearken to the voice of their brethren the children of Israel.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [09:09<00:00, 549.68s/it]100%|██████████| 1/1 [09:09<00:00, 549.68s/it]
+n04 ok 550
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Instead, they armed for war. And among them was a gift Israel had never seen.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [07:54<00:00, 474.54s/it]100%|██████████| 1/1 [07:54<00:00, 474.54s/it]
+n05 ok 475
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Among all this people there were seven hundred chosen men lefthanded; every one could sling stones at an hair breadth, and not miss.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [12:00<00:00, 720.81s/it]100%|██████████| 1/1 [12:00<00:00, 720.81s/it]
+n06 ok 721
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 A hair's breadth. The same left hand that made Ehud a deliverer was now covering for guilty men.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [08:55<00:00, 535.29s/it]100%|██████████| 1/1 [08:55<00:00, 535.29s/it]
+n07 ok 535
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Two days, Benjamin won the battle. On the third day,
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [06:16<00:00, 376.75s/it]100%|██████████| 1/1 [06:16<00:00, 376.75s/it]
+n08 ok 377
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 the Lord smote Benjamin before Israel.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [05:38<00:00, 338.39s/it]100%|██████████| 1/1 [05:38<00:00, 338.39s/it]
+n09 ok 338
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Here's the finding. A gift doesn't tell you whose side you're on. Benjamin had perfect aim and the wrong target.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [09:40<00:00, 580.70s/it]100%|██████████| 1/1 [09:40<00:00, 580.70s/it]
+n10 ok 581
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 And yet God did not erase Benjamin. Centuries later, a man described himself this way: of the stock of Israel, of the tribe of Benjamin, an Hebrew of the Hebrews. The apostle Paul.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [13:36<00:00, 816.20s/it]100%|██████████| 1/1 [13:36<00:00, 816.20s/it]
+n11 ok 816
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 The tribe that once defended evil gave the church the apostle who carried the gospel to the nations.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [08:45<00:00, 525.00s/it]100%|██████████| 1/1 [08:45<00:00, 525.00s/it]
+n12 ok 525
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 What gift are you using right now, and whose side is it on? Tell me in the comments. Thank you for following The Left-Handed.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [10:13<00:00, 613.43s/it]100%|██████████| 1/1 [10:13<00:00, 613.43s/it]
+n13 ok 613
