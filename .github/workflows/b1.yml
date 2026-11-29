@@ -2,38 +2,12 @@ name: v2-batch2
 on: { push: { branches: [v2-batch2] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "hw1", "k": "en0"}, {"ep": "hw2", "k": "en0"}, {"ep": "hw3", "k": "en0"}, {"ep": "hw4", "k": "en0"}, {"ep": "hw5", "k": "en0"}, {"ep": "hw6", "k": "en0"}, {"ep": "esdras", "k": "en0"}, {"ep": "esdras", "k": "en1"}] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
-  tts:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { ep: ["esdras"] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: mkdir -p out; pip install -q edge-tts faster-whisper && EP=${{ matrix.ep }} python3 ep/tts.py > out/tts_log.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-tts
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "fl1s", "s": "fl1s_a"}, {"ep": "fl1s", "s": "fl1s_b"}, {"ep": "fl1s", "s": "fl1s_c"}, {"ep": "fl2", "s": "fl2_a"}, {"ep": "fl2", "s": "fl2_b"}, {"ep": "fl2", "s": "fl2_c"}, {"ep": "fl2", "s": "fl2_d"}, {"ep": "fl2", "s": "fl2_e"}, {"ep": "fl2", "s": "fl2_f"}, {"ep": "fl2", "s": "fl2_g"}, {"ep": "fl2", "s": "fl2_h"}, {"ep": "fe1", "s": "fe1_a"}, {"ep": "fe1", "s": "fe1_b"}, {"ep": "fe1", "s": "fe1_c"}, {"ep": "fe1", "s": "fe1_d"}, {"ep": "fe1", "s": "fe1_e"}, {"ep": "fe1", "s": "fe1_f"}, {"ep": "fe1", "s": "fe1_g"}, {"ep": "fe1", "s": "fe1_h"}, {"ep": "hw1", "s": "hw1_a"}, {"ep": "hw1", "s": "hw1_b"}, {"ep": "hw1", "s": "hw1_c"}, {"ep": "hw2", "s": "hw2_a"}, {"ep": "hw2", "s": "hw2_b"}, {"ep": "hw2", "s": "hw2_c"}, {"ep": "hw3", "s": "hw3_a"}, {"ep": "hw3", "s": "hw3_b"}, {"ep": "hw3", "s": "hw3_c"}, {"ep": "hw4", "s": "hw4_a"}, {"ep": "hw4", "s": "hw4_b"}, {"ep": "hw4", "s": "hw4_c"}, {"ep": "hw5", "s": "hw5_a"}, {"ep": "hw5", "s": "hw5_b"}, {"ep": "hw5", "s": "hw5_c"}, {"ep": "hw6", "s": "hw6_a"}, {"ep": "hw6", "s": "hw6_b"}, {"ep": "hw6", "s": "hw6_c"}, {"ep": "esdras", "s": "c01"}, {"ep": "esdras", "s": "c02"}, {"ep": "esdras", "s": "c03"}, {"ep": "esdras", "s": "c04"}, {"ep": "esdras", "s": "c05"}, {"ep": "esdras", "s": "c06"}, {"ep": "esdras", "s": "c07"}, {"ep": "esdras", "s": "c08"}, {"ep": "esdras", "s": "c09"}, {"ep": "esdras", "s": "c10"}, {"ep": "esdras", "s": "c11"}, {"ep": "esdras", "s": "c12"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "fl2", "s": "fl2_d"}, {"ep": "hw5", "s": "hw5_b"}, {"ep": "esdras", "s": "c08"}, {"ep": "esdras", "s": "c10"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client pillow; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -43,7 +17,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "fl1s", "s": "fl1s_a"}, {"ep": "fl1s", "s": "fl1s_b"}, {"ep": "fl1s", "s": "fl1s_c"}, {"ep": "fl2", "s": "fl2_a"}, {"ep": "fl2", "s": "fl2_b"}, {"ep": "fl2", "s": "fl2_c"}, {"ep": "fl2", "s": "fl2_d"}, {"ep": "fl2", "s": "fl2_e"}, {"ep": "fl2", "s": "fl2_f"}, {"ep": "fl2", "s": "fl2_g"}, {"ep": "fl2", "s": "fl2_h"}, {"ep": "fe1", "s": "fe1_a"}, {"ep": "fe1", "s": "fe1_b"}, {"ep": "fe1", "s": "fe1_c"}, {"ep": "fe1", "s": "fe1_d"}, {"ep": "fe1", "s": "fe1_e"}, {"ep": "fe1", "s": "fe1_f"}, {"ep": "fe1", "s": "fe1_g"}, {"ep": "fe1", "s": "fe1_h"}, {"ep": "hw1", "s": "hw1_a"}, {"ep": "hw1", "s": "hw1_b"}, {"ep": "hw1", "s": "hw1_c"}, {"ep": "hw2", "s": "hw2_a"}, {"ep": "hw2", "s": "hw2_b"}, {"ep": "hw2", "s": "hw2_c"}, {"ep": "hw3", "s": "hw3_a"}, {"ep": "hw3", "s": "hw3_b"}, {"ep": "hw3", "s": "hw3_c"}, {"ep": "hw4", "s": "hw4_a"}, {"ep": "hw4", "s": "hw4_b"}, {"ep": "hw4", "s": "hw4_c"}, {"ep": "hw5", "s": "hw5_a"}, {"ep": "hw5", "s": "hw5_b"}, {"ep": "hw5", "s": "hw5_c"}, {"ep": "hw6", "s": "hw6_a"}, {"ep": "hw6", "s": "hw6_b"}, {"ep": "hw6", "s": "hw6_c"}, {"ep": "esdras", "s": "c01"}, {"ep": "esdras", "s": "c02"}, {"ep": "esdras", "s": "c03"}, {"ep": "esdras", "s": "c04"}, {"ep": "esdras", "s": "c05"}, {"ep": "esdras", "s": "c06"}, {"ep": "esdras", "s": "c07"}, {"ep": "esdras", "s": "c08"}, {"ep": "esdras", "s": "c09"}, {"ep": "esdras", "s": "c10"}, {"ep": "esdras", "s": "c11"}, {"ep": "esdras", "s": "c12"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "fl2", "s": "fl2_d"}, {"ep": "hw5", "s": "hw5_b"}, {"ep": "esdras", "s": "c08"}, {"ep": "esdras", "s": "c10"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
