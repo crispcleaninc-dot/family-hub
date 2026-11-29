@@ -1,0 +1,8 @@
+c07 fail0 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c07 fail1 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c07 fail2 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c07 fail3 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c07 fail4 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c07 fail5 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c07 fail6 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+c07 ok
