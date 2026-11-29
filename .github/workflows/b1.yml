@@ -1,13 +1,27 @@
-name: v2-batch2fix
-on: { push: { branches: [v2-batch2fix] } }
+name: v2-batch3
+on: { push: { branches: [v2-batch3] } }
 permissions: { contents: write }
 jobs:
-  img:
+  f5:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "fl2", "s": "fl2_d"}, {"ep": "hw5", "s": "hw5_b"}, {"ep": "esdras", "s": "c08"}, {"ep": "esdras", "s": "c10"}] } }
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { include: [{"ep": "hw6", "k": "en9"}, {"ep": "hw7", "k": "en0"}, {"ep": "hw8", "k": "en0"}, {"ep": "hw9", "k": "en0"}, {"ep": "hw10", "k": "en0"}, {"ep": "hw11", "k": "en0"}, {"ep": "hw12", "k": "en0"}, {"ep": "hw13", "k": "en0"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client pillow; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
+  img:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "hw7", "s": "hw7_a"}, {"ep": "hw7", "s": "hw7_b"}, {"ep": "hw7", "s": "hw7_c"}, {"ep": "hw8", "s": "hw8_a"}, {"ep": "hw8", "s": "hw8_b"}, {"ep": "hw8", "s": "hw8_c"}, {"ep": "hw9", "s": "hw9_a"}, {"ep": "hw9", "s": "hw9_b"}, {"ep": "hw9", "s": "hw9_c"}, {"ep": "hw10", "s": "hw10_a"}, {"ep": "hw10", "s": "hw10_b"}, {"ep": "hw10", "s": "hw10_c"}, {"ep": "hw11", "s": "hw11_a"}, {"ep": "hw11", "s": "hw11_b"}, {"ep": "hw11", "s": "hw11_c"}, {"ep": "hw12", "s": "hw12_a"}, {"ep": "hw12", "s": "hw12_b"}, {"ep": "hw12", "s": "hw12_c"}, {"ep": "hw13", "s": "hw13_a"}, {"ep": "hw13", "s": "hw13_b"}, {"ep": "hw13", "s": "hw13_c"}, {"ep": "fe2", "s": "fe2_a"}, {"ep": "fe2", "s": "fe2_b"}, {"ep": "fe2", "s": "fe2_c"}, {"ep": "fe2", "s": "fe2_d"}, {"ep": "fe2", "s": "fe2_e"}, {"ep": "fe2", "s": "fe2_f"}, {"ep": "fe2", "s": "fe2_g"}, {"ep": "fl3", "s": "fl3_a"}, {"ep": "fl3", "s": "fl3_b"}, {"ep": "fl3", "s": "fl3_c"}, {"ep": "fl3", "s": "fl3_d"}, {"ep": "fl3", "s": "fl3_e"}, {"ep": "fl3", "s": "fl3_f"}, {"ep": "fl3", "s": "fl3_g"}, {"ep": "pot1", "s": "pot1_a"}] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -17,7 +31,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "fl2", "s": "fl2_d"}, {"ep": "hw5", "s": "hw5_b"}, {"ep": "esdras", "s": "c08"}, {"ep": "esdras", "s": "c10"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "hw7", "s": "hw7_a"}, {"ep": "hw7", "s": "hw7_b"}, {"ep": "hw7", "s": "hw7_c"}, {"ep": "hw8", "s": "hw8_a"}, {"ep": "hw8", "s": "hw8_b"}, {"ep": "hw8", "s": "hw8_c"}, {"ep": "hw9", "s": "hw9_a"}, {"ep": "hw9", "s": "hw9_b"}, {"ep": "hw9", "s": "hw9_c"}, {"ep": "hw10", "s": "hw10_a"}, {"ep": "hw10", "s": "hw10_b"}, {"ep": "hw10", "s": "hw10_c"}, {"ep": "hw11", "s": "hw11_a"}, {"ep": "hw11", "s": "hw11_b"}, {"ep": "hw11", "s": "hw11_c"}, {"ep": "hw12", "s": "hw12_a"}, {"ep": "hw12", "s": "hw12_b"}, {"ep": "hw12", "s": "hw12_c"}, {"ep": "hw13", "s": "hw13_a"}, {"ep": "hw13", "s": "hw13_b"}, {"ep": "hw13", "s": "hw13_c"}, {"ep": "fe2", "s": "fe2_a"}, {"ep": "fe2", "s": "fe2_b"}, {"ep": "fe2", "s": "fe2_c"}, {"ep": "fe2", "s": "fe2_d"}, {"ep": "fe2", "s": "fe2_e"}, {"ep": "fe2", "s": "fe2_f"}, {"ep": "fe2", "s": "fe2_g"}, {"ep": "fl3", "s": "fl3_a"}, {"ep": "fl3", "s": "fl3_b"}, {"ep": "fl3", "s": "fl3_c"}, {"ep": "fl3", "s": "fl3_d"}, {"ep": "fl3", "s": "fl3_e"}, {"ep": "fl3", "s": "fl3_f"}, {"ep": "fl3", "s": "fl3_g"}, {"ep": "pot1", "s": "pot1_a"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
