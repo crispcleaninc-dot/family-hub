@@ -1,0 +1,3 @@
+img ok
+mot zerogpu-aoti/wan2-2-fp8da-aoti-faster The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().
+mot ok zerogpu-aoti/wan2-2-fp8da-aoti-faster
