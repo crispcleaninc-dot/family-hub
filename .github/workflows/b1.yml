@@ -5,7 +5,7 @@ jobs:
   img:
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 10, matrix: { include: [{"ep": "tobit", "s": "c09"}, {"ep": "tobit", "s": "c12"}, {"ep": "tobit", "s": "c15"}] } }
+    strategy: { fail-fast: false, max-parallel: 10, matrix: { include: [{"ep": "tobit", "s": "c09"}, {"ep": "tobit", "s": "c12"}, {"ep": "tobit", "s": "c15"}, {"ep": "tobit", "s": "c20"}] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -20,7 +20,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, max-parallel: 10, matrix: { include: [{"ep": "tobit", "s": "c09"}, {"ep": "tobit", "s": "c12"}, {"ep": "tobit", "s": "c15"}] } }
+    strategy: { fail-fast: false, max-parallel: 10, matrix: { include: [{"ep": "tobit", "s": "c09"}, {"ep": "tobit", "s": "c12"}, {"ep": "tobit", "s": "c15"}, {"ep": "tobit", "s": "c20"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
