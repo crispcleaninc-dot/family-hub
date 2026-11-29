@@ -1,31 +1,31 @@
-name: v2-batch1fix
-on: { push: { branches: [v2-batch1fix] } }
+name: v2-batch1fix2
+on: { push: { branches: [v2-batch1fix2] } }
 permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "othniel", "s": "c09"}, {"ep": "archers", "s": "c08"}, {"ep": "archers", "s": "c09"}, {"ep": "david", "s": "c05"}, {"ep": "david", "s": "c03"}, {"ep": "david", "s": "c04"}, {"ep": "david", "s": "c08"}, {"ep": "deborah", "s": "c07"}, {"ep": "deborah", "s": "c08"}] } }
+    strategy: { fail-fast: false, matrix: { include: [{"ep": "archers", "s": "c08"}, {"ep": "david", "s": "c04"}, {"ep": "david", "s": "c05"}, {"ep": "david", "s": "c08"}, {"ep": "deborah", "s": "c08"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=9301 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client; SEED=9701 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b1fix-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b1fix-${{ matrix.ep }}-img-${{ matrix.s }}
+          git checkout --orphan b1fx2-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b1fx2-${{ matrix.ep }}-img-${{ matrix.s }}
   i2v:
     needs: img
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "othniel", "s": "c09"}, {"ep": "archers", "s": "c08"}, {"ep": "archers", "s": "c09"}, {"ep": "david", "s": "c05"}, {"ep": "david", "s": "c03"}, {"ep": "david", "s": "c04"}, {"ep": "david", "s": "c08"}, {"ep": "deborah", "s": "c07"}, {"ep": "deborah", "s": "c08"}] } }
+    strategy: { fail-fast: false, matrix: { include: [{"ep": "archers", "s": "c08"}, {"ep": "david", "s": "c04"}, {"ep": "david", "s": "c05"}, {"ep": "david", "s": "c08"}, {"ep": "deborah", "s": "c08"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: |
-          mkdir -p img; git fetch -q origin b1fix-${{ matrix.ep }}-img-${{ matrix.s }} && git archive FETCH_HEAD out | tar -x -C img --strip-components=1 || true
+          mkdir -p img; git fetch -q origin b1fx2-${{ matrix.ep }}-img-${{ matrix.s }} && git archive FETCH_HEAD out | tar -x -C img --strip-components=1 || true
           pip install -q gradio_client; EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/i2v.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b1fix-${{ matrix.ep }}-mot-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b1fix-${{ matrix.ep }}-mot-${{ matrix.s }}
+          git checkout --orphan b1fx2-${{ matrix.ep }}-mot-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b1fx2-${{ matrix.ep }}-mot-${{ matrix.s }}
