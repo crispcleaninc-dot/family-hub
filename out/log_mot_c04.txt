@@ -1,0 +1,16 @@
+zerogpu-aoti/wan2-2-fp8da-aoti-faster fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+r3gm/wan2-2-fp8da-aoti-preview2 fail No value provided for required argument: last_image
+zerogpu-aoti/wan2-2-fp8da-aoti fail The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+linoyts/wan2-2-i2v-rCM fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+KingNish/wan2-2-fast fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+zerogpu-aoti/wan2-2-fp8da-aoti-faster fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+r3gm/wan2-2-fp8da-aoti-preview2 fail No value provided for required argument: last_image
+zerogpu-aoti/wan2-2-fp8da-aoti fail The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+linoyts/wan2-2-i2v-rCM fail (Request ID: Root=1-6b0b780a-1666170576f8ef5767bf3dc4;e3d09221-2fd3-4c33-9392-7b6c0bb06e44)
+
+429 Too Many Requests: you have reached your 'api' rate limit.
+Retry after 86 seconds (0/500 requests remai
+KingNish/wan2-2-fast fail (Request ID: Root=1-6b0b781e-6afb513f55bf8a2463128085;f2346b12-1aaf-4620-a330-00bf7fc7e40f)
+
+429 Too Many Requests: you have reached your 'api' rate limit.
+Retry after 66 seconds (0/500 requests remai
