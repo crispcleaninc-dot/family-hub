@@ -1,16 +1,16 @@
-name: ss-ep1b
-on: { push: { branches: [ss-ep1b] } }
+name: ss-ep1c
+on: { push: { branches: [ss-ep1c] } }
 permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 8, matrix: { include: [{"s": "m11b"}, {"s": "m12b"}, {"s": "s08b"}] } }
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { include: [{"s": "s10"}, {"s": "s05"}, {"s": "m13"}, {"s": "s07c"}] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
           pip install -q gradio_client
-          for a in 1 2 3 4 5; do SEED=$((8800+a)) EP=ss1 SID=${{ matrix.s }} python3 ep/img.py || true; ls out/*.webp >/dev/null 2>&1 && break; sleep 240; done
+          for a in 1 2 3 4 5 6 7 8; do SEED=$((9300+a)) EP=ss1 SID=${{ matrix.s }} python3 ep/img.py || true; ls out/*.webp >/dev/null 2>&1 && break; sleep 240; done
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -20,7 +20,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, max-parallel: 8, matrix: { include: [{"s": "m11b"}, {"s": "m12b"}, {"s": "s08b"}] } }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { include: [{"s": "s10"}, {"s": "s05"}, {"s": "m13"}, {"s": "s07c"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
