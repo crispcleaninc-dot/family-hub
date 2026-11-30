@@ -1,25 +1,11 @@
-name: gvg-test
-on: { push: { branches: [gvg-test] } }
+name: gvg-test2
+on: { push: { branches: [gvg-test2] } }
 permissions: { contents: write }
 jobs:
-  tts:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.6.0\ntorchaudio==2.6.0\n' > c.txt && pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; python3 gen/tts.py > out/log_tts.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan gvg-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin gvg-tts
   talk:
-    needs: tts
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { sid: ["01_caleb","02_mom","03_mom","04_caleb","05_mom"] } }
+    strategy: { fail-fast: false, matrix: { sid: ["02_mom","03_mom","05_mom"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,7 +20,7 @@ jobs:
           sed -i 's/torchvision.transforms.functional_tensor/torchvision.transforms.functional/' $(python -c "import basicsr,os;print(os.path.dirname(basicsr.__file__))")/data/degradations.py
           bash scripts/download_models.sh
           W=${{ matrix.sid }}; WHO=${W#*_}
-          python inference.py --checkpoint_dir ./checkpoints --driven_audio ../aud/$W.wav --source_image ../in/$WHO.jpg --result_dir ../res --still --preprocess crop --size 256 --expression_scale 1.1 --cpu > ../out/log_$W.txt 2>&1 || true
+          python inference.py --checkpoint_dir ./checkpoints --driven_audio ../aud/$W.wav --source_image ../in/${WHO}_pad.jpg --result_dir ../res --still --preprocess crop --size 256 --expression_scale 1.1 --cpu > ../out/log_$W.txt 2>&1 || true
           cp $(ls ../res/*.mp4 | head -1) ../out/$W.mp4 || true
       - if: always()
         run: |

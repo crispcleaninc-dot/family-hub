@@ -1,0 +1,17 @@
+using safetensor as default
+3DMM Extraction for source image
+Traceback (most recent call last):
+  File "/home/runner/work/family-hub/family-hub/st/inference.py", line 144, in <module>
+    main(args)
+  File "/home/runner/work/family-hub/family-hub/st/inference.py", line 46, in main
+    first_coeff_path, crop_pic_path, crop_info =  preprocess_model.generate(pic_path, first_frame_dir, args.preprocess,\
+  File "/home/runner/work/family-hub/family-hub/st/src/utils/preprocess.py", line 96, in generate
+    x_full_frames, crop, quad = self.propress.crop(x_full_frames, still=True if 'ext' in crop_or_resize.lower() else False, xsize=512)
+  File "/home/runner/work/family-hub/family-hub/st/src/utils/croper.py", line 128, in crop
+    lm = self.get_landmark(img_np)
+  File "/home/runner/work/family-hub/family-hub/st/src/utils/croper.py", line 35, in get_landmark
+    lm = landmark_98_to_68(self.predictor.detector.get_landmarks(img)) # [0]
+  File "/home/runner/work/family-hub/family-hub/st/src/face3d/util/my_awing_arch.py", line 363, in get_landmarks
+    img = cv2.resize(img, (256, 256))
+cv2.error: OpenCV(4.11.0) /io/opencv/modules/imgproc/src/resize.cpp:4208: error: (-215:Assertion failed) !ssize.empty() in function 'resize'
+
