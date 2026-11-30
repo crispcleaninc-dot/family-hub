@@ -1,0 +1,18 @@
+black-forest-labs/FLUX.1-Kontext-Dev endpoints {"/infer": [["input_image", "Image"], ["prompt", "Textbox"], ["seed", "Slider"], ["randomize_seed", "Checkbox"], ["guidance_scale", "Slider"], ["steps", "Slider"]], "/lambda": [["image", "Image"]]}
+call /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set black-forest-labs/FLUX.1-Kontext-Dev fail You have exceeded your ZeroGPU quota (105s requested vs. 49s left). Try again in 22:18:28. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+black-forest-labs/FLUX.1-Kontext-Dev endpoints {"/infer": [["input_image", "Image"], ["prompt", "Textbox"], ["seed", "Slider"], ["randomize_seed", "Checkbox"], ["guidance_scale", "Slider"], ["steps", "Slider"]], "/lambda": [["image", "Image"]]}
+call /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set black-forest-labs/FLUX.1-Kontext-Dev fail You have exceeded your ZeroGPU quota (105s requested vs. 49s left). Try again in 22:18:07. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+Qwen/Qwen-Image-Edit-2509 endpoints {"/infer": [["images", "Gallery"], ["prompt", "Textbox"], ["seed", "Slider"], ["randomize_seed", "Checkbox"], ["true_guidance_scale", "Slider"], ["num_inference_steps", "Slider"], ["height", "Slider"], ["width", "Slider"], ["rewrite_prompt", "Checkbox"]]}
+call /infer ['images', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit-2509 fail The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().
+Qwen/Qwen-Image-Edit-2509 endpoints {"/infer": [["images", "Gallery"], ["prompt", "Textbox"], ["seed", "Slider"], ["randomize_seed", "Checkbox"], ["true_guidance_scale", "Slider"], ["num_inference_steps", "Slider"], ["height", "Slider"], ["width", "Slider"], ["rewrite_prompt", "Checkbox"]]}
+call /infer ['images', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit-2509 fail The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().
+Qwen/Qwen-Image-Edit endpoints {"/infer": [["image", "Image"], ["prompt", "Textbox"], ["seed", "Slider"], ["randomize_seed", "Checkbox"], ["true_guidance_scale", "Slider"], ["num_inference_steps", "Slider"], ["rewrite_prompt", "Checkbox"]]}
+call /infer ['image', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit fail The requested GPU duration (240s) is larger than the maximum allowed
+Qwen/Qwen-Image-Edit endpoints {"/infer": [["image", "Image"], ["prompt", "Textbox"], ["seed", "Slider"], ["randomize_seed", "Checkbox"], ["true_guidance_scale", "Slider"], ["num_inference_steps", "Slider"], ["rewrite_prompt", "Checkbox"]]}
+call /infer ['image', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit fail The requested GPU duration (240s) is larger than the maximum allowed
