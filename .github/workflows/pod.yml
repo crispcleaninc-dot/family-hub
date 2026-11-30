@@ -1,0 +1,20 @@
+name: gvg-pod
+on: { push: { branches: [gvg-pod] } }
+permissions: { contents: write }
+jobs:
+  pod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { who: ["mom","caleb"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q gradio_client; mkdir -p aud out
+          if [ "${{ matrix.who }}" = mom ]; then git fetch -q origin gvg-tts && git show FETCH_HEAD:out/02_mom.wav > aud/mom.wav || true
+          else (git fetch -q origin gvg-av2-tts && git show FETCH_HEAD:out/04_caleb.wav > aud/caleb.wav) || true; fi
+          [ -s aud/${{ matrix.who }}.wav ] || rm -f aud/${{ matrix.who }}.wav
+          WHO=${{ matrix.who }} python3 gen/pod.py || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan gvg-pod-${{ matrix.who }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin gvg-pod-${{ matrix.who }}
