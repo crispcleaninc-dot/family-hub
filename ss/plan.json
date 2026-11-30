@@ -1,0 +1,333 @@
+[
+ {
+  "shots": [
+   "s01"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n01.wav",
+    "text": "He left his coat in her hand\u2026",
+    "tag": null,
+    "kjv": false
+   }
+  ],
+  "lead": 0.6,
+  "min": 3.2
+ },
+ {
+  "shots": [
+   "s02"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n02.wav",
+    "text": "\u2026and ran for his life.",
+    "tag": null,
+    "kjv": false
+   }
+  ],
+  "lead": 0.2,
+  "min": 2.8
+ },
+ {
+  "shots": [
+   "s03"
+  ],
+  "items": [],
+  "min": 4.0,
+  "dim": 0.12,
+  "card": {
+   "big": [
+    "SAME SIN,",
+    "SAME SAVIOR"
+   ],
+   "small": [
+    "EPISODE 1 \u00b7 JOSEPH RAN"
+   ],
+   "kicker": "FAITH & FINDINGS",
+   "top": 720
+  }
+ },
+ {
+  "shots": [
+   "s04"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n04.wav",
+    "text": "And Joseph was a goodly person, and well favoured.",
+    "tag": "Genesis 39:6 \u00b7 KJV",
+    "kjv": true
+   }
+  ]
+ },
+ {
+  "shots": [
+   "s05"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n05.wav",
+    "text": "And it came to pass after these things, that his master's wife cast her eyes upon Joseph.",
+    "tag": "Genesis 39:7 \u00b7 KJV",
+    "kjv": true
+   }
+  ]
+ },
+ {
+  "shots": [
+   "s06"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n06.wav",
+    "text": "Joseph said no. And he told her exactly why.",
+    "tag": null,
+    "kjv": false
+   },
+   {
+    "audio": "/home/claude/ss1/tts/j1__en-GB-RyanNeural.mp3",
+    "text": "How then can I do this great wickedness, and sin against God?",
+    "speaker": "Joseph",
+    "tag": "Genesis 39:9 \u00b7 KJV",
+    "kjv": true,
+    "gain": 1.0
+   }
+  ]
+ },
+ {
+  "shots": [
+   "s07a",
+   "s07b",
+   "s07c"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n07.wav",
+    "text": "And it came to pass, as she spake to Joseph day by day, that he hearkened not unto her.",
+    "tag": "Genesis 39:10 \u00b7 KJV",
+    "kjv": true
+   }
+  ],
+  "min": 7.5
+ },
+ {
+  "shots": [
+   "s01"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n08.wav",
+    "text": "And she caught him by his garment\u2026 and he left his garment in her hand, and fled, and got him out.",
+    "tag": "Genesis 39:12 \u00b7 KJV",
+    "kjv": true
+   }
+  ]
+ },
+ {
+  "shots": [
+   "s09"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n09.wav",
+    "text": "She kept the coat. And she told a different story.",
+    "tag": null,
+    "kjv": false
+   },
+   {
+    "audio": "/home/claude/ss1/tts/w1__en-GB-SoniaNeural.mp3",
+    "text": "See, he hath brought in an Hebrew unto us to mock us!",
+    "speaker": "Potiphar's wife",
+    "tag": "Genesis 39:14 \u00b7 KJV",
+    "kjv": true,
+    "gain": 1.0
+   }
+  ]
+ },
+ {
+  "shots": [
+   "s10"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n10.wav",
+    "text": "And Joseph's master took him, and put him into the prison.",
+    "tag": "Genesis 39:20 \u00b7 KJV",
+    "kjv": true
+   },
+   {
+    "audio": "/home/claude/ss1/f5/en_n11.wav",
+    "text": "But the Lord was with Joseph, and shewed him mercy.",
+    "tag": "Genesis 39:21 \u00b7 KJV",
+    "kjv": true
+   }
+  ],
+  "tail": 0.8
+ },
+ {
+  "shots": [
+   "m11b"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n12.wav",
+    "text": "Same sin. Different century.",
+    "tag": null,
+    "kjv": false
+   },
+   {
+    "audio": "/home/claude/ss1/tts/d1__en-US-JennyNeural.mp3",
+    "text": "Stay a little late tonight. I'll order food.",
+    "speaker": "Dana",
+    "tag": null,
+    "kjv": false,
+    "gain": 1.0
+   }
+  ]
+ },
+ {
+  "shots": [
+   "m12@1.0"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/tts/k1__en-US-ChristopherNeural.mp3",
+    "text": "I'm going home.",
+    "speaker": "Marcus",
+    "tag": null,
+    "kjv": false,
+    "gain": 1.0
+   }
+  ],
+  "min": 3.0
+ },
+ {
+  "shots": [
+   "m13"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n13.wav",
+    "text": "He had no witness. Joseph didn't either.",
+    "tag": null,
+    "kjv": false
+   }
+  ]
+ },
+ {
+  "shots": [
+   "m14"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/tts/k2__en-US-ChristopherNeural.mp3",
+    "text": "Lord\u2026 I ran.",
+    "speaker": "Marcus",
+    "tag": null,
+    "kjv": false,
+    "gain": 1.0
+   }
+  ],
+  "min": 3.5,
+  "tail": 1.0
+ },
+ {
+  "shots": [
+   "s02"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n14.wav",
+    "text": "Fleeing is not weakness. It's the plan. \"Flee also youthful lusts.\"",
+    "tag": "2 Timothy 2:22 \u00b7 KJV",
+    "kjv": false
+   }
+  ],
+  "dim": 0.08
+ },
+ {
+  "shots": [
+   "s04"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n15.wav"
+   }
+  ],
+  "dim": 0.3,
+  "blur": true,
+  "card": {
+   "big": [
+    "MEN OR WOMEN?"
+   ],
+   "small": [
+    "Who has a harder time",
+    "running from temptation?",
+    "Tell us in the comments."
+   ],
+   "kicker": "YOUR TURN",
+   "top": 700,
+   "size": 130
+  }
+ },
+ {
+  "shots": [
+   "s10"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n16.wav"
+   },
+   {
+    "audio": "/home/claude/ss1/f5/en_n17.wav"
+   }
+  ],
+  "dim": 0.35,
+  "card": {
+   "big": [
+    "HE DIDN'T RUN.",
+    "HE STAYED HOME."
+   ],
+   "small": [
+    "Episode 2 \u00b7 David"
+   ],
+   "kicker": "NEXT ON SAME SIN, SAME SAVIOR",
+   "top": 720,
+   "size": 120,
+   "bigcolor": [
+    255,
+    111,
+    89
+   ]
+  },
+  "tail": 1.2
+ },
+ {
+  "shots": [
+   "s03"
+  ],
+  "items": [
+   {
+    "audio": "/home/claude/ss1/f5/en_n18.wav"
+   }
+  ],
+  "dim": 0.3,
+  "card": {
+   "big": [
+    "FOLLOW FAITH",
+    "& FINDINGS"
+   ],
+   "small": [
+    "facebook.com/groups/",
+    "faithandfindingsforum",
+    "",
+    "Subscribe on YouTube",
+    "@CommunityCovenantApp"
+   ],
+   "top": 600,
+   "size": 120
+  },
+  "min": 6.0
+ }
+]
