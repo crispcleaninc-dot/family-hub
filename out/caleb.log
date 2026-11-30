@@ -1,0 +1,10 @@
+black-forest-labs/FLUX.1-Kontext-Dev endpoints {"/infer": [["input_image", "Image"], ["prompt", "Textbox"], ["seed", "Slider"], ["randomize_seed", "Checkbox"], ["guidance_scale", "Slider"], ["steps", "Slider"]], "/lambda": [["image", "Image"]]}
+call /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set ok via black-forest-labs/FLUX.1-Kontext-Dev
+Wan-AI/Wan2.2-S2V endpoints {"/predict": ["ref_img", "audio", "resolution"]}
+call /predict ['ref_img', 'audio']
+s2v ok
+i2v zerogpu-aoti/wan2-2-fp8da-aoti-faster fail You have exceeded your ZeroGPU quota (150s requested vs. 95s left). Try again in 10:18:10. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+i2v r3gm/wan2-2-fp8da-aoti-preview2 fail No value provided for required argument: last_image
+i2v zerogpu-aoti/wan2-2-fp8da-aoti fail The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+i2v KingNish/wan2-2-fast fail No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/tokens
