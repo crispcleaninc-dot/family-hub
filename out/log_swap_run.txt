@@ -1,0 +1,12 @@
+[0;93m2026-11-30 20:13:15.277615044 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+download_path: /home/runner/.insightface/models/buffalo_l
+Downloading /home/runner/.insightface/models/buffalo_l.zip from https://github.com/deepinsight/insightface/releases/download/model-zoo/buffalo_l.zip...
+  0%|          | 0/281857 [00:00<?, ?KB/s]  5%|▍         | 13872/281857 [00:00<00:01, 138709.22KB/s] 11%|█         | 31321/281857 [00:00<00:01, 159749.66KB/s] 17%|█▋        | 49117/281857 [00:00<00:01, 168055.85KB/s] 24%|██▎       | 66765/281857 [00:00<00:01, 171378.59KB/s] 30%|██▉       | 83903/281857 [00:00<00:01, 171163.87KB/s] 36%|███▌      | 101744/281857 [00:00<00:01, 173621.56KB/s] 42%|████▏     | 119107/281857 [00:00<00:01, 160502.01KB/s] 49%|████▊     | 136909/281857 [00:00<00:00, 165778.31KB/s] 55%|█████▍    | 154457/281857 [00:00<00:00, 168697.25KB/s] 61%|██████    | 171767/281857 [00:01<00:00, 170015.56KB/s] 67%|██████▋   | 189027/281857 [00:01<00:00, 170790.58KB/s] 73%|███████▎  | 206165/281857 [00:01<00:00, 167454.55KB/s] 79%|███████▉  | 223544/281857 [00:01<00:00, 169326.55KB/s] 85%|████████▌ | 240518/281857 [00:01<00:00, 144323.61KB/s] 91%|█████████▏| 257645/281857 [00:01<00:00, 151476.47KB/s] 98%|█████████▊| 274961/281857 [00:01<00:00, 157437.36KB/s]100%|██████████| 281857/281857 [00:01<00:00, 163163.27KB/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/insightface/utils/face_align.py:23: FutureWarning: `estimate` is deprecated since version 0.26 and will be removed in version 2.2. Please use `SimilarityTransform.from_estimate` class constructor instead.
+  tform.estimate(lmk, dst)
+inswapper-shape: [1, 3, 128, 128]
+model ezioruan/inswapper_128.onnx
+out/scene_5101.webp faces=2
+out/scene_5102.webp faces=2
+out/scene_5103.webp faces=2

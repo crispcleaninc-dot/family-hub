@@ -1,0 +1,4 @@
+model ezioruan/inswapper_128.onnx
+out/scene_5101.webp faces=2
+out/scene_5102.webp faces=2
+out/scene_5103.webp faces=2
