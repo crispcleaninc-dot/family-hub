@@ -8,11 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: '3.10' }
-      - run: |
-          sudo apt-get -qq install -y ffmpeg >/dev/null
-          pip install -q f5-tts
-          python gen/tts.py
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; python3 gen/tts.py > out/log_tts.txt 2>&1 || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -27,8 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.10' }
       - run: |
-          sudo apt-get -qq install -y ffmpeg >/dev/null
-          mkdir -p aud && git fetch -q origin gvg-tts && git archive FETCH_HEAD out | tar -x -C aud --strip-components=1
+          sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg
+          mkdir -p out aud && git fetch -q origin gvg-tts && git archive FETCH_HEAD out | tar -x -C aud --strip-components=1
           git clone -q --depth 1 https://github.com/OpenTalker/SadTalker st
           cd st
           pip install -q torch==2.1.2 torchvision==0.16.2 --index-url https://download.pytorch.org/whl/cpu
@@ -36,10 +34,9 @@ jobs:
           sed -i 's/torchvision.transforms.functional_tensor/torchvision.transforms.functional/' $(python -c "import basicsr,os;print(os.path.dirname(basicsr.__file__))")/data/degradations.py
           bash scripts/download_models.sh
           W=${{ matrix.sid }}; WHO=${W#*_}
-          python inference.py --driven_audio ../aud/$W.wav --source_image ../in/$WHO.jpg --result_dir ../res --still --preprocess crop --size 256 --expression_scale 1.1 --cpu
-          mkdir -p ../out && cp $(ls ../res/*.mp4 | head -1) ../out/$W.mp4
+          python inference.py --checkpoint_dir ./checkpoints --driven_audio ../aud/$W.wav --source_image ../in/$WHO.jpg --result_dir ../res --still --preprocess crop --size 256 --expression_scale 1.1 --cpu > ../out/log_$W.txt 2>&1 || true
+          cp $(ls ../res/*.mp4 | head -1) ../out/$W.mp4 || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          ls out/*.mp4 >/dev/null 2>&1 || exit 0
-          git checkout --orphan gvg-talk-${{ matrix.sid }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin gvg-talk-${{ matrix.sid }}
+                    git checkout --orphan gvg-talk-${{ matrix.sid }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin gvg-talk-${{ matrix.sid }}
