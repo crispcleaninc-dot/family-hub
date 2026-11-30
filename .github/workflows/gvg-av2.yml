@@ -1,18 +1,32 @@
-name: gvg-av
-on: { push: { branches: [gvg-av] } }
+name: gvg-av2
+on: { push: { branches: [gvg-av2] } }
 permissions: { contents: write }
 jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg sox; printf 'torch==2.6.0\ntorchaudio==2.6.0\n' > c.txt && pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; python3 gen/tts2.py > out/log_tts.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan gvg-av2-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin gvg-av2-tts
   talk:
+    needs: tts
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { sid: ["02_mom","03_mom","05_mom"] } }
+    strategy: { fail-fast: false, matrix: { sid: ["01_caleb","04_caleb"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.10' }
       - run: |
           sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg
-          mkdir -p out aud && git fetch -q origin gvg-tts && git archive FETCH_HEAD out | tar -x -C aud --strip-components=1
+          mkdir -p out aud && git fetch -q origin gvg-av2-tts && git archive FETCH_HEAD out | tar -x -C aud --strip-components=1
           git clone -q --depth 1 https://github.com/OpenTalker/SadTalker st
           cd st
           pip install -q torch==2.1.2 torchvision==0.16.2 --index-url https://download.pytorch.org/whl/cpu
@@ -25,4 +39,4 @@ jobs:
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan gvg-av-talk-${{ matrix.sid }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin gvg-av-talk-${{ matrix.sid }}
+          git checkout --orphan gvg-av2-talk-${{ matrix.sid }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin gvg-av2-talk-${{ matrix.sid }}
