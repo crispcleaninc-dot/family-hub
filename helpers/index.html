@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Family Helpers</title><meta name="theme-color" content="#0f3d3e">
+<style>
+:root{--navy:#1B2951;--gold:#C9A961;--cream:#FAF7F0;--muted:#6b7280;--border:#e2e6eb;--green:#15803d;--red:#b91c1c;--amber:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:#1f2937;font-size:15px}
+.top{background:var(--navy);border-bottom:3px solid var(--gold);padding:14px 16px;color:var(--gold)}
+.top b{font-size:16px;letter-spacing:.3px}.top small{display:block;color:#cfd6e4;font-size:12px;margin-top:3px}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.taken{opacity:.75;background:#f6f7f9}
+h2{font-size:16px;margin:16px 0 8px;color:var(--navy)}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:15px;font-family:inherit;background:#fff}
+.btn{display:inline-block;border:none;border-radius:9px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;margin:6px 6px 0 0}
+.btn-main{background:var(--navy);color:var(--gold)}.btn-ok{background:var(--green);color:#fff}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--border)}.btn-warn{background:#fff7ed;color:var(--amber);border:1.5px solid #fdba74}
+.btn-del{background:#fff;color:var(--red);border:1.5px solid #fca5a5}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 10px}
+.tab{flex:0 0 auto;padding:9px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--border);font-weight:700;font-size:13px;cursor:pointer;color:var(--navy)}
+.tab.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-right:5px}
+.p-open{background:#fef3c7;color:#92400e}.p-taken{background:#e5e7eb;color:#374151}.p-mine{background:#dcfce7;color:#166534}.p-trade{background:#ffedd5;color:#9a3412}
+.row{font-size:13px;color:var(--muted);margin-top:4px}.kind{font-weight:800;color:var(--navy);font-size:15px}
+a{color:#1d4ed8}.msg{padding:10px 12px;border-radius:9px;margin:8px 0;font-size:14px}
+.err{background:#fef2f2;color:var(--red)}.ok{background:#f0fdf4;color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:6px 6px;border-bottom:1px solid var(--border)}
+.hide{display:none}.center{text-align:center;color:var(--muted);padding:24px}
+.chk{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:14px}.chk input{width:auto}
+</style></head>
+<body>
+<div class="top"><b>CRISP CARES — FAMILY HELPERS</b><small id="sub">Sign in to see where the family needs help</small></div>
+<div class="wrap" id="app"><div class="center">Loading…</div></div>
+<script>
+var MODE = /[?&]admin=1/.test(location.search) ? 'admin' : 'helper';
+var RELAY = 'https://script.google.com/macros/s/AKfycbwMdXiViDQuLq39t36mDsVsIE4GlCt6zgLyCUBe2d0pU0b3UzauYItVHrN4nLBqCle_mw/exec';
+var ST = { name: '', pin: '', data: null, tab: 'help' };
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function store(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+function run(fn, args, ok, fail){
+  var done = false, x = new XMLHttpRequest();
+  var bad = function(m){ if (done) return; done = true; (fail || showErr)(m); };
+  x.open('POST', RELAY, true);
+  x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+  x.timeout = 60000;
+  x.onload = function(){ if (done) return; var d; try { d = JSON.parse(x.responseText); } catch (e) { return bad('Unexpected reply. Please try again.'); } done = true; if (d.ok) ok(d); else (fail || showErr)(d.error || 'Something went wrong'); };
+  x.onerror = function(){ bad('Could not reach the server. Check your internet and try again.'); };
+  x.ontimeout = function(){ bad('The server took too long. Please try again.'); };
+  x.send(JSON.stringify({ fn: fn, args: args }));
+}
+function showErr(m){ var el = $('msg'); if (el) { el.className = 'msg err'; el.textContent = m; el.style.display = 'block'; } else alert(m); }
+function showOk(m){ var el = $('msg'); if (el) { el.className = 'msg ok'; el.textContent = m; el.style.display = 'block'; } }
+function mapLink(a){ return a ? '<a href="https://maps.google.com/?q=' + encodeURIComponent(a) + '" target="_blank">' + esc(a) + '</a>' : ''; }
+
+// ── SIGN IN ──────────────────────────────────────────────────
+function signInView(){
+  var admin = MODE === 'admin';
+  $('sub').textContent = admin ? 'Admin — manage helpers and post jobs' : 'Sign in to see where the family needs help';
+  $('app').innerHTML = '<div class="card"><h2>' + (admin ? 'Admin sign in' : 'Sign in') + '</h2>' +
+    (admin ? '' : '<label>Your first name</label><input id="nm" autocomplete="given-name">') +
+    '<label>' + (admin ? 'Admin PIN' : 'Your PIN') + '</label><input id="pn" type="password" inputmode="numeric">' +
+    '<div id="msg" class="msg hide"></div><button class="btn btn-main" onclick="doSignIn()">Sign in</button></div>';
+}
+function doSignIn(){
+  var pin = $('pn').value.trim();
+  if (MODE === 'admin') { ST.pin = pin; return refresh(); }
+  var nm = $('nm').value.trim();
+  run('hpLogin', [nm, pin], function(d){ ST.name = d.name; ST.pin = pin; store('hp_name', nm); store('hp_pin', pin); refresh(); });
+}
+function signOut(){ store('hp_name', null); store('hp_pin', null); store('hp_admin', null); ST = { name:'', pin:'', data:null, tab:'help' }; signInView(); }
+
+function refresh(){
+  if (MODE === 'admin') {
+    run('hpAdminData', [ST.pin], function(d){ ST.data = d; store('hp_admin', ST.pin); renderAdmin(); }, function(e){ store('hp_admin', null); signInView(); showErr(e); });
+  } else {
+    run('hpData', [ST.name, ST.pin], function(d){ ST.data = d; ST.name = d.me.name; renderHelper(); }, function(e){ signInView(); showErr(e); });
+  }
+}
+
+// ── HELPER VIEW ──────────────────────────────────────────────
+function taskCard(t, admin){
+  var pill = t.mine ? (t.trade ? '<span class="pill p-trade">YOU ASKED TO TRADE</span>' : '<span class="pill p-mine">YOURS</span>')
+    : t.status === 'taken' ? (t.trade ? '<span class="pill p-trade">TRADE NEEDED</span>' : '<span class="pill p-taken">TAKEN</span>')
+    : '<span class="pill p-open">HELP NEEDED</span>';
+  var taken = t.status === 'taken' && !t.mine && !t.trade && !admin;
+  var h = '<div class="card' + (taken ? ' taken' : '') + '">' + pill + '<div class="kind" style="margin-top:6px">' + esc(t.kindLabel) + (t.kids ? ' — ' + esc(t.kids) : '') + '</div>' +
+    '<div class="row">📅 ' + esc(t.dateLabel) + (t.timeLabel ? ' · ' + esc(t.timeLabel) : '') + '</div>' +
+    (t.place ? '<div class="row">📍 ' + esc(t.place) + '</div>' : '') + (t.address ? '<div class="row">' + mapLink(t.address) + '</div>' : '') +
+    (t.details ? '<div class="row" style="color:#374151">' + esc(t.details) + '</div>' : '');
+  if (admin) {
+    h += '<div class="row"><strong>' + (t.helperName ? 'Covered by ' + esc(t.helperName) + (t.trade ? ' (asked to trade)' : '') : 'Not covered yet') + '</strong></div>' +
+      '<select onchange="adminAssign(\'' + t.id + '\', this.value)" style="margin-top:8px"><option value="">Assign to…</option>' +
+      (ST.data.helpers || []).filter(function(x){ return String(x.active) !== 'false'; }).map(function(x){ return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') +
+      '<option value="__open">Make it open again</option></select>' +
+      '<button class="btn btn-del" onclick="adminCancel(\'' + t.id + '\')">No longer needed</button>';
+  } else if (taken) {
+    h += '<div class="row"><strong>This task has been taken.</strong> This position has been filled.</div>';
+  } else if (t.mine) {
+    h += t.trade ? '<button class="btn btn-ghost" onclick="act(\'hpCancelTrade\',\'' + t.id + '\',\'keep\')">I can do it after all</button>'
+                 : '<button class="btn btn-warn" onclick="askTrade(\'' + t.id + '\')">Ask to trade</button>';
+    h += '<button class="btn btn-del" onclick="giveBack(\'' + t.id + '\')">Give it back</button>';
+  } else {
+    h += '<button class="btn btn-ok" onclick="act(\'hpClaim\',\'' + t.id + '\',\'claim\')">I can do this</button>';
+  }
+  return h + '</div>';
+}
+var OKM = { claim: 'Thank you — it is yours. You will get an email with the details.', keep: 'Got it — the job stays with you.', back: 'Given back. The other helpers were told it is open.', trade: 'Trade request sent. You still have this job until someone takes it over.' };
+function act(fn, id, okKey, extra){
+  var okMsg = OKM[okKey] || 'Done.';
+  var args = [ST.name, ST.pin, id]; if (extra !== undefined) args.push(extra);
+  run(fn, args, function(){ showOk(okMsg); refresh(); });
+}
+function giveBack(id){ var r = prompt('Sorry you can\'t make it. What happened? (optional)'); if (r === null) return; act('hpGiveBack', id, 'back', r); }
+function askTrade(id){ var r = prompt('Ask to trade: add a note for the others (optional). You keep the job until someone takes it over.'); if (r === null) return; act('hpTrade', id, 'trade', r); }
+function setTab(t){ ST.tab = t; MODE === 'admin' ? renderAdmin() : renderHelper(); }
+
+function renderHelper(){
+  var d = ST.data; $('sub').textContent = 'Signed in as ' + d.me.name;
+  var tabs = [['help','Help needed'],['mine','My jobs'],['appts','Appointments'],['grades','Grades']];
+  var h = '<div class="tabs">' + tabs.map(function(t){ return '<div class="tab' + (ST.tab === t[0] ? ' on' : '') + '" onclick="setTab(\'' + t[0] + '\')">' + t[1] + '</div>'; }).join('') + '</div><div id="msg" class="msg hide"></div>';
+  if (ST.tab === 'help') {
+    var list = d.tasks.filter(function(t){ return !t.mine; });
+    h += list.length ? list.map(function(t){ return taskCard(t); }).join('') : '<div class="center">Nothing needed right now. You\'ll get an email when the family needs help.</div>';
+  } else if (ST.tab === 'mine') {
+    var mine = d.tasks.filter(function(t){ return t.mine; });
+    h += mine.length ? mine.map(function(t){ return taskCard(t); }).join('') : '<div class="center">You haven\'t signed up for anything yet.</div>';
+  } else if (ST.tab === 'appts') {
+    h += d.appointments.length ? d.appointments.map(function(a){
+      return '<div class="card"><div class="kind">' + esc(a.who) + ' — ' + esc(a.type) + '</div><div class="row">📅 ' + esc(a.dateLabel) + (a.timeLabel ? ' · ' + esc(a.timeLabel) : '') + '</div>' +
+        (a.provider ? '<div class="row">👩‍⚕️ ' + esc(a.provider) + '</div>' : '') + (a.location ? '<div class="row">📍 ' + esc(a.location) + '</div>' : '') +
+        (a.address ? '<div class="row">' + mapLink(a.address) + '</div>' : '') + (a.reason ? '<div class="row">Reason: ' + esc(a.reason) + '</div>' : '') +
+        (a.notes ? '<div class="row" style="font-style:italic">' + esc(a.notes) + '</div>' : '') + '</div>';
+    }).join('') : '<div class="center">No upcoming appointments.</div>';
+  } else {
+    var s = d.school;
+    if (!s) h += '<div class="center">Grades aren\'t available right now.</div>';
+    else {
+      h += '<div class="row" style="margin-bottom:8px">Grades as of ' + esc(String(s.updated).slice(0,10)) + ' (read-only)</div>';
+      h += s.kids.map(function(k){
+        return '<div class="card"><div class="kind">' + esc(k.name) + '</div><div class="row">' + esc(k.school) + '</div>' +
+          (k.grades.length ? '<table style="margin-top:8px"><tr><th>Class</th><th>Grade</th></tr>' + k.grades.map(function(g){ return '<tr><td>' + esc(g.cls) + '</td><td><strong>' + esc(g.current) + '</strong></td></tr>'; }).join('') + '</table>' : '<div class="row">No grades posted.</div>') +
+          (k.missing.length ? '<div class="row" style="margin-top:8px;color:#b91c1c"><strong>Missing work (' + k.missing.length + '):</strong> ' + k.missing.slice(0,6).map(function(m){ return esc(m.title) + ' (' + esc(m.cls) + ')'; }).join('; ') + '</div>' : '') +
+          (k.upcoming.length ? '<div class="row"><strong>Coming up:</strong> ' + k.upcoming.map(function(u){ return esc(u.title) + ' ' + esc(u.due); }).join('; ') + '</div>' : '') + '</div>';
+      }).join('');
+    }
+  }
+  h += '<div style="text-align:center;margin:18px 0"><button class="btn btn-ghost" onclick="refresh()">Refresh</button><button class="btn btn-ghost" onclick="signOut()">Sign out</button></div>';
+  $('app').innerHTML = h;
+}
+
+// ── ADMIN VIEW ───────────────────────────────────────────────
+function renderAdmin(){
+  var d = ST.data; $('sub').textContent = 'Admin — manage helpers and post jobs';
+  var tabs = [['help','Jobs'],['post','Post a job'],['people','Helpers']];
+  var h = '<div class="tabs">' + tabs.map(function(t){ return '<div class="tab' + (ST.tab === t[0] ? ' on' : '') + '" onclick="setTab(\'' + t[0] + '\')">' + t[1] + '</div>'; }).join('') + '</div><div id="msg" class="msg hide"></div>';
+  if (ST.tab === 'help') {
+    h += d.tasks.length ? d.tasks.map(function(t){ return taskCard(t, true); }).join('') : '<div class="center">No upcoming jobs.</div>';
+  } else if (ST.tab === 'post') {
+    h += '<div class="card"><label>Job</label><select id="pk"><option value="dropoff">School drop-off</option><option value="pickup">School pickup</option><option value="ride">Ride to appointment</option><option value="other">Other</option></select>' +
+      '<label>Date</label><input id="pd" type="date"><label>Time</label><input id="pt" type="time">' +
+      '<label>Who</label><div>' + d.kids.map(function(k){ return '<label class="chk"><input type="checkbox" class="pkid" value="' + esc(k) + '">' + esc(k) + '</label>'; }).join('') + '</div>' +
+      '<label>Quick place</label><select id="pq" onchange="quickPlace(this.value)"><option value="">Choose a school…</option>' +
+      '<option value="Pleasant Lake Elementary|4900 Halsted Rd, West Bloomfield, MI 48323|Drop-off by 8:55 AM. Pickup at 4:00 PM — pickup closes 4:05 (after that kids go to Prime Time Care and we are billed).">Pleasant Lake Elementary</option>' +
+      '<option value="Walnut Creek Middle|7601 Walnut Lake Rd, West Bloomfield, MI 48323|School starts 8:10 AM and lets out at 3:00 PM. Office 248-956-2400.">Walnut Creek Middle</option>' +
+      '<option value="Walled Lake Central High|1600 Oakley Park Rd, Commerce Twp, MI 48390|School starts 7:15 AM and lets out at 2:10 PM.">Walled Lake Central High</option></select>' +
+      '<label>Place</label><input id="pp"><label>Address</label><input id="pa"><label>What to do / bring</label><textarea id="pde" rows="3"></textarea>' +
+      '<label>Already covered by (optional)</label><select id="ph"><option value="">Nobody yet — ask the helpers</option>' + d.helpers.filter(function(x){ return String(x.active) !== 'false'; }).map(function(x){ return '<option value="' + x.id + '">' + esc(x.name) + '</option>'; }).join('') + '</select>' +
+      '<button class="btn btn-main" onclick="postJob()">Post job</button><div class="row">If nobody is chosen, every helper gets their own email. They don\'t see each other.</div></div>' +
+      '<h2>Ask for a ride to an appointment</h2>' + (d.appointments.length ? d.appointments.map(function(a){
+        return '<div class="card"><div class="kind">' + esc(a.who) + ' — ' + esc(a.type) + '</div><div class="row">' + esc(a.dateLabel) + (a.timeLabel ? ' · ' + esc(a.timeLabel) : '') + ' · ' + esc(a.location) + '</div>' +
+          '<button class="btn btn-ghost" onclick="rideFor(\'' + a.id + '\')">Ask helpers for a ride</button></div>'; }).join('') : '<div class="center">No upcoming appointments.</div>');
+  } else {
+    h += d.helpers.map(function(x){
+      return '<div class="card"><div class="kind">' + esc(x.name) + (String(x.active) === 'false' ? ' (off)' : '') + '</div><div class="row">' + esc(x.relationship) + (x.phone ? ' · ' + esc(x.phone) : '') + '</div>' +
+        '<div class="row">' + (x.email ? esc(x.email) : '<span style="color:#b91c1c">No email yet — they won\'t get notices</span>') + ' · PIN ' + esc(x.pin) + '</div>' +
+        '<button class="btn btn-ghost" onclick="editHelper(\'' + x.id + '\')">Edit</button><button class="btn btn-main" onclick="invite(\'' + x.id + '\')">Email sign-in invite</button></div>';
+    }).join('') + '<div class="card" id="hform"><h2 id="hft">Add a helper</h2><input type="hidden" id="hid">' +
+      '<label>Name</label><input id="hn"><label>Relationship</label><input id="hr"><label>Phone</label><input id="hph" type="tel">' +
+      '<label>Email (for notices)</label><input id="he" type="email"><label>PIN (4 digits they sign in with)</label><input id="hp" inputmode="numeric">' +
+      '<label class="chk"><input type="checkbox" id="ha" checked> Active</label><br><button class="btn btn-main" onclick="saveHelper()">Save helper</button></div>';
+  }
+  h += '<div style="text-align:center;margin:18px 0"><button class="btn btn-ghost" onclick="refresh()">Refresh</button><button class="btn btn-ghost" onclick="signOut()">Sign out</button></div>';
+  $('app').innerHTML = h;
+}
+function quickPlace(v){ if (!v) return; var p = v.split('|'); $('pp').value = p[0]; $('pa').value = p[1]; $('pde').value = p[2]; }
+function postJob(){
+  var kids = []; var cbs = document.querySelectorAll('.pkid'); for (var i = 0; i < cbs.length; i++) if (cbs[i].checked) kids.push(cbs[i].value);
+  var t = { kind: $('pk').value, date: $('pd').value, time: $('pt').value, kids: kids.join(', '), place: $('pp').value, address: $('pa').value, details: $('pde').value, helperId: $('ph').value };
+  if (!t.date) return showErr('Pick a date.');
+  run('hpPostTask', [ST.pin, t, true], function(){ ST.tab = 'help'; refresh(); });
+}
+function rideFor(id){ run('hpPostApptRide', [id], function(){ showOk('Helpers were emailed.'); ST.tab = 'help'; refresh(); }); }
+function adminAssign(id, hid){ if (!hid) return; run('hpAssign', [ST.pin, id, hid === '__open' ? '' : hid], function(){ refresh(); }); }
+function adminCancel(id){ if (!confirm('Mark this job as no longer needed?')) return; run('hpCancelTask', [ST.pin, id], function(){ refresh(); }); }
+function editHelper(id){
+  var x = null; for (var i = 0; i < ST.data.helpers.length; i++) if (ST.data.helpers[i].id === id) x = ST.data.helpers[i];
+  if (!x) return; $('hft').textContent = 'Edit ' + x.name; $('hid').value = x.id; $('hn').value = x.name; $('hr').value = x.relationship || ''; $('hph').value = x.phone || '';
+  $('he').value = x.email || ''; $('hp').value = x.pin || ''; $('ha').checked = String(x.active) !== 'false'; $('hform').scrollIntoView();
+}
+function saveHelper(){
+  var h = { id: $('hid').value, name: $('hn').value, relationship: $('hr').value, phone: $('hph').value, email: $('he').value, pin: $('hp').value, active: $('ha').checked };
+  run('hpSaveHelper', [ST.pin, h], function(){ showOk('Saved.'); refresh(); });
+}
+function invite(id){ run('hpSendInvite', [ST.pin, id], function(){ showOk('Invite emailed.'); }); }
+
+// ── BOOT ─────────────────────────────────────────────────────
+function boot(){
+  if (MODE === 'admin') { var ap = load('hp_admin'); if (ap) { ST.pin = ap; return refresh(); } return signInView(); }
+  var n = load('hp_name'), p = load('hp_pin');
+  if (n && p) { ST.name = n; ST.pin = p; refresh(); } else signInView();
+}
+boot();
+</script></body></html>
