@@ -1,0 +1,8 @@
+331 0 ailable and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [27:15<27:15, 1635.32s/it]
+100%|██████████| 2/2 [27:50<00:00, 694.04s/it] 
+100%|██████████| 2/2 [27:50<00:00, 835.23s/it]
+
