@@ -11,6 +11,6 @@ from faster_whisper import WhisperModel
 m = WhisperModel('small', device='cpu', compute_type='int8'); res = {}
 for f in sorted(os.listdir('out')):
     if f.endswith('.mp3'):
-        segs, info = m.transcribe('out/' + f, language='en', beam_size=1)
+        segs, info = m.transcribe('out/' + f, language=os.environ.get('ASRLANG','en'), beam_size=1)
         res[f] = ' '.join(s.text.strip() for s in segs); print(f, '=>', res[f], flush=True)
 json.dump(res, open('out/asr.json', 'w'), indent=0)
