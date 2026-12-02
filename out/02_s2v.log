@@ -1,0 +1,9 @@
+set call black-forest-labs/FLUX.1-Kontext-Dev /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set ok via black-forest-labs/FLUX.1-Kontext-Dev
+s2v call Wan-AI/Wan2.2-S2V /predict ['ref_img', 'audio', 'resolution']
+s2v Wan-AI/Wan2.2-S2V fail Value: 720p is not in the list of choices: ['480P', '720P']
+s2v Wan-AI/Wan2.2-S2V-14B fail 401 Client Error. (Request ID: Root=1-6b0fc7e8-487c0e9577664f9c6b7eabb7;6490127d-c590-4022-bc26-497e132b0ab7)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/Wan-AI/Wan2.2-S2V-14B.
+Please make sure you specified the correct `repo_id` and `repo
+S2V FAILED

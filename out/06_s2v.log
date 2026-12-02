@@ -1,0 +1,14 @@
+set call black-forest-labs/FLUX.1-Kontext-Dev /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set black-forest-labs/FLUX.1-Kontext-Dev fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+set call black-forest-labs/FLUX.1-Kontext-Dev /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set black-forest-labs/FLUX.1-Kontext-Dev fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+set call Qwen/Qwen-Image-Edit-2509 /infer ['images', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit-2509 fail The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().
+set call Qwen/Qwen-Image-Edit-2509 /infer ['images', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit-2509 fail The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().
+set call Qwen/Qwen-Image-Edit /infer ['image', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit fail You have exceeded your ZeroGPU quota (240s requested vs. -120s left). Try again in 0:00:00. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+set call Qwen/Qwen-Image-Edit /infer ['image', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit fail You have exceeded your ZeroGPU quota (240s requested vs. -120s left). Try again in 0:00:00. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+NO SET IMG — fallback to ref photo
+s2v call Wan-AI/Wan2.2-S2V /predict ['ref_img', 'audio', 'resolution']
