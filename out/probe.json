@@ -1,0 +1,1439 @@
+[
+ {
+  "id": "multimodalart/MoDA-fast-talking-head",
+  "likes": 139,
+  "hw": "zero-a10g",
+  "eps": {
+   "/generate_motion": [
+    [
+     "source_image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "driving_audio_path",
+     "filepath"
+    ],
+    [
+     "emotion_name",
+     "Literal['Anger', 'Contempt', 'Disgust', 'Fear', 'Happiness', 'Neutral', 'Sadness', 'Surprise', 'None']"
+    ],
+    [
+     "cfg_scale",
+     "float"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sky24h/Free-View_Expressive_Talking_Head_Video_Editing",
+  "likes": 42,
+  "hw": "zero-a10g",
+  "eps": {
+   "/lambda": [
+    [
+     "x",
+     "Literal['sample1.mp4', 'sample2.mp4', 'sample3.mp4', 'sample4.mp4', 'sample5.mp4']"
+    ]
+   ],
+   "/lambda_1": [
+    [
+     "x",
+     "Literal['sample1.wav', 'sample2.wav', 'sample3.wav', 'sample4.wav', 'sample5.wav']"
+    ]
+   ],
+   "/process": [
+    [
+     "input_vid",
+     "Literal['sample1.mp4', 'sample2.mp4', 'sample3.mp4', 'sample4.mp4', 'sample5.mp4']"
+    ],
+    [
+     "audio_path",
+     "Literal['sample1.wav', 'sample2.wav', 'sample3.wav', 'sample4.wav', 'sample5.wav']"
+    ],
+    [
+     "pose_select",
+     "Literal['front', 'left_right_shaking']"
+    ],
+    [
+     "emotion_select",
+     "Literal['neutral', 'happy', 'angry', 'surprised']"
+    ],
+    [
+     "blink_select",
+     "Literal['yes', 'no']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "guardiancc/Free-View_Expressive_Talking_Head_Video_Editing",
+  "likes": 10,
+  "hw": "cpu-basic",
+  "eps": {
+   "/process": [
+    [
+     "input_vid",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "pose_select",
+     "Literal['front', 'left_right_shaking']"
+    ],
+    [
+     "emotion_select",
+     "Literal['neutral', 'happy', 'angry', 'surprised']"
+    ],
+    [
+     "blink_select",
+     "Literal['yes', 'no']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "hugging-apps/leaptalk-talking-head",
+  "likes": 10,
+  "hw": "zero-a10g",
+  "eps": {
+   "/generate": [
+    [
+     "portrait_image",
+     "filepath"
+    ],
+    [
+     "speech_audio",
+     "filepath"
+    ],
+    [
+     "max_seconds",
+     "float"
+    ],
+    [
+     "num_inference_steps",
+     "float"
+    ],
+    [
+     "guidance_scale",
+     "float"
+    ],
+    [
+     "seed",
+     "int"
+    ],
+    [
+     "auto_crop_face",
+     "bool"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "MarkoVidrih/talking-head",
+  "likes": 7,
+  "hw": "cpu-basic",
+  "err": "'parameter_name'"
+ },
+ {
+  "id": "IseeIcy/Free-View_Expressive_Talking_Head_Video_Editing",
+  "likes": 2,
+  "hw": "cpu-basic",
+  "eps": {
+   "/lambda": [
+    [
+     "x",
+     "Literal['sample1.mp4', 'sample2.mp4', 'sample3.mp4', 'sample4.mp4', 'sample5.mp4']"
+    ]
+   ],
+   "/lambda_1": [
+    [
+     "x",
+     "Literal['sample1.wav', 'sample2.wav', 'sample3.wav', 'sample4.wav', 'sample5.wav']"
+    ]
+   ],
+   "/process": [
+    [
+     "input_vid",
+     "Literal['sample1.mp4', 'sample2.mp4', 'sample3.mp4', 'sample4.mp4', 'sample5.mp4']"
+    ],
+    [
+     "audio_path",
+     "Literal['sample1.wav', 'sample2.wav', 'sample3.wav', 'sample4.wav', 'sample5.wav']"
+    ],
+    [
+     "pose_select",
+     "Literal['front', 'left_right_shaking']"
+    ],
+    [
+     "emotion_select",
+     "Literal['neutral', 'happy', 'angry', 'surprised']"
+    ],
+    [
+     "blink_select",
+     "Literal['yes', 'no']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "Saba99/image-to-talking-head",
+  "likes": 1,
+  "hw": "cpu-basic",
+  "eps": {
+   "/pipe": [
+    [
+     "text",
+     "str"
+    ],
+    [
+     "voice",
+     "filepath"
+    ],
+    [
+     "image_in",
+     "filepath"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "Starkeykaza/Free-View_Expressive_Talking_Head_Video_Editing",
+  "likes": 1,
+  "hw": "cpu-basic",
+  "eps": {
+   "/lambda": [
+    [
+     "x",
+     "Literal['sample1.mp4', 'sample2.mp4', 'sample3.mp4', 'sample4.mp4', 'sample5.mp4']"
+    ]
+   ],
+   "/lambda_1": [
+    [
+     "x",
+     "Literal['sample1.wav', 'sample2.wav', 'sample3.wav', 'sample4.wav', 'sample5.wav']"
+    ]
+   ],
+   "/process": [
+    [
+     "input_vid",
+     "Literal['sample1.mp4', 'sample2.mp4', 'sample3.mp4', 'sample4.mp4', 'sample5.mp4']"
+    ],
+    [
+     "audio_path",
+     "Literal['sample1.wav', 'sample2.wav', 'sample3.wav', 'sample4.wav', 'sample5.wav']"
+    ],
+    [
+     "pose_select",
+     "Literal['front', 'left_right_shaking']"
+    ],
+    [
+     "emotion_select",
+     "Literal['neutral', 'happy', 'angry', 'surprised']"
+    ],
+    [
+     "blink_select",
+     "Literal['yes', 'no']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "hasan93/hallo-talking-face",
+  "likes": 5,
+  "hw": "cpu-basic",
+  "eps": {}
+ },
+ {
+  "id": "ladogton2010/one_shot_talking_face_from_text",
+  "likes": 2,
+  "hw": "cpu-basic",
+  "eps": {
+   "/one_shot": [
+    [
+     "image_in",
+     "filepath"
+    ],
+    [
+     "input_text",
+     "str"
+    ],
+    [
+     "gender",
+     "Literal['Female', 'Male']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "manavisrani07/gradio-lipsync-wav2lip",
+  "likes": 197,
+  "hw": "cpu-basic",
+  "eps": {
+   "/generate": [
+    [
+     "video",
+     "filepath"
+    ],
+    [
+     "audio",
+     "filepath"
+    ],
+    [
+     "checkpoint",
+     "Literal['wav2lip', 'wav2lip_gan']"
+    ],
+    [
+     "no_smooth",
+     "float"
+    ],
+    [
+     "resize_factor",
+     "float"
+    ],
+    [
+     "pad_top",
+     "float"
+    ],
+    [
+     "pad_bottom",
+     "float"
+    ],
+    [
+     "pad_left",
+     "float"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "WebashalarForML/Ai_lip_sync",
+  "likes": 25,
+  "hw": "cpu-basic",
+  "err": "Could not get Gradio config from: https://webashalarforml-ai-lip-sync.hf.space"
+ },
+ {
+  "id": "peterpeter8585/LipSyncer",
+  "likes": 12,
+  "hw": "cpu-basic",
+  "eps": {}
+ },
+ {
+  "id": "Beer1819/LipSyncerFull",
+  "likes": 9,
+  "hw": "cpu-basic",
+  "eps": {}
+ },
+ {
+  "id": "gyrus2/lip-sync-generator",
+  "likes": 9,
+  "hw": "cpu-basic",
+  "eps": {
+   "/generate_video": [
+    [
+     "avatar_file",
+     "filepath"
+    ],
+    [
+     "audio_file",
+     "filepath"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "horiyouta/lipsync",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "eps": {
+   "/predict": [
+    [
+     "audio",
+     "filepath"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "guardiancc/gradio-lipsync-wav2lip",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "eps": {
+   "/generate": [
+    [
+     "video",
+     "filepath"
+    ],
+    [
+     "audio",
+     "filepath"
+    ],
+    [
+     "checkpoint",
+     "Literal['wav2lip', 'wav2lip_gan']"
+    ],
+    [
+     "no_smooth",
+     "float"
+    ],
+    [
+     "resize_factor",
+     "float"
+    ],
+    [
+     "pad_top",
+     "float"
+    ],
+    [
+     "pad_bottom",
+     "float"
+    ],
+    [
+     "pad_left",
+     "float"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "vindemiatrix/Vindemiatrix-Video-Total-Dub-Lipsync",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "eps": {
+   "/predict": [
+    [
+     "video_path",
+     "filepath"
+    ],
+    [
+     "format_choice",
+     "Literal['TikTok/Kwai (9:16)', 'YouTube (16:9)']"
+    ],
+    [
+     "add_subtitles_option",
+     "bool"
+    ],
+    [
+     "dual_subtitles",
+     "bool"
+    ],
+    [
+     "primary_lang",
+     "Literal['en', 'es', 'fr', 'de', 'pt']"
+    ],
+    [
+     "secondary_lang",
+     "Literal['en', 'es', 'fr', 'de', 'pt']"
+    ],
+    [
+     "dub_language",
+     "Literal['en', 'es', 'fr', 'de', 'pt']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "inselacaill334/lipsync-v2",
+  "likes": 2,
+  "hw": "cpu-basic",
+  "eps": {
+   "/lipsync": [
+    [
+     "face",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio",
+     "filepath"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "amaai-lab/SonicMaster",
+  "likes": 40,
+  "hw": "zero-a10g",
+  "eps": {
+   "/enhance_audio_ui": [
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "prompt",
+     "str"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "Bils/SonicOrbit",
+  "likes": 9,
+  "hw": "cpu-basic",
+  "eps": {
+   "/binauralize": [
+    [
+     "audio_file",
+     "filepath"
+    ],
+    [
+     "simulate_rotation",
+     "bool"
+    ],
+    [
+     "rotation_speed",
+     "float"
+    ],
+    [
+     "auto_rotation",
+     "bool"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "sonics-dl-group/sonics-song-arena",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "eps": {
+   "/fake_last_response": [],
+   "/real_last_response": [],
+   "/generate_songs": [],
+   "/enable_buttons_side_by_side": []
+  }
+ },
+ {
+  "id": "awsaf49/sonics-fake-song-detection",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "eps": {
+   "/predict": [
+    [
+     "audio_file",
+     "filepath"
+    ],
+    [
+     "model_type",
+     "Literal['SpecTTTra-\u03b1', 'SpecTTTra-\u03b2', 'SpecTTTra-\u03b3']"
+    ],
+    [
+     "duration",
+     "Literal['5s', '120s']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fantaxy/SonicOrbit-MAX",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "eps": {
+   "/binauralize": [
+    [
+     "audio_file",
+     "filepath"
+    ],
+    [
+     "simulate_rotation",
+     "bool"
+    ],
+    [
+     "rotation_speed",
+     "float"
+    ],
+    [
+     "auto_rotation",
+     "bool"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "HallowSea/Ilaria_RVC",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "eps": {}
+ },
+ {
+  "id": "chrisvoncsefalvay/simready-Halloween",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "err": "Could not get Gradio config from: https://chrisvoncsefalvay-simready-halloween.hf.space"
+ },
+ {
+  "id": "PULKIT52/hallo2-final",
+  "likes": 2,
+  "hw": "cpu-basic",
+  "eps": {
+   "/infer": [
+    [
+     "source_image",
+     "filepath"
+    ],
+    [
+     "driving_audio",
+     "filepath"
+    ],
+    [
+     "pose_weight",
+     "float"
+    ],
+    [
+     "face_weight",
+     "float"
+    ],
+    [
+     "lip_weight",
+     "float"
+    ],
+    [
+     "face_expand_ratio",
+     "float"
+    ],
+    [
+     "inference_steps",
+     "float"
+    ],
+    [
+     "cfg_scale",
+     "float"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fffiloni/EchoMimic",
+  "likes": 161,
+  "hw": "zero-a10g",
+  "eps": {
+   "/generate_video": [
+    [
+     "uploaded_img",
+     "filepath"
+    ],
+    [
+     "uploaded_audio",
+     "filepath"
+    ],
+    [
+     "width",
+     "float"
+    ],
+    [
+     "height",
+     "float"
+    ],
+    [
+     "length",
+     "float"
+    ],
+    [
+     "seed",
+     "float"
+    ],
+    [
+     "facemask_dilation_ratio",
+     "float"
+    ],
+    [
+     "facecrop_dilation_ratio",
+     "float"
+    ],
+    [
+     "context_frames",
+     "float"
+    ],
+    [
+     "context_overlap",
+     "float"
+    ],
+    [
+     "cfg",
+     "float"
+    ],
+    [
+     "steps",
+     "float"
+    ],
+    [
+     "sample_rate",
+     "float"
+    ],
+    [
+     "fps",
+     "float"
+    ],
+    [
+     "device",
+     "Literal['cuda', 'cpu']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "KlingTeam/LivePortrait",
+  "likes": 3822,
+  "hw": "zero-a10g",
+  "eps": {
+   "/gpu_wrapped_execute_image": [
+    [
+     "param_0",
+     "float"
+    ],
+    [
+     "param_1",
+     "float"
+    ],
+    [
+     "param_2",
+     "filepath"
+    ],
+    [
+     "param_3",
+     "bool"
+    ]
+   ],
+   "/gpu_wrapped_execute_video": [
+    [
+     "param_0",
+     "filepath"
+    ],
+    [
+     "param_1",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ],
+    [
+     "param_2",
+     "bool"
+    ],
+    [
+     "param_3",
+     "bool"
+    ],
+    [
+     "param_4",
+     "bool"
+    ]
+   ],
+   "/is_square_video": [
+    [
+     "video_path",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "Han-123/LivePortrait",
+  "likes": 91,
+  "hw": "zero-a10g",
+  "eps": {
+   "/gpu_wrapped_execute_image": [
+    [
+     "param_0",
+     "float"
+    ],
+    [
+     "param_1",
+     "float"
+    ],
+    [
+     "param_2",
+     "filepath"
+    ],
+    [
+     "param_3",
+     "bool"
+    ]
+   ],
+   "/gpu_wrapped_execute_video": [
+    [
+     "param_0",
+     "filepath"
+    ],
+    [
+     "param_1",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ],
+    [
+     "param_2",
+     "bool"
+    ],
+    [
+     "param_3",
+     "bool"
+    ],
+    [
+     "param_4",
+     "bool"
+    ]
+   ],
+   "/is_square_video": [
+    [
+     "video_path",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "innoai/LivePortrait",
+  "likes": 55,
+  "hw": "zero-a10g",
+  "eps": {
+   "/gpu_wrapped_execute_image": [
+    [
+     "param_0",
+     "float"
+    ],
+    [
+     "param_1",
+     "float"
+    ]
+   ],
+   "/gpu_wrapped_execute_video": [
+    [
+     "param_0",
+     "filepath"
+    ],
+    [
+     "param_1",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ],
+    [
+     "param_2",
+     "bool"
+    ],
+    [
+     "param_3",
+     "bool"
+    ],
+    [
+     "param_4",
+     "bool"
+    ]
+   ],
+   "/prepare_retargeting": [
+    [
+     "input_image_path",
+     "filepath"
+    ]
+   ],
+   "/is_square_video": [
+    [
+     "video_path",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "yjjuy7/LivePortrait",
+  "likes": 4,
+  "hw": "cpu-basic",
+  "err": "'named_endpoints'"
+ },
+ {
+  "id": "kevinwang676/SadTalker",
+  "likes": 74,
+  "hw": "cpu-basic",
+  "eps": {}
+ },
+ {
+  "id": "John6666/SadTalker",
+  "likes": 7,
+  "hw": "cpu-basic",
+  "eps": {
+   "/toggle_audio_file": [
+    [
+     "choice",
+     "bool"
+    ]
+   ],
+   "/ref_video_fn": [
+    [
+     "path_of_ref_video",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ]
+   ],
+   "/test": [
+    [
+     "source_image",
+     "filepath"
+    ],
+    [
+     "driven_audio",
+     "filepath"
+    ],
+    [
+     "preprocess",
+     "Literal['crop', 'resize', 'full', 'extcrop', 'extfull']"
+    ],
+    [
+     "still_mode",
+     "bool"
+    ],
+    [
+     "use_enhancer",
+     "bool"
+    ],
+    [
+     "batch_size",
+     "float"
+    ],
+    [
+     "size",
+     "Literal['256', '512']"
+    ],
+    [
+     "pose_style",
+     "float"
+    ],
+    [
+     "facerender",
+     "Literal['facevid2vid', 'pirender']"
+    ],
+    [
+     "exp_scale",
+     "float"
+    ],
+    [
+     "use_ref_video",
+     "bool"
+    ],
+    [
+     "ref_video",
+     "Dict(video: filepath, subtitles: filepath | None)"
+    ],
+    [
+     "ref_info",
+     "Literal['pose', 'blink', 'pose+blink', 'all']"
+    ],
+    [
+     "use_idle_mode",
+     "bool"
+    ],
+    [
+     "length_of_audio",
+     "float"
+    ],
+    [
+     "use_blink",
+     "bool"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "akin23/SadTalker-API",
+  "likes": 6,
+  "hw": "cpu-basic",
+  "eps": {
+   "/lambda": [],
+   "/predict": [
+    [
+     "source_image",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "driven_audio",
+     "filepath"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "victor/LongCat-Video-Avatar-1.5",
+  "likes": 329,
+  "hw": "zero-a10g",
+  "eps": {
+   "/generate": [
+    [
+     "image_path",
+     "filepath"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "prompt",
+     "str"
+    ],
+    [
+     "resolution",
+     "Literal['480p', '720p']"
+    ],
+    [
+     "seed",
+     "int"
+    ],
+    [
+     "vocal_mode",
+     "Literal['Clean speech (fast)', 'Isolate vocals (quality)']"
+    ],
+    [
+     "acceleration",
+     "Literal['Exact 8-step', 'DBCache fast', 'DBCache faster']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "victor/gemma-avatar",
+  "likes": 169,
+  "hw": "cpu-basic",
+  "err": "Could not get Gradio config from: https://victor-gemma-avatar.hf.space"
+ },
+ {
+  "id": "seawolf2357/3D-Avatar-Generator",
+  "likes": 118,
+  "hw": "None",
+  "err": "Could not fetch config for https://seawolf2357-3d-avatar-generator.static.hf.space"
+ },
+ {
+  "id": "HumanAIGC-Engineering-Team/open-avatar-chat",
+  "likes": 45,
+  "hw": "None",
+  "err": "Could not fetch config for https://humanaigc-engineering-team-open-avatar-chat.static.hf.space"
+ },
+ {
+  "id": "victor/LongCat-Video-Avatar-1.6",
+  "likes": 41,
+  "hw": "zero-a10g",
+  "eps": {
+   "/generate": [
+    [
+     "image_path",
+     "filepath"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "prompt",
+     "str"
+    ],
+    [
+     "resolution",
+     "Literal['480p', '720p']"
+    ],
+    [
+     "seed",
+     "int"
+    ],
+    [
+     "vocal_mode",
+     "Literal['Clean speech (fast)', 'Isolate vocals (quality)']"
+    ],
+    [
+     "acceleration",
+     "Literal['Exact 8-step', 'DBCache fast', 'DBCache faster']"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "meituan-longcat/LongCat-Video-Avatar-1.5-Demo",
+  "likes": 35,
+  "hw": "zero-a10g",
+  "eps": {
+   "/generate_avatar": [
+    [
+     "image_file",
+     "filepath"
+    ],
+    [
+     "audio_file",
+     "filepath"
+    ],
+    [
+     "prompt",
+     "str"
+    ],
+    [
+     "resolution",
+     "str"
+    ],
+    [
+     "seed",
+     "float"
+    ],
+    [
+     "vocal_mode",
+     "str"
+    ],
+    [
+     "acceleration",
+     "str"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "Podtekatel/Avatar2_Style_Transfer",
+  "likes": 9,
+  "hw": "cpu-basic",
+  "err": "'parameter_name'"
+ },
+ {
+  "id": "acvlab/FantasyTalking",
+  "likes": 152,
+  "hw": "zero-a10g",
+  "eps": {
+   "/generate_video": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "prompt",
+     "str"
+    ],
+    [
+     "prompt_cfg_scale",
+     "float"
+    ],
+    [
+     "audio_cfg_scale",
+     "float"
+    ],
+    [
+     "audio_weight",
+     "float"
+    ],
+    [
+     "image_size",
+     "float"
+    ],
+    [
+     "max_num_frames",
+     "float"
+    ],
+    [
+     "inference_steps",
+     "float"
+    ],
+    [
+     "seed",
+     "float"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "alexnasa/OmniAvatar",
+  "likes": 296,
+  "hw": "zero-a10g",
+  "eps": {
+   "/start_session": [],
+   "/infer_scene": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "text",
+     "str"
+    ],
+    [
+     "num_steps",
+     "float"
+    ]
+   ],
+   "/speak_to_me": [],
+   "/orientation_changed": [],
+   "/preprocess_img": [
+    [
+     "input_image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "raw_image_path",
+     "str"
+    ]
+   ],
+   "/clear_raw_image": [],
+   "/preprocess_img_1": [
+    [
+     "input_image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "raw_image_path",
+     "str"
+    ]
+   ],
+   "/update_generate_button": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "text",
+     "str"
+    ],
+    [
+     "num_steps",
+     "float"
+    ]
+   ],
+   "/update_generate_button_1": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "text",
+     "str"
+    ],
+    [
+     "num_steps",
+     "float"
+    ]
+   ],
+   "/slider_value_change": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "text",
+     "str"
+    ],
+    [
+     "num_steps",
+     "float"
+    ],
+    [
+     "adaptive_text",
+     "bool"
+    ]
+   ],
+   "/check_box_clicked": [
+    [
+     "adapative_tick",
+     "bool"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "Kragor/OmniAvatar",
+  "likes": 0,
+  "hw": "zero-a10g",
+  "eps": {
+   "/start_session": [],
+   "/infer_scene": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "text",
+     "str"
+    ],
+    [
+     "num_steps",
+     "float"
+    ]
+   ],
+   "/speak_to_me": [],
+   "/orientation_changed": [],
+   "/preprocess_img": [
+    [
+     "input_image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "raw_image_path",
+     "str"
+    ]
+   ],
+   "/clear_raw_image": [],
+   "/preprocess_img_1": [
+    [
+     "input_image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "raw_image_path",
+     "str"
+    ]
+   ],
+   "/update_generate_button": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "text",
+     "str"
+    ],
+    [
+     "num_steps",
+     "float"
+    ]
+   ],
+   "/update_generate_button_1": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "text",
+     "str"
+    ],
+    [
+     "num_steps",
+     "float"
+    ]
+   ],
+   "/slider_value_change": [
+    [
+     "image_path",
+     "dict(path: str | None (Path to a local file), url: str | None (Publicly available url or base64 encoded image), size: int | None (Size of image in bytes), orig_name: str | None (Original filename), mime_type: str | None (mime type of image), is_stream: bool (Can always be set to False), meta: dict(str, Any))"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ],
+    [
+     "text",
+     "str"
+    ],
+    [
+     "num_steps",
+     "float"
+    ],
+    [
+     "adaptive_text",
+     "bool"
+    ]
+   ],
+   "/check_box_clicked": [
+    [
+     "adapative_tick",
+     "bool"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fffiloni/Meigen-MultiTalk",
+  "likes": 276,
+  "hw": "cpu-basic",
+  "eps": {}
+ },
+ {
+  "id": "marcelo1126/InfiniteTalk",
+  "likes": 3,
+  "hw": "cpu-basic",
+  "err": "Expecting value: line 1 column 1 (char 0)"
+ },
+ {
+  "id": "ShalomKing/infinitetalk",
+  "likes": 1,
+  "hw": "cpu-basic",
+  "err": "Could not fetch api info for https://shalomking-infinitetalk.hf.space: Traceback (most recent call last):\n  File \"/usr/l"
+ },
+ {
+  "id": "Yuexia2026/InfiniteTalk",
+  "likes": 0,
+  "hw": "cpu-basic",
+  "eps": {
+   "/greet": [
+    [
+     "name",
+     "str"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fffiloni/LatentSync",
+  "likes": 635,
+  "hw": "zero-a10g",
+  "eps": {
+   "/generate_lip_sync_video": [
+    [
+     "input_video_path",
+     "filepath"
+    ],
+    [
+     "input_audio_path",
+     "filepath"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "codewdhruv/latent-sync-testing",
+  "likes": 2,
+  "hw": "cpu-basic",
+  "eps": {
+   "/main": [
+    [
+     "video_path",
+     "dict(video: filepath, subtitles: filepath | None)"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "dominic1021/LatentSync",
+  "likes": 1,
+  "hw": "cpu-basic",
+  "eps": {
+   "/main": [
+    [
+     "video_path",
+     "dict(video: filepath, subtitles: filepath | None)"
+    ],
+    [
+     "audio_path",
+     "filepath"
+    ]
+   ]
+  }
+ }
+]
