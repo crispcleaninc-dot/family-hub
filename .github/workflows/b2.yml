@@ -1,5 +1,5 @@
-name: v2-spoken
-on: { push: { branches: [v2-spoken] } }
+name: v2-women
+on: { push: { branches: [v2-women] } }
 permissions: { contents: write }
 jobs:
   tts:
@@ -9,15 +9,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install -q edge-tts faster-whisper && EP=spoken python3 ep/tts.py || true
+      - run: pip install -q edge-tts faster-whisper && (EP=women1 python3 ep/tts.py; mkdir -p o1 && mv out/* o1/; EP=women2 python3 ep/tts.py; mkdir -p o2 && mv out/* o2/; mkdir -p out && mv o1 out/women1 && mv o2 out/women2) || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-spoken-voice && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-spoken-voice
+          git checkout --orphan b2-women-voice && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-women-voice
   img:
     timeout-minutes: 300
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 6, matrix: { include: [{"ep": "spoken", "s": "c01"}, {"ep": "spoken", "s": "c02"}, {"ep": "spoken", "s": "c03"}, {"ep": "spoken", "s": "c04"}, {"ep": "spoken", "s": "c05"}, {"ep": "spoken", "s": "c06"}, {"ep": "spoken", "s": "c07"}, {"ep": "spoken", "s": "c08"}, {"ep": "spoken", "s": "c09"}, {"ep": "spoken", "s": "c10"}, {"ep": "spoken", "s": "c11"}, {"ep": "spoken", "s": "c12"}, {"ep": "spoken", "s": "c13"}, {"ep": "spoken", "s": "c14"}, {"ep": "spoken", "s": "c15"}, {"ep": "spoken", "s": "c16"}, {"ep": "spoken", "s": "c17"}, {"ep": "spoken", "s": "c18"}, {"ep": "spoken", "s": "c19"}, {"ep": "spoken", "s": "c20"}, {"ep": "spoken", "s": "c21"}, {"ep": "spoken", "s": "c22"}, {"ep": "spoken", "s": "c23"}, {"ep": "spoken", "s": "c24"}, {"ep": "spoken", "s": "c25"}, {"ep": "spoken", "s": "c26"}, {"ep": "spoken", "s": "c27"}, {"ep": "spoken", "s": "c28"}] } }
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { include: [{"ep":  "women1", "s":  "j01"}, {"ep":  "women1", "s":  "j02"}, {"ep":  "women1", "s":  "j03"}, {"ep":  "women1", "s":  "j04"}, {"ep":  "women1", "s":  "j05"}, {"ep":  "women1", "s":  "j06"}, {"ep":  "women1", "s":  "j07"}, {"ep":  "women1", "s":  "j08"}, {"ep":  "women1", "s":  "j09"}, {"ep":  "women1", "s":  "j10"}, {"ep":  "women1", "s":  "j11"}, {"ep":  "women1", "s":  "j12"}, {"ep":  "women1", "s":  "j13"}, {"ep":  "women1", "s":  "j14"}, {"ep":  "women1", "s":  "j15"}, {"ep":  "women1", "s":  "j16"}, {"ep":  "women1", "s":  "j17"}, {"ep":  "women1", "s":  "j18"}, {"ep":  "women1", "s":  "j19"}, {"ep":  "women1", "s":  "j20"}, {"ep":  "women1", "s":  "j21"}, {"ep":  "women1", "s":  "j22"}, {"ep":  "women1", "s":  "j23"}, {"ep":  "women2", "s":  "r01"}, {"ep":  "women2", "s":  "r02"}, {"ep":  "women2", "s":  "r03"}, {"ep":  "women2", "s":  "r04"}, {"ep":  "women2", "s":  "r05"}, {"ep":  "women2", "s":  "r06"}, {"ep":  "women2", "s":  "r07"}, {"ep":  "women2", "s":  "r08"}, {"ep":  "women2", "s":  "r09"}, {"ep":  "women2", "s":  "r10"}, {"ep":  "women2", "s":  "r11"}, {"ep":  "women2", "s":  "r12"}, {"ep":  "women2", "s":  "r13"}, {"ep":  "women2", "s":  "r14"}, {"ep":  "women2", "s":  "r15"}, {"ep":  "women2", "s":  "r16"}, {"ep":  "women2", "s":  "r17"}, {"ep":  "women2", "s":  "r18"}, {"ep":  "women2", "s":  "r19"}, {"ep":  "women2", "s":  "r20"}, {"ep":  "women2", "s":  "r21"}, {"ep":  "women2", "s":  "r22"}, {"ep":  "women2", "s":  "r23"}, {"ep":  "women2", "s":  "r24"}, {"ep":  "women2", "s":  "r25"}, {"ep":  "women2", "s":  "r26"}, {"ep":  "women2", "s":  "r27"}] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -32,7 +32,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: { fail-fast: false, max-parallel: 6, matrix: { include: [{"ep": "spoken", "s": "c01"}, {"ep": "spoken", "s": "c02"}, {"ep": "spoken", "s": "c03"}, {"ep": "spoken", "s": "c04"}, {"ep": "spoken", "s": "c05"}, {"ep": "spoken", "s": "c06"}, {"ep": "spoken", "s": "c07"}, {"ep": "spoken", "s": "c08"}, {"ep": "spoken", "s": "c09"}, {"ep": "spoken", "s": "c10"}, {"ep": "spoken", "s": "c11"}, {"ep": "spoken", "s": "c12"}, {"ep": "spoken", "s": "c13"}, {"ep": "spoken", "s": "c14"}, {"ep": "spoken", "s": "c15"}, {"ep": "spoken", "s": "c16"}, {"ep": "spoken", "s": "c17"}, {"ep": "spoken", "s": "c18"}, {"ep": "spoken", "s": "c19"}, {"ep": "spoken", "s": "c20"}, {"ep": "spoken", "s": "c21"}, {"ep": "spoken", "s": "c22"}, {"ep": "spoken", "s": "c23"}, {"ep": "spoken", "s": "c24"}, {"ep": "spoken", "s": "c25"}, {"ep": "spoken", "s": "c26"}, {"ep": "spoken", "s": "c27"}, {"ep": "spoken", "s": "c28"}] } }
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { include: [{"ep":  "women1", "s":  "j01"}, {"ep":  "women1", "s":  "j02"}, {"ep":  "women1", "s":  "j03"}, {"ep":  "women1", "s":  "j04"}, {"ep":  "women1", "s":  "j05"}, {"ep":  "women1", "s":  "j06"}, {"ep":  "women1", "s":  "j07"}, {"ep":  "women1", "s":  "j08"}, {"ep":  "women1", "s":  "j09"}, {"ep":  "women1", "s":  "j10"}, {"ep":  "women1", "s":  "j11"}, {"ep":  "women1", "s":  "j12"}, {"ep":  "women1", "s":  "j13"}, {"ep":  "women1", "s":  "j14"}, {"ep":  "women1", "s":  "j15"}, {"ep":  "women1", "s":  "j16"}, {"ep":  "women1", "s":  "j17"}, {"ep":  "women1", "s":  "j18"}, {"ep":  "women1", "s":  "j19"}, {"ep":  "women1", "s":  "j20"}, {"ep":  "women1", "s":  "j21"}, {"ep":  "women1", "s":  "j22"}, {"ep":  "women1", "s":  "j23"}, {"ep":  "women2", "s":  "r01"}, {"ep":  "women2", "s":  "r02"}, {"ep":  "women2", "s":  "r03"}, {"ep":  "women2", "s":  "r04"}, {"ep":  "women2", "s":  "r05"}, {"ep":  "women2", "s":  "r06"}, {"ep":  "women2", "s":  "r07"}, {"ep":  "women2", "s":  "r08"}, {"ep":  "women2", "s":  "r09"}, {"ep":  "women2", "s":  "r10"}, {"ep":  "women2", "s":  "r11"}, {"ep":  "women2", "s":  "r12"}, {"ep":  "women2", "s":  "r13"}, {"ep":  "women2", "s":  "r14"}, {"ep":  "women2", "s":  "r15"}, {"ep":  "women2", "s":  "r16"}, {"ep":  "women2", "s":  "r17"}, {"ep":  "women2", "s":  "r18"}, {"ep":  "women2", "s":  "r19"}, {"ep":  "women2", "s":  "r20"}, {"ep":  "women2", "s":  "r21"}, {"ep":  "women2", "s":  "r22"}, {"ep":  "women2", "s":  "r23"}, {"ep":  "women2", "s":  "r24"}, {"ep":  "women2", "s":  "r25"}, {"ep":  "women2", "s":  "r26"}, {"ep":  "women2", "s":  "r27"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
