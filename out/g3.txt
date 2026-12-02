@@ -1,0 +1,7 @@
+344 0 mers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [18:14<18:14, 1094.00s/it]
+100%|██████████| 2/2 [18:14<00:00, 547.00s/it] 
+
