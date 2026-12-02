@@ -3,7 +3,7 @@ from gradio_client import Client, handle_file
 k = os.environ['K']; img = 'av/face.jpg'; aud = f'av/a{k}.wav'; os.makedirs('out', exist_ok=True); log = []
 P = "A Black woman with curly hair sits in her car and speaks warmly and earnestly to the camera, natural head movement, gentle expressions, blinking, realistic"
 def lc(sp, ep):
-    c = Client(sp); return c.predict(handle_file(img), handle_file(aud), P, '720p', 42, 'Clean speech (fast)', 'Exact 8-step', api_name=ep)
+    c = Client(sp); return c.predict(handle_file(img), handle_file(aud), P, '480p', 42, 'Clean speech (fast)', os.environ.get('ACC','DBCache faster'), api_name=ep)
 def ft(sp):
     c = Client(sp); a = c.view_api(return_format='dict', print_info=False)['named_endpoints']['/generate_video']; kw = {}
     for p in a['parameters']:
@@ -13,11 +13,20 @@ def ft(sp):
         elif 'prompt' in n: kw[n] = P
     return c.predict(api_name='/generate_video', **kw)
 def lt(sp):
-    c = Client(sp); return c.predict(handle_file(img), handle_file(aud), 30, 25, 3.0, 42, True, api_name='/generate')
+    c = Client(sp); return c.predict(handle_file(img), handle_file(aud), 15, 20, 3.0, 42, True, api_name='/generate')
+def moda(sp):
+    c = Client(sp); return c.predict(handle_file(img), handle_file(aud), 'None', 1.2, api_name='/generate_motion')
+def omni(sp):
+    c = Client(sp); 
+    try: c.predict(api_name='/start_session')
+    except Exception: pass
+    return c.predict(handle_file(img), handle_file(aud), P, 12, api_name='/infer_scene')
 TRY = [('victor/LongCat-Video-Avatar-1.5', lambda: lc('victor/LongCat-Video-Avatar-1.5', '/generate')),
        ('victor/LongCat-Video-Avatar-1.6', lambda: lc('victor/LongCat-Video-Avatar-1.6', '/generate')),
        ('acvlab/FantasyTalking', lambda: ft('acvlab/FantasyTalking')),
-       ('hugging-apps/leaptalk-talking-head', lambda: lt('hugging-apps/leaptalk-talking-head'))]
+       ('alexnasa/OmniAvatar', lambda: omni('alexnasa/OmniAvatar')),
+       ('hugging-apps/leaptalk-talking-head', lambda: lt('hugging-apps/leaptalk-talking-head')),
+       ('multimodalart/MoDA-fast-talking-head', lambda: moda('multimodalart/MoDA-fast-talking-head'))]
 ONLY = os.environ.get('ONLY')
 for name, fn in TRY:
     if ONLY and ONLY not in name: continue
