@@ -1,0 +1,22 @@
+shot=04 who=caleb line="And I said that's not how it works. They're not slow, Mom."
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f88c7-3fe6d37c5027deb23586634f;aa4d9193-a93b-48cc-bbf6-70d27d2cd26f)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f88d1-381d3c331d2992426da8433b;45200764-2ee8-4fb7-b613-1bdfb466f539)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+ALL SPACES FAILED

@@ -1,0 +1,22 @@
+shot=02 who=mom line="Then why do you keep talking to that game like it's listening?"
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f884a-3a4cbf4e558c0b6a4f49e876;26ee7418-0aa0-4143-916e-28bd69b06669)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f8854-1753ed4730a2f33352e115fa;dd99c2a2-8d35-4df6-bbfc-8dd59973e86c)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+ALL SPACES FAILED

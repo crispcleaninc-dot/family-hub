@@ -1,0 +1,22 @@
+shot=03 who=mom line="A video came on about snaring yourself with your own words. I said demons don't understand sarcasm. So if you say it, it counts."
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f8888-2ec7f2753afbbb1522628a66;d340f763-eea0-42ef-99db-e8cac95a1d13)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f8893-4496e71c126f8e6c7fe6441a;eb23a2e8-d623-4096-9b23-0857b4f8aa5e)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+ALL SPACES FAILED

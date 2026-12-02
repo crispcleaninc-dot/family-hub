@@ -1,0 +1,22 @@
+shot=05 who=mom line="Then let's go to the Book."
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f8906-6891c3f74fea6a912e61a8ff;9ef9df32-1ec1-4761-a039-cb58d58a423b)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f8910-6b1f6487178f955b2bd3ba49;a6be5c29-52ef-4d99-8f3b-b7058ab77b34)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+ALL SPACES FAILED

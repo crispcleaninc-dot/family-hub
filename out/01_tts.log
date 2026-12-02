@@ -1,0 +1,22 @@
+shot=01 who=caleb line='Oh, demons definitely understand sarcasm. They understand a lot more than we do.'
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try mrfakename/E2-F5-TTS
+fail mrfakename/E2-F5-TTS: Cannot find a function with `api_name`: /basic_tts.
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f880b-143cdebc7a1c357e46cda030;714932de-d13f-4195-9495-b5470a26f830)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try SWivid/F5-TTS
+fail SWivid/F5-TTS: 401 Client Error. (Request ID: Root=1-6b0f8815-15faae6c13bfc01b40a39bf2;97f552f0-f1dc-4a3a-8480-a8c6bb7279c4)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/SWivid/F5-TTS.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+try coqui/xtts
+fail coqui/xtts: The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+ALL SPACES FAILED
