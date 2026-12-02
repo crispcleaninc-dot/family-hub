@@ -1,0 +1,97 @@
+# Women of the Judges, Part 2 — "Whither Thou Goest" (Ruth 1-4). 16:9 movie. Follows Part 1 in story order
+# ("in the days when the judges ruled"). Quoted lines are KJV word for word (checked Dec 2 2026).
+# Roles: D narrator, N Naomi, R Ruth, B Boaz, P reapers, W women of Bethlehem
+L = [
+ ('n01', 'D', 'r01', "A widow with nothing left told everyone to call her bitter. She had no idea she was walking home with the great-grandmother of a king."),
+ ('t0', 'T', 'TITLE', 3.0),
+ ('n02', 'D', 'r02', "Now it came to pass in the days when the judges ruled, that there was a famine in the land. Bethlehem means house of bread. And the house of bread was empty."),
+ ('n03', 'D', 'r03', "A man named Elimelech took his wife Naomi and their two sons across the Jordan, into the country of Moab, just to survive."),
+ ('n04', 'D', 'r04', "The sons married two women of Moab, Orpah and Ruth. Then, in ten years, Naomi buried her husband, and both of her sons."),
+ ('n05', 'D', 'r05', "Three widows. No husbands, no sons, no land. When Naomi heard that God had given bread to Bethlehem again, she started walking home."),
+ ('n06', 'D', 'r06', "This story is part of Community Covenant, our free Bible and prayer app. You can read the book of Ruth with us at covenant dot crispus mundo dot com."),
+ ('n07', 'D', 'r07', "On the road, Naomi stopped and turned to her daughters-in-law."),
+ ('na1', 'N', 'r07', "Go, return each to her mother's house: the Lord deal kindly with you, as ye have dealt with the dead, and with me."),
+ ('n08', 'D', 'r08', "They all wept. Orpah kissed her mother-in-law goodbye and went back. But Ruth held on to her."),
+ ('ru1', 'R', 'r09', "Intreat me not to leave thee, or to return from following after thee: for whither thou goest, I will go; and where thou lodgest, I will lodge: thy people shall be my people, and thy God my God: Where thou diest, will I die, and there will I be buried."),
+ ('n09', 'D', 'r10', "A young foreign widow chose an old, poor widow, and a God she was only beginning to know. The two of them walked into Bethlehem at the beginning of barley harvest."),
+ ('n10', 'D', 'r11', "The whole town came out. Is this Naomi? Naomi means pleasant."),
+ ('na2', 'N', 'r11', "Call me not Naomi, call me Mara: for the Almighty hath dealt very bitterly with me. I went out full and the Lord hath brought me home again empty."),
+ ('n11', 'D', 'r12', "She said empty. But Ruth was standing right beside her."),
+ ('ru2', 'R', 'r13', "Let me now go to the field, and glean ears of corn after him in whose sight I shall find grace."),
+ ('n12', 'D', 'r14', "The law of God let the poor pick up what the reapers left behind. Ruth went out to work. And her hap was to light on a part of the field belonging unto Boaz, a wealthy relative of Naomi's husband."),
+ ('bo1', 'B', 'r15', "The Lord be with you."),
+ ('pr1', 'P', 'r15', "The Lord bless thee."),
+ ('bo2', 'B', 'r16', "Whose damsel is this?"),
+ ('n13', 'D', 'r16', "They told him: the Moabite girl who came back with Naomi. She has worked since morning, and barely rested."),
+ ('n14', 'D', 'r17', "Quick pause. Is there someone you are carrying right now, like Ruth carried Naomi? Tell us in the comments. And if you need people praying with you, Community Covenant is free."),
+ ('ru3', 'R', 'r18', "Why have I found grace in thine eyes, that thou shouldest take knowledge of me, seeing I am a stranger?"),
+ ('bo3', 'B', 'r18', "The Lord recompense thy work, and a full reward be given thee of the Lord God of Israel, under whose wings thou art come to trust."),
+ ('n15', 'D', 'r19', "That night Ruth came home with so much barley that Naomi asked where she had worked. When she heard the name Boaz, something woke up in her."),
+ ('na3', 'N', 'r19', "The man is near of kin unto us, one of our next kinsmen."),
+ ('n16', 'D', 'r20', "In Israel, a near kinsman could redeem a family's land, and raise up a name for the dead. Naomi made a plan. At the end of harvest, Ruth went to the threshing floor at night, and lay down quietly at Boaz's feet."),
+ ('bo4', 'B', 'r21', "Who art thou?"),
+ ('ru4', 'R', 'r21', "I am Ruth thine handmaid: spread therefore thy skirt over thine handmaid; for thou art a near kinsman."),
+ ('bo5', 'B', 'r22', "For all the city of my people doth know that thou art a virtuous woman."),
+ ('n17', 'D', 'r23', "In the morning, Boaz sat at the city gate with ten elders, and did everything the right way, in front of witnesses."),
+ ('bo6', 'B', 'r23', "Moreover Ruth the Moabitess, the wife of Mahlon, have I purchased to be my wife."),
+ ('n18', 'D', 'r24', "Ruth married Boaz, and God gave her a son. The same women who had heard Naomi call herself bitter now crowded around her."),
+ ('wo1', 'W', 'r24', "Blessed be the Lord, which hath not left thee this day without a kinsman. For thy daughter in law, which loveth thee, which is better to thee than seven sons, hath born him."),
+ ('n19', 'D', 'r25', "Naomi held the baby against her chest. The woman who came home empty went to sleep with full arms."),
+ ('n20', 'D', 'r26', "And they called his name Obed: he is the father of Jesse, the father of David. A foreign widow became great-grandmother to King David, and part of the family line of Jesus."),
+ ('n21', 'D', 'r27', "Two parts. One time, in the days when the judges ruled. A prophetess under a palm tree, a woman at a tent door, and a widow in a barley field. God used all three. What would you do if God's answer walked in beside you looking like an ordinary person? Tell us in the comments. Read Judges and Ruth free in Community Covenant, and subscribe for the next story night."),
+]
+TITLE = {"en": ("WHITHER THOU GOEST", "WOMEN OF THE JUDGES · PART 2 · THE BOOK OF RUTH")}
+V = {'D': 'en-US-ChristopherNeural', 'N': 'en-ZA-LeahNeural', 'R': 'en-KE-AsiliaNeural', 'B': 'en-GB-ThomasNeural',
+     'P': 'en-US-SteffanNeural', 'W': 'en-NG-EzinneNeural'}
+RATE = {'D': '-6%', 'N': '-10%', 'R': '-6%', 'B': '-6%', 'W': '-6%'}
+NAME = {'N': 'Naomi', 'R': 'Ruth', 'B': 'Boaz', 'P': 'The reapers', 'W': 'The women of Bethlehem'}
+NM = "Naomi, an Israelite widow about 60, deep-brown skin, gray hair under a worn brown head covering, plain wool robe, long woven sleeves covering the wrists"
+RU = "Ruth, a young Moabite widow about 25, dark-brown skin, dark hair under a sand-colored head covering, simple linen dress, long woven sleeves covering the wrists"
+BZ = "Boaz, a kind wealthy Israelite landowner about 50, brown skin, short graying beard, fine dark-blue robe, long woven sleeves covering the wrists"
+STY = (", ancient Israel and Moab around 1100 BC, epic biblical movie still, cinematic lighting, warm golden harvest tones or soft night blue, photorealistic, highly detailed, "
+       "wide 16:9 composition, people with dark-brown and olive skin, strictly ancient clothing, no text")
+SHOTS = {
+ 'r01': f"{NM} and {RU} walking alone on a long dusty road through dry hills toward a distant hilltop town at sunset" + STY,
+ 'r02': "cracked dry fields and an empty stone grain jar outside a small hilltop town of Bethlehem, hot sun, famine" + STY,
+ 'r03': "a small Israelite family with a donkey crossing the shallow Jordan river toward the hills of Moab, morning light" + STY,
+ 'r04': f"three women in mourning veils standing by three stone graves on a hillside in Moab, {NM} in the center weeping" + STY,
+ 'r05': f"{NM} tying a small bundle at the door of a simple house, two young widows watching her, evening light" + STY,
+ 'r06': "an old leather Bible open on a wooden table at sunrise in a modern home, coffee cup, warm light, cinematic, wide 16:9, photorealistic, no text visible",
+ 'r07': f"{NM} stopped on a rocky road, turning to two young widows, her hands raised in blessing, wind blowing their veils" + STY,
+ 'r08': f"a young widow walking away back down the road while {RU} clings to {NM}'s arm, both crying" + STY,
+ 'r09': f"close-up of {RU} holding {NM}'s hands, tears on her face, determined, golden backlight" + STY,
+ 'r10': f"{NM} and {RU} walking into a hilltop town at the start of barley harvest, golden fields around the town walls" + STY,
+ 'r11': f"townswomen gathering around {NM} at the town well, staring, {NM} looking tired and bitter, {RU} standing just behind her" + STY,
+ 'r12': f"{RU} standing quietly behind {NM}, gently putting a hand on her shoulder, warm evening light" + STY,
+ 'r13': f"{RU} kneeling before {NM} inside a small stone house at dawn, asking permission, a basket in her hands" + STY,
+ 'r14': f"{RU} bending down picking up stalks of barley behind reapers in a wide golden field, harvest workers in the background" + STY,
+ 'r15': f"{BZ} arriving at the edge of his barley field raising his hand in greeting to the reapers, who wave back, midday sun" + STY,
+ 'r16': f"{BZ} speaking with his foreman, both looking across the field toward {RU} working alone" + STY,
+ 'r17': "a young woman helping her elderly mother walk up the front steps of a modern home, evening light, cinematic, wide 16:9, photorealistic, no text",
+ 'r18': f"{RU} kneeling with her face toward the ground before {BZ} in the barley field, {BZ} kindly reaching out his hand" + STY,
+ 'r19': f"inside a small house at night, {RU} pouring a large pile of barley from her shawl in front of {NM}, whose face lights up, oil lamp" + STY,
+ 'r20': f"a threshing floor at night under stars, piles of grain, {RU} quietly lying down at the feet of a man sleeping on a mat, modest and respectful" + STY,
+ 'r21': f"{BZ} sitting up surprised at night on the threshing floor, {RU} kneeling respectfully at his feet, moonlight" + STY,
+ 'r22': f"{BZ} gently placing a measure of barley into {RU}'s shawl at dawn on the threshing floor, respectful and kind" + STY,
+ 'r23': f"{BZ} standing at an ancient city gate before ten seated elders and townspeople, one man handing him a sandal" + STY,
+ 'r24': f"a crowd of joyful Bethlehem women surrounding {NM} who holds a newborn baby, {RU} smiling beside her, sunlit courtyard" + STY,
+ 'r25': f"close-up of {NM} holding a sleeping newborn against her chest, tears of joy, warm light" + STY,
+ 'r26': "a young shepherd boy with a sling on the hills of Bethlehem at sunset, sheep around him, a royal future implied by golden light" + STY,
+ 'r27': "an old leather Bible open on a wooden table at night, a lamp, three dried palm, barley and wheat stalks lying across the pages, cinematic, wide 16:9, photorealistic, no text visible",
+}
+MOTION = {
+ 'r01': "the two women walk forward slowly, dust blows across the road", 'r02': "heat shimmers over the cracked field, dry grass moves",
+ 'r03': "the family wades across the river, water ripples, the donkey walks", 'r04': "the women bow their heads, veils move in the wind",
+ 'r05': "Naomi ties the bundle, the young women watch, lamp light flickers", 'r06': "sunlight slowly moves across the pages, steam rises from the cup",
+ 'r07': "Naomi raises her hands and speaks, veils blow in the wind", 'r08': "one widow walks away, Ruth holds Naomi tighter and cries",
+ 'r09': "Ruth speaks with tears, slow push in on her face", 'r10': "the women walk toward the town, barley sways in the breeze",
+ 'r11': "townswomen whisper and stare, Naomi speaks sadly", 'r12': "Ruth places her hand on Naomi's shoulder, warm light shifts",
+ 'r13': "Ruth kneels and speaks, Naomi nods slowly", 'r14': "Ruth gathers barley stalks, reapers swing sickles, grain sways",
+ 'r15': "Boaz raises his hand, the reapers wave back", 'r16': "Boaz points across the field, the foreman answers",
+ 'r17': "the daughter helps her mother up the steps, slow and gentle", 'r18': "Ruth bows low, Boaz reaches out his hand and speaks",
+ 'r19': "barley pours from the shawl, Naomi leans forward smiling, lamp flickers", 'r20': "stars twinkle, Ruth lies down quietly, camera slowly pushes in",
+ 'r21': "Boaz sits up surprised and turns, Ruth speaks softly", 'r22': "Boaz pours barley into the shawl, dawn light grows",
+ 'r23': "Boaz speaks, the elders nod, a man hands over a sandal", 'r24': "the women clap and smile, the baby stirs",
+ 'r25': "Naomi rocks the baby gently, tears shine", 'r26': "the boy looks over the hills, sheep graze, the sun sets",
+ 'r27': "lamp light flickers over the pages, slow push in",
+}

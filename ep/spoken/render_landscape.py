@@ -1,8 +1,8 @@
 # 16:9 (1920x1080) film renderer for "As Ye Have Spoken". Inputs in /tmp/mv: clips/cXX.mp4, voice/out, mus/, img fallbacks.
 import sys, os, subprocess, json, re, numpy as np
-sys.path.insert(0, '/home/claude/v2'); import spoken
+sys.path.insert(0, '/home/claude/v2'); import importlib; spoken = importlib.import_module(os.environ.get('EPMOD', 'spoken'))
 W, H, FPS, SR = 1920, 1080, 24, 48000
-R = '/tmp/mv'; SEG = f'{R}/seg'; os.makedirs(SEG, exist_ok=True)
+R = '/tmp/mv'; SEG = os.environ.get('SEG', f'{R}/seg'); VOICE = os.environ.get('VOICE', f'{R}/voice/out'); os.makedirs(SEG, exist_ok=True)
 V = {'D': 'en-US-ChristopherNeural', 'G': 'en-US-AndrewMultilingualNeural', 'M': 'en-GB-ThomasNeural', 'C': 'en-US-BrianNeural',
      'J': 'en-US-EricNeural', 'S': 'en-GB-RyanNeural', 'P': 'en-US-SteffanNeural'}
 NAME = {'M': 'Moses', 'C': 'Caleb', 'J': 'Joshua', 'S': 'The ten spies', 'P': 'The people', 'G': 'The Lord'}
@@ -10,6 +10,8 @@ SUB = {'c02': ('c01', True), 'c11': ('c10', True)}           # shots whose motio
 STILL = {'c08': f'{R}/i08/out/c08.webp'}                       # shots with only a still -> slow zoom
 BREATH = {'c07': 1.5, 'c09': 1.0, 'c15': 1.0, 'c21': 1.2, 'c22': 1.5, 'c23': 2.0, 'c26': 1.5, 'c27': 1.5}
 LABEL = "Dramatization · AI-made images and voice"
+V = getattr(spoken, 'V', V); NAME = getattr(spoken, 'NAME', NAME); LABEL = getattr(spoken, 'LABEL', LABEL)
+ENDT = getattr(spoken, 'END', ['Free Bible app  ·  covenant.crispusmundo.com', 'Subscribe for the next story', 'Scripture — King James Version   ·   Music — Kevin MacLeod (incompetech.com), CC BY 4.0'])
 FONT = '/usr/share/fonts/truetype/google-fonts/ofl/cardo/Cardo-Bold.ttf'
 FONTR = '/usr/share/fonts/truetype/google-fonts/ofl/cardo/Cardo-Regular.ttf'
 
@@ -25,7 +27,7 @@ t = 0.0; voice = []
 for lid, role, shot, text in spoken.L:
     if role == 'T':
         groups.append(['TITLE', t, t + text + 1.0, []]); t += text + 1.0; continue
-    f = f'{R}/voice/out/{lid}__{V[role]}.mp3'
+    f = f'{VOICE}/{lid}__{V[role]}.mp3'
     af = 'aecho=0.8:0.7:70|140:0.25|0.12,volume=1.1' if role == 'G' else None
     a = pcm(f, af); d = len(a) / SR
     if not groups or groups[-1][0] != shot:
@@ -86,9 +88,9 @@ for i, (shot, s, e, lines) in enumerate(groups):
         sh('ffmpeg', '-y', '-f', 'lavfi', '-i', f'color=c=0x0B0806:s={W}x{H}:r={FPS}:d={D}', '-vf', vf, '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', o)
         continue
     if shot == 'END':
-        lines_ = [("COMMUNITY COVENANT", 96, FONT, 0xE8C860, -170), ("Free Bible app  ·  covenant.crispusmundo.com", 44, FONTR, 0xEDE3CC, -40),
-                  ("Subscribe for the next story", 44, FONTR, 0xEDE3CC, 30),
-                  ("Scripture — King James Version   ·   Music — Kevin MacLeod (incompetech.com), CC BY 4.0", 26, FONTR, 0xA89F8C, 200),
+        lines_ = [("COMMUNITY COVENANT", 96, FONT, 0xE8C860, -170), (ENDT[0], 44, FONTR, 0xEDE3CC, -40),
+                  (ENDT[1], 44, FONTR, 0xEDE3CC, 30),
+                  (ENDT[2], 26, FONTR, 0xA89F8C, 200),
                   (LABEL, 26, FONTR, 0xA89F8C, 245)]
         vf = ','.join(f"drawtext=fontfile={f}:text='{x}':fontcolor=0x{c:06X}:fontsize={z}:x=(w-tw)/2:y=h/2+{y}:alpha='min(1,t/1.0)*min(1,({D}-t)/1.5)'" for x, z, f, c, y in lines_)
         sh('ffmpeg', '-y', '-f', 'lavfi', '-i', f'color=c=0x0B0806:s={W}x{H}:r={FPS}:d={D}', '-vf', vf, '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', o)
