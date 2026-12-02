@@ -7,17 +7,17 @@ permissions: { contents: write }
 jobs:
   tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 345
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         batch:
-          - "01,02,03,04,05"
-          - "06,07,08,09,10"
-          - "11,12,13,14,15"
-          - "16,17,18,19,20"
-          - "21,22,23,24,25"
-          - "26,27,28,29,30"
+          - { i: "0", b: "01,02,03,04,05" }
+          - { i: "1", b: "06,07,08,09,10" }
+          - { i: "2", b: "11,12,13,14,15" }
+          - { i: "3", b: "16,17,18,19,20" }
+          - { i: "4", b: "21,22,23,24,25" }
+          - { i: "5", b: "26,27,28,29,30" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,37 +28,59 @@ jobs:
           printf 'torch==2.6.0\ntorchaudio==2.6.0\n' > c.txt
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q -c c.txt f5-tts
-      - name: fetch voice refs
+      - name: fetch inputs
         run: |
           git fetch -q origin gvg-av2
-          mkdir -p in
+          mkdir -p in out
           git show origin/gvg-av2:in/caleb_ref.wav > in/caleb_ref.wav
           git show origin/gvg-av2:in/her.wav > in/her.wav
           git show origin/gvg-av2:in/caleb.jpg > in/caleb.jpg
           git show origin/gvg-av2:in/mom.jpg > in/mom.jpg
-          ls -la in/
       - name: tts
-        env: { BATCH: "${{ matrix.batch }}" }
-        run: python3 gen/skit_tts.py 2>&1 | tee out/log_${{ strategy.job-index }}.txt
-      - name: commit
+        shell: bash
+        env: { BATCH: "${{ matrix.batch.b }}" }
+        run: |
+          set +e
+          python3 gen/skit_tts.py 2>&1 | tee out/log_${{ matrix.batch.i }}.txt
+          echo "TTS step done; files:"
+          ls -la out/ || true
+      - name: commit to per-batch branch
         if: always()
         run: |
           git config user.name "v3"; git config user.email "noreply@anthropic.com"
-          # safe concurrent push: fetch, rebase, push with retry
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            git fetch -q origin gvg-skit1-tts || true
-            git checkout -B gvg-skit1-tts origin/gvg-skit1-tts 2>/dev/null || git checkout --orphan gvg-skit1-tts
-            git rm -rqf --cached . 2>/dev/null || true
-            mkdir -p out
-            git add -f out/*.wav out/log_*.txt 2>/dev/null || true
-            git commit -qm "tts batch ${{ strategy.job-index }}" --allow-empty
-            git pull --rebase -X theirs -q origin gvg-skit1-tts 2>/dev/null || true
-            git push -q origin gvg-skit1-tts && break
-            sleep $((i*10))
+          git checkout --orphan gvg-skit1-tts-${{ matrix.batch.i }}
+          git rm -rqf --cached . 2>/dev/null || true
+          git add -f out/
+          git commit -qm "tts batch ${{ matrix.batch.i }}" --allow-empty
+          git push -f -q origin gvg-skit1-tts-${{ matrix.batch.i }}
+
+  consolidate:
+    needs: tts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: pull all tts branches into one
+        run: |
+          mkdir -p aud
+          for i in 0 1 2 3 4 5; do
+            git fetch -q origin gvg-skit1-tts-$i || continue
+            git archive origin/gvg-skit1-tts-$i out 2>/dev/null | tar -x -C aud --strip-components=1 || true
           done
+          ls -la aud/ | head -50
+      - name: commit consolidated
+        if: always()
+        run: |
+          git config user.name "v3"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan gvg-skit1-tts
+          git rm -rqf --cached . 2>/dev/null || true
+          mkdir -p out && cp -r aud/* out/ 2>/dev/null || true
+          git add -f out/
+          git commit -qm "tts consolidated" --allow-empty
+          git push -f -q origin gvg-skit1-tts
 
   s2v:
-    needs: tts
+    needs: consolidate
     runs-on: ubuntu-latest
     timeout-minutes: 345
     env:
@@ -74,7 +96,7 @@ jobs:
           git show origin/gvg-av2:in/caleb.jpg > in/caleb.jpg
           git show origin/gvg-av2:in/mom.jpg > in/mom.jpg
           git archive origin/gvg-skit1-tts out | tar -x -C aud --strip-components=1
-          ls aud/
+          ls aud/ | head -40
       - name: s2v loop
         run: |
           IFS=',' read -ra SHOTS <<< "$BATCH"
@@ -83,19 +105,19 @@ jobs:
               echo "::group::S2V $s"
               SHOT=$s python3 gen/skit_s2v.py || echo "WARN: S2V $s failed, continue"
               echo "::endgroup::"
-              sleep 20
+              sleep 15
             else
               echo "skip $s (no audio)"
             fi
           done
-          ls -la out/
+          ls -la out/ | head -60
       - name: commit s2v
         if: always()
         run: |
           git config user.name "v3"; git config user.email "noreply@anthropic.com"
           git checkout --orphan gvg-skit1-vid
           git rm -rqf --cached . 2>/dev/null || true
-          git add -f out/*.mp4 out/*.png out/*.log 2>/dev/null || true
+          git add -f out/
           git commit -qm "s2v all shots" --allow-empty
           git push -f -q origin gvg-skit1-vid
 
@@ -106,21 +128,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu
-      - name: fetch all outputs
+      - name: fetch inputs and outputs
         run: |
           git fetch -q origin gvg-skit1-tts gvg-skit1-vid
-          mkdir -p out aud
-          git archive origin/gvg-skit1-vid out | tar -x -C . --strip-components=0
-          ls out/
+          mkdir -p out
+          git archive origin/gvg-skit1-vid out 2>/dev/null | tar -x -C . --strip-components=0 || true
+          ls -la out/ | head -60
       - name: assemble
-        run: python3 gen/skit_assemble.py
+        run: python3 gen/skit_assemble.py 2>&1 | tee assemble.log
       - name: commit final
         if: always()
         run: |
           git config user.name "v3"; git config user.email "noreply@anthropic.com"
           git checkout --orphan gvg-skit1-final
           git rm -rqf --cached . 2>/dev/null || true
-          git add -f final/GvG_Ep1_FULL.mp4 2>/dev/null || true
+          git add -f final/ assemble.log
           git commit -qm "final assembled skit" --allow-empty
           git push -f -q origin gvg-skit1-final
       - uses: actions/upload-artifact@v4
