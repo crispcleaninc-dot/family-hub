@@ -1,0 +1,57 @@
+name: gvg-skit1
+on:
+  push:
+    branches: [gvg-skit1]
+permissions: { contents: write }
+
+jobs:
+  batch1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      BATCH: "01,02,03,04,05"
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox ffmpeg
+          pip install -q gradio_client
+      - name: get voice refs and photos
+        run: |
+          git fetch -q origin gvg-av2
+          mkdir -p in
+          git show origin/gvg-av2:in/caleb_ref.wav > in/caleb_ref.wav
+          git show origin/gvg-av2:in/her.wav > in/her.wav
+          git show origin/gvg-av2:in/caleb.jpg > in/caleb.jpg
+          git show origin/gvg-av2:in/mom.jpg > in/mom.jpg
+          ls -la in/
+      - name: TTS all shots in batch
+        run: |
+          mkdir -p out aud
+          IFS=',' read -ra SHOTS <<< "$BATCH"
+          for s in "${SHOTS[@]}"; do
+            echo "::group::TTS $s"
+            SHOT=$s python3 gen/skit_tts.py || echo "WARN: TTS $s failed"
+            cp out/${s}_*.wav aud/ 2>/dev/null || true
+            echo "::endgroup::"
+          done
+          ls -la out/ aud/
+      - name: S2V all shots in batch
+        run: |
+          IFS=',' read -ra SHOTS <<< "$BATCH"
+          for s in "${SHOTS[@]}"; do
+            echo "::group::S2V $s"
+            SHOT=$s python3 gen/skit_s2v.py || echo "WARN: S2V $s failed"
+            echo "::endgroup::"
+            sleep 30
+          done
+          ls -la out/
+      - name: commit outputs
+        if: always()
+        run: |
+          git config user.name "v3"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan gvg-skit1-out1
+          git rm -rqf --cached . 2>/dev/null || true
+          git add -f out/
+          git commit -qm "skit1 batch1: $BATCH"
+          git push -f -q origin gvg-skit1-out1
