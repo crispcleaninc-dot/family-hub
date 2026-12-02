@@ -13,7 +13,7 @@ def ft(sp):
         elif 'prompt' in n: kw[n] = P
     return c.predict(api_name='/generate_video', **kw)
 def lt(sp):
-    c = Client(sp); return c.predict(handle_file(img), handle_file(aud), 15, 20, 3.0, 42, True, api_name='/generate')
+    c = Client(sp); return c.predict(handle_file(img), handle_file(aud), 15, 4, 3.0, 42, True, api_name='/generate')
 def moda(sp):
     c = Client(sp); return c.predict(handle_file(img), handle_file(aud), 'None', 1.2, api_name='/generate_motion')
 def omni(sp):
@@ -21,12 +21,13 @@ def omni(sp):
     try: c.predict(api_name='/start_session')
     except Exception: pass
     return c.predict(handle_file(img), handle_file(aud), P, 12, api_name='/infer_scene')
-TRY = [('victor/LongCat-Video-Avatar-1.5', lambda: lc('victor/LongCat-Video-Avatar-1.5', '/generate')),
+TRY0 = [('victor/LongCat-Video-Avatar-1.5', lambda: lc('victor/LongCat-Video-Avatar-1.5', '/generate')),
        ('victor/LongCat-Video-Avatar-1.6', lambda: lc('victor/LongCat-Video-Avatar-1.6', '/generate')),
        ('acvlab/FantasyTalking', lambda: ft('acvlab/FantasyTalking')),
        ('alexnasa/OmniAvatar', lambda: omni('alexnasa/OmniAvatar')),
        ('hugging-apps/leaptalk-talking-head', lambda: lt('hugging-apps/leaptalk-talking-head')),
        ('multimodalart/MoDA-fast-talking-head', lambda: moda('multimodalart/MoDA-fast-talking-head'))]
+TRY = [t for t in TRY0 if any(x in t[0] for x in ('leaptalk','MoDA'))]
 ONLY = os.environ.get('ONLY')
 for name, fn in TRY:
     if ONLY and ONLY not in name: continue
@@ -35,7 +36,7 @@ for name, fn in TRY:
         try:
             r = fn(); v = r[0] if isinstance(r, (list, tuple)) else r
             if isinstance(v, dict): v = v.get('video') or v.get('path') or v.get('value')
-            shutil.copy(v, f'out/c{k}.mp4'); log.append('ok ' + name); done = True; break
+            shutil.copy(v, f'out/raw{k}.mp4'); import subprocess as sp; r2 = sp.run(['ffmpeg','-v','error','-i',f'out/raw{k}.mp4','-an','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p',f'out/c{k}.mp4'],capture_output=True,text=True); log.append('ok ' + name + ' decode-errors:' + str(len(r2.stderr.splitlines()))); done = True; break
         except Exception as e: log.append(f'{name} {str(e)[:300]}'); time.sleep(25)
     if done: break
 open(f'out/c{k}.log', 'w').write('\n'.join(log)); print('\n'.join(log))
