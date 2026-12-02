@@ -1,52 +1,41 @@
 #!/usr/bin/env python3
-"""Generate TTS for a single skit shot using F5-TTS voice clone (Caleb) or XTTS (Mom)."""
-import os, sys, json, time, shutil, subprocess
-from gradio_client import Client, handle_file
+"""Generate TTS for a batch of skit lines using F5-TTS locally (no Gradio Space).
+Env: BATCH=06,07,08 (comma-sep shot IDs)"""
+import json, os, subprocess, sys
+from f5_tts.api import F5TTS
 
-HF = os.environ.get("HF_TOKEN")
-SHOT = os.environ["SHOT"]  # e.g. "06"
+BATCH = os.environ.get("BATCH", "").strip()
+if not BATCH:
+    print("No BATCH set"); sys.exit(1)
+ids = [x.strip() for x in BATCH.split(",") if x.strip()]
+
 os.makedirs("out", exist_ok=True)
-
+tts = F5TTS(model="F5TTS_v1_Base")
 manifest = json.load(open("in/skit.json"))
-rec = next(r for r in manifest if r["id"] == SHOT)
-who = rec["who"]; line = rec["line"]
-ref = f"in/caleb_ref.wav" if who == "caleb" else "in/her.wav"
-out_wav = f"out/{SHOT}_{who}.wav"
+m = {r["id"]: r for r in manifest}
 
-log = []
-def L(s): log.append(s); print(s, flush=True); open(f"out/{SHOT}_tts.log","w").write("\n".join(log))
+CALEB_REF_TEXT = ""  # autotrancribed
+MOM_REF_TEXT = ""    # autotrancribed
 
-L(f"shot={SHOT} who={who} line={line!r}")
-
-# Try F5-TTS first (best voice cloning) then XTTS
-SPACES = [
-    ("mrfakename/E2-F5-TTS", "/basic_tts", {"ref_audio_input": handle_file(ref), "ref_text_input": "", "gen_text_input": line}),
-    ("SWivid/F5-TTS", "/basic_tts", {"ref_audio_input": handle_file(ref), "ref_text_input": "", "gen_text_input": line}),
-    ("coqui/xtts", "/predict", {"text": line, "audio_file_pth": handle_file(ref), "language": "en"}),
-]
-
-ok = False
-for sp, api, kw in SPACES:
-    for att in range(2):
-        try:
-            L(f"try {sp}")
-            c = Client(sp, hf_token=HF) if HF else Client(sp)
-            r = c.predict(api_name=api, **kw)
-            # r may be str path, tuple, or dict
-            v = r[0] if isinstance(r,(list,tuple)) else r
-            if isinstance(v, dict): v = v.get("value") or v.get("path") or v.get("audio")
-            if isinstance(v, dict): v = v.get("path")
-            shutil.copy(v, out_wav)
-            # For caleb, drop pitch 2.5 semitones for depth
-            if who == "caleb":
-                tmp = out_wav + ".tmp.wav"
-                subprocess.run(["sox", out_wav, tmp, "pitch", "-250"], check=False)
-                if os.path.exists(tmp): shutil.move(tmp, out_wav)
-            L(f"ok via {sp} -> {out_wav} ({os.path.getsize(out_wav)}B)")
-            ok = True; break
-        except Exception as e:
-            L(f"fail {sp}: {str(e)[:300]}"); time.sleep(10)
-    if ok: break
-
-if not ok:
-    L("ALL SPACES FAILED"); sys.exit(1)
+for sid in ids:
+    if sid not in m:
+        print(f"skip unknown {sid}"); continue
+    rec = m[sid]
+    who = rec["who"]; text = rec["line"]
+    ref = f"in/caleb_ref.wav" if who == "caleb" else "in/her.wav"
+    raw = f"out/{sid}_{who}_raw.wav"
+    final = f"out/{sid}_{who}.wav"
+    if os.path.exists(final) and os.path.getsize(final) > 1000:
+        print(f"{sid} already exists, skip"); continue
+    print(f"[{sid}/{who}] start: {text[:60]!r}", flush=True)
+    try:
+        tts.infer(ref_file=ref, ref_text="", gen_text=text, speed=0.95,
+                  nfe_step=48, cfg_strength=2.2, seed=1234 + int(sid),
+                  remove_silence=False, file_wave=raw)
+        if who == "caleb":
+            subprocess.run(["sox", raw, final, "pitch", "-250"], check=True)
+        else:
+            os.rename(raw, final)
+        print(f"{sid} ok ({os.path.getsize(final)}B)", flush=True)
+    except Exception as e:
+        print(f"{sid} FAIL: {e!s}", flush=True)
