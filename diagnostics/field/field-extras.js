@@ -120,3 +120,64 @@
     var h = document.createElement('button'); h.innerHTML = '⌂<br>Home'; h.onclick = function () { location.href = '../'; }; nav.insertBefore(h, nav.firstChild); }
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
+
+/* ---------- 6) Furnace diagnosis stays put (added Dec 4, 2026) ----------
+   The furnace sequence, the failure checklist ticks and the measurement fields are kept on this phone,
+   so leaving the app, a page refresh or an app update no longer drops you into a new diagnosis.
+   "Start over" now asks first. Nothing above was changed. */
+(function () {
+  if (typeof window.startFn !== 'function' || typeof window.fno !== 'function' || typeof window.fyes !== 'function') return;
+  var KEY = 'mfd_fn_progress_v1', MAXAGE = 12 * 3600 * 1000, restoring = false;
+  var IDS = ['fn-return', 'fn-supply', 'fn-amps', 'fn-stage', 'fn-notes'];
+  function $(id) { return document.getElementById(id); }
+  function shown(id) { var el = $(id); return !!el && el.style.display === 'block'; }
+  function onFn() { var v = $('v-fn'); return !!v && v.classList.contains('on'); }
+  function save() {
+    if (restoring) return;
+    try {
+      if (!fcat) { localStorage.removeItem(KEY); return; }
+      var f = {}; IDS.forEach(function (id) { var el = $(id); if (el) f[id] = el.value; });
+      localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), cat: fcat, idx: fidx, failed: shown('fdiag'), done: shown('fdone'),
+        checks: Array.prototype.map.call(document.querySelectorAll('#fdiag label.ck input'), function (i) { return i.checked; }), f: f, tab: onFn() }));
+    } catch (e) {}
+  }
+  ['startFn', 'fyes', 'fno'].forEach(function (n) {
+    var orig = window[n];
+    window[n] = function () { var r = orig.apply(this, arguments); save(); return r; };
+  });
+  window.fnStartOver = function (c) {
+    var inProgress = fidx > 0 || shown('fdiag') || shown('fdone');
+    if (inProgress && !confirm('Start this furnace diagnosis over? The steps and checked boxes on this screen will be cleared. Saved readings are kept.')) return;
+    window.startFn(c);
+  };
+  var view = $('v-fn');
+  if (view) { view.addEventListener('change', save); view.addEventListener('input', save); }
+  if (typeof window.show === 'function') { var oshow = window.show; window.show = function () { var r = oshow.apply(this, arguments); save(); return r; }; }
+  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+
+  /* bring back a diagnosis that was in progress */
+  var st = null; try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!st || !st.cat || !st.at || Date.now() - st.at > MAXAGE) return;
+  var card = document.querySelector('.cat[data-c="' + st.cat + '"]'); if (!card) return;
+  restoring = true;
+  try {
+    document.querySelectorAll('.cat').forEach(function (x) { x.classList.remove('on'); }); card.classList.add('on');
+    window.startFn(st.cat);
+    var n = fsteps.length, sy = window.scrollY;
+    if (st.done) { fidx = n - 1; window.fyes(); }
+    else {
+      fidx = Math.max(0, Math.min(+st.idx || 0, n - 1)); renderFn();
+      if (st.failed) {
+        window.fno();
+        var boxes = document.querySelectorAll('#fdiag label.ck input');
+        /* only re-tick when the list is the same length as when it was saved, so a tick never lands on the wrong line */
+        if (st.checks && st.checks.length === boxes.length) st.checks.forEach(function (on, i) { boxes[i].checked = !!on; });
+      }
+    }
+    IDS.forEach(function (id) { var el = $(id); if (el && st.f && st.f[id] != null && st.f[id] !== '') el.value = st.f[id]; });
+    if (st.tab) { var b = document.querySelector('nav button[data-v="fn"]'); if (b && typeof window.show === 'function') window.show('fn', b); }
+    else window.scrollTo(0, sy);
+  } catch (e) {}
+  restoring = false;
+})();
