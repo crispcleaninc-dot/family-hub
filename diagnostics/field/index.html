@@ -485,7 +485,7 @@
     <div id="seq"></div>
     <div id="fdiag"></div>
     <div id="fdone"></div>
-    <button class="reset" id="freset" onclick="startFn(fcat)">Start over</button>
+    <button class="reset" id="freset" onclick="(window.fnStartOver||startFn)(fcat)">Start over</button>
     <div class="panel" id="fn-save" style="display:none">
       <div class="ptitle" style="color:var(--flame)">Measurements · vs nameplate</div>
       <div class="grid">
@@ -1093,7 +1093,7 @@ const S_HSI=[
  {t:"Flame proves, HSI shuts off", h:"Flame sensor rectifies AC to DC microamps — IFC confirms flame.",
   d:{t:"Lights, then drops out in seconds",c:["Clean the flame sensor with light abrasive — the #1 field fix","Check sensor wiring and furnace ground — rectification needs a good ground","Measure microamps in series: most boards want 1–6 µA"]}},
  {t:"Blower starts after ~30 sec delay", h:"Time-based on-delay lets the heat exchanger warm up.",
-  d:{t:"Burners run but no air",c:["PSC: run capacitor and blower relay","ECM: check module — motor and module replace together under warranty","Don't let it cycle on limit — fix before it cracks the H/E"]}}
+  d:{t:"Burners run but no air",c:["Which motor? Capacitor + 120V speed leads on the board = PSC · two plugs (power + 24V taps), no capacitor = ECM","PSC: run capacitor and blower relay","ECM — BEFORE condemning the motor: with the fan called (jump R to G), verify 120V at the motor power plug (L–N) and 24V from a speed tap to COM","ECM: 120V + 24V tap signal both present and no spin = motor/module. Either one missing = board, harness or door switch — NOT the motor","ECM: power off, reseat the tap harness plug and motor plugs — look for a pushed-back pin (they get disturbed on every motor swap)","No meter? Run the board's component self-test per the door legend — blower runs in the test = motor is good","ECM: check module — motor and module replace together under warranty","Don't let it cycle on limit — fix before it cracks the H/E"]}}
 ];
 const S_SP=[
  {t:"Door/interlock switch closed", h:"Blower door on — line power reaches the furnace.",
