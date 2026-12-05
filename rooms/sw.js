@@ -1,5 +1,5 @@
 /* Room Studio - service worker. Keeps the app files on the device so it opens offline. */
-var SHELL = 'rs-shell-v3';
+var SHELL = 'rs-shell-v4';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
