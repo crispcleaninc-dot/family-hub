@@ -32,13 +32,12 @@ for sid in ids:
         print(f"{sid} already exists, skip"); continue
     print(f"[{sid}/{who}] start: {text[:60]!r}", flush=True)
     try:
-        tts.infer(ref_file=ref, ref_text="", gen_text=text, speed=0.95,
+        tts.infer(ref_file=ref, ref_text="", gen_text=text, speed=1.0,
                   nfe_step=48, cfg_strength=2.2, seed=1234 + int(sid),
                   remove_silence=False, file_wave=raw)
-        if who == "caleb":
-            subprocess.run(["sox", raw, final, "pitch", "-250"], check=True)
-        else:
-            os.rename(raw, final)
+        # v6: removed pitch shift — rely on reference voice's natural depth,
+        # and speed=1.0 (was 0.95) so Caleb isn't dragging
+        os.rename(raw, final)
         print(f"{sid} ok ({os.path.getsize(final)}B)", flush=True)
     except Exception as e:
         print(f"{sid} FAIL: {e!s}", flush=True)
