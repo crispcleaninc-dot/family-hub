@@ -142,7 +142,7 @@ function itemForm(c){return `<label class="f">Name</label><input type="text" id=
   <label class="f">Size notes (optional)</label><input type="text" id="fS" value="${esc(c.size||'')}" placeholder="84 in wide">`}
 function readItemForm(c){c.name=$('#fN').value.trim();c.own=$('#fO').value==='1';c.price=+$('#fP').value||0;c.link=$('#fL').value.trim();c.size=$('#fS').value.trim()}
 function saveItemForm(id,next,arg){readItemForm(S.cutouts.find(x=>x.id===id));save();closeSheet();go(next||tab,arg)}
-function rmCut(id){if(!confirm('Delete this item? It will also be removed from any room.'))return;S.cutouts=S.cutouts.filter(x=>x.id!==id);S.rooms.forEach(r=>r.items=r.items.filter(i=>i.cutId!==id));delImg(id);save();closeSheet();go(tab)}
+function rmCut(id){if(!confirm('Delete this item? It will also be removed from any room.'))return;S.cutouts=S.cutouts.filter(x=>x.id!==id);S.rooms.forEach(r=>r.items=r.items.filter(i=>i.model||i.cutId!==id));delImg(id);save();closeSheet();go(tab)}
 
 /* ---------- cut out (isolate an item) ---------- */
 let C=null;
@@ -211,10 +211,63 @@ function matCanvas(mat,color){const c=document.createElement('canvas');c.width=c
   else{g.fillStyle=color||'#8fa3b8';g.fillRect(0,0,256,256)}
   return c}
 
+/* ---------- measuring: turns a photo into a room with real feet and inches ---------- */
+function inv3(m){const [a,b,c,d,e,f,g,h,i]=m,A=e*i-f*h,B=f*g-d*i,C=d*h-e*g,det=a*A+b*B+c*C;return[A/det,(c*h-b*i)/det,(b*f-c*e)/det,B/det,(a*i-c*g)/det,(c*d-a*f)/det,C/det,(b*g-a*h)/det,(a*e-b*d)/det]}
+function proj(P,X,Y,Z){const w=P[8]*X+P[9]*Y+P[10]*Z+P[11];return[(P[0]*X+P[1]*Y+P[2]*Z+P[3])/w,(P[4]*X+P[5]*Y+P[6]*Z+P[7])/w,w]}
+function calOf(R){if(!R||!R.cal||!R.cal.P)return null;if(!R.cal._){const P=R.cal.P,Hi=inv3([P[0],P[2],P[3],P[4],P[6],P[7],P[8],P[10],P[11]]),M=inv3([P[0],P[1],P[2],P[4],P[5],P[6],P[8],P[9],P[10]]),C=[-(M[0]*P[3]+M[1]*P[7]+M[2]*P[11]),-(M[3]*P[3]+M[4]*P[7]+M[5]*P[11]),-(M[6]*P[3]+M[7]*P[7]+M[8]*P[11])];Object.defineProperty(R.cal,'_',{value:{Hi,C},enumerable:false,configurable:true})}return R.cal}
+function floorAt(cal,xn,yn){const h=cal._.Hi,w=h[6]*xn+h[7]*yn+h[8];if(Math.abs(w)<1e-9)return null;const X=(h[0]*xn+h[1]*yn+h[2])/w,Z=(h[3]*xn+h[4]*yn+h[5])/w;if(proj(cal.P,X,0,Z)[2]<=0||Math.abs(X)>400||Math.abs(Z)>400)return null;return[X,Z]}
+function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];[b[i],b[p]]=[b[p],b[i]];if(Math.abs(A[i][i])<1e-12)return null;for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=new Array(n);for(let i=n-1;i>=0;i--){let s=b[i];for(let c=i+1;c<n;c++)s-=A[i][c]*x[c];x[i]=s/A[i][i]}return x}
+function computeCal(pts,wft,dft,W,H){ // pts: back-left, back-right, front-right, front-left, as fractions of the picture
+  const cx=.5,cy=.5*H/W,im=pts.map(p=>[p[0]-cx,p[1]*H/W-cy]),wd=[[0,0],[wft,0],[wft,dft],[0,dft]],A=[],b=[];
+  for(let i=0;i<4;i++){const [X,Z]=wd[i],[x,y]=im[i];A.push([X,Z,1,0,0,0,-x*X,-x*Z]);b.push(x);A.push([0,0,0,X,Z,1,-y*X,-y*Z]);b.push(y)}
+  const h=solve(A,b);if(!h)return null;const h1=[h[0],h[3],h[6]],h2=[h[1],h[4],h[7]],h3=[h[2],h[5],1];
+  let f2=-(h1[0]*h2[0]+h1[1]*h2[1])/(h1[2]*h2[2]);if(!(f2>.09&&f2<9)){f2=(h2[0]**2+h2[1]**2-h1[0]**2-h1[1]**2)/(h1[2]**2-h2[2]**2)}if(!(f2>.09&&f2<9))f2=.53;const f=Math.sqrt(f2);
+  let r1=[h1[0]/f,h1[1]/f,h1[2]],r2=[h2[0]/f,h2[1]/f,h2[2]],t=[h3[0]/f,h3[1]/f,h3[2]];const n=v=>Math.hypot(v[0],v[1],v[2]);let L=(n(r1)+n(r2))/2;if(t[2]<0)L=-L;r1=r1.map(v=>v/L);r2=r2.map(v=>v/L);t=t.map(v=>v/L);
+  let r3=[r1[1]*r2[2]-r1[2]*r2[1],r1[2]*r2[0]-r1[0]*r2[2],r1[0]*r2[1]-r1[1]*r2[0]];const mk=r=>{const K=v=>[f*v[0]+cx*v[2],f*v[1]+cy*v[2],v[2]],a=K(r1),u=K(r),c=K(r2),d=K(t);return[a[0],u[0],c[0],d[0],a[1],u[1],c[1],d[1],a[2],u[2],c[2],d[2]]};
+  let P=mk(r3);const m=[wft/2,dft/2];if(proj(P,m[0],1,m[1])[1]>proj(P,m[0],0,m[1])[1])P=mk(r3.map(v=>-v));return P}
+
+/* ---------- drawn furniture, in real sizes ---------- */
+const COLS={black:[34,34,37],white:[236,234,228],walnut:[120,86,58],gray:[96,100,110],pewter:[150,152,157],cream:[226,214,190],navy:[40,52,78],charcoal:[62,64,68]};
+const dk=(c,k)=>c.map(v=>v*k),GL=[206,170,118],BK=[26,26,28],PW=[150,152,157],WH=[236,234,228];
+const bx=(x,y,z,dx,dy,dz,c)=>[x,y,z,dx,dy,dz,c];
+const MODELS={
+ bookcase:{name:'Bookcase',w:31.5,d:11,h:79.5,col:'black',price:89,store:'IKEA',build(w,d,h,c){const o=[bx(-w/2,0,-d/2,w,h,.05,dk(c,.8)),bx(-w/2,0,-d/2,.06,h,d,c),bx(w/2-.06,0,-d/2,.06,h,d,c),bx(-w/2,h-.06,-d/2,w,.06,d,c),bx(-w/2,0,-d/2,w,.22,d,c)];const n=Math.max(2,Math.round(h/1.15));for(let i=1;i<n;i++)o.push(bx(-w/2+.06,.22+i*(h-.28)/n,-d/2,w-.12,.05,d,c));return o}},
+ wardrobe:{name:'Wardrobe, solid doors',w:39,d:23,h:79,col:'black',price:280,store:'IKEA',build(w,d,h,c){const o=[bx(-w/2,0,-d/2,w,h,d,c)],n=Math.max(1,Math.round(w/1.6));for(let i=0;i<n;i++){const x=-w/2+i*w/n;o.push(bx(x+.04,.25,d/2,w/n-.08,h-.4,.03,dk(c,1.25).map(v=>Math.min(255,v+10))),bx(x+w/n-.2,h*.4,d/2+.03,.05,h*.22,.04,PW))}return o}},
+ glassrobe:{name:'Wardrobe, lit glass doors',w:39,d:23,h:79,col:'black',price:430,store:'IKEA',build(w,d,h,c){const o=[bx(-w/2,0,-d/2,w,h,d,c)],n=Math.max(1,Math.round(w/1.6));for(let i=0;i<n;i++){const x=-w/2+i*w/n;o.push(bx(x+.07,.3,d/2,w/n-.14,h-.6,.02,GL));for(let j=1;j<5;j++)o.push(bx(x+.07,.3+j*(h-.6)/5,d/2+.02,w/n-.14,.04,.02,BK))}return o}},
+ armoire:{name:'Armoire',w:40,d:20,h:70,col:'walnut',price:299.99,store:'Wayfair',build(w,d,h,c){return MODELS.wardrobe.build(w,d,h,c)}},
+ dresser:{name:'Dresser',w:50,d:18,h:36,col:'black',price:256.99,store:'Wayfair',build(w,d,h,c){const o=[bx(-w/2,0,-d/2,w,h,d,c)];for(let j=0;j<4;j++){o.push(bx(-w/2+.08,.2+j*(h-.3)/4,d/2,w-.16,(h-.3)/4-.07,.03,dk(c,1.3).map(v=>Math.min(255,v+12))),bx(-.35,.2+j*(h-.3)/4+(h-.3)/8-.03,d/2+.03,.7,.05,.04,PW))}return o}},
+ cabinet:{name:'Sideboard cabinet',w:70,d:20,h:36,col:'black',price:220,store:'IKEA or Wayfair',build(w,d,h,c){const o=[bx(-w/2,0,-d/2,w,h-.1,d,c),bx(-w/2-.04,h-.1,-d/2-.04,w+.08,.1,d+.08,COLS.walnut)];for(let i=0;i<3;i++)o.push(bx(-w/2+i*w/3+.05,.15,d/2,w/3-.1,h-.4,.03,dk(c,1.3).map(v=>v+12)));return o}},
+ bedtwin:{name:'Twin bed',w:41,d:78,h:42,col:'gray',price:150,store:'Walmart or IKEA',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,.9,d,BK),bx(-w/2+.05,.9,-d/2+.05,w-.1,.7,d-.1,WH),bx(-w/2+.03,.92,-d/2+d*.3,w-.06,.75,d*.7,c),bx(-w/2+.5,1.6,-d/2+.3,w-1,.35,1.2,WH),bx(-w/2,0,-d/2-.2,w,h,.2,COLS.walnut)]}},
+ bedqueen:{name:'Queen bed',w:62,d:83,h:48,col:'gray',price:300,store:'Walmart or IKEA',build(w,d,h,c){const o=MODELS.bedtwin.build(w,d,h,c);o[3]=bx(-w/2+.3,1.6,-d/2+.3,w/2-.5,.35,1.2,WH);o.push(bx(.2,1.6,-d/2+.3,w/2-.5,.35,1.2,WH));return o}},
+ sofa:{name:'Sofa',w:84,d:36,h:34,col:'gray',price:500,store:'Wayfair or IKEA',build(w,d,h,c){return[bx(-w/2,0,-d/2+.6,w,h*.5,d-.6,c),bx(-w/2,0,-d/2,w,h,.7,dk(c,.92)),bx(-w/2,0,-d/2,.6,h*.75,d,dk(c,.95)),bx(w/2-.6,0,-d/2,.6,h*.75,d,dk(c,.95))]}},
+ sectional:{name:'Sectional sofa',w:110,d:36,h:34,col:'gray',price:0,store:'',build(w,d,h,c){const o=MODELS.sofa.build(w,d,h,c);o.push(bx(w/2-3.2,0,d/2,2.6,h*.5,2.6,c));return o}},
+ desk:{name:'Desk',w:60,d:24,h:30,col:'walnut',price:150,store:'IKEA or Wayfair',build(w,d,h,c){return[bx(-w/2,h-.12,-d/2,w,.12,d,c),bx(-w/2+.05,0,-d/2+.05,.15,h-.12,d-.1,BK),bx(w/2-.2,0,-d/2+.05,.15,h-.12,d-.1,BK),bx(-w/2+.2,h*.45,-d/2+.05,w-.4,h*.45,.05,BK)]}},
+ desk2:{name:'Two-person desk',w:103,d:23,h:30,col:'walnut',price:389.99,store:'Wayfair',build(w,d,h,c){const o=MODELS.desk.build(w,d,h,c);o.push(bx(-.08,0,-d/2+.05,.15,h-.12,d-.1,BK));return o}},
+ chair:{name:'Desk chair',w:20,d:22,h:40,col:'black',price:120,store:'Walmart or Amazon',build(w,d,h,c){return[bx(-w/2,1.3,-d/2+.3,w,.3,d-.3,c),bx(-w/2+.1,1.6,-d/2,w-.2,h-1.6,.25,c),bx(-.08,.2,-.08,.16,1.1,.16,PW),bx(-w/2+.1,0,-d/2+.2,w-.2,.2,d-.4,BK)]}},
+ fireplace:{name:'Fireplace TV stand',w:58,d:16,h:28,col:'white',price:300,store:'Walmart or Wayfair',build(w,d,h,c){const o=[bx(-w/2,0,-d/2,w,h,d,c),bx(-w*.28,.35,d/2,w*.56,h-.7,.03,[18,18,20])];for(let i=0;i<9;i++){const x=-w*.26+i*w*.52/9,hh=(h-.9)*(.5+.5*rnd(i+2));o.push(bx(x,.45,d/2+.03,w*.045,hh,.02,[238,118,28]),bx(x+.02,.45,d/2+.05,w*.02,hh*.55,.02,[255,214,90]))}return o}},
+ tv:{name:'TV',w:49,d:3,h:28,col:'black',lift:42,price:0,store:'',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,h,d,[16,16,18]),bx(-w/2+.08,.08,d/2,w-.16,h-.16,.02,[34,40,52])]}},
+ table:{name:'Coffee table',w:44,d:22,h:18,col:'walnut',price:90,store:'IKEA or Walmart',build(w,d,h,c){const o=[bx(-w/2,h-.12,-d/2,w,.12,d,c)];for(const [x,z] of [[-w/2+.08,-d/2+.08],[w/2-.23,-d/2+.08],[-w/2+.08,d/2-.23],[w/2-.23,d/2-.23]])o.push(bx(x,0,z,.15,h-.12,.15,BK));return o}},
+ dining:{name:'Dining table',w:60,d:36,h:30,col:'walnut',price:0,store:'',build(w,d,h,c){return MODELS.table.build(w,d,h,c)}},
+ worktable:{name:'Folding or work table',w:72,d:24,h:34,col:'pewter',price:140,store:'Amazon',build(w,d,h,c){const o=MODELS.table.build(w,d,h,c);o.push(bx(-w/2+.2,.6,-d/2+.2,w-.4,.07,d-.4,c));return o}},
+ nightstand:{name:'Nightstand',w:16,d:16,h:22,col:'black',price:50,store:'IKEA or Walmart',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,h,d,c),bx(-w/2+.06,h*.5,d/2,w-.12,h*.38,.03,dk(c,1.4).map(v=>v+10))]}},
+ fridge:{name:'Mini fridge',w:19,d:20,h:33,col:'pewter',price:180,store:'Walmart or Home Depot',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,h,d,c),bx(w/2-.2,h*.3,d/2,.06,h*.45,.05,BK)]}},
+ washer:{name:'Washer or dryer',w:27,d:30,h:38,col:'white',price:0,store:'',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,h,d,c),bx(-w/2,h,-d/2,w,.35,.25,dk(c,.9))]}},
+ shelfunit:{name:'Metal shelving unit',w:48,d:18,h:72,col:'pewter',price:80,store:'Home Depot or Walmart',build(w,d,h,c){const o=[];for(const [x,z] of [[-w/2,-d/2],[w/2-.08,-d/2],[-w/2,d/2-.08],[w/2-.08,d/2-.08]])o.push(bx(x,0,z,.08,h,.08,BK));for(let j=0;j<5;j++)o.push(bx(-w/2,.15+j*(h-.25)/4,-d/2,w,.06,d,c));return o}},
+ barndoor:{name:'Barn door and track',w:36,d:2,h:84,col:'walnut',price:158.4,store:'Home Depot',build(w,d,h,c){return[bx(-w/2,.08,-.07,w,h,.14,c),bx(-w/2,.08,.07,w,.4,.04,dk(c,.75)),bx(-w/2,h*.48,.07,w,.4,.04,dk(c,.75)),bx(-w/2,h-.32,.07,w,.4,.04,dk(c,.75)),bx(-w,h+.1,.07,2*w,.12,.06,BK),bx(w/2-.3,h*.38,.11,.1,1,.08,BK)]}},
+ mirror:{name:'Floor mirror',w:30,d:2,h:72,col:'black',price:80,store:'IKEA or Walmart',build(w,d,h,c){return[bx(-w/2,.1,-d/2,w,h,d,c),bx(-w/2+.08,.18,d/2,w-.16,h-.16,.02,[186,198,208])]}},
+ divider:{name:'Floating slat wall',w:117,d:3,h:80,col:'walnut',price:120,store:'Home Depot',build(w,d,h,c){const o=[bx(-w/2,0,-d/2,w,.12,d,BK),bx(-w/2,h,-d/2,w,.12,d,BK)],n=Math.max(4,Math.round(w/.5));for(let i=0;i<n;i++)o.push(bx(-w/2+i*w/n,.12,-d/2,w/n*.52,h-.12,d,c));return o}},
+ rug:{name:'Area rug',w:60,d:84,h:.6,col:'gray',price:80,store:'Walmart or Target',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,.04,d,c)]}},
+ runner:{name:'Runner rug',w:30,d:168,h:.6,col:'charcoal',price:90,store:'Walmart or Wayfair',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,.04,d,c)]}},
+ basket:{name:'Laundry basket',w:15,d:15,h:24,col:'pewter',price:12,store:'Walmart or Target',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,h,d,c),bx(-w/2+.05,h,-d/2+.05,w-.1,.02,d-.1,dk(c,.55))]}},
+ trash:{name:'Trash can',w:14,d:14,h:26,col:'pewter',price:45,store:'Walmart or Target',build(w,d,h,c){return[bx(-w/2,0,-d/2,w,h,d,c),bx(-w/2,h,-d/2,w,.08,d,BK)]}},
+ lamp:{name:'Floor lamp',w:14,d:14,h:60,col:'cream',price:40,store:'Walmart or IKEA',build(w,d,h,c){return[bx(-.4,0,-.4,.8,.08,.8,BK),bx(-.04,.08,-.04,.08,h-1,.08,BK),bx(-w/2,h-1,-d/2,w,1,d,c)]}}
+};
+const MATFT={slat:1.6,shiplap:2,plank:4.8,carpet:2,fabric:2,paint:4,mirror:4,black:4};
+
 /* ---------- design ---------- */
 let D=null;
 function curRoom(){return S.rooms.find(r=>r.id===S.cur)||S.rooms[0]||null}
-function newRoom(photoId){const p=S.photos.find(x=>x.id===photoId);const n=prompt('Name this room:',p.name||'Living room');if(n==null)return;const r={id:uid(),name:n||'Room',photoId,items:[],surfaces:[],zones:[],horizon:.38,depth:true};S.rooms.push(r);S.cur=r.id;save();go('design')}
+function newRoom(photoId){const p=S.photos.find(x=>x.id===photoId);const n=prompt('Name this room:',p.name||'Living room');if(n==null)return;const r={id:uid(),name:n||'Room',photoId,items:[],surfaces:[],zones:[],horizon:.38,depth:true};if(p.cal&&p.cal.P)r.cal={P:p.cal.P.slice()};S.rooms.push(r);S.cur=r.id;save();go('design')}
 async function design(arg){
   const my=seq;view.onclick=null;const R=arg==='new'?null:curRoom();
   if(!R){const rp=S.photos.filter(p=>p.shelf==='room');let h=`<div class="card"><h2>Pick a room photo</h2><p class="mut">Choose the empty room you want to design.</p><div class="grid">`;
@@ -224,28 +277,65 @@ async function design(arg){
   const k=Math.min(1,1600/Math.max(bg.width,bg.height)),W=Math.round(bg.width*k),H=Math.round(bg.height*k);
   let chips='';for(const r of S.rooms)chips+=`<button class="btn${r.id===R.id?' on':''}" onclick="S.cur='${r.id}';save();go('design')">${esc(r.name)}</button>`;
   view.innerHTML=`<div class="row" style="margin-bottom:8px;overflow-x:auto;flex-wrap:nowrap">${chips}<button class="btn" onclick="go('design','new')">＋ New room</button></div>
-  <div class="row" style="margin-bottom:8px"><button class="btn on" data-dm="place">🛋️ Place items</button><button class="btn" data-dm="paint">🎨 Walls and floors</button><button class="btn" data-dm="zone">📍 Zones</button><span class="grow"></span><button class="btn" id="dMore">More</button></div>
+  <div class="row" style="margin-bottom:8px"><button class="btn on" data-dm="place">🛋️ Place items</button><button class="btn" data-dm="paint">🎨 Walls and floors</button><button class="btn" data-dm="zone">📍 Zones</button><button class="btn" data-dm="measure">📐 Measure</button><span class="grow"></span><button class="btn" id="dMore">More</button></div>
   <p class="mut" id="dHelp" style="margin-top:0"></p>
   <div class="stage"><canvas id="dCan" width="${W}" height="${H}"></canvas></div>
   <div id="dPanel" class="card" style="margin-top:8px"></div>`;
   const can=$('#dCan'),ctx=can.getContext('2d');
   const small=document.createElement('canvas');small.width=160;small.height=Math.round(160*H/W);small.getContext('2d',{willReadFrequently:true}).drawImage(bg,0,0,small.width,small.height);
-  D={R,W,H,can,ctx,bg,mode:'place',sel:null,ssel:null,zsel:null,draft:null,pats:new Map(),small};
-  for(const it of R.items)await bmpOf(it.cutId);if(my!==seq)return;
+  const base=document.createElement('canvas');base.width=W;base.height=H;
+  D={R,W,H,can,ctx,bg,mode:'place',sel:null,ssel:null,zsel:null,draft:null,wallDraft:false,pats:new Map(),small,base,dirty:true,bb:new Map()};
+  for(const it of R.items)if(it.cutId)await bmpOf(it.cutId);if(my!==seq)return;
   view.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>setDMode(b.dataset.dm));
   $('#dMore').onclick=moreMenu;bindStage();setDMode('place')}
-const DHELP={place:'Tap an item below to put it in the room. Drag it into place. Pinch with two fingers to resize or turn it.',paint:'Tap the corners of a wall or floor, then tap Done. Pick what covers it.',zone:'Tap the corners of an area, then tap Done and name it. Tap a zone to see what it needs.'};
-function setDMode(m){D.mode=m;D.draft=null;view.querySelectorAll('[data-dm]').forEach(b=>b.classList.toggle('on',b.dataset.dm===m));$('#dHelp').textContent=DHELP[m];panel();render()}
-function pat(s){const key=s.mat+(s.color||'');if(!D.pats.has(key))D.pats.set(key,matCanvas(s.mat,s.color));const p=D.ctx.createPattern(D.pats.get(key),'repeat');const sc=(s.scale||1)*D.W/1400;try{p.setTransform(new DOMMatrix().scale(sc,sc))}catch(_){ }return p}
+const DHELP={place:'Tap an item below to put it in the room. Drag it into place. Pinch with two fingers to resize or turn it.',paint:'Tap the corners of a wall or floor, then tap Done. Pick what covers it.',zone:'Tap the corners of an area, then tap Done and name it. Tap a zone to see what it needs.',measure:'Measuring lets the app draw floors, walls and furniture in true size and angle.'};
+function setDMode(m){D.mode=m;D.draft=null;D.wallDraft=false;view.querySelectorAll('[data-dm]').forEach(b=>b.classList.toggle('on',b.dataset.dm===m));$('#dHelp').textContent=DHELP[m];panel();render()}
+function pat(s,g){const key=s.mat+(s.color||'');if(!D.pats.has(key))D.pats.set(key,matCanvas(s.mat,s.color));const p=(g||D.ctx).createPattern(D.pats.get(key),'repeat');const sc=(s.scale||1)*D.W/1400;try{p.setTransform(new DOMMatrix().scale(sc,sc))}catch(_){ }return p}
+function texCanvas(s){const key='T'+s.mat+(s.color||'');if(!D.pats.has(key)){const m=matCanvas(s.mat,s.color),c=document.createElement('canvas');c.width=c.height=768;const g=c.getContext('2d');for(let i=0;i<3;i++)for(let j=0;j<3;j++)g.drawImage(m,i*256,j*256);D.pats.set(key,c)}return D.pats.get(key)}
+function tri(g,img,u0,v0,u1,v1,u2,v2,x0,y0,x1,y1,x2,y2){const d=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0);if(Math.abs(d)<1e-9)return;
+  const a=((x1-x0)*(v2-v0)-(x2-x0)*(v1-v0))/d,b=((x2-x0)*(u1-u0)-(x1-x0)*(u2-u0))/d,c=x0-a*u0-b*v0,e=((y1-y0)*(v2-v0)-(y2-y0)*(v1-v0))/d,f=((y2-y0)*(u1-u0)-(y1-y0)*(u2-u0))/d,h=y0-e*u0-f*v0;
+  const mx=(x0+x1+x2)/3,my=(y0+y1+y2)/3,ex=(x,y)=>{const dx=x-mx,dy=y-my,l=Math.hypot(dx,dy)||1;return[x+dx/l*.8,y+dy/l*.8]},p0=ex(x0,y0),p1=ex(x1,y1),p2=ex(x2,y2);
+  g.save();g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.lineTo(p2[0],p2[1]);g.closePath();g.clip();g.transform(a,e,b,f,c,h);g.drawImage(img,0,0);g.restore()}
+function perspFill(g,s,cal){const {W,H}=D,P=cal.P,img=texCanvas(s),ppf=256/(MATFT[s.mat]||4)/(s.scale||1);let a0,a1,b0,b1,ts;
+  if(s.kind==='floor'){const f=s.pts.map(p=>floorAt(cal,p[0],p[1]*H/W));if(f.some(x=>!x))return false;a0=Math.min(...f.map(x=>x[0]));a1=Math.max(...f.map(x=>x[0]));b0=Math.min(...f.map(x=>x[1]));b1=Math.max(...f.map(x=>x[1]));if(a1-a0>90||b1-b0>90)return false;ts=(a,b)=>proj(P,a,0,b)}
+  else{const dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1],L=Math.hypot(dx,dz);if(L<.2)return false;a0=0;a1=L;b0=0;b1=s.h;ts=(t,y)=>proj(P,s.a[0]+dx*t/L,y,s.a[1]+dz*t/L)}
+  let step=Math.max(.5,Math.max(a1-a0,b1-b0)/26);step=Math.min(step,480/ppf);
+  for(let a=a0;a<a1;a+=step)for(let b=b0;b<b1;b+=step){const A=Math.min(a+step,a1),B=Math.min(b+step,b1),p=[ts(a,b),ts(A,b),ts(A,B),ts(a,B)];if(p.some(q=>q[2]<=.05))continue;
+    const u0=((a*ppf)%256+256)%256,v0=((b*ppf)%256+256)%256,u1=u0+(A-a)*ppf,v1=v0+(B-b)*ppf,X=p.map(q=>q[0]*W),Y=p.map(q=>q[1]*W);
+    tri(g,img,u0,v0,u1,v0,u1,v1,X[0],Y[0],X[1],Y[1],X[2],Y[2]);tri(g,img,u0,v0,u1,v1,u0,v1,X[0],Y[0],X[2],Y[2],X[3],Y[3])}
+  return true}
+function wallPts(s,cal){const {W,H}=D,q=[[s.a[0],0,s.a[1]],[s.b[0],0,s.b[1]],[s.b[0],s.h,s.b[1]],[s.a[0],s.h,s.a[1]]].map(v=>proj(cal.P,v[0],v[1],v[2]));return q.map(p=>[p[0],p[1]*W/H])}
+function drawSurface(g,s){const {W,H,R}=D,cal=calOf(R);if(s.kind==='wall'&&cal)s.pts=wallPts(s,cal);g.save();poly(g,s.pts,W,H);g.clip();const st=s.strength==null?.92:s.strength;g.globalAlpha=st;let done=false;
+  if(cal&&(s.kind==='floor'||s.kind==='wall')&&s.mat!=='mirror')done=perspFill(g,s,cal);
+  if(!done){g.fillStyle=pat(s,g);g.fillRect(0,0,W,H)}
+  if(s.shade!==false&&s.mat!=='mirror'){g.globalAlpha=.55*st;g.globalCompositeOperation='soft-light';g.drawImage(D.bg,0,0,W,H);g.globalCompositeOperation='multiply';g.globalAlpha=.35*st;g.drawImage(D.bg,0,0,W,H)}
+  g.restore()}
 function poly(ctx,pts,W,H){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));ctx.closePath()}
-function itemBox(it){const c=S.cutouts.find(x=>x.id===it.cutId);if(!c)return null;const w=it.scale*D.W,h=w*c.h/c.w;return{w,h,ax:it.x*D.W,ay:it.y*D.H}}
+function itemBox(it){if(!it.cutId)return null;const c=S.cutouts.find(x=>x.id===it.cutId);if(!c)return null;const w=it.scale*D.W,h=w*c.h/c.w;return{w,h,ax:it.x*D.W,ay:it.y*D.H}}
+function modelFaces(it){const m=MODELS[it.model];if(!m)return[];const w=it.w/12,d=it.d/12,h=it.h/12,r=(it.rot||0)*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r),F=[],lift=(it.lift||0)/12;
+  const T=(x,y,z)=>[it.fx+x*cs+z*sn,lift+y,it.fz-x*sn+z*cs];
+  let bi=0;for(const [x,y,z,dx,dy,dz,c] of m.build(w,d,h,COLS[it.col]||COLS.black)){bi++;const ov=Math.min(dx,dy,dz)<=.07?1:0;const v=[T(x,y,z),T(x+dx,y,z),T(x+dx,y,z+dz),T(x,y,z+dz),T(x,y+dy,z),T(x+dx,y+dy,z),T(x+dx,y+dy,z+dz),T(x,y+dy,z+dz)],bc=T(x+dx/2,y+dy/2,z+dz/2);
+    for(const [idx,k] of [[[4,5,6,7],1],[[3,2,6,7],.86],[[0,1,5,4],.8],[[1,2,6,5],.72],[[0,3,7,4],.72]])F.push({v:idx.map(i=>v[i]),c,k:k*(it.bright||1),bc,it,ov,bi})}
+  return F}
+function posN(it){if(it.model){const cal=calOf(D.R);if(!cal)return[.5,.5];const p=proj(cal.P,it.fx,0,it.fz);return[p[0],p[1]*D.W/D.H]}return[it.x,it.y-.02]}
+function drawModels(ctx,clean){const {W,H,R}=D,cal=calOf(R);D.bb.clear();const its=R.items.filter(i=>i.model);if(!cal||!its.length)return;const P=cal.P,C=cal._.C;let F=[];
+  for(const it of its){const m=MODELS[it.model];if(!m)continue;const w=it.w/12,d=it.d/12,r=(it.rot||0)*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r);
+    if(!(it.lift>0)){const fp=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([x,z])=>proj(P,it.fx+x*cs+z*sn,0,it.fz-x*sn+z*cs));if(fp.every(q=>q[2]>.05)){ctx.save();try{ctx.filter=`blur(${Math.max(3,W/160)}px)`}catch(_){ }ctx.globalAlpha=.32;ctx.fillStyle='#000';ctx.beginPath();fp.forEach((q,i)=>i?ctx.lineTo(q[0]*W+W*.004,q[1]*W+W*.006):ctx.moveTo(q[0]*W+W*.004,q[1]*W+W*.006));ctx.closePath();ctx.fill();ctx.restore()}}
+    F=F.concat(modelFaces(it))}
+  const vis=[];for(const f of F){const cx=(f.v[0][0]+f.v[2][0])/2,cy=(f.v[0][1]+f.v[2][1])/2,cz=(f.v[0][2]+f.v[2][2])/2;if((cx-f.bc[0])*(C[0]-cx)+(cy-f.bc[1])*(C[1]-cy)+(cz-f.bc[2])*(C[2]-cz)<=0)continue;const p=f.v.map(v=>proj(P,v[0],v[1],v[2]));if(p.some(q=>q[2]<=.05))continue;f.p=p;f.dist=Math.sqrt((cx-C[0])**2+(cy-C[1])**2+(cz-C[2])**2)-(f.ov?.7:0)-f.bi*.01;vis.push(f)}
+  vis.sort((a,b)=>b.dist-a.dist);
+  for(const f of vis){const col=f.c.map(v=>Math.max(0,Math.min(255,Math.round(v*f.k))));ctx.beginPath();f.p.forEach((q,i)=>i?ctx.lineTo(q[0]*W,q[1]*W):ctx.moveTo(q[0]*W,q[1]*W));ctx.closePath();ctx.fillStyle=`rgb(${col})`;ctx.fill();ctx.strokeStyle=`rgb(${col})`;ctx.lineWidth=1;ctx.stroke();
+    let b=D.bb.get(f.it.id);if(!b){b=[1e9,1e9,-1e9,-1e9];D.bb.set(f.it.id,b)}for(const q of f.p){b[0]=Math.min(b[0],q[0]*W);b[1]=Math.min(b[1],q[1]*W);b[2]=Math.max(b[2],q[0]*W);b[3]=Math.max(b[3],q[1]*W)}}
+  if(!clean&&D.mode==='place'&&D.sel&&D.bb.has(D.sel)){const b=D.bb.get(D.sel);ctx.save();ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.strokeRect(b[0]-4,b[1]-4,b[2]-b[0]+8,b[3]-b[1]+8);ctx.restore()}}
 function render(clean){const {ctx,W,H,R}=D;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';try{ctx.filter='none'}catch(_){ }
-  ctx.drawImage(D.bg,0,0,W,H);
-  for(const s of R.surfaces){ctx.save();poly(ctx,s.pts,W,H);ctx.clip();const st=s.strength==null?.92:s.strength;
-    if(s.shade!==false&&s.mat!=='mirror'){ctx.globalAlpha=st;ctx.fillStyle=pat(s);ctx.fillRect(0,0,W,H);ctx.globalAlpha=.55*st;ctx.globalCompositeOperation='soft-light';ctx.drawImage(D.bg,0,0,W,H);ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.35*st;ctx.drawImage(D.bg,0,0,W,H)}
-    else{ctx.globalAlpha=st;ctx.fillStyle=pat(s);ctx.fillRect(0,0,W,H)}
-    ctx.restore();if(!clean&&D.mode==='paint'&&D.ssel===s.id){ctx.save();poly(ctx,s.pts,W,H);ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.stroke();ctx.restore()}}
-  const items=[...R.items].sort((a,b)=>(a.z||0)-(b.z||0)||a.y-b.y);
+  if(D.dirty){const g=D.base.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.drawImage(D.bg,0,0,W,H);for(const s of R.surfaces)drawSurface(g,s);D.dirty=false}
+  ctx.drawImage(D.base,0,0);
+  if(!clean&&D.mode==='paint'){const s=R.surfaces.find(x=>x.id===D.ssel);if(s){ctx.save();poly(ctx,s.pts,W,H);ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.stroke();ctx.restore()}}
+  const cal=calOf(R);
+  if(!clean&&D.mode==='measure'&&cal&&!D.draft){const c=floorAt(cal,.5,.8*H/W)||floorAt(cal,.5,.95*H/W);if(c){ctx.save();ctx.strokeStyle='rgba(255,255,255,.55)';const x0=Math.round(c[0])-14,z0=Math.round(c[1])-14;for(let i=0;i<=28;i++){for(const [a,b] of [[[x0+i,z0],[x0+i,z0+28]],[[x0,z0+i],[x0+28,z0+i]]]){let prev=null;ctx.lineWidth=i%5?1:2.5;ctx.beginPath();for(let t=0;t<=28;t++){const X=a[0]+(b[0]-a[0])*t/28,Z=a[1]+(b[1]-a[1])*t/28,q=proj(cal.P,X,0,Z);if(q[2]>.3){prev?ctx.lineTo(q[0]*W,q[1]*W):ctx.moveTo(q[0]*W,q[1]*W);prev=1}else prev=null}ctx.stroke()}}
+      const p0=proj(cal.P,Math.round(c[0]),0,Math.round(c[1])),p1=proj(cal.P,Math.round(c[0]),6,Math.round(c[1]));ctx.strokeStyle='#ffd24a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p0[0]*W,p0[1]*W);ctx.lineTo(p1[0]*W,p1[1]*W);ctx.stroke();ctx.restore()}}
+  drawModels(ctx,clean);
+  const items=R.items.filter(i=>i.cutId).sort((a,b)=>(a.z||0)-(b.z||0)||a.y-b.y);
   for(const it of items){const b=itemBox(it),im=bmps.get(it.cutId);if(!b||!im)continue;ctx.save();ctx.translate(b.ax,b.ay);ctx.rotate((it.rot||0)*Math.PI/180);
     const sh=it.shadow==null?.45:it.shadow;if(sh>0){ctx.save();try{ctx.filter=`blur(${Math.max(2,b.w*.035)}px)`}catch(_){ }ctx.globalAlpha=sh;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(0,-b.h*.012,b.w*.5,Math.max(4,b.w*.075),0,0,7);ctx.fill();ctx.restore()}
     try{ctx.filter=`brightness(${it.bright||1}) sepia(${Math.max(0,it.warm||0)}) saturate(${1-Math.max(0,-(it.warm||0))*.6})`}catch(_){ }
@@ -254,76 +344,107 @@ function render(clean){const {ctx,W,H,R}=D;ctx.setTransform(1,0,0,1,0,0);ctx.glo
   if(clean)return;
   if(D.mode==='zone')for(const z of R.zones){ctx.save();poly(ctx,z.pts,W,H);ctx.fillStyle=D.zsel===z.id?'rgba(255,210,74,.38)':'rgba(27,41,81,.30)';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
     const cx=z.pts.reduce((a,p)=>a+p[0],0)/z.pts.length*W,cy=z.pts.reduce((a,p)=>a+p[1],0)/z.pts.length*H;ctx.font=`700 ${Math.max(18,W/42)}px system-ui`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(z.name,cx,cy);ctx.fillStyle='#fff';ctx.fillText(z.name,cx,cy);ctx.restore()}
-  if(D.mode==='place'&&R.depth){ctx.save();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([6,10]);ctx.beginPath();ctx.moveTo(0,R.horizon*H);ctx.lineTo(W,R.horizon*H);ctx.stroke();ctx.restore()}
-  if(D.draft){ctx.save();ctx.strokeStyle='#ffd24a';ctx.fillStyle='#ffd24a';ctx.lineWidth=3;ctx.beginPath();D.draft.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));ctx.stroke();D.draft.forEach(p=>{ctx.beginPath();ctx.arc(p[0]*W,p[1]*H,Math.max(7,W/170),0,7);ctx.fill()});ctx.restore()}}
+  if(D.mode==='place'&&R.depth&&R.items.some(i=>i.cutId)){ctx.save();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([6,10]);ctx.beginPath();ctx.moveTo(0,R.horizon*H);ctx.lineTo(W,R.horizon*H);ctx.stroke();ctx.restore()}
+  if(D.draft){ctx.save();ctx.strokeStyle='#ffd24a';ctx.fillStyle='#ffd24a';ctx.lineWidth=3;ctx.beginPath();D.draft.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));if(D.mode==='measure'&&D.draft.length===4)ctx.closePath();ctx.stroke();D.draft.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0]*W,p[1]*H,Math.max(7,W/170),0,7);ctx.fill();if(D.mode==='measure'){ctx.font=`700 ${Math.max(18,W/50)}px system-ui`;ctx.fillText(i+1,p[0]*W+14,p[1]*H-10)}});ctx.restore()}}
 function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
-function hitItem(px,py){const items=[...D.R.items].sort((a,b)=>(b.z||0)-(a.z||0)||b.y-a.y);for(const it of items){const b=itemBox(it);if(!b)continue;const a=-(it.rot||0)*Math.PI/180,dx=px-b.ax,dy=py-b.ay,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(rx)<=b.w/2+8&&ry<=8&&ry>=-b.h-8)return it}return null}
-function bindStage(){const can=D.can,pts=new Map();let drag=null,pinch=null,moved=false;
+function hitItem(px,py){const items=[...D.R.items].filter(i=>i.cutId).sort((a,b)=>(b.z||0)-(a.z||0)||b.y-a.y);for(const it of items){const b=itemBox(it);if(!b)continue;const a=-(it.rot||0)*Math.PI/180,dx=px-b.ax,dy=py-b.ay,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(rx)<=b.w/2+8&&ry<=8&&ry>=-b.h-8)return it}
+  let best=null,ba=1e12;for(const it of D.R.items){if(!it.model)continue;const b=D.bb.get(it.id);if(b&&px>=b[0]-8&&px<=b[2]+8&&py>=b[1]-8&&py<=b[3]+8){const ar=(b[2]-b[0])*(b[3]-b[1]);if(ar<ba){ba=ar;best=it}}}return best}
+function bindStage(){const can=D.can,pts=new Map();let drag=null,pinch=null;
   const pos=e=>{const r=can.getBoundingClientRect();return[(e.clientX-r.left)*D.W/r.width,(e.clientY-r.top)*D.H/r.height]};
-  can.onpointerdown=e=>{e.preventDefault();can.setPointerCapture(e.pointerId);const p=pos(e);pts.set(e.pointerId,p);moved=false;
+  can.onpointerdown=e=>{e.preventDefault();can.setPointerCapture(e.pointerId);const p=pos(e);pts.set(e.pointerId,p);
     if(D.mode==='place'){if(pts.size===2&&D.sel){const it=D.R.items.find(i=>i.id===D.sel),[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),ang:Math.atan2(b[1]-a[1],b[0]-a[0]),s:it.scale,r:it.rot||0};drag=null;return}
-      const it=hitItem(p[0],p[1]);D.sel=it?it.id:null;if(it)drag={it,ox:p[0]-it.x*D.W,oy:p[1]-it.y*D.H,y0:it.y,s0:it.scale};panel();render()}};
-  can.onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=pos(e);pts.set(e.pointerId,p);moved=true;
+      const it=hitItem(p[0],p[1]);D.sel=it?it.id:null;
+      if(it&&it.model){const cal=calOf(D.R),o=proj(cal.P,it.fx,0,it.fz);drag={it,model:true,ox:p[0]-o[0]*D.W,oy:p[1]-o[1]*D.W}}
+      else if(it)drag={it,ox:p[0]-it.x*D.W,oy:p[1]-it.y*D.H,y0:it.y,s0:it.scale};panel();render()}};
+  can.onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=pos(e);pts.set(e.pointerId,p);
     if(D.mode!=='place')return;
-    if(pinch&&pts.size>=2){const it=D.R.items.find(i=>i.id===D.sel),[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);it.scale=Math.max(.02,Math.min(1.6,pinch.s*d/pinch.d));it.rot=pinch.r+(ang-pinch.ang)*180/Math.PI;render();return}
+    if(pinch&&pts.size>=2){const it=D.R.items.find(i=>i.id===D.sel),[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);if(it.model)it.rot=((pinch.r-(ang-pinch.ang)*180/Math.PI)%360+360)%360;else{it.scale=Math.max(.02,Math.min(1.6,pinch.s*d/pinch.d));it.rot=pinch.r+(ang-pinch.ang)*180/Math.PI}render();return}
+    if(drag&&drag.model){const f=floorAt(calOf(D.R),(p[0]-drag.ox)/D.W,(p[1]-drag.oy)/D.W);if(f){drag.it.fx=f[0];drag.it.fz=f[1];render()}return}
     if(drag){const it=drag.it,R=D.R;it.x=Math.max(0,Math.min(1,(p[0]-drag.ox)/D.W));it.y=Math.max(.02,Math.min(1.05,(p[1]-drag.oy)/D.H));
       if(R.depth&&drag.y0>R.horizon+.03)it.scale=Math.max(.02,drag.s0*Math.max(.12,(it.y-R.horizon)/(drag.y0-R.horizon)));render()}};
   const up=e=>{const p=pts.get(e.pointerId);pts.delete(e.pointerId);if(pts.size<2)pinch=null;
     if(D.mode==='place'){if(drag||!pts.size){drag=null;save();panel()}return}
     if(!p)return;const n=[p[0]/D.W,p[1]/D.H];
+    if(D.mode==='measure'){if(!D.draft||D.draft.length>=4)D.draft=[];D.draft.push(n);panel();render();return}
+    if(D.wallDraft){D.draft=(D.draft||[]).concat([n]);if(D.draft.length===2)makeWall();else{panel();render()}return}
     if(D.draft){D.draft.push(n);panel();render();return}
     if(D.mode==='paint'){const s=[...D.R.surfaces].reverse().find(s=>inPoly(n[0],n[1],s.pts));if(s){D.ssel=s.id;panel();render();return}}
     if(D.mode==='zone'){const z=[...D.R.zones].reverse().find(z=>inPoly(n[0],n[1],z.pts));if(z){D.zsel=z.id;render();zoneSheet(z.id);return}}
     D.draft=[n];D.ssel=null;panel();render()};
   can.onpointerup=up;can.onpointercancel=e=>{pts.delete(e.pointerId);drag=null;pinch=null}}
-async function panel(){const P=$('#dPanel'),R=D.R;
+function makeWall(){const cal=calOf(D.R),{W,H}=D,a=floorAt(cal,D.draft[0][0],D.draft[0][1]*H/W),b=floorAt(cal,D.draft[1][0],D.draft[1][1]*H/W);D.draft=null;D.wallDraft=false;if(!a||!b){toast('Tap where the wall meets the floor.');panel();render();return}
+  const s={id:uid(),kind:'wall',a,b,h:8,mat:'slat',strength:.92,scale:1,shade:true,pts:[]};s.pts=wallPts(s,cal);D.R.surfaces.push(s);D.ssel=s.id;D.dirty=true;save();panel();render()}
+async function panel(){const P=$('#dPanel'),R=D.R,cal=calOf(R);
   if(D.mode==='place'){const it=R.items.find(i=>i.id===D.sel);let h='';
-    if(it){const c=S.cutouts.find(x=>x.id===it.cutId)||{};h+=`<b>${esc(c.name||'Item')}</b> <span class="pill${c.own?'':' need'}">${c.own?'We own it':'Need to buy'}</span>
+    if(it&&it.model){h+=`<label class="f">Name</label><input type="text" value="${esc(it.name||'')}" onchange="setIt('name',this.value)">
+      <div class="row" style="margin-top:6px"><div style="flex:1"><label class="f">Wide (in)</label><input type="number" inputmode="decimal" value="${it.w}" onchange="setIt('w',Math.max(1,+this.value||1))"></div><div style="flex:1"><label class="f">Deep (in)</label><input type="number" inputmode="decimal" value="${it.d}" onchange="setIt('d',Math.max(1,+this.value||1))"></div><div style="flex:1"><label class="f">High (in)</label><input type="number" inputmode="decimal" value="${it.h}" onchange="setIt('h',Math.max(.5,+this.value||1))"></div></div>
+      <div class="sl"><span>Turn</span><input type="range" min="0" max="355" step="5" value="${Math.round(it.rot||0)}" oninput="setIt('rot',+this.value)"></div>
+      <div class="sl"><span>Raise (in)</span><input type="range" min="0" max="90" value="${Math.round(it.lift||0)}" oninput="setIt('lift',+this.value)"></div>
+      <div class="sl"><span>Light</span><input type="range" min="50" max="140" value="${Math.round((it.bright||1)*100)}" oninput="setIt('bright',this.value/100)"></div>
+      <div class="row" style="margin-top:6px"><select style="flex:1 1 110px" onchange="setIt('col',this.value)">${Object.keys(COLS).map(k=>`<option${it.col===k?' selected':''}>${k}</option>`).join('')}</select><select style="flex:1 1 130px" onchange="setIt('own',this.value==='1')"><option value="1"${it.own?' selected':''}>We own it</option><option value="0"${it.own?'':' selected'}>Need to buy</option></select><input type="number" inputmode="decimal" style="flex:1 1 90px" placeholder="$ each" value="${it.price||''}" onchange="setIt('price',+this.value||0)"></div>
+      <div class="row" style="margin-top:6px"><button class="btn" onclick="copyIt()">Copy</button><button class="btn" onclick="setIt('rot',((selIt().rot||0)+90)%360);panel()">Quarter turn</button><button class="btn bad" onclick="delIt()">Remove</button></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0">`}
+    else if(it){const c=S.cutouts.find(x=>x.id===it.cutId)||{};h+=`<b>${esc(c.name||'Item')}</b> <span class="pill${c.own?'':' need'}">${c.own?'We own it':'Need to buy'}</span>
       <div class="sl"><span>Size</span><input type="range" min="2" max="120" value="${Math.round(it.scale*100)}" oninput="setIt('scale',this.value/100)"></div>
       <div class="sl"><span>Turn</span><input type="range" min="-30" max="30" value="${Math.round(it.rot||0)}" oninput="setIt('rot',+this.value)"></div>
       <div class="sl"><span>Light</span><input type="range" min="40" max="160" value="${Math.round((it.bright||1)*100)}" oninput="setIt('bright',this.value/100)"></div>
       <div class="sl"><span>Warmth</span><input type="range" min="-60" max="60" value="${Math.round((it.warm||0)*100)}" oninput="setIt('warm',this.value/100)"></div>
       <div class="sl"><span>Shadow</span><input type="range" min="0" max="90" value="${Math.round((it.shadow==null?.45:it.shadow)*100)}" oninput="setIt('shadow',this.value/100)"></div>
       <div class="row" style="margin-top:6px"><button class="btn" onclick="matchLight()">Match room light</button><button class="btn" onclick="flipIt()">Flip</button><button class="btn" onclick="copyIt()">Copy</button><button class="btn" onclick="zIt(1)">To front</button><button class="btn" onclick="zIt(-1)">To back</button><button class="btn bad" onclick="delIt()">Remove</button></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0">`}
-    h+=`<b>Your items</b><div class="strip">`;for(const c of S.cutouts)h+=`<div class="th cut" data-add="${c.id}"><img src="${await urlOf(c.id)}"><small>${esc(c.name||'Item')}</small></div>`;
-    h+=`</div>${S.cutouts.length?'':'<p class="mut">No items yet.</p>'}<div class="row"><button class="btn" onclick="go('cut')">✂️ Cut out a new item</button><label class="row" style="font-size:14px"><input type="checkbox" ${R.depth?'checked':''} onchange="D.R.depth=this.checked;save();render()"> Shrink items as they move back</label></div>`;
-    P.innerHTML=h;P.onclick=e=>{const a=e.target.closest('[data-add]');if(a)addItem(a.dataset.add)}}
+    h+=`<b>Furniture drawn to size</b>`;
+    if(cal){h+=`<p class="mut" style="margin:2px 0 6px">Tap one to add it. It sits on the floor at its real size. You can change the inches.</p><div class="row">`;for(const k in MODELS)h+=`<button class="btn" data-model="${k}" style="min-height:38px;padding:7px 10px;font-size:14px">${MODELS[k].name}</button>`;h+=`</div>`}
+    else h+=`<p class="mut">Measure this room first. Then furniture is drawn at its true size and angle.</p><button class="btn pri" onclick="setDMode('measure')">📐 Measure this room</button>`;
+    h+=`<hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><b>Your cut-out items</b><div class="strip">`;for(const c of S.cutouts)h+=`<div class="th cut" data-add="${c.id}"><img src="${await urlOf(c.id)}"><small>${esc(c.name||'Item')}</small></div>`;
+    h+=`</div>${S.cutouts.length?'':'<p class="mut">No cut-outs yet.</p>'}<div class="row"><button class="btn" onclick="go('cut')">✂️ Cut out a new item</button><label class="row" style="font-size:14px"><input type="checkbox" ${R.depth?'checked':''} onchange="D.R.depth=this.checked;save();render()"> Shrink cut-outs as they move back</label></div>`;
+    P.innerHTML=h;P.onclick=e=>{const a=e.target.closest('[data-add]'),m=e.target.closest('[data-model]');if(a)addItem(a.dataset.add);else if(m)addModel(m.dataset.model)}}
   else if(D.mode==='paint'){P.onclick=null;const s=R.surfaces.find(x=>x.id===D.ssel);
-    if(D.draft)P.innerHTML=`<b>${D.draft.length} corner${D.draft.length==1?'':'s'} marked.</b> Tap each corner of the wall or floor.<div class="row" style="margin-top:8px"><button class="btn pri" onclick="doneDraft()">Done</button><button class="btn" onclick="D.draft.pop();if(!D.draft.length)D.draft=null;panel();render()">Undo corner</button><button class="btn" onclick="D.draft=null;panel();render()">Cancel</button></div>`;
+    if(D.wallDraft)P.innerHTML=`<b>Cover a wall.</b> Tap the two bottom corners of the wall, where it meets the floor. ${D.draft?D.draft.length:0} of 2 tapped.<div class="row" style="margin-top:8px"><button class="btn" onclick="D.wallDraft=false;D.draft=null;panel();render()">Cancel</button></div>`;
+    else if(D.draft)P.innerHTML=`<b>${D.draft.length} corner${D.draft.length==1?'':'s'} marked.</b> Tap each corner of the wall or floor.<div class="row" style="margin-top:8px"><button class="btn pri" onclick="doneDraft()">Done</button><button class="btn" onclick="D.draft.pop();if(!D.draft.length)D.draft=null;panel();render()">Undo corner</button><button class="btn" onclick="D.draft=null;panel();render()">Cancel</button></div>`;
     else if(s)P.innerHTML=`<label class="f">What covers this area</label><select onchange="setSf('mat',this.value)">${Object.entries(MATS).map(([k,v])=>`<option value="${k}"${s.mat===k?' selected':''}>${v}</option>`).join('')}</select>
       ${s.mat==='paint'?`<label class="f">Color</label><input type="color" value="${s.color||'#8fa3b8'}" oninput="setSf('color',this.value)" style="width:100%;height:44px">`:''}
+      ${cal&&s.kind!=='wall'?`<label class="f">How it is laid</label><select onchange="setSf('kind',this.value||undefined)"><option value="floor"${s.kind==='floor'?' selected':''}>On the floor, in true angle</option><option value=""${s.kind?'':' selected'}>Flat cover (walls marked by corners)</option></select>`:''}
+      ${s.kind==='wall'?`<div class="sl"><span>Wall height (ft)</span><input type="range" min="2" max="10" step=".25" value="${s.h}" oninput="setSf('h',+this.value)"></div>`:''}
       <div class="sl"><span>Strength</span><input type="range" min="20" max="100" value="${Math.round((s.strength==null?.92:s.strength)*100)}" oninput="setSf('strength',this.value/100)"></div>
       <div class="sl"><span>Pattern size</span><input type="range" min="30" max="300" value="${Math.round((s.scale||1)*100)}" oninput="setSf('scale',this.value/100)"></div>
       <div class="row"><label class="row" style="font-size:14px"><input type="checkbox" ${s.shade!==false?'checked':''} onchange="setSf('shade',this.checked)"> Keep the room's light and shadows</label><button class="btn bad" onclick="delSf()">Remove</button></div>`;
-    else P.innerHTML=`<p class="mut">Tap the first corner of a wall or floor to begin. Tap a covered area to change it.</p>`}
+    else P.innerHTML=`<p class="mut">Floor: tap its corners, then Done. Tap a covered area to change it.</p>${cal?`<button class="btn pri" onclick="D.wallDraft=true;D.draft=null;D.ssel=null;panel();render()">Cover a wall in true angle</button>`:`<p class="mut">Measure this room to lay floors and walls in true angle.</p><button class="btn" onclick="setDMode('measure')">📐 Measure this room</button>`}`}
+  else if(D.mode==='measure'){P.onclick=null;const n=D.draft?D.draft.length:0;
+    if(n===4)P.innerHTML=`<b>4 corners marked.</b> Type the real size of that rectangle.<div class="row" style="margin-top:6px"><div style="flex:1"><label class="f">Width, corner 1 to 2 (feet)</label><input type="number" id="mW" inputmode="decimal" value="10"></div><div style="flex:1"><label class="f">Depth, corner 2 to 3 (feet)</label><input type="number" id="mD" inputmode="decimal" value="10"></div></div><div class="row" style="margin-top:8px"><button class="btn pri" onclick="useMeasure()">Use these</button><button class="btn" onclick="D.draft=null;panel();render()">Start over</button></div>`;
+    else if(n)P.innerHTML=`<b>${n} of 4 corners marked.</b> Keep going around: back left, back right, front right, front left.<div class="row" style="margin-top:8px"><button class="btn" onclick="D.draft=null;panel();render()">Start over</button></div>`;
+    else P.innerHTML=(cal?`<p><b>This room is measured.</b> The lines on the floor are 1 foot apart, with a heavier line every 5 feet. The yellow post is 6 feet tall. If they look right against the room, you are set.</p>`:`<p><b>This room is not measured yet.</b></p>`)+`<p class="mut">To measure: pick a rectangle on the floor whose size you know, such as wall to wall, or a rug. Tap its 4 corners in order: back left, back right, front right, front left. Then type its width and depth in feet.</p>`}
   else{P.onclick=null;
     if(D.draft)P.innerHTML=`<b>${D.draft.length} corner${D.draft.length==1?'':'s'} marked.</b> Tap each corner of the zone.<div class="row" style="margin-top:8px"><button class="btn pri" onclick="doneDraft()">Done</button><button class="btn" onclick="D.draft.pop();if(!D.draft.length)D.draft=null;panel();render()">Undo corner</button><button class="btn" onclick="D.draft=null;panel();render()">Cancel</button></div>`;
     else P.innerHTML=`<p class="mut">${R.zones.length?'Tap a zone to see what is in it and what it needs. Tap empty space to start a new zone.':'No zones yet. Tap the first corner of an area, such as the laundry area or the TV wall.'}</p>`}}
+function useMeasure(){const w=+$('#mW').value,d=+$('#mD').value;if(!(w>0&&d>0))return toast('Type the width and depth in feet.');const P=computeCal(D.draft,w,d,D.W,D.H);if(!P||P.some(v=>!isFinite(v)))return toast('Those corners did not work. Try a bigger rectangle.');D.R.cal={P};const ph=S.photos.find(p=>p.id===D.R.photoId);if(ph)ph.cal={P:P.slice()};D.draft=null;D.dirty=true;save();panel();render();toast('Room measured. Check the floor lines.')}
 function selIt(){return D.R.items.find(i=>i.id===D.sel)}
 function setIt(k,v){const it=selIt();if(!it)return;it[k]=v;save();render()}
 function flipIt(){const it=selIt();it.flip=!it.flip;save();render()}
-function copyIt(){const it=selIt(),n={...it,id:uid(),x:Math.min(.95,it.x+.06)};D.R.items.push(n);D.sel=n.id;save();panel();render()}
+function copyIt(){const it=selIt(),n=it.model?{...it,id:uid(),fx:it.fx+it.w/12+.2}:{...it,id:uid(),x:Math.min(.95,it.x+.06)};D.R.items.push(n);D.sel=n.id;save();panel();render()}
 function zIt(d){const it=selIt(),zs=D.R.items.map(i=>i.z||0);it.z=d>0?Math.max(...zs)+1:Math.min(...zs)-1;save();render()}
 function delIt(){D.R.items=D.R.items.filter(i=>i.id!==D.sel);S.rooms.find(r=>r.id===D.R.id).items=D.R.items;D.sel=null;save();panel();render()}
 function lightFor(it){const b=itemBox(it),sm=D.small,sx=sm.width/D.W,x=Math.max(0,(b.ax-b.w*.7)*sx)|0,y=Math.max(0,(b.ay-b.h*.6)*sx)|0,w=Math.max(2,Math.min(sm.width-x,b.w*1.4*sx))|0,h=Math.max(2,Math.min(sm.height-y,b.h*.8*sx))|0;
   const d=sm.getContext('2d').getImageData(x,y,w,h).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;const roomL=s/(d.length/4);
   const im=bmps.get(it.cutId),t=document.createElement('canvas');t.width=48;t.height=48;const g=t.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,48,48);const e=g.getImageData(0,0,48,48).data;let a=0,n=0;for(let i=0;i<e.length;i+=4)if(e[i+3]>128){a+=e[i]*.3+e[i+1]*.59+e[i+2]*.11;n++}
   const cutL=n?a/n:128;return Math.max(.6,Math.min(1.35,Math.pow((roomL+40)/(cutL+40),.55)))}
-function matchLight(){const it=selIt();if(!it)return;it.bright=lightFor(it);save();panel();render();toast('Light matched to the room')}
+function matchLight(){const it=selIt();if(!it||!it.cutId)return;it.bright=lightFor(it);save();panel();render();toast('Light matched to the room')}
 async function addItem(cutId){await bmpOf(cutId);const c=S.cutouts.find(x=>x.id===cutId),it={id:uid(),cutId,x:.5,y:.82,scale:.28,rot:0,flip:false,bright:1,warm:0,shadow:.45,z:0};
   if(c.h/c.w*it.scale*D.W>D.H*.7)it.scale=D.H*.7/(c.h/c.w)/D.W;D.R.items.push(it);D.sel=it.id;try{it.bright=lightFor(it)}catch(_){ }save();panel();render()}
-function setSf(k,v){const s=D.R.surfaces.find(x=>x.id===D.ssel);s[k]=v;save();render();if(k==='mat')panel()}
-function delSf(){D.R.surfaces=D.R.surfaces.filter(x=>x.id!==D.ssel);S.rooms.find(r=>r.id===D.R.id).surfaces=D.R.surfaces;D.ssel=null;save();panel();render()}
+function addModel(key){const m=MODELS[key],cal=calOf(D.R);if(!m||!cal)return;const {W,H}=D;let f=null;for(const y of [.78,.88,.68,.96])if((f=floorAt(cal,.5,y*H/W)))break;if(!f)return toast('Could not find the floor in this picture. Measure the room again.');
+  const it={id:uid(),model:key,name:m.name,fx:f[0],fz:f[1],rot:0,w:m.w,d:m.d,h:m.h,lift:m.lift||0,col:m.col,bright:1,own:!m.price,price:m.price||0,store:m.store||''};
+  const c=cal._.C;it.rot=Math.round(((Math.atan2(c[0]-f[0],c[2]-f[1])*180/Math.PI)%360+360)%360/90)*90%360;D.R.items.push(it);D.sel=it.id;save();panel();render()}
+function setSf(k,v){const s=D.R.surfaces.find(x=>x.id===D.ssel);if(v===undefined)delete s[k];else s[k]=v;D.dirty=true;save();render();if(k==='mat'||k==='kind')panel()}
+function delSf(){D.R.surfaces=D.R.surfaces.filter(x=>x.id!==D.ssel);S.rooms.find(r=>r.id===D.R.id).surfaces=D.R.surfaces;D.ssel=null;D.dirty=true;save();panel();render()}
 function doneDraft(){if(!D.draft||D.draft.length<3)return toast('Mark at least 3 corners.');
-  if(D.mode==='paint'){const s={id:uid(),pts:D.draft,mat:'slat',strength:.92,scale:1,shade:true};D.R.surfaces.push(s);D.ssel=s.id}
+  if(D.mode==='paint'){const s={id:uid(),pts:D.draft,mat:calOf(D.R)?'plank':'slat',strength:.92,scale:1,shade:true};if(calOf(D.R))s.kind='floor';D.R.surfaces.push(s);D.ssel=s.id;D.dirty=true}
   else{const n=prompt('Name this zone:','Laundry area');if(n==null)return;const z={id:uid(),name:n||'Zone',pts:D.draft,needs:[],notes:''};D.R.zones.push(z);D.zsel=z.id}
   D.draft=null;save();panel();render()}
 
 /* ---------- zones: tap to see what is there and what it needs ---------- */
-function zoneItems(R,z){return R.items.filter(i=>inPoly(i.x,i.y-.02,z.pts)).map(i=>S.cutouts.find(c=>c.id===i.cutId)).filter(Boolean)}
+function prodOf(i){if(i.model)return{id:'m:'+i.model+':'+i.name+':'+i.w+'x'+i.d+'x'+i.h,name:i.name||MODELS[i.model].name,own:!!i.own,price:i.price||0,link:'',store:i.store||'',size:i.w+' in wide x '+i.d+' in deep x '+i.h+' in high'};return S.cutouts.find(c=>c.id===i.cutId)}
+function inZone(R,i,z){let p;if(i.model){const cal=calOf(R);if(!cal)return false;const q=proj(cal.P,i.fx,0,i.fz),ph=S.photos.find(x=>x.id===R.photoId)||{w:4,h:3};p=[q[0],q[1]*ph.w/ph.h]}else p=[i.x,i.y-.02];return inPoly(p[0],p[1],z.pts)}
+function zoneItems(R,z){return R.items.filter(i=>inZone(R,i,z)).map(prodOf).filter(Boolean)}
 function zoneSheet(zid){const R=D.R,z=R.zones.find(x=>x.id===zid);const its=zoneItems(R,z);let tot=0;
   let h=`<h2>${esc(z.name)}</h2><h3>In this zone</h3>`;
-  if(its.length){h+='<table>';const seen={};its.forEach(c=>seen[c.id]=(seen[c.id]||0)+1);for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(!c.own)tot+=c.price*seen[id];h+=`<tr><td>${esc(c.name||'Item')}${c.size?'<br><span class="mut">'+esc(c.size)+'</span>':''}</td><td>× ${seen[id]}</td><td><span class="pill${c.own?'':' need'}">${c.own?'Own':'Buy '+money(c.price*seen[id])}</span></td></tr>`}h+='</table>'}
+  if(its.length){h+='<table>';const seen={},by={};its.forEach(c=>{seen[c.id]=(seen[c.id]||0)+1;by[c.id]=c});for(const id in seen){const c=by[id];if(!c.own)tot+=c.price*seen[id];h+=`<tr><td>${esc(c.name||'Item')}${c.size?'<br><span class="mut">'+esc(c.size)+'</span>':''}</td><td>× ${seen[id]}</td><td><span class="pill${c.own?'':' need'}">${c.own?'Own':'Buy '+money(c.price*seen[id])}</span></td></tr>`}h+='</table>'}
   else h+='<p class="mut">No items placed in this zone yet.</p>';
   h+=`<h3>Supplies for this zone</h3><div id="zT">`;z.needs.forEach((n,i)=>{if(n.status!=='have')tot+=(+n.qty||0)*(+n.price||0);h+=needRow(n,i)});
   h+=`</div><button class="btn" onclick="addNeed('${zid}')" style="margin-top:8px">＋ Add something this zone needs</button>
@@ -350,17 +471,16 @@ function moreMenu(){sheet(`<h2>${esc(D.R.name)}</h2><div class="row" style="flex
 async function savePic(){render(true);const blob=await new Promise(r=>D.can.toBlob(r,'image/jpeg',.93));render();const name=(D.R.name||'room').replace(/[^\w \-]/g,'')+'.jpg';
   try{const f=new File([blob],name,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:D.R.name});closeSheet();return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();closeSheet();toast('Picture saved to your downloads')}
-function realHelp(){const R=D.R,names=[...new Set(R.items.map(i=>(S.cutouts.find(c=>c.id===i.cutId)||{}).name).filter(Boolean))];
+function realHelp(){const R=D.R,names=[...new Set(R.items.map(i=>(prodOf(i)||{}).name).filter(Boolean))];
   const pr=`Make this room mock-up look like a real photograph. Keep every item exactly where it is and the same size. Keep the same room, walls, windows and camera angle. Blend each item into the room with correct shadows, reflections and lighting. Do not add or remove furniture.${names.length?' Items in the room: '+names.join(', ')+'.':''}`;
   sheet(`<h2>Photo-real picture</h2><p>This app places real cut-outs with matched light and shadows. A fully photo-real picture needs an AI photo tool, and this app does not include one.</p><p><b>How to do it:</b></p><p>1. Tap Save picture.<br>2. Open an AI photo tool you already use.<br>3. Upload the saved picture and paste the wording below.</p><div class="card" style="background:#f4f5f8" id="prT">${esc(pr)}</div><div class="row"><button class="btn pri" onclick="savePic()">Save picture</button><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('prT').textContent).then(()=>toast('Wording copied'))">Copy the wording</button><button class="btn" onclick="closeSheet()">Close</button></div>`)}
 
 /* ---------- shopping list and backup ---------- */
-function allRows(){const rows=[];for(const R of S.rooms){const used=new Set();for(const z of R.zones){const seen={};zoneItems(R,z).forEach(c=>seen[c.id]=(seen[c.id]||0)+1);
-      R.items.forEach(i=>{if(inPoly(i.x,i.y-.02,z.pts))used.add(i.id)});
-      for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(!c.own)rows.push({room:R.name,zone:z.name,name:c.name||'Item',qty:seen[id],price:c.price,link:c.link,status:'need'})}
+function allRows(){const rows=[];for(const R of S.rooms){const used=new Set();for(const z of R.zones){const seen={},by={};R.items.forEach(i=>{if(inZone(R,i,z)){used.add(i.id);const c=prodOf(i);if(c){seen[c.id]=(seen[c.id]||0)+1;by[c.id]=c}}});
+      for(const id in seen){const c=by[id];if(!c.own)rows.push({room:R.name,zone:z.name,name:c.name||'Item',qty:seen[id],price:c.price,link:c.link,status:'need',size:c.size,store:c.store,est:!!String(id).startsWith('m:')})}
       for(const n of z.needs)rows.push({room:R.name,zone:z.name,name:n.name,qty:n.qty,price:n.price,link:n.link,status:n.status,size:n.size,store:n.store,est:n.est})}
-    const seen={};R.items.filter(i=>!used.has(i.id)).forEach(i=>seen[i.cutId]=(seen[i.cutId]||0)+1);
-    for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(c&&!c.own)rows.push({room:R.name,zone:'No zone',name:c.name||'Item',qty:seen[id],price:c.price,link:c.link,status:'need'})}}return rows}
+    const seen={},by={};R.items.filter(i=>!used.has(i.id)).forEach(i=>{const c=prodOf(i);if(c){seen[c.id]=(seen[c.id]||0)+1;by[c.id]=c}});
+    for(const id in seen){const c=by[id];if(!c.own)rows.push({room:R.name,zone:'No zone',name:c.name||'Item',qty:seen[id],price:c.price,link:c.link,status:'need',size:c.size,store:c.store,est:!!String(id).startsWith('m:')})}}return rows}
 function list(){view.onclick=null;const rows=allRows();let tot=0,h=`<div class="card"><h2>What to buy</h2>`;
   if(!rows.length)h+=`<p class="mut">Nothing yet. In Design, mark a zone and add what it needs, or place an item marked Need to buy.</p>`;
   else{h+=`<table><tr><th>Item</th><th>Qty</th><th>Each</th><th>Total</th></tr>`;let last='';for(const r of rows){const key=r.room+' · '+r.zone;if(key!==last){h+=`<tr><td colspan="4" style="background:#eef0f6"><b>${esc(key)}</b></td></tr>`;last=key}const t=r.qty*r.price;if(r.status!=='have')tot+=t;
