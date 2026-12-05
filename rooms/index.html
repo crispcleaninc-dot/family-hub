@@ -90,7 +90,7 @@ async function addBlob(blob,shelf,name){
   const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
   const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const id=uid();await putImg(id,out);
   S.photos.push({id,name:name||'',shelf,w:c.width,h:c.height});save();return id}
-$('#file').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;toast('Adding '+fs.length+' picture'+(fs.length>1?'s':'')+'…');
+$('#file').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;if(pendShelf==='online'){pendShelf='ideas';return gotOnline(fs[0])}toast('Adding '+fs.length+' picture'+(fs.length>1?'s':'')+'…');
   for(const f of fs){try{await addBlob(f,pendShelf,f.name.replace(/\.[^.]+$/,''))}catch(x){toast('Could not read '+f.name)}}go(tab)});
 function pick(shelf){pendShelf=shelf;$('#file').click()}
 async function pasteImg(shelf){try{const items=await navigator.clipboard.read();for(const it of items){const t=it.types.find(x=>x.startsWith('image/'));if(t){await addBlob(await it.getType(t),shelf,'Pasted picture');toast('Picture added');return go(tab)}}toast('No picture is copied yet. Copy a picture first, then tap Paste.')}catch(e){toast('Paste was blocked. Save the picture or take a screenshot, then use Add pictures.',4200)}}
@@ -107,9 +107,9 @@ $('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)g
 function home(){
   const np=S.photos.length,nc=S.cutouts.length,nr=S.rooms.length;
   view.innerHTML=`<div class="card"><h2>Plan a room in 4 steps</h2>
-  <div class="step"><div class="num">1</div><div class="grow"><b>Add your pictures</b><p class="mut">The empty rooms, the furniture you own, and furniture you like online. ${np} added.</p><button class="btn pri" onclick="go('photos')">Open Photos</button></div></div>
+  <div class="step"><div class="num">1</div><div class="grow"><b>Add your pictures</b><p class="mut">The empty rooms, the furniture you own, and product photos from online. ${np} added.</p><button class="btn pri" onclick="go('photos')">Open Photos</button></div></div>
   <div class="step"><div class="num">2</div><div class="grow"><b>Cut out the items</b><p class="mut">Lift a couch, bed or lamp out of its picture so it can go in a room. ${nc} cut out.</p><button class="btn pri" onclick="go('cut')">Cut out an item</button></div></div>
-  <div class="step"><div class="num">3</div><div class="grow"><b>Design the room</b><p class="mut">Drag items into the room photo. Paint walls and floors. Mark zones. ${nr} room${nr==1?'':'s'}.</p><button class="btn pri" onclick="go('design')">Design a room</button></div></div>
+  <div class="step"><div class="num">3</div><div class="grow"><b>Design the room</b><p class="mut">Circle a spot and say what goes there, or drag items in by hand. Cover walls and floors. Mark zones. ${nr} room${nr==1?'':'s'}.</p><button class="btn pri" onclick="go('design')">Design a room</button></div></div>
   <div class="step"><div class="num">4</div><div class="grow"><b>See what to buy</b><p class="mut">Tap a zone to see what is there and what it still needs, with prices and totals.</p><button class="btn pri" onclick="go('list')">Open the list</button></div></div></div>
   <div class="card"><b>Your pictures stay on this device.</b><p class="mut">Nothing is uploaded. Use Backup on the List page to move your work to another phone or computer.</p></div>`}
 
@@ -117,7 +117,7 @@ function home(){
 const SHELVES=[['room','New house rooms','Empty rooms you want to design.'],['ours','Furniture we own','Pictures from the old house or of single pieces.'],['ideas','Ideas from online','Screenshots or saved pictures of things you may buy.'],['designs','Finished designs','Design pictures, with the request that made each one.']];
 async function photos(){
   const my=seq;let h='';for(const [k,t,d] of SHELVES){const ps=S.photos.filter(p=>p.shelf===k);
-    h+=`<div class="card"><h2>${t}</h2><p class="mut">${d}</p><div class="row"><button class="btn pri" onclick="pick('${k}')">＋ Add pictures</button>${k==='ideas'?`<button class="btn" onclick="pasteImg('ideas')">Paste</button><button class="btn" onclick="linkImg('ideas')">From a link</button>`:''}</div><div class="grid" style="margin-top:10px">`;
+    h+=`<div class="card"><h2>${t}</h2><p class="mut">${d}</p><div class="row"><button class="btn pri" onclick="pick('${k}')">＋ Add pictures</button>${k==='ideas'?`<button class="btn" onclick="pasteImg('ideas')">Paste</button><button class="btn" onclick="linkImg('ideas')">From a link</button><button class="btn acc" onclick="onlineSheet('')">🔎 Find online</button>`:''}</div><div class="grid" style="margin-top:10px">`;
     for(const p of ps)h+=`<div class="th" data-p="${p.id}" style="background-image:url('${await urlOf(p.id)}')"><small>${esc(p.name||'Tap for options')}</small></div>`;
     h+=`</div></div>`}
   h+=`<div class="card"><h2>Cut-out items</h2><p class="mut">Items ready to place in a room.</p><div class="grid">`;
@@ -137,10 +137,11 @@ function cutMenu(id){const c=S.cutouts.find(x=>x.id===id);
   sheet(`<h2>Item details</h2>${itemForm(c)}<div class="row" style="margin-top:12px"><button class="btn pri grow" onclick="saveItemForm('${id}')">Save</button><button class="btn bad" onclick="rmCut('${id}')">Delete</button></div>`)}
 function itemForm(c){return `<label class="f">Name</label><input type="text" id="fN" value="${esc(c.name||'')}" placeholder="Gray sofa">
   <label class="f">Do you own it?</label><select id="fO"><option value="1"${c.own?' selected':''}>We own it</option><option value="0"${c.own?'':' selected'}>Need to buy</option></select>
-  <label class="f">Price each (if buying)</label><input type="number" id="fP" inputmode="decimal" value="${c.price||''}" placeholder="0.00">
+  <label class="f">Price each (if buying)</label><div class="row" style="flex-wrap:nowrap"><input type="number" id="fP" inputmode="decimal" value="${c.price||''}" placeholder="0.00"><button class="btn" type="button" style="flex:0 0 auto" onclick="priceLook()">Look up price</button></div>
   <label class="f">Store link (optional)</label><input type="url" id="fL" value="${esc(c.link||'')}" placeholder="https://">
+  <div class="row"><div style="flex:1"><label class="f">Wide (inches)</label><input type="number" id="fWi" inputmode="decimal" value="${c.win||''}"></div><div style="flex:1"><label class="f">High (inches)</label><input type="number" id="fHi" inputmode="decimal" value="${c.hin||''}"></div></div><p class="mut" style="margin:2px 0">With the inches filled in, a measured room shows it at its true size.</p>
   <label class="f">Size notes (optional)</label><input type="text" id="fS" value="${esc(c.size||'')}" placeholder="84 in wide">`}
-function readItemForm(c){c.name=$('#fN').value.trim();c.own=$('#fO').value==='1';c.price=+$('#fP').value||0;c.link=$('#fL').value.trim();c.size=$('#fS').value.trim()}
+function readItemForm(c){c.name=$('#fN').value.trim();c.own=$('#fO').value==='1';c.price=+$('#fP').value||0;c.link=$('#fL').value.trim();c.size=$('#fS').value.trim();c.win=+$('#fWi').value||0;c.hin=+$('#fHi').value||0}
 function saveItemForm(id,next,arg){readItemForm(S.cutouts.find(x=>x.id===id));save();closeSheet();go(next||tab,arg)}
 function rmCut(id){if(!confirm('Delete this item? It will also be removed from any room.'))return;S.cutouts=S.cutouts.filter(x=>x.id!==id);S.rooms.forEach(r=>r.items=r.items.filter(i=>i.model||i.cutId!==id));delImg(id);save();closeSheet();go(tab)}
 
@@ -264,6 +265,134 @@ const MODELS={
 };
 const MATFT={slat:1.6,shiplap:2,plank:4.8,carpet:2,fabric:2,paint:4,mirror:4,black:4};
 
+
+/* ---------- product photos from online ---------- */
+const ON={text:''};
+function priceLook(){const n=($('#fN')||{}).value||'';if(!n.trim())return toast('Type the item name first.');window.open('https://www.google.com/search?tbm=shop&q='+encodeURIComponent(n.trim()),'_blank')}
+function onlineSheet(text){ON.text=text||ON.text||'';sheet(`<h2>Get a product photo from online</h2>
+  <label class="f">What are you looking for?</label><input type="text" id="onT" value="${esc(text||'')}" placeholder="black wardrobe 79 inches tall">
+  <div class="row" style="margin-top:8px"><button class="btn pri grow" onclick="onGo('isch')">1. Search Google Images</button><button class="btn grow" onclick="onGo('shop')">Search Google Shopping</button></div>
+  <p class="mut">Pictures on a plain white background work best. Press and hold the picture you like and tap <b>Copy image</b>. Then come back to this page.</p>
+  <div class="row" style="flex-direction:column;align-items:stretch"><button class="btn acc" onclick="onPaste()">2. Paste the picture I copied</button><button class="btn" onclick="onKeep();pick('online')">Use a screenshot or saved picture</button><button class="btn" onclick="onLink()">Paste a link to the picture</button><button class="btn" onclick="closeSheet()">Close</button></div>
+  <p class="mut">Some websites block copying. If Paste does not work, take a screenshot of the product and use the screenshot button.</p>`)}
+function onKeep(){const t=$('#onT');if(t&&t.value.trim())ON.text=t.value.trim()}
+function onGo(k){onKeep();if(!ON.text)return toast('Type what you are looking for first.');window.open('https://www.google.com/search?tbm='+k+'&q='+encodeURIComponent(ON.text+(k==='isch'?' white background':'')),'_blank')}
+async function onPaste(){onKeep();try{const items=await navigator.clipboard.read();for(const it of items){const t=it.types.find(x=>x.startsWith('image/'));if(t)return gotOnline(await it.getType(t))}toast('No picture is copied yet. Press and hold a picture, tap Copy image, then tap Paste here.',4800)}catch(e){toast('Paste was blocked. Take a screenshot of the product and use the screenshot button.',4800)}}
+async function onLink(){onKeep();const u=prompt('Paste the link to the picture:');if(!u)return;for(const src of [u,'https://wsrv.nl/?url='+encodeURIComponent(u)]){try{const r=await fetch(src,{mode:'cors'});if(!r.ok)continue;const b=await r.blob();if(b.type.startsWith('image/'))return gotOnline(b)}catch(e){}}toast('That website does not let apps copy its pictures. Take a screenshot instead.',5200)}
+async function autoCut(im){const k=Math.min(1,1200/Math.max(im.width,im.height)),W=Math.round(im.width*k),H=Math.round(im.height*k),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,H);
+  const id=g.getImageData(0,0,W,H),d=id.data,seen=new Uint8Array(W*H),bp=[];for(let x=0;x<W;x+=3)bp.push(x,(H-1)*W+x);for(let y=0;y<H;y+=3)bp.push(y*W,y*W+W-1);
+  let sr=0,sg=0,sb=0;for(const p of bp){sr+=d[p*4];sg+=d[p*4+1];sb+=d[p*4+2]}const n=bp.length,br=sr/n,bg=sg/n,bb=sb/n;let near=0;for(const p of bp)if(Math.abs(d[p*4]-br)+Math.abs(d[p*4+1]-bg)+Math.abs(d[p*4+2]-bb)<60)near++;
+  if(near/n<.8)return null;
+  const t2=34*34*3,st=bp.slice();let rm=0;while(st.length){const p=st.pop();if(seen[p])continue;seen[p]=1;const i=p*4,dr=d[i]-br,dg=d[i+1]-bg,db=d[i+2]-bb;if(dr*dr+dg*dg+db*db>t2)continue;d[i+3]=0;rm++;const x=p%W;if(x>0)st.push(p-1);if(x<W-1)st.push(p+1);if(p>=W)st.push(p-W);if(p<W*(H-1))st.push(p+W)}
+  const fr=rm/(W*H);if(fr<.04||fr>.97)return null;
+  let x0=W,y0=H,x1=0,y1=0;const edge=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=y*W+x;if(d[p*4+3]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if((x>0&&!d[p*4-1])||(x<W-1&&!d[p*4+7])||(y>0&&!d[(p-W)*4+3])||(y<H-1&&!d[(p+W)*4+3]))edge.push(p)}}
+  for(const p of edge)d[p*4+3]=90;if(x1-x0<8||y1-y0<8)return null;g.putImageData(id,0,0);
+  const o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,-x0,-y0);const blob=await new Promise(r=>o.toBlob(r,'image/png'));return{blob,w:o.width,h:o.height}}
+async function gotOnline(blob){toast('Removing the background…');const name=(ON.text||'').trim();let pid;try{pid=await addBlob(blob,'ideas',name||'From online')}catch(e){return toast('Could not read that picture.')}
+  const im=await bmpOf(pid),ac=await autoCut(im);
+  if(!ac){closeSheet();toast('The background is not plain. Draw around the item to cut it out.',4800);return go('cut',pid)}
+  const id=uid();await putImg(id,ac.blob);const a=parseAsk(name),c={id,name:name?name[0].toUpperCase()+name.slice(1):'',own:false,price:0,link:'',size:'',w:ac.w,h:ac.h,win:a.w||0,hin:a.h||0};S.cutouts.push(c);save();
+  sheet(`<h2>Product photo ready</h2><div class="th cut" style="width:130px;margin-bottom:8px"><img src="${await urlOf(id)}"></div><p class="mut">Tap Look up price to see what stores charge, then type the price here. Add the inches if you know them.</p>${itemForm(c)}<div class="row" style="margin-top:12px"><button class="btn acc grow" onclick="onSave('${id}')">Save and place it</button><button class="btn" onclick="onFix('${id}','${pid}')">Fix the cut-out by hand</button></div>`)}
+async function onSave(id){const c=S.cutouts.find(x=>x.id===id);readItemForm(c);save();closeSheet();
+  if(tab==='design'&&D&&D.R&&$('#dCan')){await addItem(id);toast('Placed. Drag it where you want it.')}else{toast('Saved with your product photos.');go(tab)}}
+function onFix(id,pid){S.cutouts=S.cutouts.filter(x=>x.id!==id);delImg(id);save();closeSheet();go('cut',pid)}
+
+/* ---------- say what goes in a spot ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SYN={couch:'sofa',loveseat:'sofa',closet:'wardrobe',television:'tv',refrigerator:'fridge',bookshelf:'bookcase',bookshelve:'bookcase',shelve:'shelf',shelving:'shelf',drawer:'dresser',chest:'dresser',carpet:'rug',partition:'slat',divider:'slat',grey:'gray',brown:'walnut',wood:'walnut',wooden:'walnut',silver:'pewter',beige:'cream',tan:'cream',blue:'navy',hamper:'basket',garbage:'trash',bin:'trash',end:'nightstand',night:'nightstand',stand:'stand'};
+const STOP=new Set('the a an put place add here there in on at of with and to some please i want this that spot it my our is for next go goes should be would like need one'.split(' '));
+const NUMW={two:2,three:3,four:4,pair:2,couple:2};
+const nrm=w=>{w=w.length>3?w.replace(/s$/,''):w;return SYN[w]||w};
+function parseAsk(t){const o={words:[],col:null,qty:1,w:0,h:0,d:0,ceil:false};let s=' '+String(t||'').toLowerCase()+' ';if(/floor to ceiling|full height|to the ceiling/.test(s)){o.ceil=true;s=s.replace(/floor to ceiling|full height|to the ceiling/g,' ')}
+  s=s.replace(/(\d+(?:\.\d+)?)\s*(inches|inch|in\b|"|feet|foot|ft|')\s*(wide|long|tall|high|deep)?/g,(m,n,u,k)=>{let v=+n;if(/^(f|')/.test(u))v*=12;if(k==='tall'||k==='high')o.h=v;else if(k==='deep')o.d=v;else if(k||!o.w)o.w=v;return ' '});
+  for(let w of s.replace(/[^a-z0-9 ]/g,' ').split(/\s+/)){if(!w)continue;if(/^\d+$/.test(w)){if(+w>1&&+w<=6)o.qty=+w;continue}if(NUMW[w]){o.qty=NUMW[w];continue}if(STOP.has(w))continue;w=nrm(w);if(COLS[w]&&!o.col){o.col=w;continue}o.words.push(w)}
+  return o}
+function askScore(name,a){const ws=String(name||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(nrm);let s=0;for(const w of a.words)if(ws.some(x=>x===w||(w.length>3&&x.includes(w))||(x.length>3&&w.includes(x))))s++;if(a.col&&ws.includes(a.col))s+=.5;return s}
+function startSpot(){D.spotDraw=true;D.sel=null;panel();render();view.scrollTop=0}
+let spSeq=0;
+function spotSheet(sp){D.sp=sp;sheet(`<h2>What goes here?</h2><div class="row" style="flex-wrap:nowrap"><input type="text" id="spT" placeholder="black wardrobe, floor to ceiling" value="${esc(sp.text||'')}" oninput="spotList()">${SR?`<button class="btn" id="spM" onclick="spotMic()">🎤</button>`:''}</div><p class="mut">Say the piece, and the color or size if you know it. Examples: two twin beds. Gray sofa 84 inches wide.</p><div id="spR"></div>`);spotList()}
+async function spotList(){const my=++spSeq,t=$('#spT').value,a=parseAsk(t),cal=calOf(D.R),sp=D.sp;let h='<h3>Your product photos</h3>';
+  const cs=S.cutouts.map(c=>[askScore(c.name,a),c]).filter(x=>!a.words.length||x[0]>0).sort((x,y)=>y[0]-x[0]).slice(0,12);
+  if(cs.length){h+='<div class="strip">';for(const [,c] of cs)h+=`<div class="th cut" data-sc="${c.id}"><img src="${await urlOf(c.id)}"><small>${esc(c.name||'Item')}</small></div>`;h+='</div><p class="mut">Tap one to put it in the circle.</p>'}else h+=`<p class="mut">None of your product photos match those words.</p>`;
+  h+=`<button class="btn acc" style="width:100%" onclick="spotOnline()">🔎 Find a product photo online</button>`;
+  const ms=a.words.length?Object.keys(MODELS).map(k=>[askScore(MODELS[k].name+' '+k,a),k]).filter(x=>x[0]>0).sort((x,y)=>y[0]-x[0]).slice(0,6):[];
+  if(ms.length){h+='<h3>Stand-ins drawn to size</h3>';if(cal){h+='<div class="row">';for(const [,k] of ms)h+=`<button class="btn" data-sm="${k}">${MODELS[k].name}</button>`;h+='</div><p class="mut">A stand-in holds the spot at the right size until you have a product photo.</p>'}else h+=`<p class="mut">Measure this room first to use a stand-in.</p>`}
+  h+=`<div class="row" style="margin-top:10px"><button class="btn grow" onclick="spotNote()">📝 Leave it as a note</button>${sp.id?`<button class="btn bad" onclick="spotDel()">Remove note</button>`:''}<button class="btn" onclick="closeSheet()">Close</button></div>`;
+  if(my!==spSeq||!$('#spR'))return;$('#spR').innerHTML=h;$('#spR').onclick=e=>{const c=e.target.closest('[data-sc]'),m=e.target.closest('[data-sm]');if(c)spotCut(c.dataset.sc);else if(m)spotModel(m.dataset.sm)}}
+function spotMic(){try{const r=new SR();r.lang='en-US';r.interimResults=false;$('#spM').textContent='👂';r.onresult=e=>{const t=$('#spT');if(t){t.value=e.results[0][0].transcript;spotList()}};r.onend=()=>{const b=$('#spM');if(b)b.textContent='🎤'};r.onerror=()=>toast('The microphone did not work. Use the microphone on your keyboard instead.',4200);r.start()}catch(e){toast('The microphone did not work here. Use the microphone on your keyboard.',4200)}}
+function spotText(){const t=$('#spT');return t?t.value.trim():(D.sp&&D.sp.text)||''}
+function spotClear(sp){if(sp&&sp.id&&D.R.spots)D.R.spots=D.R.spots.filter(s=>s.id!==sp.id);delete D.R.pend}
+async function spotCut(cutId){const sp=D.sp,a=parseAsk(spotText());closeSheet();await placeAt(cutId,sp,a)}
+function spotModel(key){const sp=D.sp,a=parseAsk(spotText());closeSheet();if(placeModel(key,sp,a))spotClear(sp);save();panel();render()}
+function spotOnline(){const sp=D.sp,t=spotText();D.R.pend={sp:{x0:sp.x0,y0:sp.y0,x1:sp.x1,y1:sp.y1,id:sp.id,hpx:sp.hpx,hin:sp.hin,swap:sp.swap},text:t,t:Date.now()};save();closeSheet();onlineSheet(t)}
+function spotNote(){const sp=D.sp,t=spotText();if(!t)return toast('Type or say what goes here first.');D.R.spots=D.R.spots||[];if(sp.id){const s=D.R.spots.find(x=>x.id===sp.id);if(s)s.text=t}else D.R.spots.push({id:uid(),x0:sp.x0,y0:sp.y0,x1:sp.x1,y1:sp.y1,text:t});save();closeSheet();render();toast('Note saved on the photo')}
+function spotDel(){spotClear(D.sp);save();closeSheet();render()}
+function ceilIn(){const q=D.R.cal&&D.R.cal.q;return q&&q.hin>=82?q.hin:90}
+function ppfAt(cal,f){const a=proj(cal.P,f[0],0,f[1]),b=proj(cal.P,f[0],1,f[1]);return Math.max(1,Math.abs(a[1]-b[1])*D.W)}
+function trueScale(c,it,a){const cal=calOf(D.R);if(!cal)return 0;const hin=(a&&a.h)||(it&&it.hin)||c.hin||(a&&a.ceil?ceilIn():0),win=(a&&a.w)||c.win;if(!hin&&!win)return 0;const f=floorAt(cal,it.x,it.y*D.H/D.W);if(!f)return 0;const ppf=ppfAt(cal,f);return Math.max(.02,Math.min(1.6,hin?hin/12*ppf*c.w/c.h/D.W:win/12*ppf/D.W))}
+async function placeCut(cutId,sp,a){await bmpOf(cutId);const c=S.cutouts.find(x=>x.id===cutId),{W,H}=D,n=Math.max(1,Math.min(6,(a&&a.qty)||1)),cx=(sp.x0+sp.x1)/2;
+  let sc=sp.hpx?Math.max(.02,Math.min(1.6,sp.hpx*c.w/c.h/W)):trueScale(c,{x:cx,y:sp.y1,hin:sp.hin},a);if(!sc)sc=Math.max(.03,Math.min(1.6,Math.min((sp.x1-sp.x0)/n,(sp.y1-sp.y0)*H/W*c.w/c.h)));
+  for(let i=0;i<n;i++){const it={id:uid(),cutId,x:Math.max(.02,Math.min(.98,cx+(i-(n-1)/2)*sc*1.04)),y:sp.y1,scale:sc,rot:0,flip:false,bright:1,warm:0,shadow:.45,z:0};if(sp.hin&&!sp.hpx)it.hin=sp.hin;D.R.items.push(it);D.sel=it.id;try{it.bright=lightFor(it)}catch(_){ }}
+  save();panel();render()}
+function placeModel(key,sp,a){const m=MODELS[key],cal=calOf(D.R),{W,H}=D;if(!m||!cal)return false;const f=floorAt(cal,(sp.x0+sp.x1)/2,sp.y1*H/W);if(!f){toast('Circle where the piece touches the floor, then try again.',4200);return false}
+  const n=Math.max(1,Math.min(6,a.qty||1)),c=cal._.C,rot=Math.round(((Math.atan2(c[0]-f[0],c[2]-f[1])*180/Math.PI)%360+360)%360/90)*90%360,r=rot*Math.PI/180,w=a.w||m.w;
+  for(let i=0;i<n;i++){const o=(i-(n-1)/2)*(w/12+.15),it={id:uid(),model:key,name:m.name,fx:f[0]+Math.cos(r)*o,fz:f[1]-Math.sin(r)*o,rot,w,d:a.d||m.d,h:a.h||(a.ceil?ceilIn():m.h),lift:m.lift||0,col:a.col||m.col,bright:1,own:!m.price,price:m.price||0,store:m.store||''};D.R.items.push(it);freeSpot(it);D.sel=it.id}
+  return true}
+function swapSel(){const it=selIt();if(!it||!it.model)return;const P=calOf(D.R).P,l=(it.lift||0)/12,pb=proj(P,it.fx,l,it.fz),pt=proj(P,it.fx,l+it.h/12,it.fz),b=D.bb.get(it.id)||[pb[0]*D.W-40,0,pb[0]*D.W+40,0];
+  spotSheet({x0:b[0]/D.W,x1:b[2]/D.W,y0:pt[1]*D.W/D.H,y1:pb[1]*D.W/D.H,hpx:(pb[1]-pt[1])*D.W,hin:it.h,text:it.name||MODELS[it.model].name,swap:it.id})}
+
+/* ---------- keeping pieces from overlapping ---------- */
+function aabb(it){const r=((Math.round((it.rot||0)/90)%4)+4)%4,w=(r%2?it.d:it.w)/24,d=(r%2?it.w:it.d)/24;return[it.fx-w,it.fz-d,it.fx+w,it.fz+d]}
+function solid(it){return !!(it.model&&MODELS[it.model]&&it.h>3&&!(it.lift>0)&&Math.abs((((it.rot||0)%90)+90)%90-45)>42)}
+function clash(it){let worst=null;const a=aabb(it);for(const o of D.R.items){if(o===it||!solid(o))continue;const b=aabb(o),ox=Math.min(a[2],b[2])-Math.max(a[0],b[0]),oz=Math.min(a[3],b[3])-Math.max(a[1],b[1]);if(ox>.02&&oz>.02){const pen=Math.min(ox,oz);if(!worst||pen>worst.pen)worst={o,ox,oz,pen}}}return worst}
+function settle(it){if(!solid(it))return;for(let k=0;k<4;k++){const c=clash(it);if(!c||c.pen>.75)return;if(c.ox<c.oz)it.fx+=(it.fx<c.o.fx?-1:1)*c.ox;else it.fz+=(it.fz<c.o.fz?-1:1)*c.oz}}
+function freeSpot(it){if(!solid(it)||!clash(it))return;const P=calOf(D.R).P,r=(it.rot||0)*Math.PI/180,ax=[Math.cos(r),-Math.sin(r)],x0=it.fx,z0=it.fz;for(let s=.25;s<=10;s+=.25)for(const sg of [1,-1]){it.fx=x0+ax[0]*s*sg;it.fz=z0+ax[1]*s*sg;if(!clash(it)){const q=proj(P,it.fx,0,it.fz);if(q[2]>0&&q[0]>-.05&&q[0]<1.05)return}}it.fx=x0;it.fz=z0}
+function footOf(it,cal){const C=cal._.C;if(it.model){const w=it.w/24,d=it.d/24,r=(it.rot||0)*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r);return{c:[it.fx,it.fz],flat:it.h<=3&&!(it.lift>0),pts:[[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,z])=>[it.fx+x*cs+z*sn,it.fz-x*sn+z*cs])}}
+  const f=floorAt(cal,it.x,it.y*D.H/D.W);if(!f)return null;const dx=C[0]-f[0],dz=C[2]-f[1],L=Math.hypot(dx,dz)||1,ux=dx/L,uz=dz/L,hw=Math.max(.2,it.scale*D.W/ppfAt(cal,f)/2),hd=.15;return{c:f,pts:[[-hw,-hd],[hw,-hd],[hw,hd],[-hw,hd]].map(([a,b])=>[f[0]-uz*a+ux*b,f[1]+ux*a+uz*b])}}
+function frontOf(A,B,C){const side=(p,q,x)=>((q[0]-p[0])*(x[1]-p[1])-(q[1]-p[1])*(x[0]-p[0]))/(Math.hypot(q[0]-p[0],q[1]-p[1])||1);
+  for(const [U,V,sg] of [[A,B,1],[B,A,-1]]){const n=U.pts.length;for(let i=0;i<n;i++){const p=U.pts[i],q=U.pts[(i+1)%n],su=side(p,q,U.c);if(Math.abs(su)<1e-6)continue;const s=su>0?1:-1;if(V.pts.every(x=>side(p,q,x)*s<=.03)){const sc=side(p,q,[C[0],C[2]])*s;if(Math.abs(sc)<1e-4)continue;return sc>0?sg:-sg}}}return 0}
+function drawOrder(R,cal){const its=R.items.filter(i=>i.model?MODELS[i.model]:S.cutouts.some(c=>c.id===i.cutId));if(!cal)return its.filter(i=>i.cutId).sort((a,b)=>(a.z||0)-(b.z||0)||a.y-b.y);
+  const C=cal._.C,info=its.map(it=>{const f=footOf(it,cal);return{it,f,z:it.z||0,cls:!f?1:f.flat?0:2,dist:f?Math.hypot(f.c[0]-C[0],f.c[1]-C[2]):0}}),out=[];
+  for(const z of [...new Set(info.map(o=>o.z))].sort((a,b)=>a-b)){const g=info.filter(o=>o.z===z);g.filter(o=>o.cls===0).sort((a,b)=>b.dist-a.dist).forEach(o=>out.push(o.it));g.filter(o=>o.cls===1).sort((a,b)=>a.it.y-b.it.y).forEach(o=>out.push(o.it));
+    const rest=g.filter(o=>o.cls===2).sort((a,b)=>b.dist-a.dist),n=rest.length,beh=rest.map(()=>[]),done=new Array(n).fill(false);
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const s=frontOf(rest[i].f,rest[j].f,C);if(s>0)beh[i].push(j);else if(s<0)beh[j].push(i)}
+    for(let k=0;k<n;k++){let pk=-1;for(let i=0;i<n;i++)if(!done[i]&&beh[i].every(j=>done[j])){pk=i;break}if(pk<0)pk=done.indexOf(false);done[pk]=true;out.push(rest[pk].it)}}
+  return out}
+
+/* ---------- quick measure: one known height instead of four corners ---------- */
+const QH=[['Door, 80 in',80],['Ceiling, 8 ft',96],['Ceiling, 7 ft',84],['Counter, 36 in',36],['Person, 5 ft 6',66]];
+function quickCal(q,W,H){const f=(q.lens==='wide'?.365:.73)*Math.max(W,H)/W,cx=.5,cy=.5*H/W,bx=(q.b[0]-cx)/f,by=(q.b[1]*H/W-cy)/f,ty=(q.t[1]*H/W-cy)/f,Hh=q.hin/12,hc=q.hc;if(!(ty<by-.01))return null;
+  const g=th=>{const c=Math.cos(th),s=Math.sin(th),dy=-by*c-s;if(dy>-1e-4)return null;const t=hc/-dy,Z=(by*s-c)*t,yc=-(Hh-hc)*c+Z*s,zc=-(Hh-hc)*s-Z*c;if(zc<=1e-4)return null;return yc/zc-ty};
+  let lo=null,hi=null,pv=null,pt=0;for(let th=-.6;th<=1.35;th+=.01){const v=g(th);if(v!=null&&pv!=null&&(v>0)!==(pv>0)){lo=pt;hi=th;break}if(v!=null){pv=v;pt=th}else pv=null}
+  if(lo==null)return null;for(let i=0;i<40;i++){const m=(lo+hi)/2,v=g(m);if(v==null||(v>0)===(g(lo)>0))lo=m;else hi=m}
+  const th=(lo+hi)/2,c=Math.cos(th),s=Math.sin(th),t=hc/(by*c+s),X=bx*t,Z=(by*s-c)*t,ps=(q.yaw||0)*Math.PI/180,cp=Math.cos(ps),sp=Math.sin(ps),ry=v=>[v[0]*cp+v[2]*sp,v[1],-v[0]*sp+v[2]*cp];
+  const r=ry([1,0,0]),dn=ry([0,-c,s]),fw=ry([0,-s,-c]),Cw=ry([-X,hc,-Z]),row=a=>[a[0],a[1],a[2],-(a[0]*Cw[0]+a[1]*Cw[1]+a[2]*Cw[2])];
+  const P=[...row(r.map((v,i)=>f*v+cx*fw[i])),...row(dn.map((v,i)=>f*v+cy*fw[i])),...row(fw)];return P.some(v=>!isFinite(v))?null:P}
+function calSnap(){const R=D.R,cal=calOf(R),sn=[];if(!cal)return sn;const sc=(x,z)=>{const q=proj(cal.P,x,0,z);return[q[0],q[1]]};
+  for(const it of R.items)if(it.model){const r=(it.rot||0)*Math.PI/180;sn.push({it,a:sc(it.fx,it.fz),b:sc(it.fx+Math.sin(r),it.fz+Math.cos(r))})}
+  for(const s of R.surfaces)if(s.kind==='wall')sn.push({s,a:sc(s.a[0],s.a[1]),b:sc(s.b[0],s.b[1])});return sn}
+function calRestore(sn){const cal=calOf(D.R);if(!cal||!sn)return;for(const o of sn){const a=floorAt(cal,o.a[0],o.a[1]),b=floorAt(cal,o.b[0],o.b[1]);if(!a||!b)continue;if(o.it){o.it.fx=a[0];o.it.fz=a[1];o.it.rot=Math.round(((Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI)%360+360)%360*10)/10%360}else{o.s.a=a;o.s.b=b}}}
+function setCal(c){const ph=S.photos.find(p=>p.id===D.R.photoId);if(c){D.R.cal=c;if(ph)ph.cal=JSON.parse(JSON.stringify(c))}else{delete D.R.cal;if(ph)delete ph.cal}D.dirty=true}
+function quickStart(){const R=D.R;D.qPrev=R.cal?JSON.parse(JSON.stringify(R.cal)):null;D.qSnap=calSnap();D.q=R.cal&&R.cal.q?JSON.parse(JSON.stringify(R.cal.q)):{b:[.5,.8],t:[.5,.3],hin:80,hc:4.5,yaw:0,lens:'reg'};D.exact=false;D.draft=null;quickApply();panel();view.scrollTop=0}
+function quickApply(){const P=quickCal(D.q,D.W,D.H);D.qBad=!P;if(P){setCal({P,q:JSON.parse(JSON.stringify(D.q))});calRestore(D.qSnap)}render()}
+function qSet(k,v,live){D.q[k]=v;quickApply();if(!live)panel()}
+function quickDone(){if(D.qBad)return toast('Put the bottom dot on the floor and the top dot straight above it.',4200);D.q=null;D.qSnap=null;D.loupe=null;save();panel();render();toast('Room measured. Furniture now shows at its true size.')}
+function quickCancel(silent){setCal(D.qPrev);calRestore(D.qSnap);D.q=null;D.qSnap=null;D.loupe=null;if(!silent){panel();render()}}
+const U=()=>D.W/(D.can.clientWidth||D.W);
+function handles(){return D.q?[D.q.b,D.q.t]:D.exact&&D.draft&&D.draft.length===4?D.draft:[]}
+function drawLoupe(ctx){const {W,H}=D,[x,y]=D.loupe,r=Math.round(Math.min(W,H)*.27),cx=x<W/2?W-r-12:r+12,cy=y<H*.5?H-r-12:r+12,z=3;ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.clip();ctx.fillStyle='#11151f';ctx.fillRect(cx-r,cy-r,2*r,2*r);ctx.drawImage(D.base,x-r/z,y-r/z,2*r/z,2*r/z,cx-r,cy-r,2*r,2*r);
+  ctx.strokeStyle='#ffd24a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-r,cy);ctx.lineTo(cx-8,cy);ctx.moveTo(cx+8,cy);ctx.lineTo(cx+r,cy);ctx.moveTo(cx,cy-r);ctx.lineTo(cx,cy-8);ctx.moveTo(cx,cy+8);ctx.lineTo(cx,cy+r);ctx.stroke();ctx.restore();ctx.save();ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();ctx.restore()}
+function drawSpots(ctx){const {W,H,R}=D;(R.spots||[]).forEach((s,i)=>{const cx=(s.x0+s.x1)/2*W,cy=(s.y0+s.y1)/2*H,rx=Math.max(14,(s.x1-s.x0)/2*W),ry=Math.max(14,(s.y1-s.y0)/2*H),fs=Math.max(W/52,13*U());ctx.save();ctx.strokeStyle='rgba(0,0,0,.6)';ctx.lineWidth=7;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,7);ctx.stroke();ctx.strokeStyle='#ffd24a';ctx.lineWidth=4;ctx.setLineDash([12,8]);ctx.stroke();ctx.setLineDash([]);
+  const label=(i+1)+'. '+s.text;ctx.font=`700 ${fs}px system-ui`;ctx.textAlign='center';const tw=Math.min(W*.9,ctx.measureText(label).width+16),tx=Math.max(tw/2+4,Math.min(W-tw/2-4,cx)),ty=Math.max(fs+8,cy-ry-10);ctx.fillStyle='rgba(17,21,31,.85)';ctx.fillRect(tx-tw/2,ty-fs-2,tw,fs+10);ctx.fillStyle='#ffd24a';ctx.fillText(label,tx,ty+2,W*.9-16);ctx.restore()})}
+function drawCut(ctx,it,clean){const b=itemBox(it),im=bmps.get(it.cutId);if(!b||!im)return;ctx.save();ctx.translate(b.ax,b.ay);ctx.rotate((it.rot||0)*Math.PI/180);
+  const sh=it.shadow==null?.45:it.shadow;if(sh>0){ctx.save();try{ctx.filter=`blur(${Math.max(2,b.w*.035)}px)`}catch(_){ }ctx.globalAlpha=sh;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(0,-b.h*.012,b.w*.5,Math.max(4,b.w*.075),0,0,7);ctx.fill();ctx.restore()}
+  try{ctx.filter=`brightness(${it.bright||1}) sepia(${Math.max(0,it.warm||0)}) saturate(${1-Math.max(0,-(it.warm||0))*.6})`}catch(_){ }
+  if(it.flip)ctx.scale(-1,1);const a=(it.skew||0)/100;
+  if(!a)ctx.drawImage(im,-b.w/2,-b.h,b.w,b.h);
+  else{const N=Math.max(8,Math.min(48,Math.ceil(b.w/10))),wc=1-Math.abs(a)*.45,sw=im.width/N,dw=b.w*wc/N;for(let i=0;i<N;i++){const s=1-a*((i+.5)/N-.5)*.9,hs=b.h*s;ctx.drawImage(im,i*sw,0,sw,im.height,-b.w*wc/2+i*dw,(s-1)*b.h*.16-hs,dw+.7,hs)}}
+  try{ctx.filter='none'}catch(_){ }
+  if(!clean&&D.mode==='place'&&D.sel===it.id){ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.strokeRect(-b.w/2,-b.h,b.w,b.h)}ctx.restore()}
+
 /* ---------- design ---------- */
 let D=null;
 function curRoom(){return S.rooms.find(r=>r.id===S.cur)||S.rooms[0]||null}
@@ -288,8 +417,8 @@ async function design(arg){
   for(const it of R.items)if(it.cutId)await bmpOf(it.cutId);if(my!==seq)return;
   view.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>setDMode(b.dataset.dm));
   $('#dMore').onclick=moreMenu;bindStage();setDMode('place')}
-const DHELP={place:'Tap an item below to put it in the room. Drag it into place. Pinch with two fingers to resize or turn it.',paint:'Tap the corners of a wall or floor, then tap Done. Pick what covers it.',zone:'Tap the corners of an area, then tap Done and name it. Tap a zone to see what it needs.',measure:'Measuring lets the app draw floors, walls and furniture in true size and angle.'};
-function setDMode(m){D.mode=m;D.draft=null;D.wallDraft=false;view.querySelectorAll('[data-dm]').forEach(b=>b.classList.toggle('on',b.dataset.dm===m));$('#dHelp').textContent=DHELP[m];panel();render()}
+const DHELP={place:'Circle a spot and say what goes there, or tap an item below and drag it into place. Pinch with two fingers to resize or turn it.',paint:'Tap the corners of a wall or floor, then tap Done. Pick what covers it.',zone:'Tap the corners of an area, then tap Done and name it. Tap a zone to see what it needs.',measure:'Measuring lets the app show floors, walls and furniture in true size and angle.'};
+function setDMode(m){if(D.q)quickCancel(true);D.mode=m;D.draft=null;D.wallDraft=false;D.exact=false;D.spotDraw=false;D.spotPath=null;D.loupe=null;view.querySelectorAll('[data-dm]').forEach(b=>b.classList.toggle('on',b.dataset.dm===m));$('#dHelp').textContent=DHELP[m];panel();render()}
 function pat(s,g){const key=s.mat+(s.color||'');if(!D.pats.has(key))D.pats.set(key,matCanvas(s.mat,s.color));const p=(g||D.ctx).createPattern(D.pats.get(key),'repeat');const sc=(s.scale||1)*D.W/1400;try{p.setTransform(new DOMMatrix().scale(sc,sc))}catch(_){ }return p}
 function texCanvas(s){const key='T'+s.mat+(s.color||'');if(!D.pats.has(key)){const m=matCanvas(s.mat,s.color),c=document.createElement('canvas');c.width=c.height=768;const g=c.getContext('2d');for(let i=0;i<3;i++)for(let j=0;j<3;j++)g.drawImage(m,i*256,j*256);D.pats.set(key,c)}return D.pats.get(key)}
 function tri(g,img,u0,v0,u1,v1,u2,v2,x0,y0,x1,y1,x2,y2){const d=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0);if(Math.abs(d)<1e-9)return;
@@ -318,15 +447,14 @@ function modelFaces(it){const m=MODELS[it.model];if(!m)return[];const w=it.w/12,
     for(const [idx,k] of [[[4,5,6,7],1],[[3,2,6,7],.86],[[0,1,5,4],.8],[[1,2,6,5],.72],[[0,3,7,4],.72]])F.push({v:idx.map(i=>v[i]),c,k:k*(it.bright||1),bc,it,ov,bi})}
   return F}
 function posN(it){if(it.model){const cal=calOf(D.R);if(!cal)return[.5,.5];const p=proj(cal.P,it.fx,0,it.fz);return[p[0],p[1]*D.W/D.H]}return[it.x,it.y-.02]}
-function drawModels(ctx,clean){const {W,H,R}=D,cal=calOf(R);D.bb.clear();const its=R.items.filter(i=>i.model);if(!cal||!its.length)return;const P=cal.P,C=cal._.C;let F=[];
-  for(const it of its){const m=MODELS[it.model];if(!m)continue;const w=it.w/12,d=it.d/12,r=(it.rot||0)*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r);
-    if(!(it.lift>0)){const fp=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([x,z])=>proj(P,it.fx+x*cs+z*sn,0,it.fz-x*sn+z*cs));if(fp.every(q=>q[2]>.05)){ctx.save();try{ctx.filter=`blur(${Math.max(3,W/160)}px)`}catch(_){ }ctx.globalAlpha=.32;ctx.fillStyle='#000';ctx.beginPath();fp.forEach((q,i)=>i?ctx.lineTo(q[0]*W+W*.004,q[1]*W+W*.006):ctx.moveTo(q[0]*W+W*.004,q[1]*W+W*.006));ctx.closePath();ctx.fill();ctx.restore()}}
-    F=F.concat(modelFaces(it))}
-  const vis=[];for(const f of F){const cx=(f.v[0][0]+f.v[2][0])/2,cy=(f.v[0][1]+f.v[2][1])/2,cz=(f.v[0][2]+f.v[2][2])/2;if((cx-f.bc[0])*(C[0]-cx)+(cy-f.bc[1])*(C[1]-cy)+(cz-f.bc[2])*(C[2]-cz)<=0)continue;const p=f.v.map(v=>proj(P,v[0],v[1],v[2]));if(p.some(q=>q[2]<=.05))continue;f.p=p;f.dist=Math.sqrt((cx-C[0])**2+(cy-C[1])**2+(cz-C[2])**2)-(f.ov?.7:0)-f.bi*.01;vis.push(f)}
-  vis.sort((a,b)=>b.dist-a.dist);
+function drawModel(ctx,it,cal,clean){const {W}=D,P=cal.P,C=cal._.C,m=MODELS[it.model];if(!m)return;const w=it.w/12,d=it.d/12,r=(it.rot||0)*Math.PI/180,cs=Math.cos(r),sn=Math.sin(r);
+  if(!(it.lift>0)){const fp=[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([x,z])=>proj(P,it.fx+x*cs+z*sn,0,it.fz-x*sn+z*cs));if(fp.every(q=>q[2]>.05)){ctx.save();try{ctx.filter=`blur(${Math.max(3,W/160)}px)`}catch(_){ }ctx.globalAlpha=.32;ctx.fillStyle='#000';ctx.beginPath();fp.forEach((q,i)=>i?ctx.lineTo(q[0]*W+W*.004,q[1]*W+W*.006):ctx.moveTo(q[0]*W+W*.004,q[1]*W+W*.006));ctx.closePath();ctx.fill();ctx.restore()}}
+  const vis=[];for(const f of modelFaces(it)){const cx=(f.v[0][0]+f.v[2][0])/2,cy=(f.v[0][1]+f.v[2][1])/2,cz=(f.v[0][2]+f.v[2][2])/2;if((cx-f.bc[0])*(C[0]-cx)+(cy-f.bc[1])*(C[1]-cy)+(cz-f.bc[2])*(C[2]-cz)<=0)continue;const p=f.v.map(v=>proj(P,v[0],v[1],v[2]));if(p.some(q=>q[2]<=.05))continue;f.p=p;f.dist=Math.sqrt((cx-C[0])**2+(cy-C[1])**2+(cz-C[2])**2)-(f.ov?.7:0)-f.bi*.01;vis.push(f)}
+  vis.sort((a,b)=>b.dist-a.dist);const b=[1e9,1e9,-1e9,-1e9];
   for(const f of vis){const col=f.c.map(v=>Math.max(0,Math.min(255,Math.round(v*f.k))));ctx.beginPath();f.p.forEach((q,i)=>i?ctx.lineTo(q[0]*W,q[1]*W):ctx.moveTo(q[0]*W,q[1]*W));ctx.closePath();ctx.fillStyle=`rgb(${col})`;ctx.fill();ctx.strokeStyle=`rgb(${col})`;ctx.lineWidth=1;ctx.stroke();
-    let b=D.bb.get(f.it.id);if(!b){b=[1e9,1e9,-1e9,-1e9];D.bb.set(f.it.id,b)}for(const q of f.p){b[0]=Math.min(b[0],q[0]*W);b[1]=Math.min(b[1],q[1]*W);b[2]=Math.max(b[2],q[0]*W);b[3]=Math.max(b[3],q[1]*W)}}
-  if(!clean&&D.mode==='place'&&D.sel&&D.bb.has(D.sel)){const b=D.bb.get(D.sel);ctx.save();ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.strokeRect(b[0]-4,b[1]-4,b[2]-b[0]+8,b[3]-b[1]+8);ctx.restore()}}
+    for(const q of f.p){b[0]=Math.min(b[0],q[0]*W);b[1]=Math.min(b[1],q[1]*W);b[2]=Math.max(b[2],q[0]*W);b[3]=Math.max(b[3],q[1]*W)}}
+  if(!vis.length)return;D.bb.set(it.id,b);
+  if(!clean&&D.mode==='place'&&D.sel===it.id){ctx.save();ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.strokeRect(b[0]-4,b[1]-4,b[2]-b[0]+8,b[3]-b[1]+8);ctx.restore()}}
 function render(clean){const {ctx,W,H,R}=D;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';try{ctx.filter='none'}catch(_){ }
   if(D.dirty){const g=D.base.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.drawImage(D.bg,0,0,W,H);for(const s of R.surfaces)drawSurface(g,s);D.dirty=false}
   ctx.drawImage(D.base,0,0);
@@ -334,44 +462,54 @@ function render(clean){const {ctx,W,H,R}=D;ctx.setTransform(1,0,0,1,0,0);ctx.glo
   const cal=calOf(R);
   if(!clean&&D.mode==='measure'&&cal&&!D.draft){const c=floorAt(cal,.5,.8*H/W)||floorAt(cal,.5,.95*H/W);if(c){ctx.save();ctx.strokeStyle='rgba(255,255,255,.55)';const x0=Math.round(c[0])-14,z0=Math.round(c[1])-14;for(let i=0;i<=28;i++){for(const [a,b] of [[[x0+i,z0],[x0+i,z0+28]],[[x0,z0+i],[x0+28,z0+i]]]){let prev=null;ctx.lineWidth=i%5?1:2.5;ctx.beginPath();for(let t=0;t<=28;t++){const X=a[0]+(b[0]-a[0])*t/28,Z=a[1]+(b[1]-a[1])*t/28,q=proj(cal.P,X,0,Z);if(q[2]>.3){prev?ctx.lineTo(q[0]*W,q[1]*W):ctx.moveTo(q[0]*W,q[1]*W);prev=1}else prev=null}ctx.stroke()}}
       const p0=proj(cal.P,Math.round(c[0]),0,Math.round(c[1])),p1=proj(cal.P,Math.round(c[0]),6,Math.round(c[1]));ctx.strokeStyle='#ffd24a';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p0[0]*W,p0[1]*W);ctx.lineTo(p1[0]*W,p1[1]*W);ctx.stroke();ctx.restore()}}
-  drawModels(ctx,clean);
-  const items=R.items.filter(i=>i.cutId).sort((a,b)=>(a.z||0)-(b.z||0)||a.y-b.y);
-  for(const it of items){const b=itemBox(it),im=bmps.get(it.cutId);if(!b||!im)continue;ctx.save();ctx.translate(b.ax,b.ay);ctx.rotate((it.rot||0)*Math.PI/180);
-    const sh=it.shadow==null?.45:it.shadow;if(sh>0){ctx.save();try{ctx.filter=`blur(${Math.max(2,b.w*.035)}px)`}catch(_){ }ctx.globalAlpha=sh;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(0,-b.h*.012,b.w*.5,Math.max(4,b.w*.075),0,0,7);ctx.fill();ctx.restore()}
-    try{ctx.filter=`brightness(${it.bright||1}) sepia(${Math.max(0,it.warm||0)}) saturate(${1-Math.max(0,-(it.warm||0))*.6})`}catch(_){ }
-    if(it.flip)ctx.scale(-1,1);ctx.drawImage(im,-b.w/2,-b.h,b.w,b.h);try{ctx.filter='none'}catch(_){ }
-    if(!clean&&D.mode==='place'&&D.sel===it.id){ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.strokeRect(-b.w/2,-b.h,b.w,b.h)}ctx.restore()}
-  if(clean)return;
+  D.bb.clear();D.order=drawOrder(R,cal);for(const it of D.order){if(it.model)drawModel(ctx,it,cal,clean);else drawCut(ctx,it,clean)}
+  if(clean){if(D.notes)drawSpots(ctx);return}
+  if(D.mode==='place')drawSpots(ctx);
+  if(D.spotPath&&D.spotPath.length>1){ctx.save();ctx.strokeStyle='#ffd24a';ctx.lineWidth=Math.max(4,W/260);ctx.lineCap='round';ctx.beginPath();D.spotPath.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();ctx.restore()}
+  if(D.mode==='measure'&&D.q){const q=D.q,bx=q.b[0]*W,by=q.b[1]*H,tx=q.t[0]*W,ty=q.t[1]*H,rr=Math.max(W/60,13*U());ctx.save();ctx.lineWidth=7;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(tx,ty);ctx.stroke();ctx.lineWidth=4;ctx.strokeStyle=D.qBad?'#ff6b5e':'#3fe08f';ctx.stroke();
+    for(const [x,y,l] of [[bx,by,'floor'],[tx,ty,'top']]){ctx.lineWidth=6;ctx.strokeStyle='rgba(0,0,0,.6)';ctx.beginPath();ctx.arc(x,y,rr,0,7);ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();ctx.beginPath();ctx.moveTo(x-rr*.6,y);ctx.lineTo(x+rr*.6,y);ctx.moveTo(x,y-rr*.6);ctx.lineTo(x,y+rr*.6);ctx.stroke();ctx.font=`700 ${Math.max(W/48,14*U())}px system-ui`;ctx.lineWidth=5;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(l,x+rr+8,y+7);ctx.fillStyle='#fff';ctx.fillText(l,x+rr+8,y+7)}ctx.restore()}
   if(D.mode==='zone')for(const z of R.zones){ctx.save();poly(ctx,z.pts,W,H);ctx.fillStyle=D.zsel===z.id?'rgba(255,210,74,.38)':'rgba(27,41,81,.30)';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
     const cx=z.pts.reduce((a,p)=>a+p[0],0)/z.pts.length*W,cy=z.pts.reduce((a,p)=>a+p[1],0)/z.pts.length*H;ctx.font=`700 ${Math.max(18,W/42)}px system-ui`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(z.name,cx,cy);ctx.fillStyle='#fff';ctx.fillText(z.name,cx,cy);ctx.restore()}
-  if(D.mode==='place'&&R.depth&&R.items.some(i=>i.cutId)){ctx.save();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([6,10]);ctx.beginPath();ctx.moveTo(0,R.horizon*H);ctx.lineTo(W,R.horizon*H);ctx.stroke();ctx.restore()}
-  if(D.draft){ctx.save();ctx.strokeStyle='#ffd24a';ctx.fillStyle='#ffd24a';ctx.lineWidth=3;ctx.beginPath();D.draft.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));if(D.mode==='measure'&&D.draft.length===4)ctx.closePath();ctx.stroke();D.draft.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0]*W,p[1]*H,Math.max(7,W/170),0,7);ctx.fill();if(D.mode==='measure'){ctx.font=`700 ${Math.max(18,W/50)}px system-ui`;ctx.fillText(i+1,p[0]*W+14,p[1]*H-10)}});ctx.restore()}}
+  if(D.mode==='place'&&R.depth&&!cal&&R.items.some(i=>i.cutId)){ctx.save();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([6,10]);ctx.beginPath();ctx.moveTo(0,R.horizon*H);ctx.lineTo(W,R.horizon*H);ctx.stroke();ctx.restore()}
+  if(D.draft){ctx.save();ctx.strokeStyle='#ffd24a';ctx.fillStyle='#ffd24a';ctx.lineWidth=3;ctx.beginPath();D.draft.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));if(D.mode==='measure'&&D.draft.length===4)ctx.closePath();ctx.stroke();D.draft.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0]*W,p[1]*H,Math.max(W/170,5*U()),0,7);ctx.fill();if(D.mode==='measure'){ctx.font=`700 ${Math.max(W/50,14*U())}px system-ui`;ctx.fillText(i+1,p[0]*W+14,p[1]*H-10)}});ctx.restore()}
+  if(D.loupe)drawLoupe(ctx)}
 function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
-function hitItem(px,py){const items=[...D.R.items].filter(i=>i.cutId).sort((a,b)=>(b.z||0)-(a.z||0)||b.y-a.y);for(const it of items){const b=itemBox(it);if(!b)continue;const a=-(it.rot||0)*Math.PI/180,dx=px-b.ax,dy=py-b.ay,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(rx)<=b.w/2+8&&ry<=8&&ry>=-b.h-8)return it}
-  let best=null,ba=1e12;for(const it of D.R.items){if(!it.model)continue;const b=D.bb.get(it.id);if(b&&px>=b[0]-8&&px<=b[2]+8&&py>=b[1]-8&&py<=b[3]+8){const ar=(b[2]-b[0])*(b[3]-b[1]);if(ar<ba){ba=ar;best=it}}}return best}
-function bindStage(){const can=D.can,pts=new Map();let drag=null,pinch=null;
+function hitItem(px,py){const hits=[];for(const it of [...(D.order||[])].reverse()){if(it.model){const b=D.bb.get(it.id);if(b&&px>=b[0]-8&&px<=b[2]+8&&py>=b[1]-8&&py<=b[3]+8)hits.push([it,(b[2]-b[0])*(b[3]-b[1])])}
+    else{const b=itemBox(it);if(!b)continue;const a=-(it.rot||0)*Math.PI/180,dx=px-b.ax,dy=py-b.ay,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(rx)<=b.w/2+8&&ry<=8&&ry>=-b.h-8)hits.push([it,b.w*b.h])}}
+  if(!hits.length)return null;let best=hits[0];for(const h of hits)if(h[1]<best[1]*.45)best=h;return best[0]}
+function bindStage(){const can=D.can,pts=new Map();let drag=null,pinch=null,hd=null,tapSpot=null;
   const pos=e=>{const r=can.getBoundingClientRect();return[(e.clientX-r.left)*D.W/r.width,(e.clientY-r.top)*D.H/r.height]};
   can.onpointerdown=e=>{e.preventDefault();can.setPointerCapture(e.pointerId);const p=pos(e);pts.set(e.pointerId,p);
+    if(D.mode==='measure'){const hs=handles();if(hs.length){let bi=0,bd=1e9;hs.forEach((h,i)=>{const d=Math.hypot(h[0]*D.W-p[0],h[1]*D.H-p[1]);if(d<bd){bd=d;bi=i}});hd={i:bi,sx:p[0],sy:p[1],hx:hs[bi][0],hy:hs[bi][1]};D.loupe=[hs[bi][0]*D.W,hs[bi][1]*D.H];render()}else if(D.exact){D.loupe=p;render()}return}
+    if(D.mode==='place'&&D.spotDraw){D.spotPath=[p];return}
     if(D.mode==='place'){if(pts.size===2&&D.sel){const it=D.R.items.find(i=>i.id===D.sel),[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),ang:Math.atan2(b[1]-a[1],b[0]-a[0]),s:it.scale,r:it.rot||0};drag=null;return}
-      const it=hitItem(p[0],p[1]);D.sel=it?it.id:null;
+      const it=hitItem(p[0],p[1]);D.sel=it?it.id:null;tapSpot=null;
       if(it&&it.model){const cal=calOf(D.R),o=proj(cal.P,it.fx,0,it.fz);drag={it,model:true,ox:p[0]-o[0]*D.W,oy:p[1]-o[1]*D.W}}
-      else if(it)drag={it,ox:p[0]-it.x*D.W,oy:p[1]-it.y*D.H,y0:it.y,s0:it.scale};panel();render()}};
+      else if(it){drag={it,ox:p[0]-it.x*D.W,oy:p[1]-it.y*D.H,y0:it.y,s0:it.scale};const cal=calOf(D.R),f=cal&&floorAt(cal,it.x,it.y*D.H/D.W);if(f)drag.pp0=ppfAt(cal,f)}
+      else{const n=[p[0]/D.W,p[1]/D.H];tapSpot=(D.R.spots||[]).find(s=>{const rx=Math.max(.03,(s.x1-s.x0)/2),ry=Math.max(.03,(s.y1-s.y0)/2);return((n[0]-(s.x0+s.x1)/2)/rx)**2+((n[1]-(s.y0+s.y1)/2)/ry)**2<=1.1})||null}
+      panel();render()}};
   can.onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=pos(e);pts.set(e.pointerId,p);
+    if(D.mode==='measure'){if(hd){const h=handles()[hd.i];if(!h)return;h[0]=Math.max(0,Math.min(1,hd.hx+(p[0]-hd.sx)/D.W));h[1]=Math.max(0,Math.min(1,hd.hy+(p[1]-hd.sy)/D.H));D.loupe=[h[0]*D.W,h[1]*D.H];if(D.q)quickApply();else render()}else if(D.exact){D.loupe=p;render()}return}
+    if(D.spotPath){D.spotPath.push(p);render();return}
     if(D.mode!=='place')return;
     if(pinch&&pts.size>=2){const it=D.R.items.find(i=>i.id===D.sel),[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);if(it.model)it.rot=((pinch.r-(ang-pinch.ang)*180/Math.PI)%360+360)%360;else{it.scale=Math.max(.02,Math.min(1.6,pinch.s*d/pinch.d));it.rot=pinch.r+(ang-pinch.ang)*180/Math.PI}render();return}
     if(drag&&drag.model){const f=floorAt(calOf(D.R),(p[0]-drag.ox)/D.W,(p[1]-drag.oy)/D.W);if(f){drag.it.fx=f[0];drag.it.fz=f[1];render()}return}
     if(drag){const it=drag.it,R=D.R;it.x=Math.max(0,Math.min(1,(p[0]-drag.ox)/D.W));it.y=Math.max(.02,Math.min(1.05,(p[1]-drag.oy)/D.H));
-      if(R.depth&&drag.y0>R.horizon+.03)it.scale=Math.max(.02,drag.s0*Math.max(.12,(it.y-R.horizon)/(drag.y0-R.horizon)));render()}};
+      if(R.depth&&drag.pp0){const cal=calOf(R),f=floorAt(cal,it.x,it.y*D.H/D.W);if(f)it.scale=Math.max(.02,Math.min(1.6,drag.s0*ppfAt(cal,f)/drag.pp0))}
+      else if(R.depth&&!calOf(R)&&drag.y0>R.horizon+.03)it.scale=Math.max(.02,drag.s0*Math.max(.12,(it.y-R.horizon)/(drag.y0-R.horizon)));render()}};
   const up=e=>{const p=pts.get(e.pointerId);pts.delete(e.pointerId);if(pts.size<2)pinch=null;
-    if(D.mode==='place'){if(drag||!pts.size){drag=null;save();panel()}return}
+    if(D.mode==='measure'){D.loupe=null;if(hd){hd=null;render();return}if(!D.exact||!p){render();return}const n=[p[0]/D.W,p[1]/D.H];if(!D.draft)D.draft=[];if(D.draft.length<4)D.draft.push(n);panel();render();return}
+    if(D.spotPath){const sp=D.spotPath;D.spotPath=null;D.spotDraw=false;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of sp){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])}
+      if(x1-x0<D.W*.05||y1-y0<D.W*.05){const cx=(x0+x1)/2,cy=(y0+y1)/2,r=D.W*.09;x0=cx-r;x1=cx+r;y0=cy-r*1.2;y1=cy+r*.3}
+      panel();render();spotSheet({x0:Math.max(0,x0/D.W),y0:Math.max(0,y0/D.H),x1:Math.min(1,x1/D.W),y1:Math.min(1,y1/D.H)});return}
+    if(D.mode==='place'){if(drag&&drag.model){settle(drag.it);render()}if(tapSpot&&p){const s=tapSpot;tapSpot=null;spotSheet(s);return}if(drag||!pts.size){drag=null;save();panel()}return}
     if(!p)return;const n=[p[0]/D.W,p[1]/D.H];
-    if(D.mode==='measure'){if(!D.draft||D.draft.length>=4)D.draft=[];D.draft.push(n);panel();render();return}
     if(D.wallDraft){D.draft=(D.draft||[]).concat([n]);if(D.draft.length===2)makeWall();else{panel();render()}return}
     if(D.draft){D.draft.push(n);panel();render();return}
     if(D.mode==='paint'){const s=[...D.R.surfaces].reverse().find(s=>inPoly(n[0],n[1],s.pts));if(s){D.ssel=s.id;panel();render();return}}
     if(D.mode==='zone'){const z=[...D.R.zones].reverse().find(z=>inPoly(n[0],n[1],z.pts));if(z){D.zsel=z.id;render();zoneSheet(z.id);return}}
     D.draft=[n];D.ssel=null;panel();render()};
-  can.onpointerup=up;can.onpointercancel=e=>{pts.delete(e.pointerId);drag=null;pinch=null}}
+  can.onpointerup=up;can.onpointercancel=e=>{pts.delete(e.pointerId);drag=null;pinch=null;hd=null;D.loupe=null;D.spotPath=null}}
 function makeWall(){const cal=calOf(D.R),{W,H}=D,a=floorAt(cal,D.draft[0][0],D.draft[0][1]*H/W),b=floorAt(cal,D.draft[1][0],D.draft[1][1]*H/W);D.draft=null;D.wallDraft=false;if(!a||!b){toast('Tap where the wall meets the floor.');panel();render();return}
   const s={id:uid(),kind:'wall',a,b,h:8,mat:'slat',strength:.92,scale:1,shade:true,pts:[]};s.pts=wallPts(s,cal);D.R.surfaces.push(s);D.ssel=s.id;D.dirty=true;save();panel();render()}
 async function panel(){const P=$('#dPanel'),R=D.R,cal=calOf(R);
@@ -382,19 +520,22 @@ async function panel(){const P=$('#dPanel'),R=D.R,cal=calOf(R);
       <div class="sl"><span>Raise (in)</span><input type="range" min="0" max="90" value="${Math.round(it.lift||0)}" oninput="setIt('lift',+this.value)"></div>
       <div class="sl"><span>Light</span><input type="range" min="50" max="140" value="${Math.round((it.bright||1)*100)}" oninput="setIt('bright',this.value/100)"></div>
       <div class="row" style="margin-top:6px"><select style="flex:1 1 110px" onchange="setIt('col',this.value)">${Object.keys(COLS).map(k=>`<option${it.col===k?' selected':''}>${k}</option>`).join('')}</select><select style="flex:1 1 130px" onchange="setIt('own',this.value==='1')"><option value="1"${it.own?' selected':''}>We own it</option><option value="0"${it.own?'':' selected'}>Need to buy</option></select><input type="number" inputmode="decimal" style="flex:1 1 90px" placeholder="$ each" value="${it.price||''}" onchange="setIt('price',+this.value||0)"></div>
-      <div class="row" style="margin-top:6px"><button class="btn" onclick="copyIt()">Copy</button><button class="btn" onclick="setIt('rot',((selIt().rot||0)+90)%360);panel()">Quarter turn</button><button class="btn bad" onclick="delIt()">Remove</button></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0">`}
+      <div class="row" style="margin-top:6px"><button class="btn acc" onclick="swapSel()">Swap for a product photo</button><button class="btn" onclick="copyIt()">Copy</button><button class="btn" onclick="setIt('rot',((selIt().rot||0)+90)%360);panel()">Quarter turn</button><button class="btn" onclick="zIt(1)">To front</button><button class="btn" onclick="zIt(-1)">To back</button><button class="btn bad" onclick="delIt()">Remove</button></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0">`}
     else if(it){const c=S.cutouts.find(x=>x.id===it.cutId)||{};h+=`<b>${esc(c.name||'Item')}</b> <span class="pill${c.own?'':' need'}">${c.own?'We own it':'Need to buy'}</span>
       <div class="sl"><span>Size</span><input type="range" min="2" max="120" value="${Math.round(it.scale*100)}" oninput="setIt('scale',this.value/100)"></div>
       <div class="sl"><span>Turn</span><input type="range" min="-30" max="30" value="${Math.round(it.rot||0)}" oninput="setIt('rot',+this.value)"></div>
       <div class="sl"><span>Light</span><input type="range" min="40" max="160" value="${Math.round((it.bright||1)*100)}" oninput="setIt('bright',this.value/100)"></div>
       <div class="sl"><span>Warmth</span><input type="range" min="-60" max="60" value="${Math.round((it.warm||0)*100)}" oninput="setIt('warm',this.value/100)"></div>
       <div class="sl"><span>Shadow</span><input type="range" min="0" max="90" value="${Math.round((it.shadow==null?.45:it.shadow)*100)}" oninput="setIt('shadow',this.value/100)"></div>
-      <div class="row" style="margin-top:6px"><button class="btn" onclick="matchLight()">Match room light</button><button class="btn" onclick="flipIt()">Flip</button><button class="btn" onclick="copyIt()">Copy</button><button class="btn" onclick="zIt(1)">To front</button><button class="btn" onclick="zIt(-1)">To back</button><button class="btn bad" onclick="delIt()">Remove</button></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0">`}
-    h+=`<b>Furniture drawn to size</b>`;
-    if(cal){h+=`<p class="mut" style="margin:2px 0 6px">Tap one to add it. It sits on the floor at its real size. You can change the inches.</p><div class="row">`;for(const k in MODELS)h+=`<button class="btn" data-model="${k}" style="min-height:38px;padding:7px 10px;font-size:14px">${MODELS[k].name}</button>`;h+=`</div>`}
-    else h+=`<p class="mut">Measure this room first. Then furniture is drawn at its true size and angle.</p><button class="btn pri" onclick="setDMode('measure')">📐 Measure this room</button>`;
-    h+=`<hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><b>Your cut-out items</b><div class="strip">`;for(const c of S.cutouts)h+=`<div class="th cut" data-add="${c.id}"><img src="${await urlOf(c.id)}"><small>${esc(c.name||'Item')}</small></div>`;
-    h+=`</div>${S.cutouts.length?'':'<p class="mut">No cut-outs yet.</p>'}<div class="row"><button class="btn" onclick="go('cut')">✂️ Cut out a new item</button><label class="row" style="font-size:14px"><input type="checkbox" ${R.depth?'checked':''} onchange="D.R.depth=this.checked;save();render()"> Shrink cut-outs as they move back</label></div>`;
+      <div class="sl"><span>Angle</span><input type="range" min="-60" max="60" value="${Math.round(it.skew||0)}" oninput="setIt('skew',+this.value)"></div>
+      <div class="row" style="margin-top:6px">${cal&&(c.hin||c.win||it.hin)?`<button class="btn" onclick="trueIt()">True size</button>`:''}<button class="btn" onclick="cutMenu('${it.cutId}')">Price and size</button><button class="btn" onclick="matchLight()">Match room light</button><button class="btn" onclick="flipIt()">Flip</button><button class="btn" onclick="copyIt()">Copy</button><button class="btn" onclick="zIt(1)">To front</button><button class="btn" onclick="zIt(-1)">To back</button><button class="btn bad" onclick="delIt()">Remove</button></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0">`}
+    if(D.spotDraw)h+=`<div class="card" style="background:#fff7e0;margin:0 0 10px"><b>Draw a circle on the photo</b> where the piece should go. The bottom of your circle is where it touches the floor.<div class="row" style="margin-top:6px"><button class="btn" onclick="D.spotDraw=false;panel();render()">Cancel</button></div></div>`;
+    else h+=`<div class="row"><button class="btn acc grow" onclick="startSpot()">⭕ Circle a spot and say what goes there</button><button class="btn grow" onclick="onlineSheet('')">🔎 Get a product photo from online</button></div>`;
+    h+=`<hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><b>Your product photos and cut-outs</b><div class="strip">`;for(const c of S.cutouts)h+=`<div class="th cut" data-add="${c.id}"><img src="${await urlOf(c.id)}"><small>${esc(c.name||'Item')}</small></div>`;
+    h+=`</div>${S.cutouts.length?'<p class="mut" style="margin:2px 0 6px">Tap one to place it by hand, then drag it.</p>':'<p class="mut">None yet. Get one from online, or cut one out of your own picture.</p>'}<div class="row"><button class="btn" onclick="go('cut')">✂️ Cut out a new item</button><label class="row" style="font-size:14px"><input type="checkbox" ${R.depth?'checked':''} onchange="D.R.depth=this.checked;save();render()"> Shrink cut-outs as they move back</label></div>`;
+    h+=`<hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><b>Stand-ins drawn to size</b>`;
+    if(cal){h+=`<p class="mut" style="margin:2px 0 6px">Simple shapes that hold a spot at the real size until you have a product photo. Tap one to add it.</p><div class="row">`;for(const k in MODELS)h+=`<button class="btn" data-model="${k}" style="min-height:38px;padding:7px 10px;font-size:14px">${MODELS[k].name}</button>`;h+=`</div>`}
+    else h+=`<p class="mut">Measure this room to use these. Product photos work without measuring.</p><button class="btn" onclick="setDMode('measure')">📐 Measure this room</button>`;
     P.innerHTML=h;P.onclick=e=>{const a=e.target.closest('[data-add]'),m=e.target.closest('[data-model]');if(a)addItem(a.dataset.add);else if(m)addModel(m.dataset.model)}}
   else if(D.mode==='paint'){P.onclick=null;const s=R.surfaces.find(x=>x.id===D.ssel);
     if(D.wallDraft)P.innerHTML=`<b>Cover a wall.</b> Tap the two bottom corners of the wall, where it meets the floor. ${D.draft?D.draft.length:0} of 2 tapped.<div class="row" style="margin-top:8px"><button class="btn" onclick="D.wallDraft=false;D.draft=null;panel();render()">Cancel</button></div>`;
@@ -408,17 +549,26 @@ async function panel(){const P=$('#dPanel'),R=D.R,cal=calOf(R);
       <div class="row"><label class="row" style="font-size:14px"><input type="checkbox" ${s.shade!==false?'checked':''} onchange="setSf('shade',this.checked)"> Keep the room's light and shadows</label><button class="btn bad" onclick="delSf()">Remove</button></div>`;
     else P.innerHTML=`<p class="mut">Floor: tap its corners, then Done. Tap a covered area to change it.</p>${cal?`<button class="btn pri" onclick="D.wallDraft=true;D.draft=null;D.ssel=null;panel();render()">Cover a wall in true angle</button>`:`<p class="mut">Measure this room to lay floors and walls in true angle.</p><button class="btn" onclick="setDMode('measure')">📐 Measure this room</button>`}`}
   else if(D.mode==='measure'){P.onclick=null;const n=D.draft?D.draft.length:0;
-    if(n===4)P.innerHTML=`<b>4 corners marked.</b> Type the real size of that rectangle.<div class="row" style="margin-top:6px"><div style="flex:1"><label class="f">Width, corner 1 to 2 (feet)</label><input type="number" id="mW" inputmode="decimal" value="10"></div><div style="flex:1"><label class="f">Depth, corner 2 to 3 (feet)</label><input type="number" id="mD" inputmode="decimal" value="10"></div></div><div class="row" style="margin-top:8px"><button class="btn pri" onclick="useMeasure()">Use these</button><button class="btn" onclick="D.draft=null;panel();render()">Start over</button></div>`;
-    else if(n)P.innerHTML=`<b>${n} of 4 corners marked.</b> Keep going around: back left, back right, front right, front left.<div class="row" style="margin-top:8px"><button class="btn" onclick="D.draft=null;panel();render()">Start over</button></div>`;
-    else P.innerHTML=(cal?`<p><b>This room is measured.</b> The lines on the floor are 1 foot apart, with a heavier line every 5 feet. The yellow post is 6 feet tall. If they look right against the room, you are set.</p>`:`<p><b>This room is not measured yet.</b></p>`)+`<p class="mut">To measure: pick a rectangle on the floor whose size you know, such as wall to wall, or a rug. Tap its 4 corners in order: back left, back right, front right, front left. Then type its width and depth in feet.</p>`}
+    if(D.q){const q=D.q;P.innerHTML=`<p style="margin-top:0"><b>Quick measure.</b> Find a door, or anything you know the height of. Slide the <b>floor</b> dot to where it touches the floor. Slide the <b>top</b> dot to its top.</p><p class="mut">You do not have to touch a dot. Put a finger anywhere on the photo and slide. The nearest dot moves, and the round window shows a close-up.</p>
+      <label class="f">What did you mark?</label><div class="row">${QH.map(([l,v])=>`<button class="btn${q.hin===v?' on':''}" onclick="qSet('hin',${v})">${l}</button>`).join('')}</div>
+      <div class="row" style="margin-top:6px;flex-wrap:nowrap"><span class="mut" style="flex:0 0 auto">Or type its height in inches</span><input type="number" inputmode="decimal" value="${q.hin}" onchange="qSet('hin',Math.max(6,+this.value||80))"></div>
+      <details style="margin-top:8px" ${D.qOpen?'open':''} ontoggle="D.qOpen=this.open"><summary>Fine tune (optional)</summary>
+      <p class="mut">The floor lines are 1 foot apart. The yellow post is 6 feet tall.</p>
+      <div class="sl"><span>Phone height</span><input type="range" min="2.5" max="6.5" step=".1" value="${q.hc}" oninput="qSet('hc',+this.value,1)"></div><p class="mut">Slide this if the floor squares look too big or too small.</p>
+      <div class="sl"><span>Turn lines</span><input type="range" min="-45" max="45" value="${q.yaw}" oninput="qSet('yaw',+this.value,1)"></div><p class="mut">Slide this until the lines run along a wall.</p>
+      <div class="row"><button class="btn${q.lens==='reg'?' on':''}" onclick="qSet('lens','reg')">Regular photo</button><button class="btn${q.lens==='wide'?' on':''}" onclick="qSet('lens','wide')">Wide photo (0.5x)</button></div></details>
+      <div class="row" style="margin-top:8px"><button class="btn pri grow" onclick="quickDone()">Use this</button><button class="btn" onclick="quickCancel()">Cancel</button></div>`}
+    else if(n===4)P.innerHTML=`<b>4 corners marked.</b> To adjust a corner, put a finger anywhere and slide. The nearest corner moves. Then type the real size of the rectangle.<div class="row" style="margin-top:6px"><div style="flex:1"><label class="f">Width, corner 1 to 2 (feet)</label><input type="number" id="mW" inputmode="decimal" value="10"></div><div style="flex:1"><label class="f">Depth, corner 2 to 3 (feet)</label><input type="number" id="mD" inputmode="decimal" value="10"></div></div><div class="row" style="margin-top:8px"><button class="btn pri" onclick="useMeasure()">Use these</button><button class="btn" onclick="D.draft=[];panel();render()">Start over</button><button class="btn" onclick="D.exact=false;D.draft=null;panel();render()">Cancel</button></div>`;
+    else if(D.exact)P.innerHTML=`<b>${n} of 4 corners marked.</b> Pick a rectangle on the floor whose size you know, such as wall to wall, or a rug. Tap its corners in order: back left, back right, front right, front left. The round window shows a close-up while your finger is down.<div class="row" style="margin-top:8px"><button class="btn" onclick="D.draft=[];panel();render()">Start over</button><button class="btn" onclick="D.exact=false;D.draft=null;panel();render()">Cancel</button></div>`;
+    else P.innerHTML=(cal?`<p style="margin-top:0"><b>This room is measured.</b> The lines on the floor are 1 foot apart, with a heavier line every 5 feet. The yellow post is 6 feet tall. If they look right against the room, you are set.</p>`:`<p style="margin-top:0"><b>This room is not measured yet.</b> Product photos work without measuring. Measuring adds true sizes.</p>`)+`<div class="row" style="flex-direction:column;align-items:stretch"><button class="btn pri" onclick="quickStart()">Quick measure: mark one door (easiest)</button><button class="btn" onclick="D.exact=true;D.draft=[];panel();render()">Exact measure: 4 floor corners</button></div>`}
   else{P.onclick=null;
     if(D.draft)P.innerHTML=`<b>${D.draft.length} corner${D.draft.length==1?'':'s'} marked.</b> Tap each corner of the zone.<div class="row" style="margin-top:8px"><button class="btn pri" onclick="doneDraft()">Done</button><button class="btn" onclick="D.draft.pop();if(!D.draft.length)D.draft=null;panel();render()">Undo corner</button><button class="btn" onclick="D.draft=null;panel();render()">Cancel</button></div>`;
     else P.innerHTML=`<p class="mut">${R.zones.length?'Tap a zone to see what is in it and what it needs. Tap empty space to start a new zone.':'No zones yet. Tap the first corner of an area, such as the laundry area or the TV wall.'}</p>`}}
-function useMeasure(){const w=+$('#mW').value,d=+$('#mD').value;if(!(w>0&&d>0))return toast('Type the width and depth in feet.');const P=computeCal(D.draft,w,d,D.W,D.H);if(!P||P.some(v=>!isFinite(v)))return toast('Those corners did not work. Try a bigger rectangle.');D.R.cal={P};const ph=S.photos.find(p=>p.id===D.R.photoId);if(ph)ph.cal={P:P.slice()};D.draft=null;D.dirty=true;save();panel();render();toast('Room measured. Check the floor lines.')}
+function useMeasure(){const w=+$('#mW').value,d=+$('#mD').value;if(!(w>0&&d>0))return toast('Type the width and depth in feet.');const P=computeCal(D.draft,w,d,D.W,D.H);if(!P||P.some(v=>!isFinite(v)))return toast('Those corners did not work. Try a bigger rectangle.');const sn=calSnap();setCal({P});calRestore(sn);D.draft=null;D.exact=false;D.loupe=null;save();panel();render();toast('Room measured. Check the floor lines.')}
 function selIt(){return D.R.items.find(i=>i.id===D.sel)}
 function setIt(k,v){const it=selIt();if(!it)return;it[k]=v;save();render()}
 function flipIt(){const it=selIt();it.flip=!it.flip;save();render()}
-function copyIt(){const it=selIt(),n=it.model?{...it,id:uid(),fx:it.fx+it.w/12+.2}:{...it,id:uid(),x:Math.min(.95,it.x+.06)};D.R.items.push(n);D.sel=n.id;save();panel();render()}
+function copyIt(){const it=selIt(),r=(it.rot||0)*Math.PI/180,n=it.model?{...it,id:uid(),fx:it.fx+Math.cos(r)*(it.w/12),fz:it.fz-Math.sin(r)*(it.w/12)}:{...it,id:uid(),x:Math.min(.95,it.x+.06)};D.R.items.push(n);if(n.model)freeSpot(n);D.sel=n.id;save();panel();render()}
 function zIt(d){const it=selIt(),zs=D.R.items.map(i=>i.z||0);it.z=d>0?Math.max(...zs)+1:Math.min(...zs)-1;save();render()}
 function delIt(){D.R.items=D.R.items.filter(i=>i.id!==D.sel);S.rooms.find(r=>r.id===D.R.id).items=D.R.items;D.sel=null;save();panel();render()}
 function lightFor(it){const b=itemBox(it),sm=D.small,sx=sm.width/D.W,x=Math.max(0,(b.ax-b.w*.7)*sx)|0,y=Math.max(0,(b.ay-b.h*.6)*sx)|0,w=Math.max(2,Math.min(sm.width-x,b.w*1.4*sx))|0,h=Math.max(2,Math.min(sm.height-y,b.h*.8*sx))|0;
@@ -426,11 +576,13 @@ function lightFor(it){const b=itemBox(it),sm=D.small,sx=sm.width/D.W,x=Math.max(
   const im=bmps.get(it.cutId),t=document.createElement('canvas');t.width=48;t.height=48;const g=t.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,48,48);const e=g.getImageData(0,0,48,48).data;let a=0,n=0;for(let i=0;i<e.length;i+=4)if(e[i+3]>128){a+=e[i]*.3+e[i+1]*.59+e[i+2]*.11;n++}
   const cutL=n?a/n:128;return Math.max(.6,Math.min(1.35,Math.pow((roomL+40)/(cutL+40),.55)))}
 function matchLight(){const it=selIt();if(!it||!it.cutId)return;it.bright=lightFor(it);save();panel();render();toast('Light matched to the room')}
-async function addItem(cutId){await bmpOf(cutId);const c=S.cutouts.find(x=>x.id===cutId),it={id:uid(),cutId,x:.5,y:.82,scale:.28,rot:0,flip:false,bright:1,warm:0,shadow:.45,z:0};
-  if(c.h/c.w*it.scale*D.W>D.H*.7)it.scale=D.H*.7/(c.h/c.w)/D.W;D.R.items.push(it);D.sel=it.id;try{it.bright=lightFor(it)}catch(_){ }save();panel();render()}
+function trueIt(){const it=selIt();if(!it||!it.cutId)return;const c=S.cutouts.find(x=>x.id===it.cutId),s=trueScale(c,it);if(!s)return toast('Put it on the floor first, and fill in its inches under Price and size.',4200);it.scale=s;save();panel();render();toast('Set to its true size')}
+async function placeAt(cutId,sp,a){if(sp.swap){D.R.items=D.R.items.filter(i=>i.id!==sp.swap);S.rooms.find(r=>r.id===D.R.id).items=D.R.items}spotClear(sp);await placeCut(cutId,sp,a)}
+async function addItem(cutId){const pd=D.R.pend;if(pd&&Date.now()-(pd.t||0)<9e5)return placeAt(cutId,pd.sp,parseAsk(pd.text));delete D.R.pend;await bmpOf(cutId);const c=S.cutouts.find(x=>x.id===cutId),it={id:uid(),cutId,x:.5,y:.82,scale:.28,rot:0,flip:false,bright:1,warm:0,shadow:.45,z:0};
+  if(c.h/c.w*it.scale*D.W>D.H*.7)it.scale=D.H*.7/(c.h/c.w)/D.W;const ts=trueScale(c,it);if(ts)it.scale=ts;D.R.items.push(it);D.sel=it.id;try{it.bright=lightFor(it)}catch(_){ }save();panel();render()}
 function addModel(key){const m=MODELS[key],cal=calOf(D.R);if(!m||!cal)return;const {W,H}=D;let f=null;for(const y of [.78,.88,.68,.96])if((f=floorAt(cal,.5,y*H/W)))break;if(!f)return toast('Could not find the floor in this picture. Measure the room again.');
   const it={id:uid(),model:key,name:m.name,fx:f[0],fz:f[1],rot:0,w:m.w,d:m.d,h:m.h,lift:m.lift||0,col:m.col,bright:1,own:!m.price,price:m.price||0,store:m.store||''};
-  const c=cal._.C;it.rot=Math.round(((Math.atan2(c[0]-f[0],c[2]-f[1])*180/Math.PI)%360+360)%360/90)*90%360;D.R.items.push(it);D.sel=it.id;save();panel();render()}
+  const c=cal._.C;it.rot=Math.round(((Math.atan2(c[0]-f[0],c[2]-f[1])*180/Math.PI)%360+360)%360/90)*90%360;D.R.items.push(it);freeSpot(it);D.sel=it.id;save();panel();render()}
 function setSf(k,v){const s=D.R.surfaces.find(x=>x.id===D.ssel);if(v===undefined)delete s[k];else s[k]=v;D.dirty=true;save();render();if(k==='mat'||k==='kind')panel()}
 function delSf(){D.R.surfaces=D.R.surfaces.filter(x=>x.id!==D.ssel);S.rooms.find(r=>r.id===D.R.id).surfaces=D.R.surfaces;D.ssel=null;D.dirty=true;save();panel();render()}
 function doneDraft(){if(!D.draft||D.draft.length<3)return toast('Mark at least 3 corners.');
@@ -464,16 +616,17 @@ function delZone(zid){if(!confirm('Delete this zone and its list?'))return;D.R.z
 /* ---------- more: save picture, realistic photo, rename, delete ---------- */
 function moreMenu(){sheet(`<h2>${esc(D.R.name)}</h2><div class="row" style="flex-direction:column;align-items:stretch">
   <button class="btn pri" onclick="savePic()">⬇️ Save this design as a picture</button>
+  ${(D.R.spots||[]).length?`<button class="btn" onclick="savePic(1)">⬇️ Save it with my circled notes showing</button>`:''}
   <button class="btn" onclick="realHelp()">✨ Turn it into a photo-real picture</button>
   <button class="btn" onclick="const n=prompt('Room name:',D.R.name);if(n){D.R.name=n;save();closeSheet();go('design')}">Rename room</button>
   <button class="btn bad" onclick="if(confirm('Delete this room design? Your pictures and items stay.')){S.rooms=S.rooms.filter(r=>r.id!==D.R.id);S.cur=null;save();closeSheet();go('design')}">Delete this room design</button>
   <button class="btn" onclick="closeSheet()">Close</button></div>`)}
-async function savePic(){render(true);const blob=await new Promise(r=>D.can.toBlob(r,'image/jpeg',.93));render();const name=(D.R.name||'room').replace(/[^\w \-]/g,'')+'.jpg';
+async function savePic(notes){D.notes=!!notes;render(true);D.notes=false;const blob=await new Promise(r=>D.can.toBlob(r,'image/jpeg',.93));render();const name=(D.R.name||'room').replace(/[^\w \-]/g,'')+'.jpg';
   try{const f=new File([blob],name,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:D.R.name});closeSheet();return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();closeSheet();toast('Picture saved to your downloads')}
 function realHelp(){const R=D.R,names=[...new Set(R.items.map(i=>(prodOf(i)||{}).name).filter(Boolean))];
-  const pr=`Make this room mock-up look like a real photograph. Keep every item exactly where it is and the same size. Keep the same room, walls, windows and camera angle. Blend each item into the room with correct shadows, reflections and lighting. Do not add or remove furniture.${names.length?' Items in the room: '+names.join(', ')+'.':''}`;
-  sheet(`<h2>Photo-real picture</h2><p>This app places real cut-outs with matched light and shadows. A fully photo-real picture needs an AI photo tool, and this app does not include one.</p><p><b>How to do it:</b></p><p>1. Tap Save picture.<br>2. Open an AI photo tool you already use.<br>3. Upload the saved picture and paste the wording below.</p><div class="card" style="background:#f4f5f8" id="prT">${esc(pr)}</div><div class="row"><button class="btn pri" onclick="savePic()">Save picture</button><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('prT').textContent).then(()=>toast('Wording copied'))">Copy the wording</button><button class="btn" onclick="closeSheet()">Close</button></div>`)}
+  const pr=`Make this room mock-up look like a real photograph. Keep every item exactly where it is and the same size. Keep the same room, walls, windows and camera angle. Blend each item into the room with correct shadows, reflections and lighting. ${(R.spots||[]).length?'Add only what the numbered yellow circles ask for, then remove the circles and labels: '+R.spots.map((s,i)=>(i+1)+') '+s.text).join('; ')+'.':'Do not add or remove furniture.'}${names.length?' Items in the room: '+names.join(', ')+'.':''}`;
+  sheet(`<h2>Photo-real picture</h2><p>This app places real cut-outs with matched light and shadows. A fully photo-real picture needs an AI photo tool, and this app does not include one.</p><p><b>How to do it:</b></p><p>1. Tap Save picture.<br>2. Open an AI photo tool you already use.<br>3. Upload the saved picture and paste the wording below.</p><div class="card" style="background:#f4f5f8" id="prT">${esc(pr)}</div><div class="row"><button class="btn pri" onclick="savePic(${(R.spots||[]).length?1:''})">Save picture</button><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('prT').textContent).then(()=>toast('Wording copied'))">Copy the wording</button><button class="btn" onclick="closeSheet()">Close</button></div>`)}
 
 /* ---------- shopping list and backup ---------- */
 function allRows(){const rows=[];for(const R of S.rooms){const used=new Set();for(const z of R.zones){const seen={},by={};R.items.forEach(i=>{if(inZone(R,i,z)){used.add(i.id);const c=prodOf(i);if(c){seen[c.id]=(seen[c.id]||0)+1;by[c.id]=c}}});
