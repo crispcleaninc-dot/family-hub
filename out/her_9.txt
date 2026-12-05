@@ -1,0 +1,14 @@
+e1_18 0 /data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [09:06<00:00, 546.86s/it]
+100%|██████████| 1/1 [09:06<00:00, 546.86s/it]
+
+e2_18 0 /data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [11:47<00:00, 707.40s/it]
+100%|██████████| 1/1 [11:47<00:00, 707.40s/it]
+
