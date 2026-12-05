@@ -12,12 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         batch:
-          - { i: "0", b: "01,02,03,04,05" }
-          - { i: "1", b: "06,07,08,09,10" }
-          - { i: "2", b: "11,12,13,14,15" }
-          - { i: "3", b: "16,17,18,19,20" }
-          - { i: "4", b: "21,22,23,24,25" }
-          - { i: "5", b: "26,27,28,29,30,31" }
+          - { i: "7", b: "03,04,28b" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,7 +33,7 @@ jobs:
           git show origin/gvg-av2:in/mom.jpg > in/mom.jpg
       - name: tts
         shell: bash
-        env: { BATCH: "${{ matrix.batch.b }}", WHO: "caleb" }
+        env: { BATCH: "${{ matrix.batch.b }}" }
         run: |
           set +e
           python3 gen/skit_tts.py 2>&1 | tee out/log_${{ matrix.batch.i }}.txt
@@ -63,7 +58,7 @@ jobs:
       - name: pull all tts branches into one
         run: |
           mkdir -p aud
-          for i in 0 1 2 3 4 5; do
+          for i in 0 1 2 3 4 5 7; do
             git fetch -q origin gvg-skit1-tts-$i || continue
             git archive origin/gvg-skit1-tts-$i out 2>/dev/null | tar -x -C aud --strip-components=1 || true
           done
@@ -78,76 +73,3 @@ jobs:
           git add -f out/
           git commit -qm "tts consolidated" --allow-empty
           git push -f -q origin gvg-skit1-tts
-
-  s2v:
-    needs: consolidate
-    runs-on: ubuntu-latest
-    timeout-minutes: 345
-    env:
-      HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      BATCH: "01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30"
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q gradio_client
-      - name: fetch inputs
-        run: |
-          git fetch -q origin gvg-av2 gvg-skit1-tts
-          mkdir -p in aud out
-          git show origin/gvg-av2:in/caleb.jpg > in/caleb.jpg
-          git show origin/gvg-av2:in/mom.jpg > in/mom.jpg
-          git archive origin/gvg-skit1-tts out | tar -x -C aud --strip-components=1
-          ls aud/ | head -40
-      - name: s2v loop
-        run: |
-          IFS=',' read -ra SHOTS <<< "$BATCH"
-          for s in "${SHOTS[@]}"; do
-            if ls aud/${s}_*.wav 1>/dev/null 2>&1; then
-              echo "::group::S2V $s"
-              SHOT=$s python3 gen/skit_s2v.py || echo "WARN: S2V $s failed, continue"
-              echo "::endgroup::"
-              sleep 15
-            else
-              echo "skip $s (no audio)"
-            fi
-          done
-          ls -la out/ | head -60
-      - name: commit s2v
-        if: always()
-        run: |
-          git config user.name "v3"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan gvg-skit1-vid
-          git rm -rqf --cached . 2>/dev/null || true
-          git add -f out/
-          git commit -qm "s2v all shots" --allow-empty
-          git push -f -q origin gvg-skit1-vid
-
-  assemble:
-    needs: s2v
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu
-      - name: fetch inputs and outputs
-        run: |
-          git fetch -q origin gvg-skit1-tts gvg-skit1-vid
-          mkdir -p out
-          git archive origin/gvg-skit1-vid out 2>/dev/null | tar -x -C . --strip-components=0 || true
-          ls -la out/ | head -60
-      - name: assemble
-        run: python3 gen/skit_assemble.py 2>&1 | tee assemble.log
-      - name: commit final
-        if: always()
-        run: |
-          git config user.name "v3"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan gvg-skit1-final
-          git rm -rqf --cached . 2>/dev/null || true
-          git add -f final/ assemble.log
-          git commit -qm "final assembled skit" --allow-empty
-          git push -f -q origin gvg-skit1-final
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: GvG_Ep1_FULL
-          path: final/GvG_Ep1_FULL.mp4
-          if-no-files-found: ignore
