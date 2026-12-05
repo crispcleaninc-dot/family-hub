@@ -32,7 +32,7 @@ p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
 .th.cut{background-size:contain;background-color:#fff;background-image:none}
 .th img{width:100%;height:100%;object-fit:contain}
 .th small{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stage{position:relative;background:#11151f;border-radius:12px;overflow:hidden;touch-action:none;user-select:none}
+.stage{position:relative;background:#11151f;border-radius:0;overflow:hidden;touch-action:none;user-select:none}
 .stage canvas{display:block;width:100%;height:auto;touch-action:none}
 .strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.strip .th{flex:0 0 78px;height:78px}
 label.f{display:block;font-size:13px;color:var(--mut);margin:8px 0 2px}
@@ -114,7 +114,7 @@ function home(){
   <div class="card"><b>Your pictures stay on this device.</b><p class="mut">Nothing is uploaded. Use Backup on the List page to move your work to another phone or computer.</p></div>`}
 
 /* ---------- photos ---------- */
-const SHELVES=[['room','New house rooms','Empty rooms you want to design.'],['ours','Furniture we own','Pictures from the old house or of single pieces.'],['ideas','Ideas from online','Screenshots or saved pictures of things you may buy.']];
+const SHELVES=[['room','New house rooms','Empty rooms you want to design.'],['ours','Furniture we own','Pictures from the old house or of single pieces.'],['ideas','Ideas from online','Screenshots or saved pictures of things you may buy.'],['designs','Finished designs','Design pictures, with the request that made each one.']];
 async function photos(){
   const my=seq;let h='';for(const [k,t,d] of SHELVES){const ps=S.photos.filter(p=>p.shelf===k);
     h+=`<div class="card"><h2>${t}</h2><p class="mut">${d}</p><div class="row"><button class="btn pri" onclick="pick('${k}')">＋ Add pictures</button>${k==='ideas'?`<button class="btn" onclick="pasteImg('ideas')">Paste</button><button class="btn" onclick="linkImg('ideas')">From a link</button>`:''}</div><div class="grid" style="margin-top:10px">`;
@@ -126,7 +126,7 @@ async function photos(){
   if(my!==seq)return;view.innerHTML=h;
   view.onclick=e=>{const a=e.target.closest('[data-p]'),c=e.target.closest('[data-c]');if(a)photoMenu(a.dataset.p);else if(c)cutMenu(c.dataset.c)}}
 function photoMenu(id){const p=S.photos.find(x=>x.id===id);
-  sheet(`<h2>${esc(p.name||'Picture')}</h2><div class="row" style="flex-direction:column;align-items:stretch">
+  sheet(`<h2>${esc(p.name||'Picture')}</h2>${p.prompt?`<h3>The request that made this picture</h3><div class="card" style="background:#f4f5f8;white-space:pre-wrap">${esc(p.prompt)}</div>`:''}${p.used?`<p class="mut"><b>Photos used:</b> ${esc(p.used)}</p>`:''}${p.shelf==='designs'&&S.rooms.some(r=>r.photoId===id)?`<button class="btn acc" style="width:100%;margin-bottom:8px" onclick="S.cur=S.rooms.find(r=>r.photoId==='${id}').id;save();closeSheet();go('design')">📍 Open its zones and supply list</button>`:''}<div class="row" style="flex-direction:column;align-items:stretch">
   <button class="btn pri" onclick="closeSheet();go('cut','${id}')">✂️ Cut out an item from this picture</button>
   <button class="btn pri" onclick="closeSheet();newRoom('${id}')">🛋️ Design this room</button>
   <button class="btn" onclick="renPhoto('${id}')">Rename</button>
@@ -325,16 +325,17 @@ function zoneSheet(zid){const R=D.R,z=R.zones.find(x=>x.id===zid);const its=zone
   let h=`<h2>${esc(z.name)}</h2><h3>In this zone</h3>`;
   if(its.length){h+='<table>';const seen={};its.forEach(c=>seen[c.id]=(seen[c.id]||0)+1);for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(!c.own)tot+=c.price*seen[id];h+=`<tr><td>${esc(c.name||'Item')}${c.size?'<br><span class="mut">'+esc(c.size)+'</span>':''}</td><td>× ${seen[id]}</td><td><span class="pill${c.own?'':' need'}">${c.own?'Own':'Buy '+money(c.price*seen[id])}</span></td></tr>`}h+='</table>'}
   else h+='<p class="mut">No items placed in this zone yet.</p>';
-  h+=`<h3>Still needed here</h3><table id="zT">`;z.needs.forEach((n,i)=>{if(n.status!=='have')tot+=(+n.qty||0)*(+n.price||0);h+=needRow(n,i)});
-  h+=`</table><button class="btn" onclick="addNeed('${zid}')" style="margin-top:8px">＋ Add something this zone needs</button>
+  h+=`<h3>Supplies for this zone</h3><div id="zT">`;z.needs.forEach((n,i)=>{if(n.status!=='have')tot+=(+n.qty||0)*(+n.price||0);h+=needRow(n,i)});
+  h+=`</div><button class="btn" onclick="addNeed('${zid}')" style="margin-top:8px">＋ Add something this zone needs</button>
   <label class="f">Notes</label><input type="text" id="zN" value="${esc(z.notes||'')}" placeholder="Ask landlord before drilling">
   <p class="tot">Left to buy for this zone: ${money(tot)}</p>
   <div class="row"><button class="btn pri grow" onclick="saveZone('${zid}')">Save</button><button class="btn" onclick="renZone('${zid}')">Rename</button><button class="btn bad" onclick="delZone('${zid}')">Delete zone</button></div>`;sheet(h)}
-function needRow(n,i){return `<tr data-i="${i}"><td><input type="text" data-k="name" value="${esc(n.name||'')}" placeholder="What is needed"><input type="url" data-k="link" value="${esc(n.link||'')}" placeholder="Store link (optional)" style="margin-top:4px"></td>
-  <td style="width:64px"><input type="number" data-k="qty" inputmode="decimal" value="${n.qty||1}" title="How many"></td><td style="width:84px"><input type="number" data-k="price" inputmode="decimal" value="${n.price||''}" placeholder="$ each"></td>
-  <td style="width:96px"><select data-k="status"><option value="need"${n.status==='need'?' selected':''}>Need</option><option value="ordered"${n.status==='ordered'?' selected':''}>Ordered</option><option value="have"${n.status==='have'?' selected':''}>Have</option></select></td></tr>`}
-function readNeeds(z){const rows=[...document.querySelectorAll('#zT tr')];z.needs=rows.map(r=>{const o={};r.querySelectorAll('[data-k]').forEach(el=>o[el.dataset.k]=el.value);o.qty=+o.qty||1;o.price=+o.price||0;return o}).filter(o=>o.name.trim());z.notes=$('#zN').value}
-function addNeed(zid){const z=D.R.zones.find(x=>x.id===zid);readNeeds(z);z.needs.push({name:' ',qty:1,price:0,link:'',status:'need'});save();zoneSheet(zid);const ins=document.querySelectorAll('#zT [data-k=name]');const l=ins[ins.length-1];if(l){l.value='';l.focus()}}
+function needRow(n,i){return `<div class="need card" data-i="${i}" style="padding:8px;margin:0 0 8px"><input type="hidden" data-k="est" value="${n.est?1:''}"><input type="text" data-k="name" value="${esc(n.name||'')}" placeholder="What is needed">
+  <div class="row" style="margin-top:4px"><input type="text" data-k="size" value="${esc(n.size||'')}" placeholder="Size or measurements" style="flex:1 1 140px"><input type="text" data-k="store" value="${esc(n.store||'')}" placeholder="Where to buy" style="flex:1 1 120px"></div>
+  <div class="row" style="margin-top:4px"><input type="number" data-k="qty" inputmode="decimal" value="${n.qty||1}" title="How many" style="flex:1 1 60px"><input type="number" data-k="price" inputmode="decimal" value="${n.price||''}" placeholder="$ each" style="flex:1 1 80px"><select data-k="status" style="flex:1 1 100px"><option value="need"${n.status==='need'?' selected':''}>Need</option><option value="ordered"${n.status==='ordered'?' selected':''}>Ordered</option><option value="have"${n.status==='have'?' selected':''}>Have</option></select></div>
+  <input type="url" data-k="link" value="${esc(n.link||'')}" placeholder="Store link (optional)" style="margin-top:4px">${n.est?'<p class="mut" style="margin:4px 0 0">Price is an estimate. Check the store.</p>':''}</div>`}
+function readNeeds(z){const rows=[...document.querySelectorAll('#zT .need')];z.needs=rows.map(r=>{const o={};r.querySelectorAll('[data-k]').forEach(el=>o[el.dataset.k]=el.value);o.qty=+o.qty||1;o.price=+o.price||0;o.est=!!o.est;return o}).filter(o=>o.name.trim());z.notes=$('#zN').value}
+function addNeed(zid){const z=D.R.zones.find(x=>x.id===zid);readNeeds(z);z.needs.push({name:' ',qty:1,price:0,link:'',status:'need',size:'',store:''});save();zoneSheet(zid);const ins=document.querySelectorAll('#zT [data-k=name]');const l=ins[ins.length-1];if(l){l.value='';l.focus()}}
 function saveZone(zid){const z=D.R.zones.find(x=>x.id===zid);readNeeds(z);save();closeSheet();toast('Zone saved')}
 function renZone(zid){const z=D.R.zones.find(x=>x.id===zid);const n=prompt('Zone name:',z.name);if(n){readNeeds(z);z.name=n;save();render();zoneSheet(zid)}}
 function delZone(zid){if(!confirm('Delete this zone and its list?'))return;D.R.zones=D.R.zones.filter(x=>x.id!==zid);S.rooms.find(r=>r.id===D.R.id).zones=D.R.zones;save();closeSheet();render();panel()}
@@ -357,18 +358,18 @@ function realHelp(){const R=D.R,names=[...new Set(R.items.map(i=>(S.cutouts.find
 function allRows(){const rows=[];for(const R of S.rooms){const used=new Set();for(const z of R.zones){const seen={};zoneItems(R,z).forEach(c=>seen[c.id]=(seen[c.id]||0)+1);
       R.items.forEach(i=>{if(inPoly(i.x,i.y-.02,z.pts))used.add(i.id)});
       for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(!c.own)rows.push({room:R.name,zone:z.name,name:c.name||'Item',qty:seen[id],price:c.price,link:c.link,status:'need'})}
-      for(const n of z.needs)rows.push({room:R.name,zone:z.name,name:n.name,qty:n.qty,price:n.price,link:n.link,status:n.status})}
+      for(const n of z.needs)rows.push({room:R.name,zone:z.name,name:n.name,qty:n.qty,price:n.price,link:n.link,status:n.status,size:n.size,store:n.store,est:n.est})}
     const seen={};R.items.filter(i=>!used.has(i.id)).forEach(i=>seen[i.cutId]=(seen[i.cutId]||0)+1);
     for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(c&&!c.own)rows.push({room:R.name,zone:'No zone',name:c.name||'Item',qty:seen[id],price:c.price,link:c.link,status:'need'})}}return rows}
 function list(){view.onclick=null;const rows=allRows();let tot=0,h=`<div class="card"><h2>What to buy</h2>`;
   if(!rows.length)h+=`<p class="mut">Nothing yet. In Design, mark a zone and add what it needs, or place an item marked Need to buy.</p>`;
   else{h+=`<table><tr><th>Item</th><th>Qty</th><th>Each</th><th>Total</th></tr>`;let last='';for(const r of rows){const key=r.room+' · '+r.zone;if(key!==last){h+=`<tr><td colspan="4" style="background:#eef0f6"><b>${esc(key)}</b></td></tr>`;last=key}const t=r.qty*r.price;if(r.status!=='have')tot+=t;
-      h+=`<tr><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)} ${r.status==='have'?'<span class="pill">Have</span>':r.status==='ordered'?'<span class="pill">Ordered</span>':''}</td><td>${r.qty}</td><td>${money(r.price)}</td><td>${money(t)}</td></tr>`}
-    h+=`</table><p class="tot">Left to buy: ${money(tot)}</p><div class="row"><button class="btn pri" onclick="copyList()">Copy the list</button><button class="btn" onclick="csvList()">Download as a spreadsheet file</button></div>`}
+      h+=`<tr><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}${r.size?'<br><span class="mut">'+esc(r.size)+'</span>':''}${r.store?'<br><span class="mut">'+esc(r.store)+(r.est?' · price is an estimate':'')+'</span>':''} ${r.status==='have'?'<span class="pill">Have</span>':r.status==='ordered'?'<span class="pill">Ordered</span>':''}</td><td>${r.qty}</td><td>${money(r.price)}</td><td>${money(t)}</td></tr>`}
+    h+=`</table><p class="tot">Left to buy: ${money(tot)}</p><p class="mut">Prices marked as estimates are my best guess. Check the store before you buy. Measure before ordering.</p><div class="row"><button class="btn pri" onclick="copyList()">Copy the list</button><button class="btn" onclick="csvList()">Download as a spreadsheet file</button></div>`}
   h+=`</div><div class="card"><h2>Backup</h2><p class="mut">Your work is saved on this device only. Make a backup file to keep it safe or move it to another device.</p><div class="row"><button class="btn" onclick="backup()">Make a backup file</button><button class="btn" onclick="document.getElementById('bfile').click()">Restore from a backup</button></div></div>`;view.innerHTML=h}
-function listText(){let t='',last='',tot=0;for(const r of allRows()){const k=r.room+' - '+r.zone;if(k!==last){t+='\n'+k+'\n';last=k}if(r.status!=='have')tot+=r.qty*r.price;t+=`- ${r.name} x ${r.qty}, ${money(r.price)} each${r.status==='have'?' (have)':r.status==='ordered'?' (ordered)':''}${r.link?' '+r.link:''}\n`}return t.trim()+'\n\nLeft to buy: '+money(tot)}
+function listText(){let t='',last='',tot=0;for(const r of allRows()){const k=r.room+' - '+r.zone;if(k!==last){t+='\n'+k+'\n';last=k}if(r.status!=='have')tot+=r.qty*r.price;t+=`- ${r.name}${r.size?' ('+r.size+')':''} x ${r.qty}, ${money(r.price)} each${r.est?' est.':''}${r.store?', '+r.store:''}${r.status==='have'?' (have)':r.status==='ordered'?' (ordered)':''}${r.link?' '+r.link:''}\n`}return t.trim()+'\n\nLeft to buy: '+money(tot)}
 function copyList(){navigator.clipboard.writeText(listText()).then(()=>toast('List copied'),()=>toast('Could not copy'))}
-function csvList(){const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const csv='Room,Zone,Item,Qty,Price each,Total,Status,Link\n'+allRows().map(r=>[r.room,r.zone,r.name,r.qty,r.price,r.qty*r.price,r.status,r.link].map(q).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='room-shopping-list.csv';a.click()}
+function csvList(){const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const csv='Room,Zone,Item,Size,Qty,Price each,Total,Price type,Where to buy,Status,Link\n'+allRows().map(r=>[r.room,r.zone,r.name,r.size,r.qty,r.price,r.qty*r.price,r.est?'estimate':'checked',r.store,r.status,r.link].map(q).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='room-shopping-list.csv';a.click()}
 const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function backup(){toast('Making the backup…');const imgs={};for(const o of [...S.photos,...S.cutouts]){const b=await getImg(o.id);if(b)imgs[o.id]=await b2d(b)}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,S,imgs})],{type:'application/json'}));a.download='room-studio-backup.json';a.click()}
 $('#bfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!confirm('Restore this backup? It replaces what is in Room Studio on this device.'))return;
