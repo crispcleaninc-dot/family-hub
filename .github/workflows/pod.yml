@@ -1,0 +1,30 @@
+name: pod-gen
+on: { push: { branches: [pod-gen] } }
+permissions: { contents: write }
+jobs:
+  her:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, max-parallel: 16, matrix: { c: ['0','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: git fetch -q --depth 1 origin voice-cine2 && git show FETCH_HEAD:gen/her.wav > gen/her.wav
+      - run: sudo apt-get install -y -q ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; C=${{ matrix.c }} N=16 python3 gen/pod.py her > out/her_${{ matrix.c }}.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "pod"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan pod-out-her${{ matrix.c }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin pod-out-her${{ matrix.c }}
+  jor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q edge-tts
+      - run: mkdir -p out; python3 gen/pod.py jor > out/jor.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "pod"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan pod-out-jor && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin pod-out-jor
