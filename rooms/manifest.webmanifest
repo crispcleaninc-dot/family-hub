@@ -1,0 +1,16 @@
+{
+  "name": "Room Studio",
+  "short_name": "Room Studio",
+  "description": "Plan rooms with your own photos: cut out furniture, place it in a room photo, cover walls and floors, mark zones and build a shopping list.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1B2951",
+  "theme_color": "#1B2951",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
