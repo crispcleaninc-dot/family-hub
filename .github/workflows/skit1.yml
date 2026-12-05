@@ -38,7 +38,7 @@ jobs:
           git show origin/gvg-av2:in/mom.jpg > in/mom.jpg
       - name: tts
         shell: bash
-        env: { BATCH: "${{ matrix.batch.b }}" }
+        env: { BATCH: "${{ matrix.batch.b }}", WHO: "caleb" }
         run: |
           set +e
           python3 gen/skit_tts.py 2>&1 | tee out/log_${{ matrix.batch.i }}.txt
