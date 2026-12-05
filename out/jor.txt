@@ -1,0 +1,46 @@
+e1 1
+e1 3
+e1 5
+e1 7
+e1 9
+e1 11
+e1 13
+e1 15
+Traceback (most recent call last):
+  File "/home/runner/work/family-hub/family-hub/gen/pod.py", line 26, in <module>
+    asyncio.run(go())
+    ~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 204, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/runner/work/family-hub/family-hub/gen/pod.py", line 24, in go
+    await edge_tts.Communicate(t, 'en-US-AndrewMultilingualNeural').save('out/%s_%02d.mp3' % (e, i))
+  File "/home/runner/.local/lib/python3.14/site-packages/edge_tts/communicate.py", line 436, in save
+    async for message in self.stream():
+    ...<7 lines>...
+            metadata.write("\n")
+  File "/home/runner/.local/lib/python3.14/site-packages/edge_tts/communicate.py", line 405, in stream
+    async for message in self.__stream():
+        yielded = True
+        yield message
+  File "/home/runner/.local/lib/python3.14/site-packages/edge_tts/communicate.py", line 367, in __stream
+    check_response(
+    ~~~~~~~~~~~~~~^
+        tuple(received_paths),
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        close_code=websocket.close_code,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/edge_tts/communicate.py", line 69, in check_response
+    raise ConnectionClosedBeforeAudio(
+    ...<7 lines>...
+    )
+edge_tts.exceptions.ConnectionClosedBeforeAudio: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
