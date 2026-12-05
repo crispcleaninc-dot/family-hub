@@ -1,0 +1,55 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+[26/caleb] start: "So the real question isn't whether they understand me."
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Converting audio...
+No reference text provided, transcribing reference audio...
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  31%|███▏      | 184/587 [00:00<00:00, 1784.48it/s]Loading weights:  62%|██████▏   | 363/587 [00:00<00:00, 1663.67it/s]Loading weights:  90%|█████████ | 530/587 [00:00<00:00, 1569.08it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 1607.30it/s]
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] Passing `generation_config` together with generation-related arguments=({'begin_suppress_tokens', 'suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+ref_text   I play defensive end for football and tight end and offensive tackle. I also throw shot putter and discus for. 
+gen_text 0 So the real question isn't whether they understand me.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:21<00:00, 261.50s/it]100%|██████████| 1/1 [04:21<00:00, 261.50s/it]
+26 ok (257580B)
+skip 27 (who=mom, filter=caleb)
+skip 28 (who=mom, filter=caleb)
+[29/caleb] start: 'And tell us what you say when you lose a game.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   I play defensive end for football and tight end and offensive tackle. I also throw shot putter and discus for. 
+gen_text 0 And tell us what you say when you lose a game.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:00<00:00, 240.05s/it]100%|██████████| 1/1 [04:00<00:00, 240.05s/it]
+sox WARN rate: rate clipped 19 samples; decrease volume?
+sox WARN dither: dither clipped 17 samples; decrease volume?
+29 ok (219692B)
+skip 30 (who=mom, filter=caleb)
+[31/caleb] start: "Alright Mom, I hear you. Bottom line, it's not whether demon"
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   I play defensive end for football and tight end and offensive tackle. I also throw shot putter and discus for. 
+gen_text 0 Alright Mom, I hear you. Bottom line, it's not whether demons understand me. It's what's coming out my own mouth. What's in my heart when I say it. That's the real question.
+gen_text 1 So be mindful what you speak. Proverbs eighteen, twenty one. Death and life are in the power of the tongue.
+
+
+Generating audio in 2 batches...
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [14:16<14:16, 856.22s/it]100%|██████████| 2/2 [14:16<00:00, 428.11s/it]
+sox WARN rate: rate clipped 131 samples; decrease volume?
+sox WARN dither: dither clipped 111 samples; decrease volume?
+31 ok (1331724B)
