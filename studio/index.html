@@ -25,19 +25,97 @@ main{max-width:780px;margin:0 auto;padding:10px 16px 140px}
 .ok{color:#8fd19e}.err{color:#f19a8a}input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f1930;color:var(--ink);font-size:18px}
 .looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.look{background:#0f1930;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
 .hide{display:none}
+.fl{display:block;margin-top:12px;color:var(--muted);font-size:14px}.fl input,.fl select,.fl textarea{margin-top:5px}
+select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f1930;color:var(--ink);font:17px system-ui}textarea{line-height:1.5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chiprow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}.chips button{padding:6px 12px;font-size:14px}.chips button.on{background:var(--gold);color:#1a1712}
+.avimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}.avimg.ph{display:flex;align-items:center;justify-content:center;background:#16233f;color:var(--muted);font-size:13px;border:1px dashed var(--line)}
+.row{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink)}.row button{margin-top:6px;padding:6px 12px;font-size:14px}
+h4{color:var(--gold);margin:18px 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}.pl{margin:0;padding-left:20px;line-height:1.6;font-size:15px}.lk{color:var(--gold);line-height:2}
 </style></head><body>
 <header><b>Voice & Avatar Studio</b><button id="smaller">A−</button><button id="bigger">A+</button><button id="scrollBtn">Auto-scroll</button><button id="installBtn">Install app</button></header>
 <div id="instSheet" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;padding:20px;overflow:auto"><div style="background:#fff;color:#14213d;border-radius:14px;padding:18px;max-width:480px;margin:40px auto;font-size:17px;line-height:1.45"><h3 style="margin-top:0">Install Voice &amp; Avatar Studio</h3><button id="doInstall" style="display:none;width:100%;padding:12px;font-size:17px;margin-bottom:12px">Install on this device now</button><p><b>iPhone / iPad</b><br>Open this page in <b>Safari</b> → tap the <b>Share</b> button → <b>Add to Home Screen</b> → <b>Add</b>.</p><p><b>Android</b><br>Open in <b>Chrome</b> → tap <b>⋮</b> → <b>Install app</b>.</p><p><b>Windows / Mac</b><br>Open in <b>Chrome or Edge</b> → click the install icon at the right end of the address bar.</p><p>After that it opens from its own icon like any app, and your recordings still send by themselves.</p><button id="instClose" style="width:100%;padding:12px;font-size:17px">Close</button></div></div>
-<nav><button data-t="record" class="on">Record</button><button data-t="library">My files</button><button data-t="looks">Looks</button></nav>
+<nav><button data-t="record" class="on">Record</button><button data-t="library">My files</button><button data-t="looks">Looks</button><button data-t="avatars">Avatars</button><button data-t="writer">Script writer</button><button data-t="video">Make a video</button><button data-t="progress">Progress</button></nav>
 <main>
 <section id="signin" class="card hide"><h3 style="margin-top:0">Sign in with your Profit Engine PIN</h3><input id="pin" type="password" inputmode="numeric" placeholder="PIN"><div style="margin-top:10px"><button class="solid" id="go">Sign in</button></div><div id="sinMsg" class="hint"></div></section>
 <section data-p="record">
  <div class="card"><div class="hint">Pick what to read, tap the red button, and read. When you tap Stop, the recording saves itself to your private Drive folder. Nothing to attach.</div>
- <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button data-s="full" class="on">Full script</button><button data-s="retakes">Retakes (15 lines)</button></div></div>
+ <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button data-s="full" class="on">Full script</button><button data-s="retakes">Retakes (15 lines)</button><button data-s="custom">My own script</button></div></div>
  <div id="script"></div>
 </section>
 <section data-p="library" class="hide"><div class="card"><h3 style="margin-top:0">My files</h3><div class="hint">Everything here is private to you, in Drive: "Voice & Avatar Studio (private)". Used only for your own videos and your avatar.</div><div id="log"></div><div style="margin-top:12px"><button id="refresh">Refresh</button> <label class="btn">Add a photo<input id="photo" type="file" accept="image/*" class="hide"></label></div></div></section>
 <section data-p="looks" class="hide"><div class="card"><h3 style="margin-top:0">Looks</h3><div class="hint">Your avatar's closet. Add one clear front-facing photo in My files first. Pick the looks you want, and they're made from your photo.</div><div class="looks" id="looks"></div><div id="lookMsg" class="hint" style="margin-top:10px"></div></div></section>
+<section data-p="avatars" class="hide">
+ <div class="card"><h3 style="margin-top:0">My avatars</h3><div class="hint">One avatar from each photo, so you can pick your look for the day or the video. One clear photo is enough to start an avatar.</div>
+  <div class="chips" id="avFilters"></div><div class="looks" id="avGrid" style="margin-top:10px"></div></div>
+ <div class="card"><h3 style="margin-top:0">Add an avatar from 1 photo</h3>
+  <div class="hint">Best photo: facing the camera, chest up, daylight on your face, plain wall, and some room around your head. A photo cropped tight on the face failed before.</div>
+  <label class="fl">Name for this look<input id="avName" placeholder="Curly, big smile"></label>
+  <label class="fl">Who is it<select id="avWho"><option>Me</option><option>Family member</option></select></label>
+  <label class="fl">Hairstyle<select id="avHair"><option>Curly</option><option>Bob</option><option>Braids</option><option>Straight</option><option>Updo</option><option>Other</option></select></label>
+  <label class="fl">Expression<select id="avExpr"><option>Neutral</option><option>Smile</option><option>Serious</option><option>Thinking</option><option>Tearful</option><option>Surprised</option><option>Laughing</option></select></label>
+  <div style="margin-top:12px"><label class="btn">Choose the photo<input id="avPhoto" type="file" accept="image/*" class="hide"></label> <span id="avPicked" class="hint"></span></div>
+  <div style="margin-top:12px"><button class="solid" id="avSave">Save this avatar</button></div><div id="avMsg" class="hint" style="margin-top:8px"></div>
+  <div class="hint" style="margin-top:10px">The photo saves to your private Drive. The avatar card and small picture are kept on this device. Family members only with their OK.</div></div>
+</section>
+<section data-p="writer" class="hide">
+ <div class="card"><h3 style="margin-top:0">Script writer</h3><div class="hint">Answer the blanks and pick a formula. This builds the script from your answers with proven ad formulas. It does not use AI, and you can edit every word.</div>
+  <label class="fl">Which business or channel<select id="swBiz"></select></label>
+  <label class="fl">Name to say out loud<input id="swName"></label>
+  <label class="fl">What you're offering<input id="swOffer" placeholder="same-week tax preparation"></label>
+  <label class="fl">Who it's for<input id="swAud" placeholder="self-employed parents"></label>
+  <label class="fl">Their problem. Finish: "Tired of…"<input id="swProb" placeholder="guessing what you owe every April"></label>
+  <label class="fl">The result. Finish: "so you can…"<input id="swBen" placeholder="know your numbers before the deadline"></label>
+  <label class="fl">Proof (optional, must be true)<input id="swProof" placeholder="We have prepared returns since 2010"></label>
+  <label class="fl">What to do next<input id="swCta" placeholder="Tap the link to get started"></label>
+  <label class="fl">Formula<select id="swFw"><option value="AIDA">AIDA: attention, interest, desire, action</option><option value="PAS">PAS: problem, agitate, solve</option><option value="BAB">Before, After, Bridge</option><option value="4U">4U: useful, urgent, unique, specific</option><option value="FAB">FAB: feature, advantage, benefit</option></select></label>
+  <div class="hint" style="margin-top:12px">Length</div><div class="chips" id="swLen"><button data-len="6" >6 seconds</button><button data-len="15" class="on">15 seconds</button><button data-len="30">30 seconds</button></div>
+  <div id="swRule" class="hint" style="margin-top:10px"></div>
+  <div style="margin-top:12px"><button class="solid" id="swGo">Write it</button> <button id="swAll">Write all 5 formulas</button></div></div>
+ <div class="card"><h3 style="margin-top:0">Your script</h3><textarea id="swOut" rows="8" placeholder="Your script shows here. You can also paste any script of your own."></textarea>
+  <div id="swCount" class="hint" style="margin-top:6px"></div>
+  <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><button class="solid" id="swRead">Read it in Record</button><button id="swVideo">Use in Make a video</button><button id="swCopy">Copy</button><button id="swKeep">Save script</button></div><div id="swMsg" class="hint" style="margin-top:8px"></div></div>
+ <div class="card"><h3 style="margin-top:0">Saved scripts</h3><div id="swSaved" class="hint">None yet.</div></div>
+</section>
+<section data-p="video" class="hide">
+ <div class="card"><h3 style="margin-top:0">Make a video</h3><div class="hint">Pick the avatar, the look and the script. <b>The video is not made inside this app yet.</b> Your request saves to your private Drive, the video gets made in a Claude chat, and it comes to you for approval before anything is posted.</div>
+  <label class="fl">Title<input id="vdTitle" placeholder="Tax season opener"></label>
+  <label class="fl">Avatar<select id="vdAvatar"></select></label>
+  <label class="fl">Look<select id="vdLook"></select></label>
+  <label class="fl">Style<select id="vdStyle"><option>Talking to the camera</option><option>Seated at the podcast desk</option><option>Two people at the podcast desk</option></select></label>
+  <label class="fl">Voice<select id="vdVoice"><option>My own recording (I'll record it in Record)</option><option>My voice copy</option></select></label>
+  <label class="fl">Shape<select id="vdShape"><option value="9:16">Tall 9:16 for Reels, Shorts and TikTok</option><option value="1:1">Square 1:1 for the Facebook feed</option><option value="16:9">Wide 16:9 for YouTube and TV</option></select></label>
+  <label class="fl">Words on screen<select id="vdCaps"><option>Captions on</option><option>Captions off</option></select></label>
+  <label class="fl">Where it's going<select id="vdBiz"></select></label>
+  <label class="fl">Script<textarea id="vdScript" rows="6" placeholder="Paste a script, or send one over from Script writer."></textarea></label>
+  <label class="fl">Notes (optional)<input id="vdNotes" placeholder="Fall look, warm lighting"></label>
+  <div style="margin-top:12px"><button class="solid" id="vdSend">Send the request</button></div><div id="vdMsg" class="hint" style="margin-top:8px"></div>
+  <div class="hint" style="margin-top:10px">Posting reminder: avatar videos get the AI label on YouTube, and you review each one first.</div></div>
+ <div class="card"><h3 style="margin-top:0">My requests</h3><div id="vdList" class="hint">None yet.</div></div>
+</section>
+<section data-p="progress" class="hide">
+ <div class="card"><h3 style="margin-top:0">Where the avatar work stands</h3><div class="hint">As of December 5, 2026. This list is updated by hand when the work moves.</div>
+  <h4>Done</h4><ul class="pl">
+   <li>This Studio: script reader, recorder, My files, Looks, and now Avatars, Script writer and Make a video.</li>
+   <li>Your voice: recordings on file in Drive, and a voice copy made from them for narration.</li>
+   <li>Your photos: 5 selfies filed (2 front, smile, tearful, thinking) in 2 hairstyles, curly and bob.</li>
+   <li>Talking-photo test (mouth only): made, and you turned it down as awkward.</li>
+   <li>Moving podcast-desk test: made, and you approved it on December 1 as the look to use.</li>
+   <li>Lip-synced avatar samples of you and a family member in your own voices.</li>
+   <li>First debate skit: all 30 voice lines made.</li></ul>
+  <h4>Not done yet</h4><ul class="pl">
+   <li>The skit's video shots. The free video servers ran out of daily time because the access key was never saved.</li>
+   <li>Looks made automatically from your photo (seasons, outfits).</li>
+   <li>Video made inside this app with one tap. Requests are filled by hand for now.</li>
+   <li>Saving from this app to Drive needed one "Allow" on your computer when last checked on November 29.</li></ul>
+  <h4>AI tools used so far</h4><ul class="pl">
+   <li>Voice copy: F5-TTS. Other character voices: Edge voices.</li>
+   <li>Pictures and sets: FLUX. Talking photo: SadTalker. Lip-sync: Wan 2.2.</li>
+   <li>Moving shots and character locks: Kling. Sound cleanup: DeepFilterNet. Music: MusicGen.</li></ul>
+  <h4>Ownership check</h4><ul class="pl">
+   <li>Yours: your photos, your voice, your scripts, this app, and every finished video.</li>
+   <li>Rented: Kling and the free video servers. Finished clips are downloaded into your Drive so they stay yours.</li></ul>
+  <h4>Your folders</h4><div class="hint"><a class="lk" href="https://drive.google.com/drive/folders/1RvK3DPjrbIO4In4i7Ieog9p0E7mdCJBx" target="_blank" rel="noopener">Voice &amp; Avatar Studio (private)</a><br><a class="lk" href="https://drive.google.com/drive/folders/1Zx_LHzcwwG-rLygqXJqBY92YNVIkW9G4" target="_blank" rel="noopener">Avatar photos</a><br><a class="lk" href="https://drive.google.com/drive/folders/12wVCLb_volgeHl3QpJVRQTWMNl7Gjz8O" target="_blank" rel="noopener">Avatar previews</a></div></div>
+</section>
 </main>
 <div class="bar"><button class="rec" id="recBtn">● Record</button><span id="timer">0:00</span><span id="status" class="hint"></span></div>
 <template id="full"><h2>Opening</h2>
@@ -126,6 +204,7 @@ main{max-width:780px;margin:0 auto;padding:10px 16px 140px}
   <p><b>— End —</b></p>
 
   </template><template id="retakes"><h2>Retakes</h2><p><span class="num">1</span> On our block, you learn the sound of gunshots before you learn your times tables.</p><p><span class="num">2</span> Six shots. One hit a man who was stomping him. One hit the man she was trying to save.</p><p><span class="num">3</span> He told her that without a license, self-defense was a hard sell.</p><p><span class="num">4</span> I told her, say it was self-defense. Say it out loud. Make them answer it. But she was scared. Who wouldn't be?</p><p><span class="num">5</span> Two boys from his school got shot that year.</p><p><span class="num">6</span> Too young to carry legally. Old enough to be scared to death.</p><p><span class="num">7</span> A boy and his grandmother, asked to bet against a blank page.</p><p><span class="num">8</span> I'm saying nobody asked what happened, or why, before they offered us the deal.</p><p><span class="num">9</span> If you're under eighteen, ask for your parent.</p><p><span class="num">10</span> Ask them, have you heard my whole side? If they haven't, make them sit down and listen. Write it out and hand it to them.</p><p><span class="num">11</span> Don't sign anything you don't understand. Ask what it will do to your life in ten years.</p><p><span class="num">12</span> Defend the poor and fatherless: do justice to the afflicted and needy. Psalm 82:3.</p><p><span class="num">13</span> The Lord executeth righteousness and judgment for all that are oppressed. Psalm 103:6.</p><p><span class="num">14</span> The Lord also will be a refuge for the oppressed, a refuge in times of trouble. Psalm 9:9.</p><p><span class="num">15</span> Open the Community Covenant app. The link is in the description. Tap Legal Help, then request a free attorney referral in your state. We are not attorneys, and this is not legal advice. It's free. It's a resource, not a bill. For deeper help, the AI Litigator is $39.99 a month.</p></template>
+<template id="custom"><h2>My own script</h2><p>No script loaded yet. Open <b>Script writer</b>, write or paste one, and tap <b>Read it in Record</b>.</p></template>
 <script>
 (function(){
 var API='https://script.google.com/macros/s/AKfycbzSNCroImVI4ABbqGTC3xpyeRIqhTGGfbkvaj6U5K-LtSyRlhdfpIzTsCjgSvyHWPvBoA/exec';
@@ -146,6 +225,7 @@ function b64(blob){return new Promise(function(res){var fr=new FileReader();fr.o
 function upload(item){return b64(item.blob).then(function(d){return post({action:'studioUpload',token:tok,kind:item.kind,mime:item.blob.type||'audio/webm',name:item.name,note:item.note,b64:d})})}
 function flush(){if(!queue.length)return;if(!tok){needSignin('Sign in to save your recording.');return}var it=queue[0];$('#status').textContent='Saving to Drive…';upload(it).then(function(r){if(r.ok){queue.shift();$('#status').innerHTML='<span class="ok">Saved ✓</span>';flush()}else if(r.auth===false){tok='';ls('studio_tok','');needSignin(r.error)}else $('#status').innerHTML='<span class="err">'+(r.error||'Not saved')+' — will retry</span>'}).catch(function(){$('#status').innerHTML='<span class="err">Offline — saved on this phone, sends when back online</span>'})}
 window.addEventListener('online',flush);setInterval(flush,30000);
+window.STUDIO={send:function(it){queue.push(it);flush()},useScript:function(title,html){window.STUDIO_TITLE=title;document.getElementById('custom').innerHTML=html;which='custom';document.querySelectorAll('[data-s]').forEach(function(x){x.classList.toggle('on',x.dataset.s==='custom')});show();var r=document.querySelector('nav button[data-t="record"]');if(r)r.click();window.scrollTo(0,0)}};
 var rec=null,chunks=[],t0=0,tick=null;
 $('#recBtn').onclick=function(){
  if(rec&&rec.state==='recording'){rec.stop();return}
@@ -155,7 +235,7 @@ $('#recBtn').onclick=function(){
   rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
   rec.onstop=function(){st.getTracks().forEach(function(t){t.stop()});clearInterval(tick);$('#recBtn').textContent='● Record';
    var blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'}),ext=/mp4/.test(blob.type)?'m4a':'webm',d=new Date();
-   queue.push({kind:'voice',blob:blob,name:'Nobody Asked — '+(which==='full'?'full read':'retakes')+' — '+d.toLocaleString().replace(/[\/:,]/g,'-')+'.'+ext,note:'Script: '+which});flush()};
+   queue.push({kind:'voice',blob:blob,name:(which==='custom'?(window.STUDIO_TITLE||'My script'):'Nobody Asked — '+(which==='full'?'full read':'retakes'))+' — '+d.toLocaleString().replace(/[\/:,]/g,'-')+'.'+ext,note:'Script: '+which});flush()};
   rec.start(1000);t0=Date.now();$('#recBtn').textContent='■ Stop';$('#status').textContent='Recording…';
   tick=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);$('#timer').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)},500);
  }).catch(function(){$('#status').innerHTML='<span class="err">Allow the microphone for this page, then try again.</span>'})};
@@ -173,4 +253,104 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=
 window.addEventListener('appinstalled',function(){b.style.display='none';sh.style.display='none'});
 b.onclick=function(){sh.style.display='block'};document.getElementById('instClose').onclick=function(){sh.style.display='none'};
 di.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;di.style.display='none';sh.style.display='none'})};})();
+</script>
+<script>
+(function(){
+function $(s){return document.querySelector(s)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function load(k){try{return JSON.parse(ls(k)||'[]')||[]}catch(e){return []}}
+function save(k,a){ls(k,JSON.stringify(a))}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function stamp(){return new Date().toLocaleString().replace(/[\/:,]/g,'-')}
+function fname(s){return String(s).replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Untitled'}
+function send(it){if(window.STUDIO)window.STUDIO.send(it)}
+function goTab(t){var b=document.querySelector('nav button[data-t="'+t+'"]');if(b)b.click();window.scrollTo(0,0)}
+
+/* ---------- Avatars ---------- */
+var AV='studio_avatars',avs=load(AV);
+if(!ls('studio_av_seed')){
+ [['Front, curly','Curly','Neutral'],['Front, bob','Bob','Neutral'],['Smile, curly','Curly','Smile'],['Tearful','Curly','Tearful'],['Thinking','Curly','Thinking']].forEach(function(a,i){avs.push({id:'seed'+i,name:a[0],who:'Me',hair:a[1],expr:a[2],thumb:'',onFile:true})});
+ save(AV,avs);ls('studio_av_seed','1');
+}
+var avF={hair:'All',expr:'All'},avFile=null;
+function uniq(k){var o=['All'];avs.forEach(function(a){if(o.indexOf(a[k])<0)o.push(a[k])});return o}
+function drawAv(){
+ $('#avFilters').innerHTML=['hair','expr'].map(function(k){return '<div class="chiprow"><span class="hint">'+(k==='hair'?'Hairstyle':'Expression')+'</span>'+uniq(k).map(function(v){return '<button data-avf="'+k+'" data-v="'+esc(v)+'"'+(avF[k]===v?' class="on"':'')+'>'+esc(v)+'</button>'}).join('')+'</div>'}).join('');
+ var list=avs.filter(function(a){return (avF.hair==='All'||a.hair===avF.hair)&&(avF.expr==='All'||a.expr===avF.expr)});
+ $('#avGrid').innerHTML=list.map(function(a){return '<div class="look">'+(a.thumb?'<img class="avimg" alt="" src="'+a.thumb+'">':'<div class="avimg ph">Photo in Drive</div>')+'<div style="font-weight:700;margin-top:6px">'+esc(a.name)+'</div><div class="hint">'+esc(a.who)+' · '+esc(a.hair)+' · '+esc(a.expr)+'</div><button style="margin-top:8px" data-avuse="'+esc(a.id)+'">Use in a video</button>'+(a.onFile?'':'<button style="margin-top:6px;border-color:var(--line);color:var(--muted)" data-avdel="'+esc(a.id)+'">Remove card</button>')+'</div>'}).join('')||'<div class="hint">No avatars match.</div>';
+ var sel=$('#vdAvatar'),cur=sel.value;sel.innerHTML=avs.map(function(a){return '<option value="'+esc(a.id)+'">'+esc(a.name)+' ('+esc(a.who)+')</option>'}).join('');if(cur)sel.value=cur;
+}
+$('#avFilters').onclick=function(e){var b=e.target.closest('[data-avf]');if(!b)return;avF[b.dataset.avf]=b.dataset.v;drawAv()};
+$('#avGrid').onclick=function(e){var u=e.target.closest('[data-avuse]'),d=e.target.closest('[data-avdel]');
+ if(u){$('#vdAvatar').value=u.dataset.avuse;goTab('video')}
+ if(d){avs=avs.filter(function(a){return a.id!==d.dataset.avdel});save(AV,avs);drawAv();$('#avMsg').textContent='Card removed from this device. The photo is still in your Drive.'}};
+$('#avPhoto').onchange=function(){avFile=this.files[0]||null;$('#avPicked').textContent=avFile?avFile.name:''};
+function thumb(file){return new Promise(function(res){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=220,r=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);var d='';try{d=c.toDataURL('image/jpeg',.72)}catch(e){}res(d)};img.onerror=function(){res('')};img.src=u})}
+$('#avSave').onclick=function(){
+ var name=$('#avName').value.trim();
+ if(!avFile){$('#avMsg').innerHTML='<span class="err">Choose the photo first.</span>';return}
+ if(!name)name=$('#avHair').value+', '+$('#avExpr').value.toLowerCase();
+ var who=$('#avWho').value,hair=$('#avHair').value,expr=$('#avExpr').value,f=avFile,ext=(f.name.match(/\.[A-Za-z0-9]+$/)||['.jpg'])[0];
+ thumb(f).then(function(t){
+  avs.push({id:'a'+Date.now(),name:name,who:who,hair:hair,expr:expr,thumb:t,onFile:false});
+  try{save(AV,avs)}catch(e){}
+  send({kind:'photo',blob:f,name:'Avatar - '+fname(name)+' - '+hair+' - '+expr+' - '+who+ext,note:'Avatar source photo: '+who+', '+hair+', '+expr});
+  avFile=null;$('#avPhoto').value='';$('#avPicked').textContent='';$('#avName').value='';drawAv();
+  $('#avMsg').innerHTML='<span class="ok">Avatar card saved.</span> The photo is on its way to your Drive. Watch the bar at the bottom for "Saved".';
+ })};
+
+/* ---------- Script writer ---------- */
+var BIZ=[['Crisp Clean Tax','Tax ads: never promise a refund amount or a guaranteed result.'],['Crisp Cares Home Care',''],['Crisp Cares Heating & Cooling',''],['Crisp Clean Merch',''],['CMCC Training Institute','Training ads: do not promise a job or a wage.'],['Community Covenant',''],['Mommy Is Human Too',''],['Faith and Findings Forum',''],['Other','']];
+var opts=BIZ.map(function(b){return '<option>'+esc(b[0])+'</option>'}).join('');
+$('#swBiz').innerHTML=opts;$('#vdBiz').innerHTML=opts;
+function bizRule(){var b=BIZ.filter(function(x){return x[0]===$('#swBiz').value})[0];$('#swRule').textContent=b&&b[1]?b[1]:'';if($('#swBiz').value!=='Other')$('#swName').value=$('#swBiz').value;else $('#swName').value=''}
+$('#swBiz').onchange=bizRule;bizRule();
+var swLen=15;$('#swLen').onclick=function(e){var b=e.target.closest('[data-len]');if(!b)return;swLen=+b.dataset.len;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
+function cl(s){return String(s||'').trim().replace(/[.!?\s]+$/,'')}
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function low(s){return s?s.charAt(0).toLowerCase()+s.slice(1):s}
+function vals(){return {n:cl($('#swName').value)||'We',o:cl($('#swOffer').value),a:cl($('#swAud').value),p:low(cl($('#swProb').value)),b:low(cl($('#swBen').value)),pr:cl($('#swProof').value),c:cl($('#swCta').value)}}
+function write(fw,L,v){
+ var A=cap(v.a),O=cap(v.o),C=cap(v.c)+'.',P=v.pr?cap(v.pr)+'. ':'',B=cap(v.b),t;
+ if(fw==='AIDA')t=L===6?A+': '+v.b+'. '+C:L===15?A+', tired of '+v.p+'? '+v.n+' offers '+v.o+', so you can '+v.b+'. '+C:A+', are you tired of '+v.p+'? You are not the only one. '+v.n+' offers '+v.o+'. It is built so you can '+v.b+'. '+P+'Picture that handled for good. '+C;
+ else if(fw==='PAS')t=L===6?'Tired of '+v.p+'? '+v.n+' can help. '+C:L===15?'Tired of '+v.p+'? It gets heavier the longer it sits. '+v.n+' offers '+v.o+', so you can '+v.b+'. '+C:A+', let’s talk about '+v.p+'. It costs you time, money and peace of mind, and waiting makes it worse. Here is the fix: '+v.o+' from '+v.n+'. You get to '+v.b+'. '+P+C;
+ else if(fw==='BAB')t=L===6?'From '+v.p+' to this: you '+v.b+'. '+C:L===15?'Right now: '+v.p+'. Imagine that you '+v.b+' instead. The bridge is '+v.o+' from '+v.n+'. '+C:'Before: '+v.p+'. Every week, the same thing. After: you '+v.b+', and it stays that way. What gets you from one to the other? '+O+' from '+v.n+'. '+P+C;
+ else if(fw==='4U')t=L===6?A+': '+v.o+', now. '+C:L===15?A+': '+v.o+', so you can '+v.b+'. Only at '+v.n+'. Don’t wait. '+C:A+', this one is for you. '+O+' from '+v.n+' lets you '+v.b+'. No more '+v.p+'. '+P+'The sooner you start, the sooner it is handled. '+C;
+ else t=L===6?O+'. So you can '+v.b+'. '+C:L===15?v.n+' offers '+v.o+'. That means no more '+v.p+'. So you can '+v.b+'. '+C:'Here is what '+v.n+' offers: '+v.o+'. Here is why it matters: no more '+v.p+'. And here is what it does for you: you '+v.b+'. '+P+C;
+ return t.replace(/\s+/g,' ').trim();
+}
+function count(){var t=$('#swOut').value.trim(),w=t?t.split(/\s+/).length:0,s=Math.round(w/2.5);$('#swCount').textContent=w?w+' words, about '+s+' seconds read aloud'+(s>swLen+3&&!/\n\n/.test(t)?'. That is longer than '+swLen+' seconds, so trim a few words.':'.'):''}
+function need(){var v=vals();if(!v.o||!v.a||!v.p||!v.b||!v.c){$('#swMsg').innerHTML='<span class="err">Fill in the offer, who it’s for, the problem, the result and what to do next.</span>';return null}$('#swMsg').textContent='';return v}
+$('#swGo').onclick=function(){var v=need();if(!v)return;$('#swOut').value=write($('#swFw').value,swLen,v);count()};
+$('#swAll').onclick=function(){var v=need();if(!v)return;$('#swOut').value=['AIDA','PAS','BAB','4U','FAB'].map(function(f){return f+'\n'+write(f,swLen,v)}).join('\n\n');count();$('#swMsg').textContent='Five versions to compare. Keep the one you like and delete the rest before you record.'};
+$('#swOut').oninput=count;
+function title(){var v=vals();return fname(($('#swBiz').value==='Other'?v.n:$('#swBiz').value)+' - '+(v.o||'script'))}
+function paras(t){return '<h2>'+esc(title())+'</h2>'+t.split(/\n+/).filter(function(x){return x.trim()}).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')}
+function has(){var t=$('#swOut').value.trim();if(!t)$('#swMsg').innerHTML='<span class="err">Write or paste a script first.</span>';return t}
+$('#swRead').onclick=function(){var t=has();if(!t||!window.STUDIO)return;ls('studio_custom',JSON.stringify({title:title(),text:t}));window.STUDIO.useScript(title(),paras(t))};
+$('#swVideo').onclick=function(){var t=has();if(!t)return;$('#vdScript').value=t;$('#vdBiz').value=$('#swBiz').value;if(!$('#vdTitle').value)$('#vdTitle').value=title();goTab('video')};
+$('#swCopy').onclick=function(){var t=has();if(!t)return;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('#swMsg').innerHTML='<span class="ok">Copied.</span>'}).catch(function(){$('#swOut').select();$('#swMsg').textContent='Select the text and copy it.'})};
+var SC='studio_scripts',scs=load(SC);
+function drawSc(){$('#swSaved').innerHTML=scs.map(function(s,i){return '<div class="row"><b>'+esc(s.title)+'</b><div>'+esc(s.text.slice(0,110))+(s.text.length>110?'…':'')+'</div><button data-scopen="'+i+'">Open</button> <button data-scdel="'+i+'" style="border-color:var(--line);color:var(--muted)">Remove</button></div>'}).join('')||'None yet.'}
+$('#swKeep').onclick=function(){var t=has();if(!t)return;scs.unshift({title:title(),text:t,at:new Date().toISOString()});save(SC,scs);drawSc();send({kind:'photo',blob:new Blob([t],{type:'text/plain'}),name:'Script - '+title()+' - '+stamp()+'.txt',note:'Script from Script writer'});$('#swMsg').innerHTML='<span class="ok">Saved on this device.</span> A copy is on its way to your Drive.'};
+$('#swSaved').onclick=function(e){var o=e.target.closest('[data-scopen]'),d=e.target.closest('[data-scdel]');if(o){$('#swOut').value=scs[+o.dataset.scopen].text;count();window.scrollTo(0,0)}if(d){scs.splice(+d.dataset.scdel,1);save(SC,scs);drawSc()}};
+try{var cs=JSON.parse(ls('studio_custom')||'null');if(cs&&cs.text){window.STUDIO_TITLE=cs.title;document.getElementById('custom').innerHTML='<h2>'+esc(cs.title)+'</h2>'+cs.text.split(/\n+/).filter(function(x){return x.trim()}).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')}}catch(e){}
+
+/* ---------- Make a video ---------- */
+var LOOKS=['As in the photo','Fall','Winter','Christmas','Spring','Summer','Easter Sunday','Church','Business','Casual','Car selfie'];
+$('#vdLook').innerHTML=LOOKS.map(function(l){return '<option>'+l+'</option>'}).join('');
+var RQ='studio_requests',rqs=load(RQ);
+function drawRq(){$('#vdList').innerHTML=rqs.map(function(r){return '<div class="row"><b>'+esc(r.title)+'</b><div>'+esc(r.avatar)+' · '+esc(r.look)+' · '+esc(r.shape)+' · '+esc(r.goingTo)+'</div><div>Sent '+esc(new Date(r.at).toLocaleDateString())+'. Waiting to be made.</div></div>'}).join('')||'None yet.'}
+$('#vdSend').onclick=function(){
+ var sc=$('#vdScript').value.trim(),a=avs.filter(function(x){return x.id===$('#vdAvatar').value})[0];
+ if(!sc){$('#vdMsg').innerHTML='<span class="err">Add the script first.</span>';return}
+ if(!a){$('#vdMsg').innerHTML='<span class="err">Pick an avatar.</span>';return}
+ var r={type:'video-request',title:$('#vdTitle').value.trim()||'Untitled video',avatar:a.name,who:a.who,hair:a.hair,expression:a.expr,look:$('#vdLook').value,style:$('#vdStyle').value,voice:$('#vdVoice').value,shape:$('#vdShape').value,captions:$('#vdCaps').value,goingTo:$('#vdBiz').value,notes:$('#vdNotes').value.trim(),script:sc,words:sc.split(/\s+/).length,at:new Date().toISOString()};
+ rqs.unshift(r);save(RQ,rqs);drawRq();
+ send({kind:'photo',blob:new Blob([JSON.stringify(r,null,1)],{type:'text/plain'}),name:'Video request - '+fname(r.title)+' - '+stamp()+'.txt',note:'Video request'});
+ $('#vdMsg').innerHTML='<span class="ok">Request sent.</span> It is saving to your Drive. Tell Claude "make my Studio video request" and it gets made and sent to you to approve.';
+ $('#vdTitle').value='';$('#vdNotes').value='';
+};
+drawAv();drawSc();drawRq();
+})();
 </script></body></html>
