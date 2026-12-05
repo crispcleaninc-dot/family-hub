@@ -30,7 +30,7 @@ select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chiprow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}.chips button{padding:6px 12px;font-size:14px}.chips button.on{background:var(--gold);color:#1a1712}
 .avimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}.avimg.ph{display:flex;align-items:center;justify-content:center;background:#16233f;color:var(--muted);font-size:13px;border:1px dashed var(--line)}
 .row{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--ink)}.row button{margin-top:6px;padding:6px 12px;font-size:14px}
-h4{color:var(--gold);margin:18px 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}.pl{margin:0;padding-left:20px;line-height:1.6;font-size:15px}.lk{color:var(--gold);line-height:2}
+h4{color:var(--gold);margin:18px 0 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}.pl{margin:0;padding-left:20px;line-height:1.6;font-size:15px}.lk{color:var(--gold);line-height:2}.tag{font-size:12px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:1px 8px;margin-left:4px}.tag.no{border-color:var(--line);color:var(--muted)}
 </style></head><body>
 <header><b>Voice & Avatar Studio</b><button id="smaller">A−</button><button id="bigger">A+</button><button id="scrollBtn">Auto-scroll</button><button id="installBtn">Install app</button></header>
 <div id="instSheet" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;padding:20px;overflow:auto"><div style="background:#fff;color:#14213d;border-radius:14px;padding:18px;max-width:480px;margin:40px auto;font-size:17px;line-height:1.45"><h3 style="margin-top:0">Install Voice &amp; Avatar Studio</h3><button id="doInstall" style="display:none;width:100%;padding:12px;font-size:17px;margin-bottom:12px">Install on this device now</button><p><b>iPhone / iPad</b><br>Open this page in <b>Safari</b> → tap the <b>Share</b> button → <b>Add to Home Screen</b> → <b>Add</b>.</p><p><b>Android</b><br>Open in <b>Chrome</b> → tap <b>⋮</b> → <b>Install app</b>.</p><p><b>Windows / Mac</b><br>Open in <b>Chrome or Edge</b> → click the install icon at the right end of the address bar.</p><p>After that it opens from its own icon like any app, and your recordings still send by themselves.</p><button id="instClose" style="width:100%;padding:12px;font-size:17px">Close</button></div></div>
@@ -47,6 +47,17 @@ h4{color:var(--gold);margin:18px 0 6px;font-size:14px;letter-spacing:.06em;text-
 <section data-p="avatars" class="hide">
  <div class="card"><h3 style="margin-top:0">My avatars</h3><div class="hint">One avatar from each photo, so you can pick your look for the day or the video. One clear photo is enough to start an avatar.</div>
   <div class="chips" id="avFilters"></div><div class="looks" id="avGrid" style="margin-top:10px"></div></div>
+ <div class="card"><h3 style="margin-top:0">Avatar versions</h3><div class="hint">Every version of an avatar made in another tool, like Kling AI, is logged here so you can pick one for a video. Claude adds to this list as versions are made. You can add one too.</div>
+  <div class="chips" id="vrFilters"></div><div id="vrList" style="margin-top:6px"></div>
+  <details style="margin-top:12px"><summary style="color:var(--gold);font-weight:600;cursor:pointer">Add a version myself</summary>
+   <label class="fl">Name<input id="vrName" placeholder="Winter coat, desk shot"></label>
+   <label class="fl">Who is it<select id="vrWho"><option>Me</option><option>Family member</option></select></label>
+   <label class="fl">Made in<select id="vrTool"><option>Kling AI</option><option>Hugging Face</option><option>SadTalker</option><option>Other</option></select></label>
+   <label class="fl">Status<select id="vrStatus"><option>Testing</option><option>Approved</option><option>In use</option><option>Turned down</option></select></label>
+   <label class="fl">Link to the clip or picture (optional)<input id="vrLink" placeholder="https://"></label>
+   <label class="fl">Note (optional)<input id="vrNote"></label>
+   <div style="margin-top:12px"><button class="solid" id="vrSave">Save this version</button></div><div id="vrMsg" class="hint" style="margin-top:8px"></div>
+   <div class="hint" style="margin-top:8px">Versions you add are kept on this device, and a note goes to your Drive so Claude can add them to the main list.</div></details></div>
  <div class="card"><h3 style="margin-top:0">Add an avatar from 1 photo</h3>
   <div class="hint">Best photo: facing the camera, chest up, daylight on your face, plain wall, and some room around your head. A photo cropped tight on the face failed before.</div>
   <label class="fl">Name for this look<input id="avName" placeholder="Curly, big smile"></label>
@@ -80,6 +91,7 @@ h4{color:var(--gold);margin:18px 0 6px;font-size:14px;letter-spacing:.06em;text-
  <div class="card"><h3 style="margin-top:0">Make a video</h3><div class="hint">Pick the avatar, the look and the script. <b>The video is not made inside this app yet.</b> Your request saves to your private Drive, the video gets made in a Claude chat, and it comes to you for approval before anything is posted.</div>
   <label class="fl">Title<input id="vdTitle" placeholder="Tax season opener"></label>
   <label class="fl">Avatar<select id="vdAvatar"></select></label>
+  <label class="fl">Avatar version made in another tool (optional)<select id="vdVersion"></select></label>
   <label class="fl">Look<select id="vdLook"></select></label>
   <label class="fl">Style<select id="vdStyle"><option>Talking to the camera</option><option>Seated at the podcast desk</option><option>Two people at the podcast desk</option></select></label>
   <label class="fl">Voice<select id="vdVoice"><option>My own recording (I'll record it in Record)</option><option>My voice copy</option></select></label>
@@ -101,9 +113,10 @@ h4{color:var(--gold);margin:18px 0 6px;font-size:14px;letter-spacing:.06em;text-
    <li>Talking-photo test (mouth only): made, and you turned it down as awkward.</li>
    <li>Moving podcast-desk test: made, and you approved it on December 1 as the look to use.</li>
    <li>Lip-synced avatar samples of you and a family member in your own voices.</li>
-   <li>First debate skit: all 30 voice lines made.</li></ul>
+   <li>First debate skit: all 30 voice lines made.</li>
+   <li>Avatar versions list: every version made in Kling AI or another tool is logged on the Avatars screen.</li></ul>
   <h4>Not done yet</h4><ul class="pl">
-   <li>The skit's video shots. The free video servers ran out of daily time because the access key was never saved.</li>
+   <li>The rest of the skit's video shots. They are now being made in Kling AI on your paid plan. Shot 02 (you) is approved, and shot 01 is being redone.</li>
    <li>Looks made automatically from your photo (seasons, outfits).</li>
    <li>Video made inside this app with one tap. Requests are filled by hand for now.</li>
    <li>Saving from this app to Drive needed one "Allow" on your computer when last checked on November 29.</li></ul>
@@ -345,12 +358,43 @@ $('#vdSend').onclick=function(){
  var sc=$('#vdScript').value.trim(),a=avs.filter(function(x){return x.id===$('#vdAvatar').value})[0];
  if(!sc){$('#vdMsg').innerHTML='<span class="err">Add the script first.</span>';return}
  if(!a){$('#vdMsg').innerHTML='<span class="err">Pick an avatar.</span>';return}
- var r={type:'video-request',title:$('#vdTitle').value.trim()||'Untitled video',avatar:a.name,who:a.who,hair:a.hair,expression:a.expr,look:$('#vdLook').value,style:$('#vdStyle').value,voice:$('#vdVoice').value,shape:$('#vdShape').value,captions:$('#vdCaps').value,goingTo:$('#vdBiz').value,notes:$('#vdNotes').value.trim(),script:sc,words:sc.split(/\s+/).length,at:new Date().toISOString()};
+ var r={type:'video-request',title:$('#vdTitle').value.trim()||'Untitled video',avatar:a.name,who:a.who,hair:a.hair,expression:a.expr,look:$('#vdLook').value,version:(window.STUDIO_VERSION?window.STUDIO_VERSION():''),style:$('#vdStyle').value,voice:$('#vdVoice').value,shape:$('#vdShape').value,captions:$('#vdCaps').value,goingTo:$('#vdBiz').value,notes:$('#vdNotes').value.trim(),script:sc,words:sc.split(/\s+/).length,at:new Date().toISOString()};
  rqs.unshift(r);save(RQ,rqs);drawRq();
  send({kind:'photo',blob:new Blob([JSON.stringify(r,null,1)],{type:'text/plain'}),name:'Video request - '+fname(r.title)+' - '+stamp()+'.txt',note:'Video request'});
  $('#vdMsg').innerHTML='<span class="ok">Request sent.</span> It is saving to your Drive. Tell Claude "make my Studio video request" and it gets made and sent to you to approve.';
  $('#vdTitle').value='';$('#vdNotes').value='';
 };
 drawAv();drawSc();drawRq();
+})();
+
+/* ---------- Avatar versions ---------- */
+(function(){
+function $(s){return document.querySelector(s)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+var MK='studio_versions_mine',CK='studio_versions_cache',mine=[],shared=[],f='All';
+try{mine=JSON.parse(ls(MK)||'[]')||[]}catch(e){}
+try{shared=JSON.parse(ls(CK)||'[]')||[]}catch(e){}
+function all(){return shared.concat(mine)}
+function safeLink(u){return /^https:\/\//i.test(u||'')?u:''}
+function draw(){
+ var a=all(),tools=['All'];a.forEach(function(v){if(tools.indexOf(v.tool)<0)tools.push(v.tool)});
+ $('#vrFilters').innerHTML=tools.map(function(t){return '<button data-vrf="'+esc(t)+'"'+(f===t?' class="on"':'')+'>'+esc(t)+'</button>'}).join('');
+ var l=a.filter(function(v){return f==='All'||v.tool===f});
+ $('#vrList').innerHTML=l.map(function(v){var u=safeLink(v.link);return '<div class="row"><b>'+esc(v.name)+'</b> <span class="tag'+(v.status==='Turned down'?' no':'')+'">'+esc(v.status)+'</span><div>'+esc(v.who)+' · '+esc(v.tool)+(v.made?' · '+esc(v.made):'')+'</div>'+(v.note?'<div class="hint">'+esc(v.note)+'</div>':'')+(u?'<a class="lk" href="'+esc(u)+'" target="_blank" rel="noopener">Open it</a> ':'')+(v.status==='Turned down'?'':'<button data-vruse="'+esc(v.id)+'">Use in a video</button>')+(v.mine?' <button data-vrdel="'+esc(v.id)+'" style="border-color:var(--line);color:var(--muted)">Remove</button>':'')+'</div>'}).join('')||'<div class="hint">No versions yet.</div>';
+ var s=$('#vdVersion'),cur=s.value;s.innerHTML='<option value="">No set version</option>'+a.filter(function(v){return v.status!=='Turned down'}).map(function(v){return '<option value="'+esc(v.id)+'">'+esc(v.name)+' ('+esc(v.who)+', '+esc(v.tool)+')</option>'}).join('');s.value=cur;
+}
+window.STUDIO_VERSION=function(){var id=$('#vdVersion').value,v=all().filter(function(x){return x.id===id})[0];return v?v.name+' ('+v.who+', '+v.tool+')':''};
+$('#vrFilters').onclick=function(e){var b=e.target.closest('[data-vrf]');if(!b)return;f=b.dataset.vrf;draw()};
+$('#vrList').onclick=function(e){var u=e.target.closest('[data-vruse]'),d=e.target.closest('[data-vrdel]');
+ if(u){$('#vdVersion').value=u.dataset.vruse;var n=document.querySelector('nav button[data-t="video"]');if(n)n.click();window.scrollTo(0,0)}
+ if(d){mine=mine.filter(function(v){return v.id!==d.dataset.vrdel});ls(MK,JSON.stringify(mine));draw()}};
+$('#vrSave').onclick=function(){var n=$('#vrName').value.trim();if(!n){$('#vrMsg').innerHTML='<span class="err">Give it a name.</span>';return}
+ var d=new Date(),v={id:'m'+Date.now(),who:$('#vrWho').value,name:n,tool:$('#vrTool').value,made:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2),status:$('#vrStatus').value,note:$('#vrNote').value.trim(),link:safeLink($('#vrLink').value.trim()),mine:true};
+ mine.push(v);ls(MK,JSON.stringify(mine));draw();
+ if(window.STUDIO)window.STUDIO.send({kind:'photo',blob:new Blob([JSON.stringify(v,null,1)],{type:'text/plain'}),name:'Avatar version - '+n.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim().slice(0,60)+'.txt',note:'Avatar version added in the Studio'});
+ $('#vrName').value='';$('#vrLink').value='';$('#vrNote').value='';$('#vrMsg').innerHTML='<span class="ok">Version saved.</span>'};
+draw();
+fetch('versions.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(Array.isArray(j)){shared=j;ls(CK,JSON.stringify(j));draw()}}).catch(function(){});
 })();
 </script></body></html>
