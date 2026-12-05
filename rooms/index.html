@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Room Studio</title>
+<meta name="theme-color" content="#1B2951">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--navy:#1B2951;--ink:#1d2433;--mut:#5c6578;--line:#d9dde6;--bg:#f4f5f8;--card:#fff;--acc:#b9772f;--ok:#1f7a4d;--bad:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overscroll-behavior:none}
+header{position:fixed;top:0;left:0;right:0;height:52px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;z-index:20}
+header b{font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-size:15px}
+main{position:absolute;top:52px;bottom:66px;left:0;right:0;overflow:auto;padding:12px;max-width:1100px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;font-size:12px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button span{font-size:22px;line-height:1}
+nav button.on{color:var(--navy);font-weight:700}
+h2{font-size:19px;margin:6px 0 8px}h3{font-size:16px;margin:14px 0 6px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:11px 14px;font-size:15px;min-height:46px;cursor:pointer}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.on{background:#e7ebf7;border-color:var(--navy);font-weight:700}.btn.bad{color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#e9ebf0 center/cover no-repeat;cursor:pointer}
+.th.cut{background-size:contain;background-color:#fff;background-image:none}
+.th img{width:100%;height:100%;object-fit:contain}
+.th small{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage{position:relative;background:#11151f;border-radius:12px;overflow:hidden;touch-action:none;user-select:none}
+.stage canvas{display:block;width:100%;height:auto;touch-action:none}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 0}.strip .th{flex:0 0 78px;height:78px}
+label.f{display:block;font-size:13px;color:var(--mut);margin:8px 0 2px}
+input[type=text],input[type=number],input[type=url],select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+input[type=range]{width:100%;height:34px}
+.sl{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px;font-size:14px}
+.sheet{position:fixed;inset:0;background:rgba(10,14,25,.55);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#fff;border-radius:18px 18px 0 0;padding:16px;width:100%;max-width:640px;max-height:86vh;overflow:auto}
+.sheet h2{margin-top:0}
+[hidden]{display:none!important}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.step:first-of-type{border-top:0}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tot{font-size:18px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 16px;border-radius:12px;z-index:60;font-size:15px;max-width:90vw}
+.pill{display:inline-block;font-size:12px;border-radius:20px;padding:2px 8px;background:#e7ebf7;color:var(--navy)}.pill.need{background:#fde9d2;color:#8a4b08}
+</style>
+</head>
+<body>
+<header><b id="ttl">Room Studio</b><button id="hubBtn" onclick="location.href='../'">Family Hub</button></header>
+<main id="view"></main>
+<nav id="nav">
+  <button data-t="home"><span>🏠</span>Start</button>
+  <button data-t="photos"><span>🖼️</span>Photos</button>
+  <button data-t="cut"><span>✂️</span>Cut out</button>
+  <button data-t="design"><span>🛋️</span>Design</button>
+  <button data-t="list"><span>🧾</span>List</button>
+</nav>
+<div id="sheet" class="sheet" hidden><div id="sheetIn"></div></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="bfile" accept=".json,application/json" hidden>
+<script>
+'use strict';
+/* ---------- storage: everything stays on this device ---------- */
+const DB=new Promise((res,rej)=>{const r=indexedDB.open('room-studio',1);r.onupgradeneeded=()=>{r.result.createObjectStore('kv');r.result.createObjectStore('img')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function idb(store,mode,fn){const db=await DB;return new Promise((res,rej)=>{const t=db.transaction(store,mode);const rq=fn(t.objectStore(store));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error)})}
+const putImg=(id,b)=>idb('img','readwrite',s=>s.put(b,id)),getImg=id=>idb('img','readonly',s=>s.get(id)),delImg=id=>idb('img','readwrite',s=>s.delete(id));
+let S={photos:[],cutouts:[],rooms:[],cur:null};
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>idb('kv','readwrite',s=>s.put(S,'state')),250)}
+const uid=()=>Math.random().toString(36).slice(2,10);
+const $=s=>document.querySelector(s),view=$('#view');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m,ms){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),ms||2600)}
+const money=n=>'$'+(Math.round((+n||0)*100)/100).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const urls=new Map();async function urlOf(id){if(urls.has(id))return urls.get(id);const b=await getImg(id);if(!b)return'';const u=URL.createObjectURL(b);urls.set(id,u);return u}
+const bmps=new Map();async function bmpOf(id){if(bmps.has(id))return bmps.get(id);const b=await getImg(id);if(!b)return null;const im=await createImageBitmap(b);bmps.set(id,im);return im}
+function sheet(html){$('#sheetIn').innerHTML=html;$('#sheet').hidden=false}
+function closeSheet(){$('#sheet').hidden=true;$('#sheetIn').innerHTML=''}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+
+/* ---------- adding pictures ---------- */
+let pendShelf='room';
+async function addBlob(blob,shelf,name){
+  const im=await createImageBitmap(blob);const m=2000,k=Math.min(1,m/Math.max(im.width,im.height));
+  const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const id=uid();await putImg(id,out);
+  S.photos.push({id,name:name||'',shelf,w:c.width,h:c.height});save();return id}
+$('#file').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;toast('Adding '+fs.length+' picture'+(fs.length>1?'s':'')+'…');
+  for(const f of fs){try{await addBlob(f,pendShelf,f.name.replace(/\.[^.]+$/,''))}catch(x){toast('Could not read '+f.name)}}go(tab)});
+function pick(shelf){pendShelf=shelf;$('#file').click()}
+async function pasteImg(shelf){try{const items=await navigator.clipboard.read();for(const it of items){const t=it.types.find(x=>x.startsWith('image/'));if(t){await addBlob(await it.getType(t),shelf,'Pasted picture');toast('Picture added');return go(tab)}}toast('No picture is copied yet. Copy a picture first, then tap Paste.')}catch(e){toast('Paste was blocked. Save the picture or take a screenshot, then use Add pictures.',4200)}}
+async function linkImg(shelf){const u=prompt('Paste the link to the picture (it must end in a picture, not a web page):');if(!u)return;try{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw 0;const b=await r.blob();if(!b.type.startsWith('image/'))throw 0;await addBlob(b,shelf,'From the web');toast('Picture added');go(tab)}catch(e){toast('That website does not let apps copy its pictures. Take a screenshot of it, then use Add pictures.',5200)}}
+document.addEventListener('paste',async e=>{const f=[...(e.clipboardData||{}).files||[]].find(x=>x.type.startsWith('image/'));if(f){await addBlob(f,tab==='photos'?pendShelf:'ideas','Pasted picture');toast('Picture added to Photos');if(tab==='photos')go(tab)}});
+
+/* ---------- navigation ---------- */
+let tab='home',seq=0;
+const TITLES={home:'Room Studio',photos:'Photos',cut:'Cut out an item',design:'Design a room',list:'Shopping list'};
+function go(t,arg){tab=t;seq++;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#ttl').textContent=TITLES[t];view.scrollTop=0;({home,photos,cut,design,list})[t](arg)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+
+/* ---------- start ---------- */
+function home(){
+  const np=S.photos.length,nc=S.cutouts.length,nr=S.rooms.length;
+  view.innerHTML=`<div class="card"><h2>Plan a room in 4 steps</h2>
+  <div class="step"><div class="num">1</div><div class="grow"><b>Add your pictures</b><p class="mut">The empty rooms, the furniture you own, and furniture you like online. ${np} added.</p><button class="btn pri" onclick="go('photos')">Open Photos</button></div></div>
+  <div class="step"><div class="num">2</div><div class="grow"><b>Cut out the items</b><p class="mut">Lift a couch, bed or lamp out of its picture so it can go in a room. ${nc} cut out.</p><button class="btn pri" onclick="go('cut')">Cut out an item</button></div></div>
+  <div class="step"><div class="num">3</div><div class="grow"><b>Design the room</b><p class="mut">Drag items into the room photo. Paint walls and floors. Mark zones. ${nr} room${nr==1?'':'s'}.</p><button class="btn pri" onclick="go('design')">Design a room</button></div></div>
+  <div class="step"><div class="num">4</div><div class="grow"><b>See what to buy</b><p class="mut">Tap a zone to see what is there and what it still needs, with prices and totals.</p><button class="btn pri" onclick="go('list')">Open the list</button></div></div></div>
+  <div class="card"><b>Your pictures stay on this device.</b><p class="mut">Nothing is uploaded. Use Backup on the List page to move your work to another phone or computer.</p></div>`}
+
+/* ---------- photos ---------- */
+const SHELVES=[['room','New house rooms','Empty rooms you want to design.'],['ours','Furniture we own','Pictures from the old house or of single pieces.'],['ideas','Ideas from online','Screenshots or saved pictures of things you may buy.']];
+async function photos(){
+  const my=seq;let h='';for(const [k,t,d] of SHELVES){const ps=S.photos.filter(p=>p.shelf===k);
+    h+=`<div class="card"><h2>${t}</h2><p class="mut">${d}</p><div class="row"><button class="btn pri" onclick="pick('${k}')">＋ Add pictures</button>${k==='ideas'?`<button class="btn" onclick="pasteImg('ideas')">Paste</button><button class="btn" onclick="linkImg('ideas')">From a link</button>`:''}</div><div class="grid" style="margin-top:10px">`;
+    for(const p of ps)h+=`<div class="th" data-p="${p.id}" style="background-image:url('${await urlOf(p.id)}')"><small>${esc(p.name||'Tap for options')}</small></div>`;
+    h+=`</div></div>`}
+  h+=`<div class="card"><h2>Cut-out items</h2><p class="mut">Items ready to place in a room.</p><div class="grid">`;
+  for(const c of S.cutouts)h+=`<div class="th cut" data-c="${c.id}"><img src="${await urlOf(c.id)}" alt=""><small>${esc(c.name||'Item')}</small></div>`;
+  h+=`</div>${S.cutouts.length?'':'<p class="mut">None yet. Tap a picture above, then Cut out an item.</p>'}</div>`;
+  if(my!==seq)return;view.innerHTML=h;
+  view.onclick=e=>{const a=e.target.closest('[data-p]'),c=e.target.closest('[data-c]');if(a)photoMenu(a.dataset.p);else if(c)cutMenu(c.dataset.c)}}
+function photoMenu(id){const p=S.photos.find(x=>x.id===id);
+  sheet(`<h2>${esc(p.name||'Picture')}</h2><div class="row" style="flex-direction:column;align-items:stretch">
+  <button class="btn pri" onclick="closeSheet();go('cut','${id}')">✂️ Cut out an item from this picture</button>
+  <button class="btn pri" onclick="closeSheet();newRoom('${id}')">🛋️ Design this room</button>
+  <button class="btn" onclick="renPhoto('${id}')">Rename</button>
+  <button class="btn bad" onclick="rmPhoto('${id}')">Delete picture</button><button class="btn" onclick="closeSheet()">Close</button></div>`)}
+function renPhoto(id){const p=S.photos.find(x=>x.id===id);const n=prompt('Name for this picture:',p.name||'');if(n!=null){p.name=n;save();closeSheet();go('photos')}}
+function rmPhoto(id){if(S.rooms.some(r=>r.photoId===id))return toast('A room design uses this picture. Delete that room first.',3600);if(!confirm('Delete this picture? This cannot be undone.'))return;S.photos=S.photos.filter(x=>x.id!==id);delImg(id);save();closeSheet();go('photos')}
+function cutMenu(id){const c=S.cutouts.find(x=>x.id===id);
+  sheet(`<h2>Item details</h2>${itemForm(c)}<div class="row" style="margin-top:12px"><button class="btn pri grow" onclick="saveItemForm('${id}')">Save</button><button class="btn bad" onclick="rmCut('${id}')">Delete</button></div>`)}
+function itemForm(c){return `<label class="f">Name</label><input type="text" id="fN" value="${esc(c.name||'')}" placeholder="Gray sofa">
+  <label class="f">Do you own it?</label><select id="fO"><option value="1"${c.own?' selected':''}>We own it</option><option value="0"${c.own?'':' selected'}>Need to buy</option></select>
+  <label class="f">Price each (if buying)</label><input type="number" id="fP" inputmode="decimal" value="${c.price||''}" placeholder="0.00">
+  <label class="f">Store link (optional)</label><input type="url" id="fL" value="${esc(c.link||'')}" placeholder="https://">
+  <label class="f">Size notes (optional)</label><input type="text" id="fS" value="${esc(c.size||'')}" placeholder="84 in wide">`}
+function readItemForm(c){c.name=$('#fN').value.trim();c.own=$('#fO').value==='1';c.price=+$('#fP').value||0;c.link=$('#fL').value.trim();c.size=$('#fS').value.trim()}
+function saveItemForm(id,next,arg){readItemForm(S.cutouts.find(x=>x.id===id));save();closeSheet();go(next||tab,arg)}
+function rmCut(id){if(!confirm('Delete this item? It will also be removed from any room.'))return;S.cutouts=S.cutouts.filter(x=>x.id!==id);S.rooms.forEach(r=>r.items=r.items.filter(i=>i.cutId!==id));delImg(id);save();closeSheet();go(tab)}
+
+/* ---------- cut out (isolate an item) ---------- */
+let C=null;
+async function cut(photoId){
+  const my=seq;if(!photoId){let h=`<div class="card"><h2>Pick a picture</h2><p class="mut">Choose the picture that has the item you want to lift out.</p><div class="grid">`;
+    for(const p of S.photos)h+=`<div class="th" data-p="${p.id}" style="background-image:url('${await urlOf(p.id)}')"><small>${esc(p.name||'')}</small></div>`;
+    h+=`</div>${S.photos.length?'':'<p class="mut">No pictures yet.</p><button class="btn pri" onclick="go(\'photos\')">Add pictures first</button>'}</div>`;
+    if(my!==seq)return;view.innerHTML=h;view.onclick=e=>{const a=e.target.closest('[data-p]');if(a)go('cut',a.dataset.p)};return}
+  const im=await bmpOf(photoId);if(my!==seq)return;view.onclick=null;const k=Math.min(1,1400/Math.max(im.width,im.height));
+  const W=Math.round(im.width*k),H=Math.round(im.height*k);
+  view.innerHTML=`<div class="card"><div class="row"><button class="btn on" data-m="lasso">✏️ Draw around it</button><button class="btn" data-m="wand">🪄 Tap away background</button><button class="btn" data-m="erase">Erase</button><button class="btn" data-m="keep">Bring back</button></div>
+   <p class="mut" id="cHelp"></p>
+   <div class="stage" id="cStage"><canvas id="cCan" width="${W}" height="${H}"></canvas></div>
+   <div class="sl" style="margin-top:8px"><span id="cSlL">Brush size</span><input type="range" id="cSl" min="4" max="100" value="30"></div>
+   <div class="row" style="margin-top:8px"><button class="btn" id="cWhite">One tap: remove plain background</button><button class="btn" id="cUndo">Undo</button><button class="btn" id="cClear">Start over</button><button class="btn acc grow" id="cSave">Save this item</button></div></div>`;
+  const can=$('#cCan'),ctx=can.getContext('2d',{willReadFrequently:true});
+  const src=document.createElement('canvas');src.width=W;src.height=H;const sx=src.getContext('2d',{willReadFrequently:true});sx.drawImage(im,0,0,W,H);
+  const mask=document.createElement('canvas');mask.width=W;mask.height=H;const mx=mask.getContext('2d',{willReadFrequently:true});
+  C={mode:'lasso',path:null,undo:[],any:false};
+  const HELP={lasso:'Draw a loop around the item with your finger. You can draw more loops to add more.',wand:'Tap any background that is still showing. Matching background next to your tap disappears. The slider sets how much.',erase:'Rub over parts you do not want.',keep:'Rub over parts you want back.'};
+  const setMode=m=>{C.mode=m;view.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#cHelp').textContent=HELP[m];$('#cSlL').textContent=m==='wand'?'How much':'Brush size'};
+  view.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));setMode('lasso');
+  const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tx=tmp.getContext('2d');
+  function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#11151f';ctx.fillRect(0,0,W,H);ctx.globalAlpha=C.any?.28:1;ctx.drawImage(src,0,0);ctx.globalAlpha=1;
+    if(C.any){tx.globalCompositeOperation='source-over';tx.clearRect(0,0,W,H);tx.drawImage(src,0,0);tx.globalCompositeOperation='destination-in';tx.drawImage(mask,0,0);ctx.drawImage(tmp,0,0)}
+    if(C.path&&C.path.length>1){ctx.strokeStyle='#ffd24a';ctx.lineWidth=Math.max(2,W/300);ctx.setLineDash([8,6]);ctx.beginPath();C.path.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([])}}
+  const pushUndo=()=>{C.undo.push({d:mx.getImageData(0,0,W,H),any:C.any});if(C.undo.length>8)C.undo.shift()};
+  const fillAll=()=>{mx.globalCompositeOperation='source-over';mx.fillStyle='#fff';mx.fillRect(0,0,W,H);C.any=true};
+  function flood(seeds,tol){const sd=sx.getImageData(0,0,W,H).data,md=mx.getImageData(0,0,W,H),m=md.data,seen=new Uint8Array(W*H),t2=tol*tol*3;
+    for(const [px,py] of seeds){const x0=Math.max(0,Math.min(W-1,px|0)),y0=Math.max(0,Math.min(H-1,py|0)),i0=(y0*W+x0)*4,r=sd[i0],g=sd[i0+1],b=sd[i0+2];const st=[y0*W+x0];
+      while(st.length){const p=st.pop();if(seen[p])continue;seen[p]=1;const i=p*4,dr=sd[i]-r,dg=sd[i+1]-g,db=sd[i+2]-b;if(dr*dr+dg*dg+db*db>t2)continue;m[i+3]=0;
+        const x=p%W;if(x>0)st.push(p-1);if(x<W-1)st.push(p+1);if(p>=W)st.push(p-W);if(p<W*(H-1))st.push(p+W)}}
+    mx.putImageData(md,0,0)}
+  const pos=e=>{const r=can.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+  let down=false,last=null;
+  can.onpointerdown=e=>{e.preventDefault();can.setPointerCapture(e.pointerId);down=true;const p=pos(e);
+    if(C.mode==='lasso'){C.path=[p]}else if(C.mode==='wand'){pushUndo();if(!C.any)fillAll();flood([p],8+ +$('#cSl').value*.7);draw();down=false}
+    else{pushUndo();if(!C.any&&C.mode==='erase')fillAll();last=p;brush(p)}};
+  can.onpointermove=e=>{if(!down)return;const p=pos(e);if(C.mode==='lasso'){C.path.push(p);draw()}else brush(p)};
+  can.onpointerup=can.onpointercancel=()=>{if(!down)return;down=false;
+    if(C.mode==='lasso'&&C.path&&C.path.length>8){pushUndo();mx.globalCompositeOperation='source-over';mx.fillStyle='#fff';mx.beginPath();C.path.forEach((p,i)=>i?mx.lineTo(p[0],p[1]):mx.moveTo(p[0],p[1]));mx.closePath();mx.fill();C.any=true}
+    C.path=null;last=null;draw()};
+  function brush(p){const r=+$('#cSl').value*W/900+3;mx.globalCompositeOperation=C.mode==='erase'?'destination-out':'source-over';mx.strokeStyle=mx.fillStyle='#fff';mx.lineWidth=r*2;mx.lineCap='round';mx.beginPath();mx.moveTo(last[0],last[1]);mx.lineTo(p[0],p[1]);mx.stroke();if(C.mode==='keep')C.any=true;last=p;draw()}
+  $('#cWhite').onclick=()=>{pushUndo();if(!C.any)fillAll();const s=[];for(let i=0;i<=20;i++){const a=i/20;s.push([a*(W-1),0],[a*(W-1),H-1],[0,a*(H-1)],[W-1,a*(H-1)])}flood(s,26);draw();toast('Plain background removed. Tap away any that is left.')};
+  $('#cUndo').onclick=()=>{const u=C.undo.pop();if(u){mx.putImageData(u.d,0,0);C.any=u.any;draw()}};
+  $('#cClear').onclick=()=>{pushUndo();mx.clearRect(0,0,W,H);C.any=false;draw()};
+  $('#cSave').onclick=async()=>{if(!C.any)return toast('Draw around the item first.');
+    const m=mx.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2)if(m[(y*W+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1-x0<6||y1-y0<6)return toast('Nothing is selected yet.');x0=Math.max(0,x0-4);y0=Math.max(0,y0-4);x1=Math.min(W,x1+6);y1=Math.min(H,y1+6);
+    const o=document.createElement('canvas');o.width=x1-x0;o.height=y1-y0;const ox=o.getContext('2d');ox.drawImage(src,-x0,-y0);ox.globalCompositeOperation='destination-in';try{ox.filter='blur(1.2px)'}catch(_){ }ox.drawImage(mask,-x0,-y0);
+    const blob=await new Promise(r=>o.toBlob(r,'image/png'));const id=uid();await putImg(id,blob);const p=S.photos.find(x=>x.id===photoId);
+    const c={id,name:'',own:p&&p.shelf!=='ideas',price:0,link:'',size:'',w:o.width,h:o.height};S.cutouts.push(c);save();
+    sheet(`<h2>Item saved</h2><div class="th cut" style="width:120px;margin-bottom:8px"><img src="${await urlOf(id)}"></div>${itemForm(c)}<div class="row" style="margin-top:12px"><button class="btn pri grow" onclick="saveItemForm('${id}','cut','${photoId}')">Save and cut another</button><button class="btn acc grow" onclick="saveItemForm('${id}','design')">Save and design</button></div>`)};
+  draw()}
+
+/* ---------- materials for walls and floors ---------- */
+const MATS={slat:'Wood slat panel',shiplap:'White shiplap',plank:'Wood plank floor',carpet:'Carpet',fabric:'Fabric panel',paint:'Paint color',mirror:'Mirror',black:'Black built-in'};
+function rnd(s){let x=Math.sin(s*127.1)*43758.5453;return x-Math.floor(x)}
+function matCanvas(mat,color){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  if(mat==='slat'){g.fillStyle='#1c1917';g.fillRect(0,0,256,256);for(let i=0;i<8;i++){const v=110+rnd(i)*26;g.fillStyle=`rgb(${v+18},${v-14},${v-44})`;g.fillRect(i*32,0,23,256);g.fillStyle='rgba(255,255,255,.07)';g.fillRect(i*32,0,3,256)}}
+  else if(mat==='shiplap'){g.fillStyle='#f3f1ec';g.fillRect(0,0,256,256);g.fillStyle='rgba(0,0,0,.22)';for(let i=0;i<4;i++)g.fillRect(0,i*64+61,256,3)}
+  else if(mat==='plank'){for(let r=0;r<8;r++){const off=rnd(r+3)*256;for(let k=-1;k<3;k++){const v=150+rnd(r*7+k)*40;g.fillStyle=`rgb(${v+22},${v-12},${v-52})`;g.fillRect(off+k*128,r*32,126,31)}g.fillStyle='rgba(60,35,15,.5)';g.fillRect(0,r*32+31,256,1)}}
+  else if(mat==='carpet'||mat==='fabric'){const base=mat==='carpet'?[92,90,98]:[196,188,172];const d=g.createImageData(256,256);for(let i=0;i<65536;i++){const n=(Math.random()-.5)*(mat==='carpet'?46:18);d.data[i*4]=base[0]+n;d.data[i*4+1]=base[1]+n;d.data[i*4+2]=base[2]+n;d.data[i*4+3]=255}g.putImageData(d,0,0)}
+  else if(mat==='mirror'){const gr=g.createLinearGradient(0,0,256,256);gr.addColorStop(0,'#dfe7ee');gr.addColorStop(.5,'#b9c6d2');gr.addColorStop(1,'#e6edf3');g.fillStyle=gr;g.fillRect(0,0,256,256)}
+  else if(mat==='black'){g.fillStyle='#1b1b1e';g.fillRect(0,0,256,256)}
+  else{g.fillStyle=color||'#8fa3b8';g.fillRect(0,0,256,256)}
+  return c}
+
+/* ---------- design ---------- */
+let D=null;
+function curRoom(){return S.rooms.find(r=>r.id===S.cur)||S.rooms[0]||null}
+function newRoom(photoId){const p=S.photos.find(x=>x.id===photoId);const n=prompt('Name this room:',p.name||'Living room');if(n==null)return;const r={id:uid(),name:n||'Room',photoId,items:[],surfaces:[],zones:[],horizon:.38,depth:true};S.rooms.push(r);S.cur=r.id;save();go('design')}
+async function design(arg){
+  const my=seq;view.onclick=null;const R=arg==='new'?null:curRoom();
+  if(!R){const rp=S.photos.filter(p=>p.shelf==='room');let h=`<div class="card"><h2>Pick a room photo</h2><p class="mut">Choose the empty room you want to design.</p><div class="grid">`;
+    for(const p of (rp.length?rp:S.photos))h+=`<div class="th" data-p="${p.id}" style="background-image:url('${await urlOf(p.id)}')"><small>${esc(p.name||'')}</small></div>`;
+    h+=`</div>${S.photos.length?'':'<button class="btn pri" onclick="go(\'photos\')">Add pictures first</button>'}</div>`;if(my!==seq)return;view.innerHTML=h;view.onclick=e=>{const a=e.target.closest('[data-p]');if(a)newRoom(a.dataset.p)};return}
+  S.cur=R.id;const bg=await bmpOf(R.photoId);if(my!==seq)return;if(!bg){view.innerHTML='<div class="card">The photo for this room is missing.</div>';return}
+  const k=Math.min(1,1600/Math.max(bg.width,bg.height)),W=Math.round(bg.width*k),H=Math.round(bg.height*k);
+  let chips='';for(const r of S.rooms)chips+=`<button class="btn${r.id===R.id?' on':''}" onclick="S.cur='${r.id}';save();go('design')">${esc(r.name)}</button>`;
+  view.innerHTML=`<div class="row" style="margin-bottom:8px;overflow-x:auto;flex-wrap:nowrap">${chips}<button class="btn" onclick="go('design','new')">＋ New room</button></div>
+  <div class="row" style="margin-bottom:8px"><button class="btn on" data-dm="place">🛋️ Place items</button><button class="btn" data-dm="paint">🎨 Walls and floors</button><button class="btn" data-dm="zone">📍 Zones</button><span class="grow"></span><button class="btn" id="dMore">More</button></div>
+  <p class="mut" id="dHelp" style="margin-top:0"></p>
+  <div class="stage"><canvas id="dCan" width="${W}" height="${H}"></canvas></div>
+  <div id="dPanel" class="card" style="margin-top:8px"></div>`;
+  const can=$('#dCan'),ctx=can.getContext('2d');
+  const small=document.createElement('canvas');small.width=160;small.height=Math.round(160*H/W);small.getContext('2d',{willReadFrequently:true}).drawImage(bg,0,0,small.width,small.height);
+  D={R,W,H,can,ctx,bg,mode:'place',sel:null,ssel:null,zsel:null,draft:null,pats:new Map(),small};
+  for(const it of R.items)await bmpOf(it.cutId);if(my!==seq)return;
+  view.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>setDMode(b.dataset.dm));
+  $('#dMore').onclick=moreMenu;bindStage();setDMode('place')}
+const DHELP={place:'Tap an item below to put it in the room. Drag it into place. Pinch with two fingers to resize or turn it.',paint:'Tap the corners of a wall or floor, then tap Done. Pick what covers it.',zone:'Tap the corners of an area, then tap Done and name it. Tap a zone to see what it needs.'};
+function setDMode(m){D.mode=m;D.draft=null;view.querySelectorAll('[data-dm]').forEach(b=>b.classList.toggle('on',b.dataset.dm===m));$('#dHelp').textContent=DHELP[m];panel();render()}
+function pat(s){const key=s.mat+(s.color||'');if(!D.pats.has(key))D.pats.set(key,matCanvas(s.mat,s.color));const p=D.ctx.createPattern(D.pats.get(key),'repeat');const sc=(s.scale||1)*D.W/1400;try{p.setTransform(new DOMMatrix().scale(sc,sc))}catch(_){ }return p}
+function poly(ctx,pts,W,H){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));ctx.closePath()}
+function itemBox(it){const c=S.cutouts.find(x=>x.id===it.cutId);if(!c)return null;const w=it.scale*D.W,h=w*c.h/c.w;return{w,h,ax:it.x*D.W,ay:it.y*D.H}}
+function render(clean){const {ctx,W,H,R}=D;ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';try{ctx.filter='none'}catch(_){ }
+  ctx.drawImage(D.bg,0,0,W,H);
+  for(const s of R.surfaces){ctx.save();poly(ctx,s.pts,W,H);ctx.clip();const st=s.strength==null?.92:s.strength;
+    if(s.shade!==false&&s.mat!=='mirror'){ctx.globalAlpha=st;ctx.fillStyle=pat(s);ctx.fillRect(0,0,W,H);ctx.globalAlpha=.55*st;ctx.globalCompositeOperation='soft-light';ctx.drawImage(D.bg,0,0,W,H);ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.35*st;ctx.drawImage(D.bg,0,0,W,H)}
+    else{ctx.globalAlpha=st;ctx.fillStyle=pat(s);ctx.fillRect(0,0,W,H)}
+    ctx.restore();if(!clean&&D.mode==='paint'&&D.ssel===s.id){ctx.save();poly(ctx,s.pts,W,H);ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.stroke();ctx.restore()}}
+  const items=[...R.items].sort((a,b)=>(a.z||0)-(b.z||0)||a.y-b.y);
+  for(const it of items){const b=itemBox(it),im=bmps.get(it.cutId);if(!b||!im)continue;ctx.save();ctx.translate(b.ax,b.ay);ctx.rotate((it.rot||0)*Math.PI/180);
+    const sh=it.shadow==null?.45:it.shadow;if(sh>0){ctx.save();try{ctx.filter=`blur(${Math.max(2,b.w*.035)}px)`}catch(_){ }ctx.globalAlpha=sh;ctx.fillStyle='#000';ctx.beginPath();ctx.ellipse(0,-b.h*.012,b.w*.5,Math.max(4,b.w*.075),0,0,7);ctx.fill();ctx.restore()}
+    try{ctx.filter=`brightness(${it.bright||1}) sepia(${Math.max(0,it.warm||0)}) saturate(${1-Math.max(0,-(it.warm||0))*.6})`}catch(_){ }
+    if(it.flip)ctx.scale(-1,1);ctx.drawImage(im,-b.w/2,-b.h,b.w,b.h);try{ctx.filter='none'}catch(_){ }
+    if(!clean&&D.mode==='place'&&D.sel===it.id){ctx.strokeStyle='#ffd24a';ctx.lineWidth=3;ctx.setLineDash([10,7]);ctx.strokeRect(-b.w/2,-b.h,b.w,b.h)}ctx.restore()}
+  if(clean)return;
+  if(D.mode==='zone')for(const z of R.zones){ctx.save();poly(ctx,z.pts,W,H);ctx.fillStyle=D.zsel===z.id?'rgba(255,210,74,.38)':'rgba(27,41,81,.30)';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();
+    const cx=z.pts.reduce((a,p)=>a+p[0],0)/z.pts.length*W,cy=z.pts.reduce((a,p)=>a+p[1],0)/z.pts.length*H;ctx.font=`700 ${Math.max(18,W/42)}px system-ui`;ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='rgba(0,0,0,.7)';ctx.strokeText(z.name,cx,cy);ctx.fillStyle='#fff';ctx.fillText(z.name,cx,cy);ctx.restore()}
+  if(D.mode==='place'&&R.depth){ctx.save();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.setLineDash([6,10]);ctx.beginPath();ctx.moveTo(0,R.horizon*H);ctx.lineTo(W,R.horizon*H);ctx.stroke();ctx.restore()}
+  if(D.draft){ctx.save();ctx.strokeStyle='#ffd24a';ctx.fillStyle='#ffd24a';ctx.lineWidth=3;ctx.beginPath();D.draft.forEach((p,i)=>i?ctx.lineTo(p[0]*W,p[1]*H):ctx.moveTo(p[0]*W,p[1]*H));ctx.stroke();D.draft.forEach(p=>{ctx.beginPath();ctx.arc(p[0]*W,p[1]*H,Math.max(7,W/170),0,7);ctx.fill()});ctx.restore()}}
+function inPoly(x,y,pts){let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function hitItem(px,py){const items=[...D.R.items].sort((a,b)=>(b.z||0)-(a.z||0)||b.y-a.y);for(const it of items){const b=itemBox(it);if(!b)continue;const a=-(it.rot||0)*Math.PI/180,dx=px-b.ax,dy=py-b.ay,rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(rx)<=b.w/2+8&&ry<=8&&ry>=-b.h-8)return it}return null}
+function bindStage(){const can=D.can,pts=new Map();let drag=null,pinch=null,moved=false;
+  const pos=e=>{const r=can.getBoundingClientRect();return[(e.clientX-r.left)*D.W/r.width,(e.clientY-r.top)*D.H/r.height]};
+  can.onpointerdown=e=>{e.preventDefault();can.setPointerCapture(e.pointerId);const p=pos(e);pts.set(e.pointerId,p);moved=false;
+    if(D.mode==='place'){if(pts.size===2&&D.sel){const it=D.R.items.find(i=>i.id===D.sel),[a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),ang:Math.atan2(b[1]-a[1],b[0]-a[0]),s:it.scale,r:it.rot||0};drag=null;return}
+      const it=hitItem(p[0],p[1]);D.sel=it?it.id:null;if(it)drag={it,ox:p[0]-it.x*D.W,oy:p[1]-it.y*D.H,y0:it.y,s0:it.scale};panel();render()}};
+  can.onpointermove=e=>{if(!pts.has(e.pointerId))return;const p=pos(e);pts.set(e.pointerId,p);moved=true;
+    if(D.mode!=='place')return;
+    if(pinch&&pts.size>=2){const it=D.R.items.find(i=>i.id===D.sel),[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);it.scale=Math.max(.02,Math.min(1.6,pinch.s*d/pinch.d));it.rot=pinch.r+(ang-pinch.ang)*180/Math.PI;render();return}
+    if(drag){const it=drag.it,R=D.R;it.x=Math.max(0,Math.min(1,(p[0]-drag.ox)/D.W));it.y=Math.max(.02,Math.min(1.05,(p[1]-drag.oy)/D.H));
+      if(R.depth&&drag.y0>R.horizon+.03)it.scale=Math.max(.02,drag.s0*Math.max(.12,(it.y-R.horizon)/(drag.y0-R.horizon)));render()}};
+  const up=e=>{const p=pts.get(e.pointerId);pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+    if(D.mode==='place'){if(drag||!pts.size){drag=null;save();panel()}return}
+    if(!p)return;const n=[p[0]/D.W,p[1]/D.H];
+    if(D.draft){D.draft.push(n);panel();render();return}
+    if(D.mode==='paint'){const s=[...D.R.surfaces].reverse().find(s=>inPoly(n[0],n[1],s.pts));if(s){D.ssel=s.id;panel();render();return}}
+    if(D.mode==='zone'){const z=[...D.R.zones].reverse().find(z=>inPoly(n[0],n[1],z.pts));if(z){D.zsel=z.id;render();zoneSheet(z.id);return}}
+    D.draft=[n];D.ssel=null;panel();render()};
+  can.onpointerup=up;can.onpointercancel=e=>{pts.delete(e.pointerId);drag=null;pinch=null}}
+async function panel(){const P=$('#dPanel'),R=D.R;
+  if(D.mode==='place'){const it=R.items.find(i=>i.id===D.sel);let h='';
+    if(it){const c=S.cutouts.find(x=>x.id===it.cutId)||{};h+=`<b>${esc(c.name||'Item')}</b> <span class="pill${c.own?'':' need'}">${c.own?'We own it':'Need to buy'}</span>
+      <div class="sl"><span>Size</span><input type="range" min="2" max="120" value="${Math.round(it.scale*100)}" oninput="setIt('scale',this.value/100)"></div>
+      <div class="sl"><span>Turn</span><input type="range" min="-30" max="30" value="${Math.round(it.rot||0)}" oninput="setIt('rot',+this.value)"></div>
+      <div class="sl"><span>Light</span><input type="range" min="40" max="160" value="${Math.round((it.bright||1)*100)}" oninput="setIt('bright',this.value/100)"></div>
+      <div class="sl"><span>Warmth</span><input type="range" min="-60" max="60" value="${Math.round((it.warm||0)*100)}" oninput="setIt('warm',this.value/100)"></div>
+      <div class="sl"><span>Shadow</span><input type="range" min="0" max="90" value="${Math.round((it.shadow==null?.45:it.shadow)*100)}" oninput="setIt('shadow',this.value/100)"></div>
+      <div class="row" style="margin-top:6px"><button class="btn" onclick="matchLight()">Match room light</button><button class="btn" onclick="flipIt()">Flip</button><button class="btn" onclick="copyIt()">Copy</button><button class="btn" onclick="zIt(1)">To front</button><button class="btn" onclick="zIt(-1)">To back</button><button class="btn bad" onclick="delIt()">Remove</button></div><hr style="border:0;border-top:1px solid var(--line);margin:10px 0">`}
+    h+=`<b>Your items</b><div class="strip">`;for(const c of S.cutouts)h+=`<div class="th cut" data-add="${c.id}"><img src="${await urlOf(c.id)}"><small>${esc(c.name||'Item')}</small></div>`;
+    h+=`</div>${S.cutouts.length?'':'<p class="mut">No items yet.</p>'}<div class="row"><button class="btn" onclick="go('cut')">✂️ Cut out a new item</button><label class="row" style="font-size:14px"><input type="checkbox" ${R.depth?'checked':''} onchange="D.R.depth=this.checked;save();render()"> Shrink items as they move back</label></div>`;
+    P.innerHTML=h;P.onclick=e=>{const a=e.target.closest('[data-add]');if(a)addItem(a.dataset.add)}}
+  else if(D.mode==='paint'){P.onclick=null;const s=R.surfaces.find(x=>x.id===D.ssel);
+    if(D.draft)P.innerHTML=`<b>${D.draft.length} corner${D.draft.length==1?'':'s'} marked.</b> Tap each corner of the wall or floor.<div class="row" style="margin-top:8px"><button class="btn pri" onclick="doneDraft()">Done</button><button class="btn" onclick="D.draft.pop();if(!D.draft.length)D.draft=null;panel();render()">Undo corner</button><button class="btn" onclick="D.draft=null;panel();render()">Cancel</button></div>`;
+    else if(s)P.innerHTML=`<label class="f">What covers this area</label><select onchange="setSf('mat',this.value)">${Object.entries(MATS).map(([k,v])=>`<option value="${k}"${s.mat===k?' selected':''}>${v}</option>`).join('')}</select>
+      ${s.mat==='paint'?`<label class="f">Color</label><input type="color" value="${s.color||'#8fa3b8'}" oninput="setSf('color',this.value)" style="width:100%;height:44px">`:''}
+      <div class="sl"><span>Strength</span><input type="range" min="20" max="100" value="${Math.round((s.strength==null?.92:s.strength)*100)}" oninput="setSf('strength',this.value/100)"></div>
+      <div class="sl"><span>Pattern size</span><input type="range" min="30" max="300" value="${Math.round((s.scale||1)*100)}" oninput="setSf('scale',this.value/100)"></div>
+      <div class="row"><label class="row" style="font-size:14px"><input type="checkbox" ${s.shade!==false?'checked':''} onchange="setSf('shade',this.checked)"> Keep the room's light and shadows</label><button class="btn bad" onclick="delSf()">Remove</button></div>`;
+    else P.innerHTML=`<p class="mut">Tap the first corner of a wall or floor to begin. Tap a covered area to change it.</p>`}
+  else{P.onclick=null;
+    if(D.draft)P.innerHTML=`<b>${D.draft.length} corner${D.draft.length==1?'':'s'} marked.</b> Tap each corner of the zone.<div class="row" style="margin-top:8px"><button class="btn pri" onclick="doneDraft()">Done</button><button class="btn" onclick="D.draft.pop();if(!D.draft.length)D.draft=null;panel();render()">Undo corner</button><button class="btn" onclick="D.draft=null;panel();render()">Cancel</button></div>`;
+    else P.innerHTML=`<p class="mut">${R.zones.length?'Tap a zone to see what is in it and what it needs. Tap empty space to start a new zone.':'No zones yet. Tap the first corner of an area, such as the laundry area or the TV wall.'}</p>`}}
+function selIt(){return D.R.items.find(i=>i.id===D.sel)}
+function setIt(k,v){const it=selIt();if(!it)return;it[k]=v;save();render()}
+function flipIt(){const it=selIt();it.flip=!it.flip;save();render()}
+function copyIt(){const it=selIt(),n={...it,id:uid(),x:Math.min(.95,it.x+.06)};D.R.items.push(n);D.sel=n.id;save();panel();render()}
+function zIt(d){const it=selIt(),zs=D.R.items.map(i=>i.z||0);it.z=d>0?Math.max(...zs)+1:Math.min(...zs)-1;save();render()}
+function delIt(){D.R.items=D.R.items.filter(i=>i.id!==D.sel);S.rooms.find(r=>r.id===D.R.id).items=D.R.items;D.sel=null;save();panel();render()}
+function lightFor(it){const b=itemBox(it),sm=D.small,sx=sm.width/D.W,x=Math.max(0,(b.ax-b.w*.7)*sx)|0,y=Math.max(0,(b.ay-b.h*.6)*sx)|0,w=Math.max(2,Math.min(sm.width-x,b.w*1.4*sx))|0,h=Math.max(2,Math.min(sm.height-y,b.h*.8*sx))|0;
+  const d=sm.getContext('2d').getImageData(x,y,w,h).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*.3+d[i+1]*.59+d[i+2]*.11;const roomL=s/(d.length/4);
+  const im=bmps.get(it.cutId),t=document.createElement('canvas');t.width=48;t.height=48;const g=t.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,48,48);const e=g.getImageData(0,0,48,48).data;let a=0,n=0;for(let i=0;i<e.length;i+=4)if(e[i+3]>128){a+=e[i]*.3+e[i+1]*.59+e[i+2]*.11;n++}
+  const cutL=n?a/n:128;return Math.max(.6,Math.min(1.35,Math.pow((roomL+40)/(cutL+40),.55)))}
+function matchLight(){const it=selIt();if(!it)return;it.bright=lightFor(it);save();panel();render();toast('Light matched to the room')}
+async function addItem(cutId){await bmpOf(cutId);const c=S.cutouts.find(x=>x.id===cutId),it={id:uid(),cutId,x:.5,y:.82,scale:.28,rot:0,flip:false,bright:1,warm:0,shadow:.45,z:0};
+  if(c.h/c.w*it.scale*D.W>D.H*.7)it.scale=D.H*.7/(c.h/c.w)/D.W;D.R.items.push(it);D.sel=it.id;try{it.bright=lightFor(it)}catch(_){ }save();panel();render()}
+function setSf(k,v){const s=D.R.surfaces.find(x=>x.id===D.ssel);s[k]=v;save();render();if(k==='mat')panel()}
+function delSf(){D.R.surfaces=D.R.surfaces.filter(x=>x.id!==D.ssel);S.rooms.find(r=>r.id===D.R.id).surfaces=D.R.surfaces;D.ssel=null;save();panel();render()}
+function doneDraft(){if(!D.draft||D.draft.length<3)return toast('Mark at least 3 corners.');
+  if(D.mode==='paint'){const s={id:uid(),pts:D.draft,mat:'slat',strength:.92,scale:1,shade:true};D.R.surfaces.push(s);D.ssel=s.id}
+  else{const n=prompt('Name this zone:','Laundry area');if(n==null)return;const z={id:uid(),name:n||'Zone',pts:D.draft,needs:[],notes:''};D.R.zones.push(z);D.zsel=z.id}
+  D.draft=null;save();panel();render()}
+
+/* ---------- zones: tap to see what is there and what it needs ---------- */
+function zoneItems(R,z){return R.items.filter(i=>inPoly(i.x,i.y-.02,z.pts)).map(i=>S.cutouts.find(c=>c.id===i.cutId)).filter(Boolean)}
+function zoneSheet(zid){const R=D.R,z=R.zones.find(x=>x.id===zid);const its=zoneItems(R,z);let tot=0;
+  let h=`<h2>${esc(z.name)}</h2><h3>In this zone</h3>`;
+  if(its.length){h+='<table>';const seen={};its.forEach(c=>seen[c.id]=(seen[c.id]||0)+1);for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(!c.own)tot+=c.price*seen[id];h+=`<tr><td>${esc(c.name||'Item')}${c.size?'<br><span class="mut">'+esc(c.size)+'</span>':''}</td><td>× ${seen[id]}</td><td><span class="pill${c.own?'':' need'}">${c.own?'Own':'Buy '+money(c.price*seen[id])}</span></td></tr>`}h+='</table>'}
+  else h+='<p class="mut">No items placed in this zone yet.</p>';
+  h+=`<h3>Still needed here</h3><table id="zT">`;z.needs.forEach((n,i)=>{if(n.status!=='have')tot+=(+n.qty||0)*(+n.price||0);h+=needRow(n,i)});
+  h+=`</table><button class="btn" onclick="addNeed('${zid}')" style="margin-top:8px">＋ Add something this zone needs</button>
+  <label class="f">Notes</label><input type="text" id="zN" value="${esc(z.notes||'')}" placeholder="Ask landlord before drilling">
+  <p class="tot">Left to buy for this zone: ${money(tot)}</p>
+  <div class="row"><button class="btn pri grow" onclick="saveZone('${zid}')">Save</button><button class="btn" onclick="renZone('${zid}')">Rename</button><button class="btn bad" onclick="delZone('${zid}')">Delete zone</button></div>`;sheet(h)}
+function needRow(n,i){return `<tr data-i="${i}"><td><input type="text" data-k="name" value="${esc(n.name||'')}" placeholder="What is needed"><input type="url" data-k="link" value="${esc(n.link||'')}" placeholder="Store link (optional)" style="margin-top:4px"></td>
+  <td style="width:64px"><input type="number" data-k="qty" inputmode="decimal" value="${n.qty||1}" title="How many"></td><td style="width:84px"><input type="number" data-k="price" inputmode="decimal" value="${n.price||''}" placeholder="$ each"></td>
+  <td style="width:96px"><select data-k="status"><option value="need"${n.status==='need'?' selected':''}>Need</option><option value="ordered"${n.status==='ordered'?' selected':''}>Ordered</option><option value="have"${n.status==='have'?' selected':''}>Have</option></select></td></tr>`}
+function readNeeds(z){const rows=[...document.querySelectorAll('#zT tr')];z.needs=rows.map(r=>{const o={};r.querySelectorAll('[data-k]').forEach(el=>o[el.dataset.k]=el.value);o.qty=+o.qty||1;o.price=+o.price||0;return o}).filter(o=>o.name.trim());z.notes=$('#zN').value}
+function addNeed(zid){const z=D.R.zones.find(x=>x.id===zid);readNeeds(z);z.needs.push({name:' ',qty:1,price:0,link:'',status:'need'});save();zoneSheet(zid);const ins=document.querySelectorAll('#zT [data-k=name]');const l=ins[ins.length-1];if(l){l.value='';l.focus()}}
+function saveZone(zid){const z=D.R.zones.find(x=>x.id===zid);readNeeds(z);save();closeSheet();toast('Zone saved')}
+function renZone(zid){const z=D.R.zones.find(x=>x.id===zid);const n=prompt('Zone name:',z.name);if(n){readNeeds(z);z.name=n;save();render();zoneSheet(zid)}}
+function delZone(zid){if(!confirm('Delete this zone and its list?'))return;D.R.zones=D.R.zones.filter(x=>x.id!==zid);S.rooms.find(r=>r.id===D.R.id).zones=D.R.zones;save();closeSheet();render();panel()}
+
+/* ---------- more: save picture, realistic photo, rename, delete ---------- */
+function moreMenu(){sheet(`<h2>${esc(D.R.name)}</h2><div class="row" style="flex-direction:column;align-items:stretch">
+  <button class="btn pri" onclick="savePic()">⬇️ Save this design as a picture</button>
+  <button class="btn" onclick="realHelp()">✨ Turn it into a photo-real picture</button>
+  <button class="btn" onclick="const n=prompt('Room name:',D.R.name);if(n){D.R.name=n;save();closeSheet();go('design')}">Rename room</button>
+  <button class="btn bad" onclick="if(confirm('Delete this room design? Your pictures and items stay.')){S.rooms=S.rooms.filter(r=>r.id!==D.R.id);S.cur=null;save();closeSheet();go('design')}">Delete this room design</button>
+  <button class="btn" onclick="closeSheet()">Close</button></div>`)}
+async function savePic(){render(true);const blob=await new Promise(r=>D.can.toBlob(r,'image/jpeg',.93));render();const name=(D.R.name||'room').replace(/[^\w \-]/g,'')+'.jpg';
+  try{const f=new File([blob],name,{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:D.R.name});closeSheet();return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();closeSheet();toast('Picture saved to your downloads')}
+function realHelp(){const R=D.R,names=[...new Set(R.items.map(i=>(S.cutouts.find(c=>c.id===i.cutId)||{}).name).filter(Boolean))];
+  const pr=`Make this room mock-up look like a real photograph. Keep every item exactly where it is and the same size. Keep the same room, walls, windows and camera angle. Blend each item into the room with correct shadows, reflections and lighting. Do not add or remove furniture.${names.length?' Items in the room: '+names.join(', ')+'.':''}`;
+  sheet(`<h2>Photo-real picture</h2><p>This app places real cut-outs with matched light and shadows. A fully photo-real picture needs an AI photo tool, and this app does not include one.</p><p><b>How to do it:</b></p><p>1. Tap Save picture.<br>2. Open an AI photo tool you already use.<br>3. Upload the saved picture and paste the wording below.</p><div class="card" style="background:#f4f5f8" id="prT">${esc(pr)}</div><div class="row"><button class="btn pri" onclick="savePic()">Save picture</button><button class="btn" onclick="navigator.clipboard.writeText(document.getElementById('prT').textContent).then(()=>toast('Wording copied'))">Copy the wording</button><button class="btn" onclick="closeSheet()">Close</button></div>`)}
+
+/* ---------- shopping list and backup ---------- */
+function allRows(){const rows=[];for(const R of S.rooms){const used=new Set();for(const z of R.zones){const seen={};zoneItems(R,z).forEach(c=>seen[c.id]=(seen[c.id]||0)+1);
+      R.items.forEach(i=>{if(inPoly(i.x,i.y-.02,z.pts))used.add(i.id)});
+      for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(!c.own)rows.push({room:R.name,zone:z.name,name:c.name||'Item',qty:seen[id],price:c.price,link:c.link,status:'need'})}
+      for(const n of z.needs)rows.push({room:R.name,zone:z.name,name:n.name,qty:n.qty,price:n.price,link:n.link,status:n.status})}
+    const seen={};R.items.filter(i=>!used.has(i.id)).forEach(i=>seen[i.cutId]=(seen[i.cutId]||0)+1);
+    for(const id in seen){const c=S.cutouts.find(x=>x.id===id);if(c&&!c.own)rows.push({room:R.name,zone:'No zone',name:c.name||'Item',qty:seen[id],price:c.price,link:c.link,status:'need'})}}return rows}
+function list(){view.onclick=null;const rows=allRows();let tot=0,h=`<div class="card"><h2>What to buy</h2>`;
+  if(!rows.length)h+=`<p class="mut">Nothing yet. In Design, mark a zone and add what it needs, or place an item marked Need to buy.</p>`;
+  else{h+=`<table><tr><th>Item</th><th>Qty</th><th>Each</th><th>Total</th></tr>`;let last='';for(const r of rows){const key=r.room+' · '+r.zone;if(key!==last){h+=`<tr><td colspan="4" style="background:#eef0f6"><b>${esc(key)}</b></td></tr>`;last=key}const t=r.qty*r.price;if(r.status!=='have')tot+=t;
+      h+=`<tr><td>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)} ${r.status==='have'?'<span class="pill">Have</span>':r.status==='ordered'?'<span class="pill">Ordered</span>':''}</td><td>${r.qty}</td><td>${money(r.price)}</td><td>${money(t)}</td></tr>`}
+    h+=`</table><p class="tot">Left to buy: ${money(tot)}</p><div class="row"><button class="btn pri" onclick="copyList()">Copy the list</button><button class="btn" onclick="csvList()">Download as a spreadsheet file</button></div>`}
+  h+=`</div><div class="card"><h2>Backup</h2><p class="mut">Your work is saved on this device only. Make a backup file to keep it safe or move it to another device.</p><div class="row"><button class="btn" onclick="backup()">Make a backup file</button><button class="btn" onclick="document.getElementById('bfile').click()">Restore from a backup</button></div></div>`;view.innerHTML=h}
+function listText(){let t='',last='',tot=0;for(const r of allRows()){const k=r.room+' - '+r.zone;if(k!==last){t+='\n'+k+'\n';last=k}if(r.status!=='have')tot+=r.qty*r.price;t+=`- ${r.name} x ${r.qty}, ${money(r.price)} each${r.status==='have'?' (have)':r.status==='ordered'?' (ordered)':''}${r.link?' '+r.link:''}\n`}return t.trim()+'\n\nLeft to buy: '+money(tot)}
+function copyList(){navigator.clipboard.writeText(listText()).then(()=>toast('List copied'),()=>toast('Could not copy'))}
+function csvList(){const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const csv='Room,Zone,Item,Qty,Price each,Total,Status,Link\n'+allRows().map(r=>[r.room,r.zone,r.name,r.qty,r.price,r.qty*r.price,r.status,r.link].map(q).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='room-shopping-list.csv';a.click()}
+const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function backup(){toast('Making the backup…');const imgs={};for(const o of [...S.photos,...S.cutouts]){const b=await getImg(o.id);if(b)imgs[o.id]=await b2d(b)}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({v:1,S,imgs})],{type:'application/json'}));a.download='room-studio-backup.json';a.click()}
+$('#bfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!confirm('Restore this backup? It replaces what is in Room Studio on this device.'))return;
+  try{const o=JSON.parse(await f.text());if(!o.S||!o.imgs)throw 0;for(const id in o.imgs){await putImg(id,await (await fetch(o.imgs[id])).blob())}S=o.S;urls.clear();bmps.clear();save();toast('Backup restored');go('home')}catch(x){toast('That file is not a Room Studio backup.')}});
+
+/* ---------- boot ---------- */
+(async()=>{try{const s=await idb('kv','readonly',st=>st.get('state'));if(s)S=Object.assign(S,s)}catch(e){}
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});go('home')})();
+</script>
+</body>
+</html>
