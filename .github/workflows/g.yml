@@ -1,5 +1,5 @@
 name: fnfd3-gen
-on: { push: { branches: ["d16_n6,d17_n1,d21_n6"] } }
+on: { push: { branches: ["fnfd3-fix"] } }
 permissions: { contents: write }
 jobs:
   img:
