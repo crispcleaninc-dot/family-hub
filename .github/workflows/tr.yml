@@ -1,0 +1,18 @@
+name: fnfd3-tr
+on: { push: { branches: ["fnfd3-tr"] } }
+permissions: { contents: write }
+jobs:
+  tr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { k: [0,1,2,3,4,5] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==4.44.2 sentencepiece
+      - run: K=${{ matrix.k }} N=6 python3 tr/tr.py
+      - if: always()
+        run: |
+          git config user.name fnfd; git config user.email noreply@anthropic.com
+          git checkout --orphan fnfd3-tr-out${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd3-tr-out${{ matrix.k }}
