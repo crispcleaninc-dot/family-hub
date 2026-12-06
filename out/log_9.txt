@@ -1,0 +1,191 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+[01/caleb] start: 'Oh, demons definitely understand sarcasm. They understand a '
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Converting audio...
+No reference text provided, transcribing reference audio...
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 152/587 [00:00<00:00, 1519.21it/s]Loading weights:  52%|█████▏    | 306/587 [00:00<00:00, 1507.34it/s]Loading weights:  80%|███████▉  | 469/587 [00:00<00:00, 1508.85it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 1528.62it/s]
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] Passing `generation_config` together with generation-related arguments=({'begin_suppress_tokens', 'suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Oh, demons definitely understand sarcasm. They understand a lot more than we do.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:00<00:00, 180.66s/it]100%|██████████| 1/1 [03:00<00:00, 180.66s/it]
+01 ok (229932B)
+[04/caleb] start: "Nah Mom, that's not how it works. They're not slow. They hea"
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Nah Mom, that's not how it works. They're not slow. They hear everything.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:54<00:00, 174.72s/it]100%|██████████| 1/1 [02:54<00:00, 174.72s/it]
+04 ok (209964B)
+[08/caleb] start: "Okay. That one's kind of scary."
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Okay. That one's kind of scary.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:11<00:00, 131.19s/it]100%|██████████| 1/1 [02:11<00:00, 131.19s/it]
+08 ok (88620B)
+[10/caleb] start: 'What I said.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 What I said.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:46<00:00, 106.80s/it]100%|██████████| 1/1 [01:46<00:00, 106.80s/it]
+10 ok (33836B)
+[12/caleb] start: 'But hold on. Genesis three, one. Now the serpent was more su'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 But hold on. Genesis three, one. Now the serpent was more subtil than any beast of the field. He's the smartest thing in the garden.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:02<00:00, 242.69s/it]100%|██████████| 1/1 [04:02<00:00, 242.69s/it]
+12 ok (379948B)
+[13/caleb] start: 'Acts nineteen, fifteen. The demon said, Jesus I know, and Pa'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Acts nineteen, fifteen. The demon said, Jesus I know, and Paul I know; but who are ye? He read the room.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:31<00:00, 211.95s/it]100%|██████████| 1/1 [03:31<00:00, 211.95s/it]
+13 ok (299052B)
+[14/caleb] start: 'And Elijah? He was straight up sarcastic. Cry aloud: for he '
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 And Elijah? He was straight up sarcastic. Cry aloud: for he is a god. Peradventure he sleepeth, and must be awaked. If Elijah did it, they understood it.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:41<00:00, 281.32s/it]100%|██████████| 1/1 [04:41<00:00, 281.32s/it]
+14 ok (440364B)
+[16/caleb] start: 'Still sarcasm.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Still sarcasm.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:59<00:00, 119.57s/it]100%|██████████| 1/1 [01:59<00:00, 119.57s/it]
+16 ok (39468B)
+[18/caleb] start: "That's just talk."
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 That's just talk.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:58<00:00, 118.09s/it]100%|██████████| 1/1 [01:58<00:00, 118.09s/it]
+18 ok (48172B)
+[20/caleb] start: "Okay, but that's God judging the words, not demons misunders"
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Okay, but that's God judging the words, not demons misunderstanding them.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:03<00:00, 183.47s/it]100%|██████████| 1/1 [03:03<00:00, 183.47s/it]
+20 ok (209964B)
+[22/caleb] start: 'And abracadabra means I create what I speak.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 And abracadabra means I create what I speak.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:23<00:00, 143.02s/it]100%|██████████| 1/1 [02:23<00:00, 143.02s/it]
+22 ok (125996B)
+[24/caleb] start: 'So they get sarcasm.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 So they get sarcasm.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [01:59<00:00, 119.93s/it]100%|██████████| 1/1 [01:59<00:00, 119.93s/it]
+24 ok (56876B)
+[26/caleb] start: "So the real question isn't whether they understand me."
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 So the real question isn't whether they understand me.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:31<00:00, 151.86s/it]100%|██████████| 1/1 [02:31<00:00, 151.86s/it]
+26 ok (155180B)
+[29/caleb] start: 'And tell us what you say when you lose a game.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 And tell us what you say when you lose a game.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:21<00:00, 141.60s/it]100%|██████████| 1/1 [02:21<00:00, 141.60s/it]
+29 ok (132140B)
+[31/caleb] start: "Alright Mom, I hear you. Bottom line, it's not whether demon"
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Alright Mom, I hear you. Bottom line, it's not whether demons understand me. It's what's coming out my own mouth. What's in my heart when I say it. That's the real question. So be mindful what you speak. Proverbs eighteen, twenty one. Death and life are in the power of the tongue.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [07:38<00:00, 458.59s/it]100%|██████████| 1/1 [07:38<00:00, 458.59s/it]
+31 ok (809516B)
