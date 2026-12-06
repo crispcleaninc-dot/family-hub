@@ -1,15 +1,16 @@
-name: fnfd3-dub
-on: { push: { branches: ["fnfd3-dub"] } }
+name: fnfd3-aud
+on: { push: { branches: ["fnfd3-aud"] } }
 permissions: { contents: write }
 jobs:
   tts:
     runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 14, matrix: { k: ["fr_15", "es_15", "fr_16", "es_16", "fr_17", "es_17", "fr_18", "es_18", "fr_19", "es_19", "fr_20", "es_20", "fr_21", "es_21"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: pip install -q edge-tts && python3 dub/tts.py
+      - run: pip install -q edge-tts && K=${{ matrix.k }} python3 aud/tts.py
       - if: always()
         run: |
           git config user.name fnfd; git config user.email noreply@anthropic.com
-          git checkout --orphan fnfd3-dub-out && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd3-dub-out
+          git checkout --orphan fnfd3-aud-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd3-aud-${{ matrix.k }}
