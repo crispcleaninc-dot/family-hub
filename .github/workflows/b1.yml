@@ -1,39 +1,13 @@
-name: v2-batch5
-on: { push: { branches: [v2-batch5] } }
+name: v2-batch5b
+on: { push: { branches: [v2-batch5b] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "esther", "k": "en0"}] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
-  tts:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { ep: ["esther"] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: mkdir -p out; pip install -q edge-tts faster-whisper && EP=${{ matrix.ep }} python3 ep/tts.py > out/tts_log.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-tts
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "esther", "s": "c01"}, {"ep": "esther", "s": "c02"}, {"ep": "esther", "s": "c03"}, {"ep": "esther", "s": "c04"}, {"ep": "esther", "s": "c05"}, {"ep": "esther", "s": "c06"}, {"ep": "esther", "s": "c07"}, {"ep": "esther", "s": "c08"}, {"ep": "esther", "s": "c09"}, {"ep": "esther", "s": "c10"}, {"ep": "esther", "s": "c11"}, {"ep": "esther", "s": "c12"}, {"ep": "esther", "s": "c13"}, {"ep": "esther", "s": "c14"}, {"ep": "esther", "s": "c15"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "esther", "s": "c04"}, {"ep": "esther", "s": "c05"}, {"ep": "esther", "s": "c11"}, {"ep": "esther", "s": "c12"}, {"ep": "esther", "s": "c13"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client; SEED=4421 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -43,7 +17,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "esther", "s": "c01"}, {"ep": "esther", "s": "c02"}, {"ep": "esther", "s": "c03"}, {"ep": "esther", "s": "c04"}, {"ep": "esther", "s": "c05"}, {"ep": "esther", "s": "c06"}, {"ep": "esther", "s": "c07"}, {"ep": "esther", "s": "c08"}, {"ep": "esther", "s": "c09"}, {"ep": "esther", "s": "c10"}, {"ep": "esther", "s": "c11"}, {"ep": "esther", "s": "c12"}, {"ep": "esther", "s": "c13"}, {"ep": "esther", "s": "c14"}, {"ep": "esther", "s": "c15"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "esther", "s": "c04"}, {"ep": "esther", "s": "c05"}, {"ep": "esther", "s": "c11"}, {"ep": "esther", "s": "c12"}, {"ep": "esther", "s": "c13"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
