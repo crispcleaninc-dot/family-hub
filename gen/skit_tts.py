@@ -32,8 +32,10 @@ for sid in ids:
         print(f"{sid} already exists, skip"); continue
     print(f"[{sid}/{who}] start: {text[:60]!r}", flush=True)
     try:
+        # seed: derive numeric offset from sid (handles non-numeric like "28b")
+        seed_off = sum(ord(c) * (i+1) for i, c in enumerate(sid))
         tts.infer(ref_file=ref, ref_text="", gen_text=text, speed=1.0,
-                  nfe_step=48, cfg_strength=2.2, seed=1234 + int(sid),
+                  nfe_step=48, cfg_strength=2.2, seed=1234 + seed_off,
                   remove_silence=False, file_wave=raw)
         # v6: removed pitch shift — rely on reference voice's natural depth,
         # and speed=1.0 (was 0.95) so Caleb isn't dragging

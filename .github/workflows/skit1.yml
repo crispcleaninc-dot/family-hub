@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         batch:
-          - { i: "7", b: "03,04,28b" }
+          - { i: "8", b: "28b" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,7 +58,7 @@ jobs:
       - name: pull all tts branches into one
         run: |
           mkdir -p aud
-          for i in 0 1 2 3 4 5 7; do
+          for i in 0 1 2 3 4 5 7 8; do
             git fetch -q origin gvg-skit1-tts-$i || continue
             git archive origin/gvg-skit1-tts-$i out 2>/dev/null | tar -x -C aud --strip-components=1 || true
           done
