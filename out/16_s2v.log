@@ -1,0 +1,3 @@
+set call black-forest-labs/FLUX.1-Kontext-Dev /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set ok via black-forest-labs/FLUX.1-Kontext-Dev
+s2v call Wan-AI/Wan2.2-S2V /predict ['ref_img', 'audio', 'resolution']

@@ -1,0 +1,20 @@
+set call black-forest-labs/FLUX.1-Kontext-Dev /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set black-forest-labs/FLUX.1-Kontext-Dev fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+set call black-forest-labs/FLUX.1-Kontext-Dev /infer ['input_image', 'prompt', 'seed', 'randomize_seed']
+set black-forest-labs/FLUX.1-Kontext-Dev fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+set call Qwen/Qwen-Image-Edit-2509 /infer ['images', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit-2509 fail The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().
+set call Qwen/Qwen-Image-Edit-2509 /infer ['images', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit-2509 fail The upstream Gradio app has raised an exception but has not enabled verbose error reporting. To enable, set show_error=True in launch().
+set call Qwen/Qwen-Image-Edit /infer ['image', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit fail You have exceeded your ZeroGPU quota (240s requested vs. -120s left). Try again in 0:00:00. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+set call Qwen/Qwen-Image-Edit /infer ['image', 'prompt', 'seed', 'randomize_seed']
+set Qwen/Qwen-Image-Edit fail You have exceeded your ZeroGPU quota (240s requested vs. -120s left). Try again in 0:00:00. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+NO SET IMG — fallback to ref photo
+s2v call Wan-AI/Wan2.2-S2V /predict ['ref_img', 'audio', 'resolution']
+s2v Wan-AI/Wan2.2-S2V fail Value: 720p is not in the list of choices: ['480P', '720P']
+s2v Wan-AI/Wan2.2-S2V-14B fail 401 Client Error. (Request ID: Root=1-6b14c4f1-24560fa57fc067df338ab369;4349fe5a-9fbd-4cc3-9f39-752a4442da0e)
+
+Repository Not Found for url: https://huggingface.co/api/spaces/Wan-AI/Wan2.2-S2V-14B.
+Please make sure you specified the correct `repo_id` and `repo
+S2V FAILED
