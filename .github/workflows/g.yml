@@ -1,18 +1,15 @@
-name: fnfd3-gen
-on: { push: { branches: ["fnfd3-redo"] } }
+name: fnfd3-dub
+on: { push: { branches: ["fnfd3-dub"] } }
 permissions: { contents: write }
 jobs:
-  f5:
+  tts:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, max-parallel: 20, matrix: { k: ["k00"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: sudo apt-get install -y -q ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; K=${{ matrix.k }} python3 gen/f5.py > out/log_${{ matrix.k }}.txt 2>&1 || true
+      - run: pip install -q edge-tts && python3 dub/tts.py
       - if: always()
         run: |
           git config user.name fnfd; git config user.email noreply@anthropic.com
-          git checkout --orphan fnfd3-redo-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd3-redo-${{ matrix.k }}
+          git checkout --orphan fnfd3-dub-out && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd3-dub-out

@@ -1,0 +1,38 @@
+{
+ "top": {
+  "en": {"15": "FROM PRISON TO|PHARAOH'S RING", "16": "THE SILVER CUP|IN THE WRONG SACK", "17": "I AM|JOSEPH", "18": "CROSSED HANDS,|TWELVE BLESSINGS", "19": "TWO MIDWIVES|TOLD PHARAOH NO", "20": "NO STRAW,|SAME BRICKS", "21": "FROGS IN|THE OVENS"},
+  "fr": {"15": "DE LA PRISON|À L'ANNEAU", "16": "LA COUPE D'ARGENT|DANS LE SAC", "17": "JE SUIS|JOSEPH", "18": "LES MAINS|CROISÉES", "19": "DEUX SAGES-FEMMES|DISENT NON", "20": "PLUS DE PAILLE,|MÊMES BRIQUES", "21": "DES GRENOUILLES|DANS LES FOURS"},
+  "sw": {"15": "KUTOKA GEREZANI|HADI PETE YA FARAO", "16": "KIKOMBE CHA FEDHA|GUNIANI", "17": "MIMI NI|YUSUFU", "18": "MIKONO|ILIYOPISHANA", "19": "WAKUNGA WAWILI|WAKAKATAA", "20": "HAKUNA MAJANI,|MATOFALI YALEYALE", "21": "VYURA|JIKONI"},
+  "es": {"15": "DE LA CÁRCEL|AL ANILLO", "16": "LA COPA DE PLATA|EN EL COSTAL", "17": "YO SOY|JOSÉ", "18": "MANOS|CRUZADAS", "19": "DOS PARTERAS|DIJERON NO", "20": "SIN PAJA,|MISMOS LADRILLOS", "21": "RANAS EN|LOS HORNOS"}
+ },
+ "book": {"15": ["Genèse","Mwanzo","Génesis","41-42"], "16": ["Genèse","Mwanzo","Génesis","43-44"], "17": ["Genèse","Mwanzo","Génesis","45-47"], "18": ["Genèse","Mwanzo","Génesis","48-50"], "19": ["Exode","Kutoka","Éxodo","1-4"], "20": ["Exode","Kutoka","Éxodo","5-7"], "21": ["Exode","Kutoka","Éxodo","8-9"]},
+ "hook": {
+  "fr": {
+   "15": "Deux années entières, Joseph est resté dans cette prison, oublié. Puis un matin, Pharaon se réveille troublé par un songe que personne en Égypte ne peut expliquer. Croiriez-vous qu'avant la fin de la journée, le prisonnier porte l'anneau de Pharaon ? Écoutez-le mot pour mot.",
+   "16": "La nourriture vient à manquer, et Jacob doit laisser partir le fils qu'il avait juré de garder. Benjamin descend en Égypte. Croiriez-vous que Joseph doit sortir de la pièce juste pour pleurer ? Et puis, une coupe d'argent se retrouve dans le mauvais sac.",
+   "17": "Le gouverneur fait sortir tout le monde. Il pleure si fort que toute la maison de Pharaon l'entend. Croiriez-vous que la première chose qu'il dit, c'est : Je suis Joseph. Mon père vit-il encore ?",
+   "18": "Jacob va mourir. Il croise les mains et bénit d'abord le plus jeune petit-fils. Puis il appelle ses douze fils et dit à chacun ce qui lui arrivera. Et croiriez-vous que les frères ont encore peur que Joseph se venge ?",
+   "19": "La Genèse est terminée, et quatre cents ans ont passé. Un nouveau roi se lève, qui n'a pas connu Joseph. Croiriez-vous que deux sages-femmes ont dit non à Pharaon ? Et un bébé flotte sur le fleuve dans une corbeille, jusque dans la maison même de Pharaon.",
+   "20": "Moïse entre enfin chez Pharaon et dit : Ainsi parle le Seigneur, laisse aller mon peuple. Et croiriez-vous que tout empire avant de s'arranger ? Plus de paille. Le même nombre de briques.",
+   "21": "Des grenouilles dans les lits. Des grenouilles dans les fours. Des grenouilles dans les pétrins. Croiriez-vous que Pharaon demande qu'elles partent, demain ? Puis les poux, les mouches, la peste sur le bétail, les ulcères, et la grêle mêlée de feu qui court sur la terre."
+  },
+  "sw": {
+   "15": "Kwa miaka miwili mizima Yusufu alikaa gerezani, amesahaulika. Kisha asubuhi moja, Farao anaamka akiwa na wasiwasi kwa sababu ya ndoto ambayo hakuna mtu Misri anayeweza kuifasiri. Je, unaweza kuamini kwamba kabla siku haijaisha, mfungwa huyo amevaa pete ya Farao? Sikiliza neno kwa neno.",
+   "16": "Chakula kinaisha, na Yakobo analazimika kumwachilia mwana aliyeapa kutomwachilia kamwe. Benyamini anashuka Misri. Je, unaweza kuamini kwamba Yusufu analazimika kutoka chumbani ili alie? Kisha kikombe cha fedha kinapatikana katika gunia lisilo sahihi.",
+   "17": "Mtawala anawatoa watu wote chumbani. Naye analia kwa sauti kubwa hata nyumba yote ya Farao inasikia. Je, unaweza kuamini kwamba neno lake la kwanza ni: Mimi ni Yusufu. Je, baba yangu bado yu hai?",
+   "18": "Yakobo anakaribia kufa. Anapishanisha mikono yake na kumbariki mjukuu mdogo kwanza. Kisha anawaita wana wake kumi na wawili na kumwambia kila mmoja yatakayompata. Je, unaweza kuamini kwamba ndugu bado wanaogopa Yusufu atawalipiza kisasi?",
+   "19": "Kitabu cha Mwanzo kimekwisha, na miaka mia nne imepita. Mfalme mpya anainuka, asiyemjua Yusufu. Je, unaweza kuamini kwamba wakunga wawili walimkatalia Farao? Na mtoto mchanga anaelea mtoni ndani ya kikapu, hadi ndani ya nyumba ya Farao mwenyewe.",
+   "20": "Hatimaye Musa anaingia kwa Farao na kusema: Bwana asema hivi, wape watu wangu ruhusa waende. Je, unaweza kuamini kwamba hali inazidi kuwa mbaya kabla ya kuwa nzuri? Hakuna tena majani. Idadi ileile ya matofali.",
+   "21": "Vyura vitandani. Vyura majikoni. Vyura katika vyombo vya kukandia unga. Je, unaweza kuamini kwamba Farao anaomba waondolewe, kesho? Kisha chawa, kisha inzi, kisha tauni juu ya mifugo, kisha majipu, kisha mvua ya mawe pamoja na moto ukitembea juu ya nchi."
+  },
+  "es": {
+   "15": "Dos años enteros estuvo José en esa cárcel, olvidado. Entonces, una mañana, Faraón despierta turbado por un sueño que nadie en Egipto puede explicar. ¿Puedes creer que antes de que termine el día, el prisionero lleva el anillo de Faraón? Escúchalo palabra por palabra.",
+   "16": "Se acaba la comida, y Jacob tiene que dejar ir al hijo que juró nunca soltar. Benjamín baja a Egipto. ¿Puedes creer que José tiene que salir del cuarto solo para llorar? Y luego, una copa de plata aparece en el costal equivocado.",
+   "17": "El gobernador hace salir a todos. Y llora tan fuerte que toda la casa de Faraón lo oye. ¿Puedes creer que lo primero que dice es: Yo soy José? ¿Vive aún mi padre?",
+   "18": "Jacob está por morir. Cruza las manos y bendice primero al nieto menor. Luego llama a sus doce hijos y le dice a cada uno lo que le acontecerá. ¿Y puedes creer que los hermanos todavía temen que José se vengue?",
+   "19": "Génesis terminó, y han pasado cuatrocientos años. Se levanta un nuevo rey que no conoció a José. ¿Puedes creer que dos parteras le dijeron que no a Faraón? Y un bebé flota en el río dentro de una canasta, directo a la casa del mismo Faraón.",
+   "20": "Por fin Moisés entra ante Faraón y dice: Así dice el Señor, deja ir a mi pueblo. ¿Y puedes creer que todo empeora antes de mejorar? Ya no hay paja. La misma cantidad de ladrillos.",
+   "21": "Ranas en las camas. Ranas en los hornos. Ranas en las artesas. ¿Puedes creer que Faraón pide que se vayan, mañana? Luego piojos, luego moscas, luego peste en el ganado, luego úlceras, y luego granizo con fuego que corre por la tierra."
+  }
+ }
+}
