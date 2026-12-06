@@ -1,0 +1,33 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+No reference text provided, transcribing reference audio...
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  31%|███▏      | 184/587 [00:00<00:00, 1779.64it/s]Loading weights:  62%|██████▏   | 362/587 [00:00<00:00, 1679.45it/s]Loading weights:  90%|█████████ | 531/587 [00:00<00:00, 1563.16it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 1641.31it/s]
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Oh, demons definitely understand sarcasm. They understand a lot more than we do.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [05:38<00:00, 338.39s/it]100%|██████████| 1/1 [05:38<00:00, 338.39s/it]
+01 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 And I said that's not how it works. They're not slow, Mom.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:46<00:00, 286.58s/it]100%|██████████| 1/1 [04:46<00:00, 286.58s/it]
+04 ok
