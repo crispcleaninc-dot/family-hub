@@ -1,39 +1,16 @@
 name: fnfd3-gen
-on: { push: { branches: ["fnfd3-gen"] } }
+on: { push: { branches: ["d16_n6,d17_n1,d21_n6"] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, max-parallel: 20, matrix: { k: ["k00","k01","k02","k03","k04","k05","k06","k07","k08","k09","k10","k11","k12","k13","k14","k15","k16","k17","k18","k19","k20","k21","k22","k23","k24","k25","k26","k27","k28","k29","k30","k31","k32","k33","k34","k35","k36","k37","k38","k39"] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get install -y -q ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; K=${{ matrix.k }} python3 gen/f5.py > out/log_${{ matrix.k }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name fnfd; git config user.email noreply@anthropic.com
-          git checkout --orphan fnfd3-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd3-${{ matrix.k }}
-  chars:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q edge-tts && mkdir -p out && python3 gen/chars.py > out/log_chars.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name fnfd; git config user.email noreply@anthropic.com
-          git checkout --orphan fnfd3-chars && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd3-chars
   img:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, max-parallel: 14, matrix: { s: ["d15_n1,d15_n2,d15_n3","d15_n4,d15_n5,d15_n6","d16_n1,d16_n2,d16_n3","d16_n4,d16_n5,d16_n6","d17_n1,d17_n2,d17_n3","d17_n4,d17_n5,d17_n6","d18_n1,d18_n2,d18_n3","d18_n4,d18_n5,d18_n6","d19_n1,d19_n2,d19_n3","d19_n4,d19_n5,d19_n6","d20_n1,d20_n2,d20_n3","d20_n4,d20_n5,d20_n6","d21_n1,d21_n2,d21_n3","d21_n4,d21_n5,d21_n6"] } }
+    strategy: { fail-fast: false, max-parallel: 14, matrix: { s: ["d16_n6,d17_n1,d21_n6"] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client && mkdir -p out && SHOTS=${{ matrix.s }} python3 gen/img.py || true
       - if: always()
         run: |
           git config user.name fnfd; git config user.email noreply@anthropic.com
-          B=fnfd3-img-$(echo ${{ matrix.s }} | cut -d, -f1)
+          B=fnfd3-imgfix-$(echo ${{ matrix.s }} | cut -d, -f1)
           git checkout --orphan $B && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin $B
