@@ -1,36 +1,10 @@
-name: v2-batch6
-on: { push: { branches: [v2-batch6] } }
+name: v2-batch6b
+on: { push: { branches: [v2-batch6b] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "hw14", "k": "en0"}, {"ep": "hw15", "k": "en0"}, {"ep": "hw16", "k": "en0"}, {"ep": "hw17", "k": "en0"}, {"ep": "hw18", "k": "en0"}, {"ep": "hw19", "k": "en0"}, {"ep": "hw20", "k": "en0"}, {"ep": "judith", "k": "en0"}] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
-  tts:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { ep: ["judith"] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: mkdir -p out; pip install -q edge-tts faster-whisper && EP=${{ matrix.ep }} python3 ep/tts.py > out/tts_log.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-tts
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "hw14", "s": "hw14_a"}, {"ep": "hw14", "s": "hw14_b"}, {"ep": "hw14", "s": "hw14_c"}, {"ep": "hw15", "s": "hw15_a"}, {"ep": "hw15", "s": "hw15_b"}, {"ep": "hw15", "s": "hw15_c"}, {"ep": "hw16", "s": "hw16_a"}, {"ep": "hw16", "s": "hw16_b"}, {"ep": "hw16", "s": "hw16_c"}, {"ep": "hw17", "s": "hw17_a"}, {"ep": "hw17", "s": "hw17_b"}, {"ep": "hw17", "s": "hw17_c"}, {"ep": "hw18", "s": "hw18_a"}, {"ep": "hw18", "s": "hw18_b"}, {"ep": "hw18", "s": "hw18_c"}, {"ep": "hw19", "s": "hw19_a"}, {"ep": "hw19", "s": "hw19_b"}, {"ep": "hw19", "s": "hw19_c"}, {"ep": "hw20", "s": "hw20_a"}, {"ep": "hw20", "s": "hw20_b"}, {"ep": "hw20", "s": "hw20_c"}, {"ep": "judith", "s": "c01"}, {"ep": "judith", "s": "c02"}, {"ep": "judith", "s": "c03"}, {"ep": "judith", "s": "c04"}, {"ep": "judith", "s": "c05"}, {"ep": "judith", "s": "c06"}, {"ep": "judith", "s": "c07"}, {"ep": "judith", "s": "c08"}, {"ep": "judith", "s": "c09"}, {"ep": "judith", "s": "c10"}, {"ep": "judith", "s": "c11"}, {"ep": "judith", "s": "c12"}, {"ep": "judith", "s": "c13"}, {"ep": "judith", "s": "c14"}, {"ep": "judith", "s": "c15"}, {"ep": "judith", "s": "c16"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "fe3", "s": "fe3_a"}, {"ep": "fe3", "s": "fe3_b"}, {"ep": "fe3", "s": "fe3_c"}, {"ep": "fe3", "s": "fe3_d"}, {"ep": "fe3", "s": "fe3_e"}, {"ep": "fe3", "s": "fe3_f"}, {"ep": "fe3", "s": "fe3_g"}, {"ep": "fe4", "s": "fe4_a"}, {"ep": "fe4", "s": "fe4_b"}, {"ep": "fe4", "s": "fe4_c"}, {"ep": "fe4", "s": "fe4_d"}, {"ep": "fe4", "s": "fe4_e"}, {"ep": "fe4", "s": "fe4_f"}, {"ep": "fe4", "s": "fe4_g"}, {"ep": "fe5", "s": "fe5_a"}, {"ep": "fe5", "s": "fe5_b"}, {"ep": "fe5", "s": "fe5_c"}, {"ep": "fe5", "s": "fe5_d"}, {"ep": "fe5", "s": "fe5_e"}, {"ep": "fe5", "s": "fe5_f"}, {"ep": "fe5", "s": "fe5_g"}] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
@@ -43,7 +17,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "hw14", "s": "hw14_a"}, {"ep": "hw14", "s": "hw14_b"}, {"ep": "hw14", "s": "hw14_c"}, {"ep": "hw15", "s": "hw15_a"}, {"ep": "hw15", "s": "hw15_b"}, {"ep": "hw15", "s": "hw15_c"}, {"ep": "hw16", "s": "hw16_a"}, {"ep": "hw16", "s": "hw16_b"}, {"ep": "hw16", "s": "hw16_c"}, {"ep": "hw17", "s": "hw17_a"}, {"ep": "hw17", "s": "hw17_b"}, {"ep": "hw17", "s": "hw17_c"}, {"ep": "hw18", "s": "hw18_a"}, {"ep": "hw18", "s": "hw18_b"}, {"ep": "hw18", "s": "hw18_c"}, {"ep": "hw19", "s": "hw19_a"}, {"ep": "hw19", "s": "hw19_b"}, {"ep": "hw19", "s": "hw19_c"}, {"ep": "hw20", "s": "hw20_a"}, {"ep": "hw20", "s": "hw20_b"}, {"ep": "hw20", "s": "hw20_c"}, {"ep": "judith", "s": "c01"}, {"ep": "judith", "s": "c02"}, {"ep": "judith", "s": "c03"}, {"ep": "judith", "s": "c04"}, {"ep": "judith", "s": "c05"}, {"ep": "judith", "s": "c06"}, {"ep": "judith", "s": "c07"}, {"ep": "judith", "s": "c08"}, {"ep": "judith", "s": "c09"}, {"ep": "judith", "s": "c10"}, {"ep": "judith", "s": "c11"}, {"ep": "judith", "s": "c12"}, {"ep": "judith", "s": "c13"}, {"ep": "judith", "s": "c14"}, {"ep": "judith", "s": "c15"}, {"ep": "judith", "s": "c16"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "fe3", "s": "fe3_a"}, {"ep": "fe3", "s": "fe3_b"}, {"ep": "fe3", "s": "fe3_c"}, {"ep": "fe3", "s": "fe3_d"}, {"ep": "fe3", "s": "fe3_e"}, {"ep": "fe3", "s": "fe3_f"}, {"ep": "fe3", "s": "fe3_g"}, {"ep": "fe4", "s": "fe4_a"}, {"ep": "fe4", "s": "fe4_b"}, {"ep": "fe4", "s": "fe4_c"}, {"ep": "fe4", "s": "fe4_d"}, {"ep": "fe4", "s": "fe4_e"}, {"ep": "fe4", "s": "fe4_f"}, {"ep": "fe4", "s": "fe4_g"}, {"ep": "fe5", "s": "fe5_a"}, {"ep": "fe5", "s": "fe5_b"}, {"ep": "fe5", "s": "fe5_c"}, {"ep": "fe5", "s": "fe5_d"}, {"ep": "fe5", "s": "fe5_e"}, {"ep": "fe5", "s": "fe5_f"}, {"ep": "fe5", "s": "fe5_g"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
