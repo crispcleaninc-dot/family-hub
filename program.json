@@ -1,0 +1,93 @@
+{
+ "date": "2026-12-08",
+ "seconds": 10813.187021,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3612.3,
+   "what": "Recap"
+  },
+  {
+   "at": 3617.3,
+   "what": "Recap: Cover to Cover \u00b7 Day 16"
+  },
+  {
+   "at": 4368.5,
+   "what": "Recap: Hebrew Word Study \u00b7 Tselem"
+  },
+  {
+   "at": 4419.1,
+   "what": "Recap: Cover to Cover \u00b7 Day 1"
+  },
+  {
+   "at": 5376.3,
+   "what": "Recap: Cover to Cover \u00b7 Day 2"
+  },
+  {
+   "at": 6121.6,
+   "what": "Recap: Cover to Cover \u00b7 Day 3"
+  },
+  {
+   "at": 7117.2,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 7129.3,
+   "what": "Today's snippet"
+  },
+  {
+   "at": 7152.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10783.2,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-07",
+   "series": "Cover to Cover",
+   "title": "Day 16",
+   "ref": "vids-b3:v/CtC_Day16.mp4"
+  },
+  {
+   "air": "2026-12-07",
+   "series": "Hebrew Word Study",
+   "title": "Tselem",
+   "ref": "v2-videos:v/HW9_Tselem.mp4"
+  },
+  {
+   "air": "2026-11-22",
+   "series": "Cover to Cover",
+   "title": "Day 1",
+   "ref": "cc-redo:Day01_Reading_Drama_v2.mp4"
+  },
+  {
+   "air": "2026-11-23",
+   "series": "Cover to Cover",
+   "title": "Day 2",
+   "ref": "cc-redo:Day02_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-24",
+   "series": "Cover to Cover",
+   "title": "Day 3",
+   "ref": "cc-redo:Day03_Reading_Drama.mp4"
+  }
+ ],
+ "snippets": [
+  {
+   "series": "Cover to Cover",
+   "title": "Today \u00b7 Day 17",
+   "ref": "vids-b3:s/Short_en_Day17.mp4"
+  }
+ ]
+}
