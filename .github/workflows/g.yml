@@ -1,11 +1,11 @@
-name: fnfd4-gen
-on: { push: { branches: ["fnfd4-gen"] } }
+name: fnfd4-gen2
+on: { push: { branches: ["fnfd4-gen2"] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    strategy: { fail-fast: false, max-parallel: 24, matrix: { k: ["k00","k01","k02","k03","k04","k05","k06","k07","k08","k09","k10","k11","k12","k13","k14","k15","k16","k17","k18","k19","k20","k21","k22","k23","k24","k25","k26","k27","k28","k29","k30","k31","k32","k33","k34","k35","k36","k37","k38","k39","k40","k41","k42","k43","k44","k45","k46","k47"] } }
+    strategy: { fail-fast: false, max-parallel: 24, matrix: { k: ["m0","m1","m2","m3","m4"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,12 +16,3 @@ jobs:
         run: |
           git config user.name fnfd; git config user.email noreply@anthropic.com
           git checkout --orphan fnfd4-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd4-${{ matrix.k }}
-  chars:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q edge-tts && mkdir -p out && python3 gen/chars.py > out/log_chars.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name fnfd; git config user.email noreply@anthropic.com
-          git checkout --orphan fnfd4-chars && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd4-chars
