@@ -1,27 +1,16 @@
-name: fnfd4-gen
-on: { push: { branches: ["fnfd4-gen"] } }
+name: fnfd4-img
+on: { push: { branches: ["fnfd4-img"] } }
 permissions: { contents: write }
 jobs:
-  f5:
+  img:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, max-parallel: 24, matrix: { k: ["k00","k01","k02","k03","k04","k05","k06","k07","k08","k09","k10","k11","k12","k13","k14","k15","k16","k17","k18","k19","k20","k21","k22","k23","k24","k25","k26","k27","k28","k29","k30","k31","k32","k33","k34","k35","k36","k37","k38","k39","k40","k41","k42","k43","k44","k45","k46","k47"] } }
+    timeout-minutes: 40
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { s: ["d22_n1,d22_n2,d22_n3","d22_n4,d22_n5,d22_n6","d23_n1,d23_n2,d23_n3","d23_n4,d23_n5,d23_n6","d24_n1,d24_n2,d24_n3","d24_n4,d24_n5,d24_n6","d25_n1,d25_n2,d25_n3","d25_n4,d25_n5,d25_n6","d26_n1,d26_n2,d26_n3","d26_n4,d26_n5,d26_n6","d27_n1,d27_n2,d27_n3","d27_n4,d27_n5,d27_n6","d28_n1,d28_n2,d28_n3","d28_n4,d28_n5,d28_n6","d29_n1,d29_n2,d29_n3","d29_n4,d29_n5,d29_n6","d30_n1,d30_n2,d30_n3","d30_n4,d30_n5,d30_n6"] } }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get install -y -q ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; K=${{ matrix.k }} python3 gen/f5.py > out/log_${{ matrix.k }}.txt 2>&1 || true
+      - run: pip install -q gradio_client && mkdir -p out && SHOTS=${{ matrix.s }} python3 gen/img.py || true
       - if: always()
         run: |
           git config user.name fnfd; git config user.email noreply@anthropic.com
-          git checkout --orphan fnfd4-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd4-${{ matrix.k }}
-  chars:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q edge-tts && mkdir -p out && python3 gen/chars.py > out/log_chars.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name fnfd; git config user.email noreply@anthropic.com
-          git checkout --orphan fnfd4-chars && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin fnfd4-chars
+          B=fnfd4-img-$(echo ${{ matrix.s }} | cut -d, -f1)
+          git checkout --orphan $B && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin $B
