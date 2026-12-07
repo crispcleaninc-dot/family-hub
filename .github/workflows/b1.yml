@@ -1,11 +1,11 @@
-name: v2-batch6
-on: { push: { branches: [v2-batch6] } }
+name: v2-batch7
+on: { push: { branches: [v2-batch7] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "hw14", "k": "en0"}, {"ep": "hw15", "k": "en0"}, {"ep": "hw16", "k": "en0"}, {"ep": "hw17", "k": "en0"}, {"ep": "hw18", "k": "en0"}, {"ep": "hw19", "k": "en0"}, {"ep": "hw20", "k": "en0"}, {"ep": "judith", "k": "en0"}] } }
+    strategy: { fail-fast: false, matrix: { include: [{"ep": "jesusdeliverer", "k": "en0"}, {"ep": "singers", "k": "en0"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +18,7 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
   tts:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { ep: ["judith"] } }
+    strategy: { fail-fast: false, matrix: { ep: ["jesusdeliverer", "singers"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,7 +30,7 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-tts
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "hw14", "s": "hw14_a"}, {"ep": "hw14", "s": "hw14_b"}, {"ep": "hw14", "s": "hw14_c"}, {"ep": "hw15", "s": "hw15_a"}, {"ep": "hw15", "s": "hw15_b"}, {"ep": "hw15", "s": "hw15_c"}, {"ep": "hw16", "s": "hw16_a"}, {"ep": "hw16", "s": "hw16_b"}, {"ep": "hw16", "s": "hw16_c"}, {"ep": "hw17", "s": "hw17_a"}, {"ep": "hw17", "s": "hw17_b"}, {"ep": "hw17", "s": "hw17_c"}, {"ep": "hw18", "s": "hw18_a"}, {"ep": "hw18", "s": "hw18_b"}, {"ep": "hw18", "s": "hw18_c"}, {"ep": "hw19", "s": "hw19_a"}, {"ep": "hw19", "s": "hw19_b"}, {"ep": "hw19", "s": "hw19_c"}, {"ep": "hw20", "s": "hw20_a"}, {"ep": "hw20", "s": "hw20_b"}, {"ep": "hw20", "s": "hw20_c"}, {"ep": "judith", "s": "c01"}, {"ep": "judith", "s": "c02"}, {"ep": "judith", "s": "c03"}, {"ep": "judith", "s": "c04"}, {"ep": "judith", "s": "c05"}, {"ep": "judith", "s": "c06"}, {"ep": "judith", "s": "c07"}, {"ep": "judith", "s": "c08"}, {"ep": "judith", "s": "c09"}, {"ep": "judith", "s": "c10"}, {"ep": "judith", "s": "c11"}, {"ep": "judith", "s": "c12"}, {"ep": "judith", "s": "c13"}, {"ep": "judith", "s": "c14"}, {"ep": "judith", "s": "c15"}, {"ep": "judith", "s": "c16"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "jesusdeliverer", "s": "c01"}, {"ep": "jesusdeliverer", "s": "c02"}, {"ep": "jesusdeliverer", "s": "c03"}, {"ep": "jesusdeliverer", "s": "c04"}, {"ep": "jesusdeliverer", "s": "c05"}, {"ep": "jesusdeliverer", "s": "c06"}, {"ep": "jesusdeliverer", "s": "c07"}, {"ep": "jesusdeliverer", "s": "c08"}, {"ep": "jesusdeliverer", "s": "c09"}, {"ep": "jesusdeliverer", "s": "c10"}, {"ep": "jesusdeliverer", "s": "c11"}, {"ep": "singers", "s": "c01"}, {"ep": "singers", "s": "c02"}, {"ep": "singers", "s": "c03"}, {"ep": "singers", "s": "c04"}, {"ep": "singers", "s": "c05"}, {"ep": "singers", "s": "c06"}, {"ep": "singers", "s": "c07"}, {"ep": "singers", "s": "c08"}, {"ep": "singers", "s": "c09"}, {"ep": "singers", "s": "c10"}, {"ep": "singers", "s": "c11"}, {"ep": "singers", "s": "c12"}] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
@@ -43,7 +43,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "hw14", "s": "hw14_a"}, {"ep": "hw14", "s": "hw14_b"}, {"ep": "hw14", "s": "hw14_c"}, {"ep": "hw15", "s": "hw15_a"}, {"ep": "hw15", "s": "hw15_b"}, {"ep": "hw15", "s": "hw15_c"}, {"ep": "hw16", "s": "hw16_a"}, {"ep": "hw16", "s": "hw16_b"}, {"ep": "hw16", "s": "hw16_c"}, {"ep": "hw17", "s": "hw17_a"}, {"ep": "hw17", "s": "hw17_b"}, {"ep": "hw17", "s": "hw17_c"}, {"ep": "hw18", "s": "hw18_a"}, {"ep": "hw18", "s": "hw18_b"}, {"ep": "hw18", "s": "hw18_c"}, {"ep": "hw19", "s": "hw19_a"}, {"ep": "hw19", "s": "hw19_b"}, {"ep": "hw19", "s": "hw19_c"}, {"ep": "hw20", "s": "hw20_a"}, {"ep": "hw20", "s": "hw20_b"}, {"ep": "hw20", "s": "hw20_c"}, {"ep": "judith", "s": "c01"}, {"ep": "judith", "s": "c02"}, {"ep": "judith", "s": "c03"}, {"ep": "judith", "s": "c04"}, {"ep": "judith", "s": "c05"}, {"ep": "judith", "s": "c06"}, {"ep": "judith", "s": "c07"}, {"ep": "judith", "s": "c08"}, {"ep": "judith", "s": "c09"}, {"ep": "judith", "s": "c10"}, {"ep": "judith", "s": "c11"}, {"ep": "judith", "s": "c12"}, {"ep": "judith", "s": "c13"}, {"ep": "judith", "s": "c14"}, {"ep": "judith", "s": "c15"}, {"ep": "judith", "s": "c16"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "jesusdeliverer", "s": "c01"}, {"ep": "jesusdeliverer", "s": "c02"}, {"ep": "jesusdeliverer", "s": "c03"}, {"ep": "jesusdeliverer", "s": "c04"}, {"ep": "jesusdeliverer", "s": "c05"}, {"ep": "jesusdeliverer", "s": "c06"}, {"ep": "jesusdeliverer", "s": "c07"}, {"ep": "jesusdeliverer", "s": "c08"}, {"ep": "jesusdeliverer", "s": "c09"}, {"ep": "jesusdeliverer", "s": "c10"}, {"ep": "jesusdeliverer", "s": "c11"}, {"ep": "singers", "s": "c01"}, {"ep": "singers", "s": "c02"}, {"ep": "singers", "s": "c03"}, {"ep": "singers", "s": "c04"}, {"ep": "singers", "s": "c05"}, {"ep": "singers", "s": "c06"}, {"ep": "singers", "s": "c07"}, {"ep": "singers", "s": "c08"}, {"ep": "singers", "s": "c09"}, {"ep": "singers", "s": "c10"}, {"ep": "singers", "s": "c11"}, {"ep": "singers", "s": "c12"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
