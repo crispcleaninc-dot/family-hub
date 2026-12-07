@@ -21,7 +21,7 @@ jobs:
           for D in $(cat req.txt); do
             python3 build.py $D cc
             mkdir -p out && rm -f out/* && split -b 90m -d -a 2 program.mp4 out/part && cp program.json out/
-            git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+            git config --global user.name "Claude"; git config --global user.email "noreply@anthropic.com"
             ( cd out && git init -q -b live-out-$D && git add -A && git commit -qm "live program $D" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live-out-$D ) 
             rm -rf out/.git work program.mp4
             git add state.json && git commit -qm "state after $D" && git push -q origin HEAD:live-build
