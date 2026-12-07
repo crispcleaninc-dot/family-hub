@@ -1,0 +1,28 @@
+name: live-build
+on:
+  push:
+    branches: [live-build]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: crispcleaninc-dot/community-covenant, path: cc, sparse-checkout: "tools\nassets/reels\nassets/reels-founder\nassets/streamsafe" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow
+      - run: |
+          mkdir -p fonts
+          curl -sfL -o fonts/serif.ttf "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+          curl -sfL -o fonts/sans.ttf "https://github.com/google/fonts/raw/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
+      - run: |
+          for D in $(cat req.txt); do
+            python3 build.py $D cc
+            mkdir -p out && rm -f out/* && split -b 90m -d -a 2 program.mp4 out/part && cp program.json out/
+            git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+            ( cd out && git init -q -b live-out-$D && git add -A && git commit -qm "live program $D" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live-out-$D ) 
+            rm -rf out/.git work program.mp4
+            git add state.json && git commit -qm "state after $D" && git push -q origin HEAD:live-build
+          done
