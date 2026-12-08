@@ -90,6 +90,52 @@ def reel_card(r, path):
     for x, yy, t, f, c in items: d.text((x, yy), t, font=f, fill=c)
     im.convert('RGB').save(path)
 
+def title_card(path, top, big, sub=''):
+    im = Image.new('RGB', (W, H), PL); d = ImageDraw.Draw(im)
+    y = block(d, 210, top.upper(), F('sans.ttf', 30), GD); y = block(d, y + 20, big, F('serif.ttf', 74), CR, 1100)
+    if sub: block(d, y + 24, sub, F('sans.ttf', 30), CR, 1050)
+    im.save(path)
+def still(png, secs, out, audio=None, delay=0.8):
+    a = ['-i', audio] if audio else ['-f', 'lavfi', '-t', str(secs), '-i', 'anullsrc=r=48000:cl=stereo']
+    af = ['-af', 'adelay=%d|%d,apad,aresample=48000' % (delay * 1000, delay * 1000)] if audio else []
+    run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-t', str(secs), '-i', png, *a, *af, '-t', str(secs), '-tune', 'stillimage', *VENC, *AENC, '-shortest', out])
+def norm(src, out):
+    fc = ("[0:v]split[a][b];[a]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,boxblur=24:2,eq=brightness=-0.08[bg];"
+          "[b]scale=%d:%d:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=%d,format=yuv420p[v];"
+          "[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a2]" % (W, H, W, H, W, H, FPS))
+    run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-filter_complex', fc, '-map', '[v]', '-map', '[a2]', *VENC, *AENC, out])
+def fetch(ref):
+    br, p = ref.split(':', 1); out = os.path.join(WD, 'src_' + p.replace('/', '_'))
+    if not os.path.exists(out): run(['curl', '-sfL', '-o', out, FH + br + '/' + p])
+    return out
+def concat(parts, out):
+    lst = out + '.txt'; open(lst, 'w').write(''.join("file '%s'\n" % os.path.abspath(p) for p in parts))
+    run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out])
+# ---- Wisdom Reels blocks
+R = [r for r in json.load(open(CC + '/tools/share_data.json'))['reels']
+     if os.path.exists('%s/assets/reels%s/%d.mp3' % (CC, '-founder' if r.get('founder') else '', r['i'])) or os.path.exists('%s/assets/reels/%d.mp3' % (CC, r['i']))]
+mus = json.load(open(CC + '/assets/streamsafe/streamsafe.json'))['tracks']
+def reels_block(name, target):
+    parts, t, k = [], 0.0, ST['reel']
+    while t < target:
+        r = R[k % len(R)]; k += 1
+        v = '%s/assets/reels-founder/%d.mp3' % (CC, r['i'])
+        if not (r.get('founder') and os.path.exists(v)): v = '%s/assets/reels/%d.mp3' % (CC, r['i'])
+        png = os.path.join(WD, 'r%d.png' % r['i']); reel_card(r, png); secs = round(dur(v) + 3.2, 2)
+        o = os.path.join(WD, '%s_%03d.mp4' % (name, len(parts))); still(png, secs, o, v); parts.append(o); t += secs
+    ST['reel'] = k % len(R); raw = os.path.join(WD, name + '_raw.mp4'); concat(parts, raw)
+    # settling music bed under the voices
+    bl = os.path.join(WD, name + '_bed.txt'); n = 0; tt = 0.0; lines = []
+    while tt < t + 5:
+        m = mus[(ST['mus'] + n) % len(mus)]; p = '%s/assets/streamsafe/%s' % (CC, m['file']); lines.append("file '%s'\n" % os.path.abspath(p)); tt += dur(p); n += 1
+    ST['mus'] = (ST['mus'] + n) % len(mus); open(bl, 'w').write(''.join(lines)); bed = os.path.join(WD, name + '_bed.wav')
+    run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', bl, '-t', str(t), '-ar', '48000', '-ac', '2', bed])
+    out = os.path.join(WD, name + '.mp4')
+    run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-i', bed, '-filter_complex',
+         '[1:a]volume=0.14,afade=t=in:d=3,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t - 4),
+         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, out])
+    return out, t
+
 ADS = [
  ("Like · Subscribe · Ring the bell", "If this Word is blessing you this morning, stop right now and tap Like. Then hit Subscribe. S, U, B, S, C, R, I, B, E. And tap the bell so you never miss the morning Word."),
  ("Why haven't you subscribed?", "Let me ask you something. Why are you still watching without subscribing? It's free. Tap Subscribe, ring that bell, and the Word will meet you here every morning at five."),
