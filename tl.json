@@ -1,0 +1,566 @@
+{
+"tl": [
+{
+"sid": "d30_h0",
+"role": "H",
+"text": "Okay, family. After the golden calf, Moses tells God, if thy presence go not with me, carry us not up hence. Would you believe Moses then asks, shew me thy glory? And God puts him in the cleft of a rock.",
+"ref": "",
+"st": 1.0,
+"d": 14.110635
+},
+{
+"sid": "d30_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 30 of three hundred sixty-five. Today is Exodus chapters thirty-three and thirty-four, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 33.",
+"ref": "",
+"st": 16.010635,
+"d": 21.114059
+},
+{
+"sid": "d30_ex33_v001_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 33:1",
+"st": 38.024694,
+"d": 1.736213
+},
+{
+"sid": "d30_ex33_v001_1",
+"role": "god",
+"text": "Depart, and go up hence, thou and the people which thou hast brought up out of the land of Egypt, unto the land which I sware unto Abraham, to Isaac, and to Jacob, saying, Unto thy seed will I give it:",
+"ref": "Exodus 33:1",
+"st": 39.940906999999996,
+"d": 15.693265
+},
+{
+"sid": "d30_ex33_v002_0",
+"role": "god",
+"text": "And I will send an angel before thee; and I will drive out the Canaanite, the Amorite, and the Hittite, and the Perizzite, the Hivite, and the Jebusite:",
+"ref": "Exodus 33:2",
+"st": 56.084171999999995,
+"d": 11.212177
+},
+{
+"sid": "d30_ex33_v003_0",
+"role": "god",
+"text": "Unto a land flowing with milk and honey: for I will not go up in the midst of thee; for thou art a stiffnecked people: lest I consume thee in the way.",
+"ref": "Exodus 33:3",
+"st": 67.746349,
+"d": 11.429637
+},
+{
+"sid": "d30_ex33_v004_0",
+"role": "N",
+"text": "And when the people heard these evil tidings, they mourned: and no man did put on him his ornaments.",
+"ref": "Exodus 33:4",
+"st": 79.625986,
+"d": 7.137687
+},
+{
+"sid": "d30_ex33_v005_0",
+"role": "N",
+"text": "For the LORD had said unto Moses,",
+"ref": "Exodus 33:5",
+"st": 87.213673,
+"d": 1.962812
+},
+{
+"sid": "d30_ex33_v005_1",
+"role": "god",
+"text": "Say unto the children of Israel, Ye are a stiffnecked people: I will come up into the midst of thee in a moment, and consume thee: therefore now put off thy ornaments from thee, that I may know what to do unto thee.",
+"ref": "Exodus 33:5",
+"st": 89.356485,
+"d": 14.373129
+},
+{
+"sid": "d30_ex33_v006_0",
+"role": "N",
+"text": "And the children of Israel stripped themselves of their ornaments by the mount Horeb.",
+"ref": "Exodus 33:6",
+"st": 104.179614,
+"d": 5.973968
+},
+{
+"sid": "d30_ex33_v007_0",
+"role": "N",
+"text": "And Moses took the tabernacle, and pitched it without the camp, afar off from the camp, and called it the Tabernacle of the congregation. And it came to pass, that every one which sought the LORD went out unto the tabernacle of the congregation, which was without the camp.",
+"ref": "Exodus 33:7",
+"st": 110.603582,
+"d": 20.342336
+},
+{
+"sid": "d30_ex33_v008_0",
+"role": "N",
+"text": "And it came to pass, when Moses went out unto the tabernacle, that all the people rose up, and stood every man at his tent door, and looked after Moses, until he was gone into the tabernacle.",
+"ref": "Exodus 33:8",
+"st": 131.395918,
+"d": 14.185556
+},
+{
+"sid": "d30_ex33_v009_0",
+"role": "N",
+"text": "And it came to pass, as Moses entered into the tabernacle, the cloudy pillar descended, and stood at the door of the tabernacle, and the LORD talked with Moses.",
+"ref": "Exodus 33:9",
+"st": 146.031474,
+"d": 11.787551
+},
+{
+"sid": "d30_ex33_v010_0",
+"role": "N",
+"text": "And all the people saw the cloudy pillar stand at the tabernacle door: and all the people rose up and worshipped, every man in his tent door.",
+"ref": "Exodus 33:10",
+"st": 158.269025,
+"d": 10.328685
+},
+{
+"sid": "d30_ex33_v011_0",
+"role": "N",
+"text": "And the LORD spake unto Moses face to face, as a man speaketh unto his friend. And he turned again into the camp: but his servant Joshua, the son of Nun, a young man, departed not out of the tabernacle.",
+"ref": "Exodus 33:11",
+"st": 169.04771,
+"d": 15.072381
+},
+{
+"sid": "d30_ex33_v012_0",
+"role": "N",
+"text": "And Moses said unto the LORD,",
+"ref": "Exodus 33:12",
+"st": 184.570091,
+"d": 1.737755
+},
+{
+"sid": "d30_ex33_v012_1",
+"role": "Moses",
+"text": "See, thou sayest unto me, Bring up this people: and thou hast not let me know whom thou wilt send with me.",
+"ref": "Exodus 33:12",
+"st": 186.487846,
+"d": 5.90551
+},
+{
+"sid": "d30_ex33_v012_2",
+"role": "N",
+"text": "Yet thou hast said, I know thee by name, and thou hast also found grace in my sight.",
+"ref": "Exodus 33:12",
+"st": 192.573356,
+"d": 5.920794
+},
+{
+"sid": "d30_ex33_v013_0",
+"role": "N",
+"text": "Now therefore, I pray thee, if I have found grace in thy sight, shew me now thy way, that I may know thee, that I may find grace in thy sight: and consider that this nation is thy people.",
+"ref": "Exodus 33:13",
+"st": 198.94414999999998,
+"d": 13.947755
+},
+{
+"sid": "d30_ex33_v014_0",
+"role": "N",
+"text": "And he said, My presence shall go with thee, and I will give thee rest.",
+"ref": "Exodus 33:14",
+"st": 213.34190499999997,
+"d": 4.885669
+},
+{
+"sid": "d30_ex33_v015_0",
+"role": "N",
+"text": "And he said unto him, If thy presence go not with me, carry us not up hence.",
+"ref": "Exodus 33:15",
+"st": 218.67757399999996,
+"d": 5.382925
+},
+{
+"sid": "d30_ex33_v016_0",
+"role": "N",
+"text": "For wherein shall it be known here that I and thy people have found grace in thy sight? is it not in that thou goest with us? so shall we be separated, I and thy people, from all the people that are upon the face of the earth.",
+"ref": "Exodus 33:16",
+"st": 224.51049899999995,
+"d": 16.806168
+},
+{
+"sid": "d30_ex33_v017_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 33:17",
+"st": 241.76666699999996,
+"d": 1.736213
+},
+{
+"sid": "d30_ex33_v017_1",
+"role": "god",
+"text": "I will do this thing also that thou hast spoken: for thou hast found grace in my sight, and I know thee by name.",
+"ref": "Exodus 33:17",
+"st": 243.68287999999995,
+"d": 7.606213
+},
+{
+"sid": "d30_ex33_v018_0",
+"role": "N",
+"text": "And he said, I beseech thee, shew me thy glory.",
+"ref": "Exodus 33:18",
+"st": 251.73909299999997,
+"d": 2.852971
+},
+{
+"sid": "d30_ex33_v019_0",
+"role": "N",
+"text": "And he said, I will make all my goodness pass before thee, and I will proclaim the name of the LORD before thee; and will be gracious to whom I will be gracious, and will shew mercy on whom I will shew mercy.",
+"ref": "Exodus 33:19",
+"st": 255.04206399999998,
+"d": 15.536848
+},
+{
+"sid": "d30_ex33_v020_0",
+"role": "N",
+"text": "And he said, Thou canst not see my face: for there shall no man see me, and live.",
+"ref": "Exodus 33:20",
+"st": 271.028912,
+"d": 5.872925
+},
+{
+"sid": "d30_ex33_v021_0",
+"role": "N",
+"text": "And the LORD said,",
+"ref": "Exodus 33:21",
+"st": 277.351837,
+"d": 0.900045
+},
+{
+"sid": "d30_ex33_v021_1",
+"role": "god",
+"text": "Behold, there is a place by me, and thou shalt stand upon a rock:",
+"ref": "Exodus 33:21",
+"st": 278.431882,
+"d": 5.169751
+},
+{
+"sid": "d30_ex33_v022_0",
+"role": "god",
+"text": "And it shall come to pass, while my glory passeth by, that I will put thee in a clift of the rock, and will cover thee with my hand while I pass by:",
+"ref": "Exodus 33:22",
+"st": 284.051633,
+"d": 10.30381
+},
+{
+"sid": "d30_ex33_v023_0",
+"role": "god",
+"text": "And I will take away mine hand, and thou shalt see my back parts: but my face shall not be seen.",
+"ref": "Exodus 33:23",
+"st": 294.80544299999997,
+"d": 7.124354
+},
+{
+"sid": "d30_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now stop. God passes by and proclaims His own name. Merciful and gracious, longsuffering. Listen to how God describes Himself. Exodus, chapter 34.",
+"ref": "",
+"st": 302.829797,
+"d": 20.266054
+},
+{
+"sid": "d30_ex34_v001_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 34:1",
+"st": 323.99585099999996,
+"d": 1.736213
+},
+{
+"sid": "d30_ex34_v001_1",
+"role": "god",
+"text": "Hew thee two tables of stone like unto the first: and I will write upon these tables the words that were in the first tables, which thou brakest.",
+"ref": "Exodus 34:1",
+"st": 325.912064,
+"d": 10.237551
+},
+{
+"sid": "d30_ex34_v002_0",
+"role": "god",
+"text": "And be ready in the morning, and come up in the morning unto mount Sinai, and present thyself there to me in the top of the mount.",
+"ref": "Exodus 34:2",
+"st": 336.599615,
+"d": 8.827438
+},
+{
+"sid": "d30_ex34_v003_0",
+"role": "god",
+"text": "And no man shall come up with thee, neither let any man be seen throughout all the mount; neither let the flocks nor herds feed before that mount.",
+"ref": "Exodus 34:3",
+"st": 345.877053,
+"d": 9.902925
+},
+{
+"sid": "d30_ex34_v004_0",
+"role": "N",
+"text": "And he hewed two tables of stone like unto the first; and Moses rose up early in the morning, and went up unto mount Sinai, as the LORD had commanded him, and took in his hand the two tables of stone.",
+"ref": "Exodus 34:4",
+"st": 356.22997799999996,
+"d": 14.919093
+},
+{
+"sid": "d30_ex34_v005_0",
+"role": "N",
+"text": "And the LORD descended in the cloud, and stood with him there, and proclaimed the name of the LORD.",
+"ref": "Exodus 34:5",
+"st": 371.599071,
+"d": 7.062925
+},
+{
+"sid": "d30_ex34_v006_0",
+"role": "N",
+"text": "And the LORD passed by before him, and proclaimed, The LORD, The LORD God, merciful and gracious, longsuffering, and abundant in goodness and truth,",
+"ref": "Exodus 34:6",
+"st": 379.111996,
+"d": 10.821723
+},
+{
+"sid": "d30_ex34_v007_0",
+"role": "N",
+"text": "Keeping mercy for thousands, forgiving iniquity and transgression and sin, and that will by no means clear the guilty; visiting the iniquity of the fathers upon the children, and upon the children's children, unto the third and to the fourth generation.",
+"ref": "Exodus 34:7",
+"st": 390.383719,
+"d": 18.482177
+},
+{
+"sid": "d30_ex34_v008_0",
+"role": "N",
+"text": "And Moses made haste, and bowed his head toward the earth, and worshipped.",
+"ref": "Exodus 34:8",
+"st": 409.315896,
+"d": 5.071633
+},
+{
+"sid": "d30_ex34_v009_0",
+"role": "N",
+"text": "And he said, If now I have found grace in thy sight, O Lord, let my Lord, I pray thee, go among us; for it is a stiffnecked people; and pardon our iniquity and our sin, and take us for thine inheritance.",
+"ref": "Exodus 34:9",
+"st": 414.837529,
+"d": 15.144014
+},
+{
+"sid": "d30_ex34_v010_0",
+"role": "N",
+"text": "And he said, Behold, I make a covenant: before all thy people I will do marvels, such as have not been done in all the earth, nor in any nation: and all the people among which thou art shall see the work of the LORD: for it is a terrible thing that I will do with thee.",
+"ref": "Exodus 34:10",
+"st": 430.43154300000003,
+"d": 19.923175
+},
+{
+"sid": "d30_ex34_v011_0",
+"role": "N",
+"text": "Observe thou that which I command thee this day: behold, I drive out before thee the Amorite, and the Canaanite, and the Hittite, and the Perizzite, and the Hivite, and the Jebusite.",
+"ref": "Exodus 34:11",
+"st": 450.80471800000004,
+"d": 13.74034
+},
+{
+"sid": "d30_ex34_v012_0",
+"role": "N",
+"text": "Take heed to thyself, lest thou make a covenant with the inhabitants of the land whither thou goest, lest it be for a snare in the midst of thee:",
+"ref": "Exodus 34:12",
+"st": 464.99505800000003,
+"d": 10.65102
+},
+{
+"sid": "d30_ex34_v013_0",
+"role": "N",
+"text": "But ye shall destroy their altars, break their images, and cut down their groves:",
+"ref": "Exodus 34:13",
+"st": 476.09607800000003,
+"d": 5.636667
+},
+{
+"sid": "d30_ex34_v014_0",
+"role": "N",
+"text": "For thou shalt worship no other god: for the LORD, whose name is Jealous, is a jealous God:",
+"ref": "Exodus 34:14",
+"st": 482.182745,
+"d": 6.385669
+},
+{
+"sid": "d30_ex34_v015_0",
+"role": "N",
+"text": "Lest thou make a covenant with the inhabitants of the land, and they go a whoring after their gods, and do sacrifice unto their gods, and one call thee, and thou eat of his sacrifice;",
+"ref": "Exodus 34:15",
+"st": 489.018414,
+"d": 13.394014
+},
+{
+"sid": "d30_ex34_v016_0",
+"role": "N",
+"text": "And thou take of their daughters unto thy sons, and their daughters go a whoring after their gods, and make thy sons go a whoring after their gods.",
+"ref": "Exodus 34:16",
+"st": 502.862428,
+"d": 10.820136
+},
+{
+"sid": "d30_ex34_v017_0",
+"role": "N",
+"text": "Thou shalt make thee no molten gods.",
+"ref": "Exodus 34:17",
+"st": 514.132564,
+"d": 2.158594
+},
+{
+"sid": "d30_ex34_v018_0",
+"role": "N",
+"text": "The feast of unleavened bread shalt thou keep. Seven days thou shalt eat unleavened bread, as I commanded thee, in the time of the month Abib: for in the month Abib thou camest out from Egypt.",
+"ref": "Exodus 34:18",
+"st": 516.741158,
+"d": 14.237007
+},
+{
+"sid": "d30_ex34_v019_0",
+"role": "N",
+"text": "All that openeth the matrix is mine; and every firstling among thy cattle, whether ox or sheep, that is male.",
+"ref": "Exodus 34:19",
+"st": 531.428165,
+"d": 7.89127
+},
+{
+"sid": "d30_ex34_v020_0",
+"role": "N",
+"text": "But the firstling of an ass thou shalt redeem with a lamb: and if thou redeem him not, then shalt thou break his neck. All the firstborn of thy sons thou shalt redeem. And none shall appear before me empty.",
+"ref": "Exodus 34:20",
+"st": 539.769435,
+"d": 15.376417
+},
+{
+"sid": "d30_ex34_v021_0",
+"role": "N",
+"text": "Six days thou shalt work, but on the seventh day thou shalt rest: in earing time and in harvest thou shalt rest.",
+"ref": "Exodus 34:21",
+"st": 555.595852,
+"d": 8.16771
+},
+{
+"sid": "d30_ex34_v022_0",
+"role": "N",
+"text": "And thou shalt observe the feast of weeks, of the firstfruits of wheat harvest, and the feast of ingathering at the year's end.",
+"ref": "Exodus 34:22",
+"st": 564.213562,
+"d": 8.910635
+},
+{
+"sid": "d30_ex34_v023_0",
+"role": "N",
+"text": "Thrice in the year shall all your men children appear before the Lord GOD, the God of Israel.",
+"ref": "Exodus 34:23",
+"st": 573.574197,
+"d": 6.537438
+},
+{
+"sid": "d30_ex34_v024_0",
+"role": "N",
+"text": "For I will cast out the nations before thee, and enlarge thy borders: neither shall any man desire thy land, when thou shalt go up to appear before the LORD thy God thrice in the year.",
+"ref": "Exodus 34:24",
+"st": 580.561635,
+"d": 13.611814
+},
+{
+"sid": "d30_ex34_v025_0",
+"role": "N",
+"text": "Thou shalt not offer the blood of my sacrifice with leaven; neither shall the sacrifice of the feast of the passover be left unto the morning.",
+"ref": "Exodus 34:25",
+"st": 594.623449,
+"d": 10.286508
+},
+{
+"sid": "d30_ex34_v026_0",
+"role": "N",
+"text": "The first of the firstfruits of thy land thou shalt bring unto the house of the LORD thy God. Thou shalt not seethe a kid in his mother's milk.",
+"ref": "Exodus 34:26",
+"st": 605.359957,
+"d": 10.421542
+},
+{
+"sid": "d30_ex34_v027_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 34:27",
+"st": 616.231499,
+"d": 1.736213
+},
+{
+"sid": "d30_ex34_v027_1",
+"role": "god",
+"text": "Write thou these words: for after the tenor of these words I have made a covenant with thee and with Israel.",
+"ref": "Exodus 34:27",
+"st": 618.147712,
+"d": 7.820227
+},
+{
+"sid": "d30_ex34_v028_0",
+"role": "N",
+"text": "And he was there with the LORD forty days and forty nights; he did neither eat bread, nor drink water. And he wrote upon the tables the words of the covenant, the ten commandments.",
+"ref": "Exodus 34:28",
+"st": 626.4179389999999,
+"d": 13.373016
+},
+{
+"sid": "d30_ex34_v029_0",
+"role": "N",
+"text": "And it came to pass, when Moses came down from mount Sinai with the two tables of testimony in Moses' hand, when he came down from the mount, that Moses wist not that the skin of his face shone while he talked with him.",
+"ref": "Exodus 34:29",
+"st": 640.240955,
+"d": 16.383175
+},
+{
+"sid": "d30_ex34_v030_0",
+"role": "N",
+"text": "And when Aaron and all the children of Israel saw Moses, behold, the skin of his face shone; and they were afraid to come nigh him.",
+"ref": "Exodus 34:30",
+"st": 657.07413,
+"d": 9.555215
+},
+{
+"sid": "d30_ex34_v031_0",
+"role": "N",
+"text": "And Moses called unto them; and Aaron and all the rulers of the congregation returned unto him: and Moses talked with them.",
+"ref": "Exodus 34:31",
+"st": 667.079345,
+"d": 8.895261
+},
+{
+"sid": "d30_ex34_v032_0",
+"role": "N",
+"text": "And afterward all the children of Israel came nigh: and he gave them in commandment all that the LORD had spoken with him in mount Sinai.",
+"ref": "Exodus 34:32",
+"st": 676.424606,
+"d": 10.042336
+},
+{
+"sid": "d30_ex34_v033_0",
+"role": "N",
+"text": "And till Moses had done speaking with them, he put a vail on his face.",
+"ref": "Exodus 34:33",
+"st": 686.9169420000001,
+"d": 4.810884
+},
+{
+"sid": "d30_ex34_v034_0",
+"role": "N",
+"text": "But when Moses went in before the LORD to speak with him, he took the vail off, until he came out. And he came out, and spake unto the children of Israel that which he was commanded.",
+"ref": "Exodus 34:34",
+"st": 692.1778260000001,
+"d": 13.437596
+},
+{
+"sid": "d30_ex34_v035_0",
+"role": "N",
+"text": "And the children of Israel saw the face of Moses, that the skin of Moses' face shone: and Moses put the vail upon his face again, until he went in to speak with him.",
+"ref": "Exodus 34:35",
+"st": 706.0654220000001,
+"d": 12.145057
+},
+{
+"sid": "d30_h9",
+"role": "H",
+"text": "So here's my question for you. Would you rather have the promised land without God's presence, or God's presence in the wilderness? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus thirty-five through thirty-seven. The people give so much that Moses has to tell them to stop. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 719.1104790000002,
+"d": 33.655601
+}
+],
+"missing": [],
+"tot": 756.1660800000002
+}
