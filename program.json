@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-09",
+ "seconds": 10821.214708,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2710.6,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2721.8,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2787.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3620.5,
+   "what": "Recap"
+  },
+  {
+   "at": 3625.5,
+   "what": "Recap: Cover to Cover \u00b7 Day 17"
+  },
+  {
+   "at": 4656.9,
+   "what": "Recap: Hebrew Word Study \u00b7 Nephesh"
+  },
+  {
+   "at": 4705.4,
+   "what": "Recap: The Feasts of the Lord \u00b7 Part 2"
+  },
+  {
+   "at": 4878.9,
+   "what": "Recap: Cover to Cover \u00b7 Day 4"
+  },
+  {
+   "at": 5586.1,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5598.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 5"
+  },
+  {
+   "at": 6526.4,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 6538.5,
+   "what": "Today's snippet"
+  },
+  {
+   "at": 6564.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8120.4,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8134.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8205.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10791.2,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-08",
+   "series": "Cover to Cover",
+   "title": "Day 17",
+   "ref": "vids-b3:v/CtC_Day17.mp4"
+  },
+  {
+   "air": "2026-12-08",
+   "series": "Hebrew Word Study",
+   "title": "Nephesh",
+   "ref": "v2-videos:v/HW10_Nephesh.mp4"
+  },
+  {
+   "air": "2026-12-08",
+   "series": "The Feasts of the Lord",
+   "title": "Part 2",
+   "ref": "v2-videos:v/Feasts_P2.mp4"
+  },
+  {
+   "air": "2026-11-25",
+   "series": "Cover to Cover",
+   "title": "Day 4",
+   "ref": "cc-redo:Day04_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-26",
+   "series": "Cover to Cover",
+   "title": "Day 5",
+   "ref": "cc-redo:Day05_Reading_Drama.mp4"
+  }
+ ],
+ "snippets": [
+  {
+   "series": "Cover to Cover",
+   "title": "Today \u00b7 Day 18",
+   "ref": "vids-b3:s/Short_en_Day18.mp4"
+  }
+ ]
+}
