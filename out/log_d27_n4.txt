@@ -1,0 +1,4 @@
+d27_n4 ok
+d27_n5 ok
+d27_n6 fail0 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/tokens
+d27_n6 ok
