@@ -17,7 +17,7 @@ jobs:
           done
           git clone -q --depth 1 -b fnfd4-chars $R chars
           D=${{ matrix.d }}
-          for s in n1 n4; do git clone -q --depth 1 -b fnfd4-img-d${D}_$s $R i_$s && cp i_$s/out/*.webp img/; done
+          for s in n1 n4; do git clone -q --depth 1 -b fnfd4-img-d${D}_$s $R i_$s && cp i_$s/out/*.webp img/ || true; done
           ls her | wc -l; ls img
       - run: python3 render_day4.py ${{ matrix.d }}
       - run: |
