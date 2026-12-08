@@ -1,0 +1,750 @@
+{
+"tl": [
+{
+"sid": "d28_h0",
+"role": "H",
+"text": "Okay, family. Every stone on the high priest's breastplate has a tribe's name on it. Would you believe he carried their names over his heart every time he went in before the Lord?",
+"ref": "",
+"st": 1.0,
+"d": 12.081837
+},
+{
+"sid": "d28_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 28 of three hundred sixty-five. Today is Exodus chapters twenty-eight and twenty-nine, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 28.",
+"ref": "",
+"st": 13.981837,
+"d": 21.376553
+},
+{
+"sid": "d28_ex28_v001_0",
+"role": "N",
+"text": "And take thou unto thee Aaron thy brother, and his sons with him, from among the children of Israel, that he may minister unto me in the priest's office, even Aaron, Nadab and Abihu, Eleazar and Ithamar, Aaron's sons.",
+"ref": "Exodus 28:1",
+"st": 36.25839,
+"d": 16.236395
+},
+{
+"sid": "d28_ex28_v002_0",
+"role": "N",
+"text": "And thou shalt make holy garments for Aaron thy brother for glory and for beauty.",
+"ref": "Exodus 28:2",
+"st": 52.944784999999996,
+"d": 5.675306
+},
+{
+"sid": "d28_ex28_v003_0",
+"role": "N",
+"text": "And thou shalt speak unto all that are wise hearted, whom I have filled with the spirit of wisdom, that they may make Aaron's garments to consecrate him, that he may minister unto me in the priest's office.",
+"ref": "Exodus 28:3",
+"st": 59.070091,
+"d": 15.388209
+},
+{
+"sid": "d28_ex28_v004_0",
+"role": "N",
+"text": "And these are the garments which they shall make; a breastplate, and an ephod, and a robe, and a broidered coat, a mitre, and a girdle: and they shall make holy garments for Aaron thy brother, and his sons, that he may minister unto me in the priest's office.",
+"ref": "Exodus 28:4",
+"st": 74.9083,
+"d": 19.414671
+},
+{
+"sid": "d28_ex28_v005_0",
+"role": "N",
+"text": "And they shall take gold, and blue, and purple, and scarlet, and fine linen.",
+"ref": "Exodus 28:5",
+"st": 94.772971,
+"d": 5.376803
+},
+{
+"sid": "d28_ex28_v006_0",
+"role": "N",
+"text": "And they shall make the ephod of gold, of blue, and of purple, of scarlet, and fine twined linen, with cunning work.",
+"ref": "Exodus 28:6",
+"st": 100.599774,
+"d": 8.391043
+},
+{
+"sid": "d28_ex28_v007_0",
+"role": "N",
+"text": "It shall have the two shoulderpieces thereof joined at the two edges thereof; and so it shall be joined together.",
+"ref": "Exodus 28:7",
+"st": 109.440817,
+"d": 8.154853
+},
+{
+"sid": "d28_ex28_v008_0",
+"role": "N",
+"text": "And the curious girdle of the ephod, which is upon it, shall be of the same, according to the work thereof; even of gold, of blue, and purple, and scarlet, and fine twined linen.",
+"ref": "Exodus 28:8",
+"st": 118.04567,
+"d": 13.258685
+},
+{
+"sid": "d28_ex28_v009_0",
+"role": "N",
+"text": "And thou shalt take two onyx stones, and grave on them the names of the children of Israel:",
+"ref": "Exodus 28:9",
+"st": 131.754355,
+"d": 6.444875
+},
+{
+"sid": "d28_ex28_v010_0",
+"role": "N",
+"text": "Six of their names on one stone, and the other six names of the rest on the other stone, according to their birth.",
+"ref": "Exodus 28:10",
+"st": 138.64923000000002,
+"d": 8.008345
+},
+{
+"sid": "d28_ex28_v011_0",
+"role": "N",
+"text": "With the work of an engraver in stone, like the engravings of a signet, shalt thou engrave the two stones with the names of the children of Israel: thou shalt make them to be set in ouches of gold.",
+"ref": "Exodus 28:11",
+"st": 147.10757500000003,
+"d": 14.148435
+},
+{
+"sid": "d28_ex28_v012_0",
+"role": "N",
+"text": "And thou shalt put the two stones upon the shoulders of the ephod for stones of memorial unto the children of Israel: and Aaron shall bear their names before the LORD upon his two shoulders for a memorial.",
+"ref": "Exodus 28:12",
+"st": 161.70601000000002,
+"d": 15.343424
+},
+{
+"sid": "d28_ex28_v013_0",
+"role": "N",
+"text": "And thou shalt make ouches of gold;",
+"ref": "Exodus 28:13",
+"st": 177.499434,
+"d": 2.091837
+},
+{
+"sid": "d28_ex28_v014_0",
+"role": "N",
+"text": "And two chains of pure gold at the ends; of wreathen work shalt thou make them, and fasten the wreathen chains to the ouches.",
+"ref": "Exodus 28:14",
+"st": 180.041271,
+"d": 9.095805
+},
+{
+"sid": "d28_ex28_v015_0",
+"role": "N",
+"text": "And thou shalt make the breastplate of judgment with cunning work; after the work of the ephod thou shalt make it; of gold, of blue, and of purple, and of scarlet, and of fine twined linen, shalt thou make it.",
+"ref": "Exodus 28:15",
+"st": 189.587076,
+"d": 15.62517
+},
+{
+"sid": "d28_ex28_v016_0",
+"role": "N",
+"text": "Foursquare it shall be being doubled; a span shall be the length thereof, and a span shall be the breadth thereof.",
+"ref": "Exodus 28:16",
+"st": 205.66224599999998,
+"d": 7.625057
+},
+{
+"sid": "d28_ex28_v017_0",
+"role": "N",
+"text": "And thou shalt set in it settings of stones, even four rows of stones: the first row shall be a sardius, a topaz, and a carbuncle: this shall be the first row.",
+"ref": "Exodus 28:17",
+"st": 213.73730299999997,
+"d": 11.766803
+},
+{
+"sid": "d28_ex28_v018_0",
+"role": "N",
+"text": "And the second row shall be an emerald, a sapphire, and a diamond.",
+"ref": "Exodus 28:18",
+"st": 225.95410599999997,
+"d": 4.326054
+},
+{
+"sid": "d28_ex28_v019_0",
+"role": "N",
+"text": "And the third row a ligure, an agate, and an amethyst.",
+"ref": "Exodus 28:19",
+"st": 230.73015999999996,
+"d": 3.6578
+},
+{
+"sid": "d28_ex28_v020_0",
+"role": "N",
+"text": "And the fourth row a beryl, and an onyx, and a jasper: they shall be set in gold in their inclosings.",
+"ref": "Exodus 28:20",
+"st": 234.83795999999995,
+"d": 7.299887
+},
+{
+"sid": "d28_ex28_v021_0",
+"role": "N",
+"text": "And the stones shall be with the names of the children of Israel, twelve, according to their names, like the engravings of a signet; every one with his name shall they be according to the twelve tribes.",
+"ref": "Exodus 28:21",
+"st": 242.58784699999995,
+"d": 15.042766
+},
+{
+"sid": "d28_ex28_v022_0",
+"role": "N",
+"text": "And thou shalt make upon the breastplate chains at the ends of wreathen work of pure gold.",
+"ref": "Exodus 28:22",
+"st": 258.08061299999997,
+"d": 6.366304
+},
+{
+"sid": "d28_ex28_v023_0",
+"role": "N",
+"text": "And thou shalt make upon the breastplate two rings of gold, and shalt put the two rings on the two ends of the breastplate.",
+"ref": "Exodus 28:23",
+"st": 264.896917,
+"d": 8.957143
+},
+{
+"sid": "d28_ex28_v024_0",
+"role": "N",
+"text": "And thou shalt put the two wreathen chains of gold in the two rings which are on the ends of the breastplate.",
+"ref": "Exodus 28:24",
+"st": 274.30406,
+"d": 7.866553
+},
+{
+"sid": "d28_ex28_v025_0",
+"role": "N",
+"text": "And the other two ends of the two wreathen chains thou shalt fasten in the two ouches, and put them on the shoulderpieces of the ephod before it.",
+"ref": "Exodus 28:25",
+"st": 282.620613,
+"d": 10.642426
+},
+{
+"sid": "d28_ex28_v026_0",
+"role": "N",
+"text": "And thou shalt make two rings of gold, and thou shalt put them upon the two ends of the breastplate in the border thereof, which is in the side of the ephod inward.",
+"ref": "Exodus 28:26",
+"st": 293.713039,
+"d": 12.124218
+},
+{
+"sid": "d28_ex28_v027_0",
+"role": "N",
+"text": "And two other rings of gold thou shalt make, and shalt put them on the two sides of the ephod underneath, toward the forepart thereof, over against the other coupling thereof, above the curious girdle of the ephod.",
+"ref": "Exodus 28:27",
+"st": 306.28725699999995,
+"d": 15.766168
+},
+{
+"sid": "d28_ex28_v028_0",
+"role": "N",
+"text": "And they shall bind the breastplate by the rings thereof unto the rings of the ephod with a lace of blue, that it may be above the curious girdle of the ephod, and that the breastplate be not loosed from the ephod.",
+"ref": "Exodus 28:28",
+"st": 322.50342499999994,
+"d": 16.000227
+},
+{
+"sid": "d28_ex28_v029_0",
+"role": "N",
+"text": "And Aaron shall bear the names of the children of Israel in the breastplate of judgment upon his heart, when he goeth in unto the holy place, for a memorial before the LORD continually.",
+"ref": "Exodus 28:29",
+"st": 338.9536519999999,
+"d": 13.765306
+},
+{
+"sid": "d28_ex28_v030_0",
+"role": "N",
+"text": "And thou shalt put in the breastplate of judgment the Urim and the Thummim; and they shall be upon Aaron's heart, when he goeth in before the LORD: and Aaron shall bear the judgment of the children of Israel upon his heart before the LORD continually.",
+"ref": "Exodus 28:30",
+"st": 353.1689579999999,
+"d": 18.889592
+},
+{
+"sid": "d28_ex28_v031_0",
+"role": "N",
+"text": "And thou shalt make the robe of the ephod all of blue.",
+"ref": "Exodus 28:31",
+"st": 372.5085499999999,
+"d": 3.556757
+},
+{
+"sid": "d28_ex28_v032_0",
+"role": "N",
+"text": "And there shall be an hole in the top of it, in the midst thereof: it shall have a binding of woven work round about the hole of it, as it were the hole of an habergeon, that it be not rent.",
+"ref": "Exodus 28:32",
+"st": 376.5153069999999,
+"d": 14.14093
+},
+{
+"sid": "d28_ex28_v033_0",
+"role": "N",
+"text": "And beneath upon the hem of it thou shalt make pomegranates of blue, and of purple, and of scarlet, round about the hem thereof; and bells of gold between them round about:",
+"ref": "Exodus 28:33",
+"st": 391.1062369999999,
+"d": 12.743878
+},
+{
+"sid": "d28_ex28_v034_0",
+"role": "N",
+"text": "A golden bell and a pomegranate, a golden bell and a pomegranate, upon the hem of the robe round about.",
+"ref": "Exodus 28:34",
+"st": 404.3001149999999,
+"d": 7.34898
+},
+{
+"sid": "d28_ex28_v035_0",
+"role": "N",
+"text": "And it shall be upon Aaron to minister: and his sound shall be heard when he goeth in unto the holy place before the LORD, and when he cometh out, that he die not.",
+"ref": "Exodus 28:35",
+"st": 412.0990949999999,
+"d": 11.841973
+},
+{
+"sid": "d28_ex28_v036_0",
+"role": "N",
+"text": "And thou shalt make a plate of pure gold, and grave upon it, like the engravings of a signet, HOLINESS TO THE LORD.",
+"ref": "Exodus 28:36",
+"st": 424.3910679999999,
+"d": 8.331474
+},
+{
+"sid": "d28_ex28_v037_0",
+"role": "N",
+"text": "And thou shalt put it on a blue lace, that it may be upon the mitre; upon the forefront of the mitre it shall be.",
+"ref": "Exodus 28:37",
+"st": 433.1725419999999,
+"d": 8.153424
+},
+{
+"sid": "d28_ex28_v038_0",
+"role": "N",
+"text": "And it shall be upon Aaron's forehead, that Aaron may bear the iniquity of the holy things, which the children of Israel shall hallow in all their holy gifts; and it shall be always upon his forehead, that they may be accepted before the LORD.",
+"ref": "Exodus 28:38",
+"st": 441.7759659999999,
+"d": 18.036508
+},
+{
+"sid": "d28_ex28_v039_0",
+"role": "N",
+"text": "And thou shalt embroider the coat of fine linen, and thou shalt make the mitre of fine linen, and thou shalt make the girdle of needlework.",
+"ref": "Exodus 28:39",
+"st": 460.26247399999994,
+"d": 9.972834
+},
+{
+"sid": "d28_ex28_v040_0",
+"role": "N",
+"text": "And for Aaron's sons thou shalt make coats, and thou shalt make for them girdles, and bonnets shalt thou make for them, for glory and for beauty.",
+"ref": "Exodus 28:40",
+"st": 470.68530799999996,
+"d": 10.644467
+},
+{
+"sid": "d28_ex28_v041_0",
+"role": "N",
+"text": "And thou shalt put them upon Aaron thy brother, and his sons with him; and shalt anoint them, and consecrate them, and sanctify them, that they may minister unto me in the priest's office.",
+"ref": "Exodus 28:41",
+"st": 481.779775,
+"d": 13.985601
+},
+{
+"sid": "d28_ex28_v042_0",
+"role": "N",
+"text": "And thou shalt make them linen breeches to cover their nakedness; from the loins even unto the thighs they shall reach:",
+"ref": "Exodus 28:42",
+"st": 496.215376,
+"d": 8.652812
+},
+{
+"sid": "d28_ex28_v043_0",
+"role": "N",
+"text": "And they shall be upon Aaron, and upon his sons, when they come in unto the tabernacle of the congregation, or when they come near unto the altar to minister in the holy place; that they bear not iniquity, and die: it shall be a statute for ever unto him and his seed after him.",
+"ref": "Exodus 28:43",
+"st": 505.31818799999996,
+"d": 20.739388
+},
+{
+"sid": "d28_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now stop. Aaron and his sons are being set apart. Blood on the ear, the thumb and the toe. Listen to why. Exodus, chapter 29.",
+"ref": "",
+"st": 526.957576,
+"d": 19.002562
+},
+{
+"sid": "d28_ex29_v001_0",
+"role": "N",
+"text": "And this is the thing that thou shalt do unto them to hallow them, to minister unto me in the priest's office: Take one young bullock, and two rams without blemish,",
+"ref": "Exodus 29:1",
+"st": 546.860138,
+"d": 12.119841
+},
+{
+"sid": "d28_ex29_v002_0",
+"role": "N",
+"text": "And unleavened bread, and cakes unleavened tempered with oil, and wafers unleavened anointed with oil: of wheaten flour shalt thou make them.",
+"ref": "Exodus 29:2",
+"st": 559.429979,
+"d": 10.365896
+},
+{
+"sid": "d28_ex29_v003_0",
+"role": "N",
+"text": "And thou shalt put them into one basket, and bring them in the basket, with the bullock and the two rams.",
+"ref": "Exodus 29:3",
+"st": 570.245875,
+"d": 7.538186
+},
+{
+"sid": "d28_ex29_v004_0",
+"role": "N",
+"text": "And Aaron and his sons thou shalt bring unto the door of the tabernacle of the congregation, and shalt wash them with water.",
+"ref": "Exodus 29:4",
+"st": 578.234061,
+"d": 9.055147
+},
+{
+"sid": "d28_ex29_v005_0",
+"role": "N",
+"text": "And thou shalt take the garments, and put upon Aaron the coat, and the robe of the ephod, and the ephod, and the breastplate, and gird him with the curious girdle of the ephod:",
+"ref": "Exodus 29:5",
+"st": 587.739208,
+"d": 13.046553
+},
+{
+"sid": "d28_ex29_v006_0",
+"role": "N",
+"text": "And thou shalt put the mitre upon his head, and put the holy crown upon the mitre.",
+"ref": "Exodus 29:6",
+"st": 601.2357609999999,
+"d": 5.709184
+},
+{
+"sid": "d28_ex29_v007_0",
+"role": "N",
+"text": "Then shalt thou take the anointing oil, and pour it upon his head, and anoint him.",
+"ref": "Exodus 29:7",
+"st": 607.3949449999999,
+"d": 5.542676
+},
+{
+"sid": "d28_ex29_v008_0",
+"role": "N",
+"text": "And thou shalt bring his sons, and put coats upon them.",
+"ref": "Exodus 29:8",
+"st": 613.3876209999999,
+"d": 3.589751
+},
+{
+"sid": "d28_ex29_v009_0",
+"role": "N",
+"text": "And thou shalt gird them with girdles, Aaron and his sons, and put the bonnets on them: and the priest's office shall be theirs for a perpetual statute: and thou shalt consecrate Aaron and his sons.",
+"ref": "Exodus 29:9",
+"st": 617.4273719999999,
+"d": 14.770295
+},
+{
+"sid": "d28_ex29_v010_0",
+"role": "N",
+"text": "And thou shalt cause a bullock to be brought before the tabernacle of the congregation: and Aaron and his sons shall put their hands upon the head of the bullock.",
+"ref": "Exodus 29:10",
+"st": 632.6476669999998,
+"d": 11.968594
+},
+{
+"sid": "d28_ex29_v011_0",
+"role": "N",
+"text": "And thou shalt kill the bullock before the LORD, by the door of the tabernacle of the congregation.",
+"ref": "Exodus 29:11",
+"st": 645.0662609999998,
+"d": 6.20542
+},
+{
+"sid": "d28_ex29_v012_0",
+"role": "N",
+"text": "And thou shalt take of the blood of the bullock, and put it upon the horns of the altar with thy finger, and pour all the blood beside the bottom of the altar.",
+"ref": "Exodus 29:12",
+"st": 651.7216809999999,
+"d": 11.734853
+},
+{
+"sid": "d28_ex29_v013_0",
+"role": "N",
+"text": "And thou shalt take all the fat that covereth the inwards, and the caul that is above the liver, and the two kidneys, and the fat that is upon them, and burn them upon the altar.",
+"ref": "Exodus 29:13",
+"st": 663.9065339999999,
+"d": 13.146259
+},
+{
+"sid": "d28_ex29_v014_0",
+"role": "N",
+"text": "But the flesh of the bullock, and his skin, and his dung, shalt thou burn with fire without the camp: it is a sin offering.",
+"ref": "Exodus 29:14",
+"st": 677.5027929999999,
+"d": 8.936961
+},
+{
+"sid": "d28_ex29_v015_0",
+"role": "N",
+"text": "Thou shalt also take one ram; and Aaron and his sons shall put their hands upon the head of the ram.",
+"ref": "Exodus 29:15",
+"st": 686.8897539999999,
+"d": 7.06322
+},
+{
+"sid": "d28_ex29_v016_0",
+"role": "N",
+"text": "And thou shalt slay the ram, and thou shalt take his blood, and sprinkle it round about upon the altar.",
+"ref": "Exodus 29:16",
+"st": 694.402974,
+"d": 7.379683
+},
+{
+"sid": "d28_ex29_v017_0",
+"role": "N",
+"text": "And thou shalt cut the ram in pieces, and wash the inwards of him, and his legs, and put them unto his pieces, and unto his head.",
+"ref": "Exodus 29:17",
+"st": 702.232657,
+"d": 9.404376
+},
+{
+"sid": "d28_ex29_v018_0",
+"role": "N",
+"text": "And thou shalt burn the whole ram upon the altar: it is a burnt offering unto the LORD: it is a sweet savour, an offering made by fire unto the LORD.",
+"ref": "Exodus 29:18",
+"st": 712.087033,
+"d": 10.981134
+},
+{
+"sid": "d28_ex29_v019_0",
+"role": "N",
+"text": "And thou shalt take the other ram; and Aaron and his sons shall put their hands upon the head of the ram.",
+"ref": "Exodus 29:19",
+"st": 723.5181670000001,
+"d": 7.532336
+},
+{
+"sid": "d28_ex29_v020_0",
+"role": "N",
+"text": "Then shalt thou kill the ram, and take of his blood, and put it upon the tip of the right ear of Aaron, and upon the tip of the right ear of his sons, and upon the thumb of their right hand, and upon the great toe of their right foot, and sprinkle the blood upon the altar round about.",
+"ref": "Exodus 29:20",
+"st": 731.5005030000001,
+"d": 20.880045
+},
+{
+"sid": "d28_ex29_v021_0",
+"role": "N",
+"text": "And thou shalt take of the blood that is upon the altar, and of the anointing oil, and sprinkle it upon Aaron, and upon his garments, and upon his sons, and upon the garments of his sons with him: and he shall be hallowed, and his garments, and his sons, and his sons' garments with him.",
+"ref": "Exodus 29:21",
+"st": 752.8305480000001,
+"d": 21.44
+},
+{
+"sid": "d28_ex29_v022_0",
+"role": "N",
+"text": "Also thou shalt take of the ram the fat and the rump, and the fat that covereth the inwards, and the caul above the liver, and the two kidneys, and the fat that is upon them, and the right shoulder; for it is a ram of consecration:",
+"ref": "Exodus 29:22",
+"st": 774.7205480000001,
+"d": 17.119342
+},
+{
+"sid": "d28_ex29_v023_0",
+"role": "N",
+"text": "And one loaf of bread, and one cake of oiled bread, and one wafer out of the basket of the unleavened bread that is before the LORD:",
+"ref": "Exodus 29:23",
+"st": 792.2898900000001,
+"d": 9.683764
+},
+{
+"sid": "d28_ex29_v024_0",
+"role": "N",
+"text": "And thou shalt put all in the hands of Aaron, and in the hands of his sons; and shalt wave them for a wave offering before the LORD.",
+"ref": "Exodus 29:24",
+"st": 802.4236540000002,
+"d": 9.640272
+},
+{
+"sid": "d28_ex29_v025_0",
+"role": "N",
+"text": "And thou shalt receive them of their hands, and burn them upon the altar for a burnt offering, for a sweet savour before the LORD: it is an offering made by fire unto the LORD.",
+"ref": "Exodus 29:25",
+"st": 812.5139260000002,
+"d": 13.069887
+},
+{
+"sid": "d28_ex29_v026_0",
+"role": "N",
+"text": "And thou shalt take the breast of the ram of Aaron's consecration, and wave it for a wave offering before the LORD: and it shall be thy part.",
+"ref": "Exodus 29:26",
+"st": 826.0338130000002,
+"d": 10.361723
+},
+{
+"sid": "d28_ex29_v027_0",
+"role": "N",
+"text": "And thou shalt sanctify the breast of the wave offering, and the shoulder of the heave offering, which is waved, and which is heaved up, of the ram of the consecration, even of that which is for Aaron, and of that which is for his sons:",
+"ref": "Exodus 29:27",
+"st": 836.8455360000003,
+"d": 17.719093
+},
+{
+"sid": "d28_ex29_v028_0",
+"role": "N",
+"text": "And it shall be Aaron's and his sons' by a statute for ever from the children of Israel: for it is an heave offering: and it shall be an heave offering from the children of Israel of the sacrifice of their peace offerings, even their heave offering unto the LORD.",
+"ref": "Exodus 29:28",
+"st": 855.0146290000002,
+"d": 19.593515
+},
+{
+"sid": "d28_ex29_v029_0",
+"role": "N",
+"text": "And the holy garments of Aaron shall be his sons' after him, to be anointed therein, and to be consecrated in them.",
+"ref": "Exodus 29:29",
+"st": 875.0581440000002,
+"d": 8.276145
+},
+{
+"sid": "d28_ex29_v030_0",
+"role": "N",
+"text": "And that son that is priest in his stead shall put them on seven days, when he cometh into the tabernacle of the congregation to minister in the holy place.",
+"ref": "Exodus 29:30",
+"st": 883.7842890000002,
+"d": 11.526463
+},
+{
+"sid": "d28_ex29_v031_0",
+"role": "N",
+"text": "And thou shalt take the ram of the consecration, and seethe his flesh in the holy place.",
+"ref": "Exodus 29:31",
+"st": 895.7607520000001,
+"d": 5.738209
+},
+{
+"sid": "d28_ex29_v032_0",
+"role": "N",
+"text": "And Aaron and his sons shall eat the flesh of the ram, and the bread that is in the basket, by the door of the tabernacle of the congregation.",
+"ref": "Exodus 29:32",
+"st": 901.9489610000002,
+"d": 10.447506
+},
+{
+"sid": "d28_ex29_v033_0",
+"role": "N",
+"text": "And they shall eat those things wherewith the atonement was made, to consecrate and to sanctify them: but a stranger shall not eat thereof, because they are holy.",
+"ref": "Exodus 29:33",
+"st": 912.8464670000002,
+"d": 11.964717
+},
+{
+"sid": "d28_ex29_v034_0",
+"role": "N",
+"text": "And if ought of the flesh of the consecrations, or of the bread, remain unto the morning, then thou shalt burn the remainder with fire: it shall not be eaten, because it is holy.",
+"ref": "Exodus 29:34",
+"st": 925.2611840000002,
+"d": 13.114422
+},
+{
+"sid": "d28_ex29_v035_0",
+"role": "N",
+"text": "And thus shalt thou do unto Aaron, and to his sons, according to all things which I have commanded thee: seven days shalt thou consecrate them.",
+"ref": "Exodus 29:35",
+"st": 938.8256060000002,
+"d": 10.402018
+},
+{
+"sid": "d28_ex29_v036_0",
+"role": "N",
+"text": "And thou shalt offer every day a bullock for a sin offering for atonement: and thou shalt cleanse the altar, when thou hast made an atonement for it, and thou shalt anoint it, to sanctify it.",
+"ref": "Exodus 29:36",
+"st": 949.6776240000003,
+"d": 14.225215
+},
+{
+"sid": "d28_ex29_v037_0",
+"role": "N",
+"text": "Seven days thou shalt make an atonement for the altar, and sanctify it; and it shall be an altar most holy: whatsoever toucheth the altar shall be holy.",
+"ref": "Exodus 29:37",
+"st": 964.3528390000002,
+"d": 11.226553
+},
+{
+"sid": "d28_ex29_v038_0",
+"role": "N",
+"text": "Now this is that which thou shalt offer upon the altar; two lambs of the first year day by day continually.",
+"ref": "Exodus 29:38",
+"st": 976.0293920000003,
+"d": 7.723424
+},
+{
+"sid": "d28_ex29_v039_0",
+"role": "N",
+"text": "The one lamb thou shalt offer in the morning; and the other lamb thou shalt offer at even:",
+"ref": "Exodus 29:39",
+"st": 984.2028160000002,
+"d": 5.861474
+},
+{
+"sid": "d28_ex29_v040_0",
+"role": "N",
+"text": "And with the one lamb a tenth deal of flour mingled with the fourth part of an hin of beaten oil; and the fourth part of an hin of wine for a drink offering.",
+"ref": "Exodus 29:40",
+"st": 990.5142900000002,
+"d": 11.539751
+},
+{
+"sid": "d28_ex29_v041_0",
+"role": "N",
+"text": "And the other lamb thou shalt offer at even, and shalt do thereto according to the meat offering of the morning, and according to the drink offering thereof, for a sweet savour, an offering made by fire unto the LORD.",
+"ref": "Exodus 29:41",
+"st": 1002.5040410000001,
+"d": 15.927846
+},
+{
+"sid": "d28_ex29_v042_0",
+"role": "N",
+"text": "This shall be a continual burnt offering throughout your generations at the door of the tabernacle of the congregation before the LORD: where I will meet you, to speak there unto thee.",
+"ref": "Exodus 29:42",
+"st": 1018.8818870000001,
+"d": 13.773016
+},
+{
+"sid": "d28_ex29_v043_0",
+"role": "N",
+"text": "And there I will meet with the children of Israel, and the tabernacle shall be sanctified by my glory.",
+"ref": "Exodus 29:43",
+"st": 1033.1049030000001,
+"d": 7.294603
+},
+{
+"sid": "d28_ex29_v044_0",
+"role": "N",
+"text": "And I will sanctify the tabernacle of the congregation, and the altar: I will sanctify also both Aaron and his sons, to minister to me in the priest's office.",
+"ref": "Exodus 29:44",
+"st": 1040.8495060000002,
+"d": 11.700136
+},
+{
+"sid": "d28_ex29_v045_0",
+"role": "N",
+"text": "And I will dwell among the children of Israel, and will be their God.",
+"ref": "Exodus 29:45",
+"st": 1052.9996420000002,
+"d": 4.497438
+},
+{
+"sid": "d28_ex29_v046_0",
+"role": "N",
+"text": "And they shall know that I am the LORD their God, that brought them forth out of the land of Egypt, that I may dwell among them: I am the LORD their God.",
+"ref": "Exodus 29:46",
+"st": 1057.9470800000001,
+"d": 11.202766
+},
+{
+"sid": "d28_h9",
+"role": "H",
+"text": "So here's my question for you. Whose name are you carrying over your heart in prayer right now? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus thirty through thirty-two. The altar of incense, and a golden calf at the bottom of the mountain. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 1070.0498460000001,
+"d": 31.187551
+}
+],
+"missing": [],
+"tot": 1104.6373970000002
+}
