@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-11",
+ "seconds": 10813.001104,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2717.7,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2728.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2807.2,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3613.2,
+   "what": "Recap"
+  },
+  {
+   "at": 3618.2,
+   "what": "Recap: Cover to Cover \u00b7 Day 19"
+  },
+  {
+   "at": 4768.5,
+   "what": "Recap: Hebrew Word Study \u00b7 Berit"
+  },
+  {
+   "at": 4821.0,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 5"
+  },
+  {
+   "at": 4975.2,
+   "what": "Recap: Cover to Cover \u00b7 Day 8"
+  },
+  {
+   "at": 6023.2,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 6034.4,
+   "what": "Recap: Hebrew Word Study \u00b7 Bara"
+  },
+  {
+   "at": 6088.6,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 1"
+  },
+  {
+   "at": 6349.6,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 2"
+  },
+  {
+   "at": 6551.2,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 6563.3,
+   "what": "Today's snippet"
+  },
+  {
+   "at": 6586.7,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8100.9,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8112.8,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8176.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10783.0,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-10",
+   "series": "Cover to Cover",
+   "title": "Day 19",
+   "ref": "vids-b3:v/CtC_Day19.mp4"
+  },
+  {
+   "air": "2026-12-10",
+   "series": "Hebrew Word Study",
+   "title": "Berit",
+   "ref": "v2-videos:v/HW12_Berit.mp4"
+  },
+  {
+   "air": "2026-12-10",
+   "series": "Sharp Tongues",
+   "title": "Episode 5",
+   "ref": "v2-videos:v/Sharp_Ep5.mp4"
+  },
+  {
+   "air": "2026-11-29",
+   "series": "Cover to Cover",
+   "title": "Day 8",
+   "ref": "cc-redo:Day08_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-29",
+   "series": "Hebrew Word Study",
+   "title": "Bara",
+   "ref": "v2-videos:v/HW1_Bara.mp4"
+  },
+  {
+   "air": "2026-11-29",
+   "series": "Sharp Tongues",
+   "title": "Episode 1",
+   "ref": "v2-videos:v/Sharp_Ep1.mp4"
+  },
+  {
+   "air": "2026-11-29",
+   "series": "Sharp Tongues",
+   "title": "Episode 2",
+   "ref": "v2-videos:v/Sharp_Ep2.mp4"
+  }
+ ],
+ "snippets": [
+  {
+   "series": "Cover to Cover",
+   "title": "Today \u00b7 Day 20",
+   "ref": "vids-b3:s/Short_en_Day20.mp4"
+  }
+ ]
+}
