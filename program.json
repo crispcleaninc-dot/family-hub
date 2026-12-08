@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-10",
+ "seconds": 10817.559104,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2707.6,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2718.6,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2793.3,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3620.6,
+   "what": "Recap"
+  },
+  {
+   "at": 3625.6,
+   "what": "Recap: Cover to Cover \u00b7 Day 18"
+  },
+  {
+   "at": 4537.0,
+   "what": "Recap: Hebrew Word Study \u00b7 Ezer"
+  },
+  {
+   "at": 4588.4,
+   "what": "Recap: The Family Line \u00b7 Part 3"
+  },
+  {
+   "at": 4772.1,
+   "what": "Recap: God Sends a Deliverer \u00b7 Moses"
+  },
+  {
+   "at": 4905.1,
+   "what": "Recap: Cover to Cover \u00b7 Day 6"
+  },
+  {
+   "at": 5911.1,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5930.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 7"
+  },
+  {
+   "at": 6757.4,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 6769.5,
+   "what": "Today's snippet"
+  },
+  {
+   "at": 6795.6,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8103.1,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8116.3,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8184.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10787.5,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-09",
+   "series": "Cover to Cover",
+   "title": "Day 18",
+   "ref": "vids-b3:v/CtC_Day18.mp4"
+  },
+  {
+   "air": "2026-12-09",
+   "series": "Hebrew Word Study",
+   "title": "Ezer",
+   "ref": "v2-videos:v/HW11_Ezer.mp4"
+  },
+  {
+   "air": "2026-12-09",
+   "series": "The Family Line",
+   "title": "Part 3",
+   "ref": "v2-videos:v/FamilyLine_P3.mp4"
+  },
+  {
+   "air": "2026-12-09",
+   "series": "God Sends a Deliverer",
+   "title": "Moses",
+   "ref": "vids-b3:v/Moses_Deliverer_Ep3.mp4"
+  },
+  {
+   "air": "2026-11-27",
+   "series": "Cover to Cover",
+   "title": "Day 6",
+   "ref": "cc-redo:Day06_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-28",
+   "series": "Cover to Cover",
+   "title": "Day 7",
+   "ref": "cc-redo:Day07_Reading_Drama.mp4"
+  }
+ ],
+ "snippets": [
+  {
+   "series": "Cover to Cover",
+   "title": "Today \u00b7 Day 19",
+   "ref": "vids-b3:s/Short_en_Day19.mp4"
+  }
+ ]
+}
