@@ -1,16 +1,16 @@
-name: fnfd4-img
-on: { push: { branches: ["fnfd4-img"] } }
+name: fnfd5-img
+on: { push: { branches: ["fnfd5-img"] } }
 permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, max-parallel: 18, matrix: { s: ["d22_n1,d22_n2,d22_n3","d22_n4,d22_n5,d22_n6","d23_n1,d23_n2,d23_n3","d23_n4,d23_n5,d23_n6","d24_n1,d24_n2,d24_n3","d24_n4,d24_n5,d24_n6","d25_n1,d25_n2,d25_n3","d25_n4,d25_n5,d25_n6","d26_n1,d26_n2,d26_n3","d26_n4,d26_n5,d26_n6","d27_n1,d27_n2,d27_n3","d27_n4,d27_n5,d27_n6","d28_n1,d28_n2,d28_n3","d28_n4,d28_n5,d28_n6","d29_n1,d29_n2,d29_n3","d29_n4,d29_n5,d29_n6","d30_n1,d30_n2,d30_n3","d30_n4,d30_n5,d30_n6"] } }
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { s: ["d31_n1,d31_n2,d31_n3","d31_n4,d31_n5,d31_n6","d32_n1,d32_n2,d32_n3","d32_n4,d32_n5,d32_n6","d33_n1,d33_n2,d33_n3","d33_n4,d33_n5,d33_n6","d34_n1,d34_n2,d34_n3","d34_n4,d34_n5,d34_n6","d35_n1,d35_n2,d35_n3","d35_n4,d35_n5,d35_n6","d36_n1,d36_n2,d36_n3","d36_n4,d36_n5,d36_n6","d37_n1,d37_n2,d37_n3","d37_n4,d37_n5,d37_n6"] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client && mkdir -p out && SHOTS=${{ matrix.s }} python3 gen/img.py || true
       - if: always()
         run: |
           git config user.name fnfd; git config user.email noreply@anthropic.com
-          B=fnfd4-img-$(echo ${{ matrix.s }} | cut -d, -f1)
+          B=fnfd5-img-$(echo ${{ matrix.s }} | cut -d, -f1)
           git checkout --orphan $B && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin $B
