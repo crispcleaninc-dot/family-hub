@@ -1,5 +1,5 @@
 name: fnfd4-img
-on: { push: { branches: ["fnfd4-img"] } }
+on: { push: { branches: ["fnfd4-img2"] } }
 permissions: { contents: write }
 jobs:
   img:
