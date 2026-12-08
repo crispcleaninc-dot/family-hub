@@ -7,7 +7,14 @@ DAY = dt.date.fromisoformat(sys.argv[1]); CC = sys.argv[2]; FH = 'https://raw.gi
 W, H, FPS = 1280, 720, 30; WD = 'work'; os.makedirs(WD, exist_ok=True)
 ST = json.load(open('state.json')); FONT = 'fonts/'
 PL, CR, GD, INK = (61, 43, 86), (245, 239, 228), (184, 147, 74), (40, 32, 48)
-def F(n, s): return ImageFont.truetype(FONT + n, s)
+_FC = {}
+def F(n, s, wt=None):
+    k = (n, s, wt)
+    if k in _FC: return _FC[k]
+    f = ImageFont.truetype(FONT + n, s)
+    try: f.set_variation_by_axes([wt or (600 if 'sans' in n else 600)])
+    except Exception: pass
+    _FC[k] = f; return f
 def run(c): subprocess.run(c, check=True)
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode())
 VENC = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-maxrate', '3M', '-bufsize', '6M', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-g', str(FPS * 2)]
@@ -57,7 +64,7 @@ def sblock(d, y, t, f, fill, w=1080, gap=8):
         tw = d.textlength(ln, font=f); stext(d, ((W - tw) / 2, y), ln, f, fill); y += f.size + gap
     return y
 def FI(sz):
-    try: return ImageFont.truetype(FONT + 'serif_i.ttf', sz)
+    try: return F('serif_i.ttf', sz, 600)
     except Exception: return F('serif.ttf', sz)
 GOLD2, LAV = (241, 217, 153), (226, 216, 240)
 def reel_card(r, path):
@@ -68,11 +75,13 @@ def reel_card(r, path):
     y = 100
     for ln in wrap(d, r['hook'], F('serif.ttf', 54), wd)[:2]: items.append((x0, y, ln, F('serif.ttf', 54), CR)); y += 62
     y += 16
-    for ln in wrap(d, r.get('thought', ''), F('sans.ttf', 22), wd)[:3]: items.append((x0, y, ln, F('sans.ttf', 22), LAV)); y += 31
+    ts = 22
+    while ts > 16 and len(wrap(d, r.get('thought', ''), F('sans.ttf', ts), wd)) > 4: ts -= 1
+    for ln in wrap(d, r.get('thought', ''), F('sans.ttf', ts), wd): items.append((x0, y, ln, F('sans.ttf', ts), LAV)); y += int(ts * 1.4)
     y += 14; vs = 28
     while True:
         vl = wrap(d, '\u201c' + r['verse'] + '\u201d', FI(vs), wd - 20)
-        if len(vl) <= 6 or vs <= 20: break
+        if len(vl) <= 6 or vs <= 18: break
         vs -= 2
     vy0 = y
     for ln in vl: items.append((x0 + 20, y, ln, FI(vs), CR)); y += int(vs * 1.3)
