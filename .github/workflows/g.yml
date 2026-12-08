@@ -1,11 +1,11 @@
-name: fnfd4-gen2
-on: { push: { branches: ["fnfd4-gen2"] } }
+name: fnfd4-gen3
+on: { push: { branches: ["fnfd4-gen3"] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 150
-    strategy: { fail-fast: false, max-parallel: 24, matrix: { k: ["m0","m1","m2","m3","m4"] } }
+    strategy: { fail-fast: false, max-parallel: 24, matrix: { k: ["m5"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
