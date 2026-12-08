@@ -1,11 +1,11 @@
 name: fnfd4-render
-on: { push: { branches: ["fnfd4-render"] } }
+on: { workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   r:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { d: [25,27,28] } }
+    strategy: { fail-fast: false, matrix: { d: [0] } }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg fonts-dejavu-core && pip install -q pillow numpy soundfile
