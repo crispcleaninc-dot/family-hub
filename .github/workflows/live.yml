@@ -16,13 +16,13 @@ jobs:
       - run: |
           mkdir -p fonts
           curl -sfL -o fonts/serif.ttf "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+          curl -sfL -o fonts/serif_i.ttf "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
           curl -sfL -o fonts/sans.ttf "https://github.com/google/fonts/raw/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
       - run: |
-          set +e; mkdir -p pool
-          for b in $(git ls-remote --heads origin | awk '{print $2}' | sed 's#refs/heads/##' | grep -E '^(b1-[a-z]+-img-c|fnfd[0-9]?-img-|b2-[a-z0-9]+-img-)' | awk 'NR%3==1' | head -90); do
-            rm -rf t; mkdir t; git fetch -q --depth 1 origin "$b" && git archive FETCH_HEAD out | tar -x -C t
-            for f in t/out/*.webp t/out/*.png t/out/*.jpg; do [ -f "$f" ] && cp "$f" "pool/${b}_$(basename $f)"; done
-          done; ls pool | wc -l
+          set +e; mkdir -p photos
+          for id in $(python3 -c "import json;print(' '.join(sorted({p for v in json.load(open('photosets.json')).values() for p in v})))"); do
+            curl -sfL -o photos/$id.jpg "https://images.unsplash.com/$id?auto=format&fit=crop&q=80&w=1600&fm=jpg"
+          done; ls photos | wc -l
       - run: |
           for D in $(cat req.txt); do
             python3 build.py $D cc
