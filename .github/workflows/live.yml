@@ -18,9 +18,10 @@ jobs:
           curl -sfL -o fonts/serif.ttf "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
           curl -sfL -o fonts/sans.ttf "https://github.com/google/fonts/raw/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
       - run: |
-          R=https://github.com/${{ github.repository }}; mkdir -p pool
-          for b in $(git ls-remote --heads $R | awk '{print $2}' | sed 's#refs/heads/##' | grep -E '^(b1-[a-z]+-img-c|fnfd[0-9]?-img-|b2-[a-z0-9]+-img-)' | awk 'NR%3==1' | head -90); do
-            git clone -q --depth 1 -b $b $R "t_$b" 2>/dev/null && cp "t_$b"/out/*.webp "t_$b"/out/*.png "t_$b"/out/*.jpg pool/ 2>/dev/null; rm -rf "t_$b"
+          set +e; mkdir -p pool
+          for b in $(git ls-remote --heads origin | awk '{print $2}' | sed 's#refs/heads/##' | grep -E '^(b1-[a-z]+-img-c|fnfd[0-9]?-img-|b2-[a-z0-9]+-img-)' | awk 'NR%3==1' | head -90); do
+            rm -rf t; mkdir t; git fetch -q --depth 1 origin "$b" && git archive FETCH_HEAD out | tar -x -C t
+            for f in t/out/*.webp t/out/*.png t/out/*.jpg; do [ -f "$f" ] && cp "$f" "pool/${b}_$(basename $f)"; done
           done; ls pool | wc -l
       - run: |
           for D in $(cat req.txt); do
