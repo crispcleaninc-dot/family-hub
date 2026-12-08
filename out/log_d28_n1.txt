@@ -1,0 +1,4 @@
+d28_n1 fail0 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/tokens
+d28_n1 ok
+d28_n2 ok
+d28_n3 ok
