@@ -1,0 +1,878 @@
+{
+"tl": [
+{
+"sid": "d22_h0",
+"role": "H",
+"text": "Okay, family. Locusts cover the whole land. Then a darkness so thick you can feel it. Would you believe the Hebrews had light in their homes the whole time? And then one night, blood on the doorposts changes everything.",
+"ref": "",
+"st": 1.0,
+"d": 14.780771
+},
+{
+"sid": "d22_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 22 of three hundred sixty-five. Today is Exodus chapters ten, eleven and twelve, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 10.",
+"ref": "",
+"st": 16.680771,
+"d": 20.655714
+},
+{
+"sid": "d22_ex10_v001_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 10:1",
+"st": 38.236485,
+"d": 1.736213
+},
+{
+"sid": "d22_ex10_v001_1",
+"role": "god",
+"text": "Go in unto Pharaoh: for I have hardened his heart, and the heart of his servants, that I might shew these my signs before him:",
+"ref": "Exodus 10:1",
+"st": 40.152698,
+"d": 9.155057
+},
+{
+"sid": "d22_ex10_v002_0",
+"role": "god",
+"text": "And that thou mayest tell in the ears of thy son, and of thy son's son, what things I have wrought in Egypt, and my signs which I have done among them; that ye may know how that I am the LORD.",
+"ref": "Exodus 10:2",
+"st": 49.757755,
+"d": 12.946939
+},
+{
+"sid": "d22_ex10_v003_0",
+"role": "N",
+"text": "And Moses and Aaron came in unto Pharaoh, and said unto him, Thus saith the LORD God of the Hebrews, How long wilt thou refuse to humble thyself before me? let my people go, that they may serve me.",
+"ref": "Exodus 10:3",
+"st": 63.154694000000006,
+"d": 14.672472
+},
+{
+"sid": "d22_ex10_v004_0",
+"role": "N",
+"text": "Else, if thou refuse to let my people go, behold, to morrow will I bring the locusts into thy coast:",
+"ref": "Exodus 10:4",
+"st": 78.27716600000001,
+"d": 7.147188
+},
+{
+"sid": "d22_ex10_v005_0",
+"role": "N",
+"text": "And they shall cover the face of the earth, that one cannot be able to see the earth: and they shall eat the residue of that which is escaped, which remaineth unto you from the hail, and shall eat every tree which groweth for you out of the field:",
+"ref": "Exodus 10:5",
+"st": 85.87435400000001,
+"d": 18.519184
+},
+{
+"sid": "d22_ex10_v006_0",
+"role": "N",
+"text": "And they shall fill thy houses, and the houses of all thy servants, and the houses of all the Egyptians; which neither thy fathers, nor thy fathers' fathers have seen, since the day that they were upon the earth unto this day. And he turned himself, and went out from Pharaoh.",
+"ref": "Exodus 10:6",
+"st": 104.84353800000001,
+"d": 20.750839
+},
+{
+"sid": "d22_ex10_v007_0",
+"role": "N",
+"text": "And Pharaoh's servants said unto him,",
+"ref": "Exodus 10:7",
+"st": 126.04437700000001,
+"d": 2.239138
+},
+{
+"sid": "d22_ex10_v007_1",
+"role": "Pharaoh",
+"text": "How long shall this man be a snare unto us? let the men go, that they may serve the LORD their God: knowest thou not yet that Egypt is destroyed?",
+"ref": "Exodus 10:7",
+"st": 128.463515,
+"d": 9.351043
+},
+{
+"sid": "d22_ex10_v008_0",
+"role": "N",
+"text": "And Moses and Aaron were brought again unto Pharaoh: and he said unto them, Go, serve the LORD your God: but who are they that shall go?",
+"ref": "Exodus 10:8",
+"st": 138.264558,
+"d": 9.966599
+},
+{
+"sid": "d22_ex10_v009_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Exodus 10:9",
+"st": 148.68115699999998,
+"d": 0.93873
+},
+{
+"sid": "d22_ex10_v009_1",
+"role": "Moses",
+"text": "We will go with our young and with our old, with our sons and with our daughters, with our flocks and with our herds will we go; for we must hold a feast unto the LORD.",
+"ref": "Exodus 10:9",
+"st": 149.79988699999998,
+"d": 9.367347
+},
+{
+"sid": "d22_ex10_v010_0",
+"role": "N",
+"text": "And he said unto them, Let the LORD be so with you, as I will let you go, and your little ones: look to it; for evil is before you.",
+"ref": "Exodus 10:10",
+"st": 159.617234,
+"d": 9.608889
+},
+{
+"sid": "d22_ex10_v011_0",
+"role": "N",
+"text": "Not so: go now ye that are men, and serve the LORD; for that ye did desire. And they were driven out from Pharaoh's presence.",
+"ref": "Exodus 10:11",
+"st": 169.676123,
+"d": 8.972177
+},
+{
+"sid": "d22_ex10_v012_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 10:12",
+"st": 179.0983,
+"d": 1.736213
+},
+{
+"sid": "d22_ex10_v012_1",
+"role": "god",
+"text": "Stretch out thine hand over the land of Egypt for the locusts, that they may come up upon the land of Egypt, and eat every herb of the land, even all that the hail hath left.",
+"ref": "Exodus 10:12",
+"st": 181.014513,
+"d": 12.092925
+},
+{
+"sid": "d22_ex10_v013_0",
+"role": "N",
+"text": "And Moses stretched forth his rod over the land of Egypt, and the LORD brought an east wind upon the land all that day, and all that night; and when it was morning, the east wind brought the locusts.",
+"ref": "Exodus 10:13",
+"st": 193.557438,
+"d": 14.844762
+},
+{
+"sid": "d22_ex10_v014_0",
+"role": "N",
+"text": "And the locusts went up over all the land of Egypt, and rested in all the coasts of Egypt: very grievous were they; before them there were no such locusts as they, neither after them shall be such.",
+"ref": "Exodus 10:14",
+"st": 208.85219999999998,
+"d": 14.738889
+},
+{
+"sid": "d22_ex10_v015_0",
+"role": "N",
+"text": "For they covered the face of the whole earth, so that the land was darkened; and they did eat every herb of the land, and all the fruit of the trees which the hail had left: and there remained not any green thing in the trees, or in the herbs of the field, through all the land of Egypt.",
+"ref": "Exodus 10:15",
+"st": 224.04108899999997,
+"d": 21.359252
+},
+{
+"sid": "d22_ex10_v016_0",
+"role": "N",
+"text": "Then Pharaoh called for Moses and Aaron in haste; and he said, I have sinned against the LORD your God, and against you.",
+"ref": "Exodus 10:16",
+"st": 245.85034099999996,
+"d": 8.609592
+},
+{
+"sid": "d22_ex10_v017_0",
+"role": "N",
+"text": "Now therefore forgive, I pray thee, my sin only this once, and intreat the LORD your God, that he may take away from me this death only.",
+"ref": "Exodus 10:17",
+"st": 254.90993299999997,
+"d": 9.938503
+},
+{
+"sid": "d22_ex10_v018_0",
+"role": "N",
+"text": "And he went out from Pharaoh, and intreated the LORD.",
+"ref": "Exodus 10:18",
+"st": 265.298436,
+"d": 2.993605
+},
+{
+"sid": "d22_ex10_v019_0",
+"role": "N",
+"text": "And the LORD turned a mighty strong west wind, which took away the locusts, and cast them into the Red sea; there remained not one locust in all the coasts of Egypt.",
+"ref": "Exodus 10:19",
+"st": 268.742041,
+"d": 12.199297
+},
+{
+"sid": "d22_ex10_v020_0",
+"role": "N",
+"text": "But the LORD hardened Pharaoh's heart, so that he would not let the children of Israel go.",
+"ref": "Exodus 10:20",
+"st": 281.39133799999996,
+"d": 5.817959
+},
+{
+"sid": "d22_ex10_v021_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 10:21",
+"st": 287.659297,
+"d": 1.736213
+},
+{
+"sid": "d22_ex10_v021_1",
+"role": "god",
+"text": "Stretch out thine hand toward heaven, that there may be darkness over the land of Egypt, even darkness which may be felt.",
+"ref": "Exodus 10:21",
+"st": 289.57551,
+"d": 8.942018
+},
+{
+"sid": "d22_ex10_v022_0",
+"role": "N",
+"text": "And Moses stretched forth his hand toward heaven; and there was a thick darkness in all the land of Egypt three days:",
+"ref": "Exodus 10:22",
+"st": 298.967528,
+"d": 8.460771
+},
+{
+"sid": "d22_ex10_v023_0",
+"role": "N",
+"text": "They saw not one another, neither rose any from his place for three days: but all the children of Israel had light in their dwellings.",
+"ref": "Exodus 10:23",
+"st": 307.878299,
+"d": 9.806939
+},
+{
+"sid": "d22_ex10_v024_0",
+"role": "N",
+"text": "And Pharaoh called unto Moses, and said,",
+"ref": "Exodus 10:24",
+"st": 318.135238,
+"d": 2.476599
+},
+{
+"sid": "d22_ex10_v024_1",
+"role": "Pharaoh",
+"text": "Go ye, serve the LORD; only let your flocks and your herds be stayed: let your little ones also go with you.",
+"ref": "Exodus 10:24",
+"st": 320.79183700000004,
+"d": 6.711383
+},
+{
+"sid": "d22_ex10_v025_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Exodus 10:25",
+"st": 327.95322000000004,
+"d": 0.93873
+},
+{
+"sid": "d22_ex10_v025_1",
+"role": "Moses",
+"text": "Thou must give us also sacrifices and burnt offerings, that we may sacrifice unto the LORD our God.",
+"ref": "Exodus 10:25",
+"st": 329.0719500000001,
+"d": 6.043424
+},
+{
+"sid": "d22_ex10_v026_0",
+"role": "Moses",
+"text": "Our cattle also shall go with us; there shall not an hoof be left behind; for thereof must we take to serve the LORD our God; and we know not with what we must serve the LORD, until we come thither.",
+"ref": "Exodus 10:26",
+"st": 335.5653740000001,
+"d": 11.025351
+},
+{
+"sid": "d22_ex10_v027_0",
+"role": "N",
+"text": "But the LORD hardened Pharaoh's heart, and he would not let them go.",
+"ref": "Exodus 10:27",
+"st": 347.04072500000007,
+"d": 4.149546
+},
+{
+"sid": "d22_ex10_v028_0",
+"role": "N",
+"text": "And Pharaoh said unto him,",
+"ref": "Exodus 10:28",
+"st": 351.64027100000004,
+"d": 1.494717
+},
+{
+"sid": "d22_ex10_v028_1",
+"role": "Pharaoh",
+"text": "Get thee from me, take heed to thyself, see my face no more; for in that day thou seest my face thou shalt die.",
+"ref": "Exodus 10:28",
+"st": 353.314988,
+"d": 7.104603
+},
+{
+"sid": "d22_ex10_v029_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Exodus 10:29",
+"st": 360.869591,
+"d": 0.93873
+},
+{
+"sid": "d22_ex10_v029_1",
+"role": "Moses",
+"text": "Thou hast spoken well, I will see thy face again no more.",
+"ref": "Exodus 10:29",
+"st": 361.98832100000004,
+"d": 3.452018
+},
+{
+"sid": "d22_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now stop right here. God is about to give Israel a meal they will keep for generations. A lamb without blemish. And the blood is the sign. Listen to every detail. Exodus, chapter 11.",
+"ref": "",
+"st": 366.34033900000003,
+"d": 22.649796
+},
+{
+"sid": "d22_ex11_v001_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 11:1",
+"st": 389.89013500000004,
+"d": 1.736213
+},
+{
+"sid": "d22_ex11_v001_1",
+"role": "god",
+"text": "Yet will I bring one plague more upon Pharaoh, and upon Egypt; afterwards he will let you go hence: when he shall let you go, he shall surely thrust you out hence altogether.",
+"ref": "Exodus 11:1",
+"st": 391.80634800000007,
+"d": 12.896712
+},
+{
+"sid": "d22_ex11_v002_0",
+"role": "N",
+"text": "Speak now in the ears of the people, and let every man borrow of his neighbour, and every woman of her neighbour, jewels of silver, and jewels of gold.",
+"ref": "Exodus 11:2",
+"st": 405.1530600000001,
+"d": 10.593016
+},
+{
+"sid": "d22_ex11_v003_0",
+"role": "N",
+"text": "And the LORD gave the people favour in the sight of the Egyptians. Moreover the man Moses was very great in the land of Egypt, in the sight of Pharaoh's servants, and in the sight of the people.",
+"ref": "Exodus 11:3",
+"st": 416.1960760000001,
+"d": 14.519478
+},
+{
+"sid": "d22_ex11_v004_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Exodus 11:4",
+"st": 431.1655540000001,
+"d": 0.93873
+},
+{
+"sid": "d22_ex11_v004_1",
+"role": "Moses",
+"text": "Thus saith the LORD, About midnight will I go out into the midst of Egypt:",
+"ref": "Exodus 11:4",
+"st": 432.2842840000001,
+"d": 4.046213
+},
+{
+"sid": "d22_ex11_v005_0",
+"role": "N",
+"text": "And all the firstborn in the land of Egypt shall die, from the firstborn of Pharaoh that sitteth upon his throne, even unto the firstborn of the maidservant that is behind the mill; and all the firstborn of beasts.",
+"ref": "Exodus 11:5",
+"st": 436.78049700000014,
+"d": 16.03551
+},
+{
+"sid": "d22_ex11_v006_0",
+"role": "N",
+"text": "And there shall be a great cry throughout all the land of Egypt, such as there was none like it, nor shall be like it any more.",
+"ref": "Exodus 11:6",
+"st": 453.2660070000001,
+"d": 9.194558
+},
+{
+"sid": "d22_ex11_v007_0",
+"role": "N",
+"text": "But against any of the children of Israel shall not a dog move his tongue, against man or beast: that ye may know how that the LORD doth put a difference between the Egyptians and Israel.",
+"ref": "Exodus 11:7",
+"st": 462.91056500000013,
+"d": 13.906009
+},
+{
+"sid": "d22_ex11_v008_0",
+"role": "N",
+"text": "And all these thy servants shall come down unto me, and bow down themselves unto me, saying, Get thee out, and all the people that follow thee: and after that I will go out. And he went out from Pharaoh in a great anger.",
+"ref": "Exodus 11:8",
+"st": 477.2665740000001,
+"d": 16.305714
+},
+{
+"sid": "d22_ex11_v009_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 11:9",
+"st": 494.0222880000001,
+"d": 1.736213
+},
+{
+"sid": "d22_ex11_v009_1",
+"role": "god",
+"text": "Pharaoh shall not hearken unto you; that my wonders may be multiplied in the land of Egypt.",
+"ref": "Exodus 11:9",
+"st": 495.93850100000014,
+"d": 6.3261
+},
+{
+"sid": "d22_ex11_v010_0",
+"role": "N",
+"text": "And Moses and Aaron did all these wonders before Pharaoh: and the LORD hardened Pharaoh's heart, so that he would not let the children of Israel go out of his land.",
+"ref": "Exodus 11:10",
+"st": 502.71460100000013,
+"d": 12.154603
+},
+{
+"sid": "d22_c12",
+"role": "H",
+"text": "Exodus, chapter 12.",
+"ref": "",
+"st": 515.7692040000002,
+"d": 1.10034
+},
+{
+"sid": "d22_ex12_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses and Aaron in the land of Egypt, saying,",
+"ref": "Exodus 12:1",
+"st": 517.7695440000002,
+"d": 4.787007
+},
+{
+"sid": "d22_ex12_v002_0",
+"role": "N",
+"text": "This month shall be unto you the beginning of months: it shall be the first month of the year to you.",
+"ref": "Exodus 12:2",
+"st": 523.0065510000002,
+"d": 6.351973
+},
+{
+"sid": "d22_ex12_v003_0",
+"role": "N",
+"text": "Speak ye unto all the congregation of Israel, saying, In the tenth day of this month they shall take to them every man a lamb, according to the house of their fathers, a lamb for an house:",
+"ref": "Exodus 12:3",
+"st": 529.8085240000001,
+"d": 13.566757
+},
+{
+"sid": "d22_ex12_v004_0",
+"role": "N",
+"text": "And if the household be too little for the lamb, let him and his neighbour next unto his house take it according to the number of the souls; every man according to his eating shall make your count for the lamb.",
+"ref": "Exodus 12:4",
+"st": 543.8252810000001,
+"d": 15.48517
+},
+{
+"sid": "d22_ex12_v005_0",
+"role": "N",
+"text": "Your lamb shall be without blemish, a male of the first year: ye shall take it out from the sheep, or from the goats:",
+"ref": "Exodus 12:5",
+"st": 559.7604510000001,
+"d": 8.46542
+},
+{
+"sid": "d22_ex12_v006_0",
+"role": "N",
+"text": "And ye shall keep it up until the fourteenth day of the same month: and the whole assembly of the congregation of Israel shall kill it in the evening.",
+"ref": "Exodus 12:6",
+"st": 568.6758710000001,
+"d": 11.059229
+},
+{
+"sid": "d22_ex12_v007_0",
+"role": "N",
+"text": "And they shall take of the blood, and strike it on the two side posts and on the upper door post of the houses, wherein they shall eat it.",
+"ref": "Exodus 12:7",
+"st": 580.1851000000001,
+"d": 10.133605
+},
+{
+"sid": "d22_ex12_v008_0",
+"role": "N",
+"text": "And they shall eat the flesh in that night, roast with fire, and unleavened bread; and with bitter herbs they shall eat it.",
+"ref": "Exodus 12:8",
+"st": 590.7687050000002,
+"d": 8.86102
+},
+{
+"sid": "d22_ex12_v009_0",
+"role": "N",
+"text": "Eat not of it raw, nor sodden at all with water, but roast with fire; his head with his legs, and with the purtenance thereof.",
+"ref": "Exodus 12:9",
+"st": 600.0797250000002,
+"d": 9.187392
+},
+{
+"sid": "d22_ex12_v010_0",
+"role": "N",
+"text": "And ye shall let nothing of it remain until the morning; and that which remaineth of it until the morning ye shall burn with fire.",
+"ref": "Exodus 12:10",
+"st": 609.7171170000001,
+"d": 9.492086
+},
+{
+"sid": "d22_ex12_v011_0",
+"role": "N",
+"text": "And thus shall ye eat it; with your loins girded, your shoes on your feet, and your staff in your hand; and ye shall eat it in haste: it is the LORD's passover.",
+"ref": "Exodus 12:11",
+"st": 619.6592030000002,
+"d": 11.76381
+},
+{
+"sid": "d22_ex12_v012_0",
+"role": "N",
+"text": "For I will pass through the land of Egypt this night, and will smite all the firstborn in the land of Egypt, both man and beast; and against all the gods of Egypt I will execute judgment: I am the LORD.",
+"ref": "Exodus 12:12",
+"st": 631.8730130000001,
+"d": 15.004762
+},
+{
+"sid": "d22_ex12_v013_0",
+"role": "N",
+"text": "And the blood shall be to you for a token upon the houses where ye are: and when I see the blood, I will pass over you, and the plague shall not be upon you to destroy you, when I smite the land of Egypt.",
+"ref": "Exodus 12:13",
+"st": 647.3277750000001,
+"d": 15.331587
+},
+{
+"sid": "d22_ex12_v014_0",
+"role": "N",
+"text": "And this day shall be unto you for a memorial; and ye shall keep it a feast to the LORD throughout your generations; ye shall keep it a feast by an ordinance for ever.",
+"ref": "Exodus 12:14",
+"st": 663.109362,
+"d": 12.476893
+},
+{
+"sid": "d22_ex12_v015_0",
+"role": "N",
+"text": "Seven days shall ye eat unleavened bread; even the first day ye shall put away leaven out of your houses: for whosoever eateth leavened bread from the first day until the seventh day, that soul shall be cut off from Israel.",
+"ref": "Exodus 12:15",
+"st": 676.036255,
+"d": 16.686054
+},
+{
+"sid": "d22_ex12_v016_0",
+"role": "N",
+"text": "And in the first day there shall be an holy convocation, and in the seventh day there shall be an holy convocation to you; no manner of work shall be done in them, save that which every man must eat, that only may be done of you.",
+"ref": "Exodus 12:16",
+"st": 693.1723089999999,
+"d": 17.164626
+},
+{
+"sid": "d22_ex12_v017_0",
+"role": "N",
+"text": "And ye shall observe the feast of unleavened bread; for in this selfsame day have I brought your armies out of the land of Egypt: therefore shall ye observe this day in your generations by an ordinance for ever.",
+"ref": "Exodus 12:17",
+"st": 710.786935,
+"d": 15.786145
+},
+{
+"sid": "d22_ex12_v018_0",
+"role": "N",
+"text": "In the first month, on the fourteenth day of the month at even, ye shall eat unleavened bread, until the one and twentieth day of the month at even.",
+"ref": "Exodus 12:18",
+"st": 727.0230799999999,
+"d": 10.720091
+},
+{
+"sid": "d22_ex12_v019_0",
+"role": "N",
+"text": "Seven days shall there be no leaven found in your houses: for whosoever eateth that which is leavened, even that soul shall be cut off from the congregation of Israel, whether he be a stranger, or born in the land.",
+"ref": "Exodus 12:19",
+"st": 738.1931709999999,
+"d": 16.046803
+},
+{
+"sid": "d22_ex12_v020_0",
+"role": "N",
+"text": "Ye shall eat nothing leavened; in all your habitations shall ye eat unleavened bread.",
+"ref": "Exodus 12:20",
+"st": 754.6899739999999,
+"d": 6.109932
+},
+{
+"sid": "d22_ex12_v021_0",
+"role": "N",
+"text": "Then Moses called for all the elders of Israel, and said unto them, Draw out and take you a lamb according to your families, and kill the passover.",
+"ref": "Exodus 12:21",
+"st": 761.2499059999999,
+"d": 10.792834
+},
+{
+"sid": "d22_ex12_v022_0",
+"role": "N",
+"text": "And ye shall take a bunch of hyssop, and dip it in the blood that is in the bason, and strike the lintel and the two side posts with the blood that is in the bason; and none of you shall go out at the door of his house until the morning.",
+"ref": "Exodus 12:22",
+"st": 772.4927399999999,
+"d": 17.562222
+},
+{
+"sid": "d22_ex12_v023_0",
+"role": "N",
+"text": "For the LORD will pass through to smite the Egyptians; and when he seeth the blood upon the lintel, and on the two side posts, the LORD will pass over the door, and will not suffer the destroyer to come in unto your houses to smite you.",
+"ref": "Exodus 12:23",
+"st": 790.5049619999999,
+"d": 17.648503
+},
+{
+"sid": "d22_ex12_v024_0",
+"role": "N",
+"text": "And ye shall observe this thing for an ordinance to thee and to thy sons for ever.",
+"ref": "Exodus 12:24",
+"st": 808.6034649999999,
+"d": 5.743628
+},
+{
+"sid": "d22_ex12_v025_0",
+"role": "N",
+"text": "And it shall come to pass, when ye be come to the land which the LORD will give you, according as he hath promised, that ye shall keep this service.",
+"ref": "Exodus 12:25",
+"st": 814.7970929999999,
+"d": 10.818435
+},
+{
+"sid": "d22_ex12_v026_0",
+"role": "N",
+"text": "And it shall come to pass, when your children shall say unto you, What mean ye by this service?",
+"ref": "Exodus 12:26",
+"st": 826.0655279999999,
+"d": 6.759887
+},
+{
+"sid": "d22_ex12_v027_0",
+"role": "N",
+"text": "That ye shall say, It is the sacrifice of the LORD's passover, who passed over the houses of the children of Israel in Egypt, when he smote the Egyptians, and delivered our houses. And the people bowed the head and worshipped.",
+"ref": "Exodus 12:27",
+"st": 833.2754149999998,
+"d": 16.86873
+},
+{
+"sid": "d22_ex12_v028_0",
+"role": "N",
+"text": "And the children of Israel went away, and did as the LORD had commanded Moses and Aaron, so did they.",
+"ref": "Exodus 12:28",
+"st": 850.5941449999998,
+"d": 7.227687
+},
+{
+"sid": "d22_ex12_v029_0",
+"role": "N",
+"text": "And it came to pass, that at midnight the LORD smote all the firstborn in the land of Egypt, from the firstborn of Pharaoh that sat on his throne unto the firstborn of the captive that was in the dungeon; and all the firstborn of cattle.",
+"ref": "Exodus 12:29",
+"st": 858.2718319999998,
+"d": 17.794558
+},
+{
+"sid": "d22_ex12_v030_0",
+"role": "N",
+"text": "And Pharaoh rose up in the night, he, and all his servants, and all the Egyptians; and there was a great cry in Egypt; for there was not a house where there was not one dead.",
+"ref": "Exodus 12:30",
+"st": 876.5163899999998,
+"d": 12.896009
+},
+{
+"sid": "d22_ex12_v031_0",
+"role": "N",
+"text": "And he called for Moses and Aaron by night, and said, Rise up, and get you forth from among my people, both ye and the children of Israel; and go, serve the LORD, as ye have said.",
+"ref": "Exodus 12:31",
+"st": 889.8623989999998,
+"d": 13.233175
+},
+{
+"sid": "d22_ex12_v032_0",
+"role": "N",
+"text": "Also take your flocks and your herds, as ye have said, and be gone; and bless me also.",
+"ref": "Exodus 12:32",
+"st": 903.5455739999998,
+"d": 6.055918
+},
+{
+"sid": "d22_ex12_v033_0",
+"role": "N",
+"text": "And the Egyptians were urgent upon the people, that they might send them out of the land in haste; for they said,",
+"ref": "Exodus 12:33",
+"st": 910.0514919999997,
+"d": 8.156803
+},
+{
+"sid": "d22_ex12_v033_1",
+"role": "crowd",
+"text": "We be all dead men.",
+"ref": "Exodus 12:33",
+"st": 918.3882949999997,
+"d": 1.443764
+},
+{
+"sid": "d22_ex12_v034_0",
+"role": "N",
+"text": "And the people took their dough before it was leavened, their kneadingtroughs being bound up in their clothes upon their shoulders.",
+"ref": "Exodus 12:34",
+"st": 920.2820589999998,
+"d": 9.449977
+},
+{
+"sid": "d22_ex12_v035_0",
+"role": "N",
+"text": "And the children of Israel did according to the word of Moses; and they borrowed of the Egyptians jewels of silver, and jewels of gold, and raiment:",
+"ref": "Exodus 12:35",
+"st": 930.1820359999998,
+"d": 10.870839
+},
+{
+"sid": "d22_ex12_v036_0",
+"role": "N",
+"text": "And the LORD gave the people favour in the sight of the Egyptians, so that they lent unto them such things as they required. And they spoiled the Egyptians.",
+"ref": "Exodus 12:36",
+"st": 941.5028749999998,
+"d": 11.558889
+},
+{
+"sid": "d22_ex12_v037_0",
+"role": "N",
+"text": "And the children of Israel journeyed from Rameses to Succoth, about six hundred thousand on foot that were men, beside children.",
+"ref": "Exodus 12:37",
+"st": 953.5117639999997,
+"d": 9.209297
+},
+{
+"sid": "d22_ex12_v038_0",
+"role": "N",
+"text": "And a mixed multitude went up also with them; and flocks, and herds, even very much cattle.",
+"ref": "Exodus 12:38",
+"st": 963.1710609999998,
+"d": 6.482018
+},
+{
+"sid": "d22_ex12_v039_0",
+"role": "N",
+"text": "And they baked unleavened cakes of the dough which they brought forth out of Egypt, for it was not leavened; because they were thrust out of Egypt, and could not tarry, neither had they prepared for themselves any victual.",
+"ref": "Exodus 12:39",
+"st": 970.1030789999998,
+"d": 16.126009
+},
+{
+"sid": "d22_ex12_v040_0",
+"role": "N",
+"text": "Now the sojourning of the children of Israel, who dwelt in Egypt, was four hundred and thirty years.",
+"ref": "Exodus 12:40",
+"st": 986.6790879999998,
+"d": 7.065556
+},
+{
+"sid": "d22_ex12_v041_0",
+"role": "N",
+"text": "And it came to pass at the end of the four hundred and thirty years, even the selfsame day it came to pass, that all the hosts of the LORD went out from the land of Egypt.",
+"ref": "Exodus 12:41",
+"st": 994.1946439999997,
+"d": 12.700726
+},
+{
+"sid": "d22_ex12_v042_0",
+"role": "N",
+"text": "It is a night to be much observed unto the LORD for bringing them out from the land of Egypt: this is that night of the LORD to be observed of all the children of Israel in their generations.",
+"ref": "Exodus 12:42",
+"st": 1007.3453699999997,
+"d": 14.322925
+},
+{
+"sid": "d22_ex12_v043_0",
+"role": "N",
+"text": "And the LORD said unto Moses and Aaron,",
+"ref": "Exodus 12:43",
+"st": 1022.1182949999996,
+"d": 2.504512
+},
+{
+"sid": "d22_ex12_v043_1",
+"role": "god",
+"text": "This is the ordinance of the passover: There shall no stranger eat thereof:",
+"ref": "Exodus 12:43",
+"st": 1024.8028069999996,
+"d": 5.827256
+},
+{
+"sid": "d22_ex12_v044_0",
+"role": "god",
+"text": "But every man's servant that is bought for money, when thou hast circumcised him, then shall he eat thereof.",
+"ref": "Exodus 12:44",
+"st": 1031.0800629999997,
+"d": 7.950045
+},
+{
+"sid": "d22_ex12_v045_0",
+"role": "N",
+"text": "A foreigner and an hired servant shall not eat thereof.",
+"ref": "Exodus 12:45",
+"st": 1039.4801079999997,
+"d": 3.654603
+},
+{
+"sid": "d22_ex12_v046_0",
+"role": "N",
+"text": "In one house shall it be eaten; thou shalt not carry forth ought of the flesh abroad out of the house; neither shall ye break a bone thereof.",
+"ref": "Exodus 12:46",
+"st": 1043.5847109999997,
+"d": 10.333129
+},
+{
+"sid": "d22_ex12_v047_0",
+"role": "N",
+"text": "All the congregation of Israel shall keep it.",
+"ref": "Exodus 12:47",
+"st": 1054.3678399999997,
+"d": 2.671383
+},
+{
+"sid": "d22_ex12_v048_0",
+"role": "N",
+"text": "And when a stranger shall sojourn with thee, and will keep the passover to the LORD, let all his males be circumcised, and then let him come near and keep it; and he shall be as one that is born in the land: for no uncircumcised person shall eat thereof.",
+"ref": "Exodus 12:48",
+"st": 1057.4892229999996,
+"d": 18.822426
+},
+{
+"sid": "d22_ex12_v049_0",
+"role": "N",
+"text": "One law shall be to him that is homeborn, and unto the stranger that sojourneth among you.",
+"ref": "Exodus 12:49",
+"st": 1076.7616489999996,
+"d": 5.833855
+},
+{
+"sid": "d22_ex12_v050_0",
+"role": "N",
+"text": "Thus did all the children of Israel; as the LORD commanded Moses and Aaron, so did they.",
+"ref": "Exodus 12:50",
+"st": 1083.0455039999995,
+"d": 6.212222
+},
+{
+"sid": "d22_ex12_v051_0",
+"role": "N",
+"text": "And it came to pass the selfsame day, that the LORD did bring the children of Israel out of the land of Egypt by their armies.",
+"ref": "Exodus 12:51",
+"st": 1089.7077259999994,
+"d": 9.159796
+},
+{
+"sid": "d22_h9",
+"role": "H",
+"text": "So here's my question for you. What is the blood over the door of your house, the thing you are trusting God to cover? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus thirteen through fifteen. The Red Sea, and the first song of praise in the Bible. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 1099.7675219999994,
+"d": 31.799796
+}
+],
+"missing": [],
+"tot": 1134.9673179999995
+}
