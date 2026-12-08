@@ -1,0 +1,742 @@
+{
+"tl": [
+{
+"sid": "d23_h0",
+"role": "H",
+"text": "Family, Israel is finally free. Then they look back, and Pharaoh's army is coming. The sea is in front of them. Would you believe God tells Moses, why criest thou unto me? Tell them to go forward.",
+"ref": "",
+"st": 1.0,
+"d": 13.305011
+},
+{
+"sid": "d23_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 23 of three hundred sixty-five. Today is Exodus chapters thirteen, fourteen and fifteen, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 13.",
+"ref": "",
+"st": 15.205011,
+"d": 21.529637
+},
+{
+"sid": "d23_ex13_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Exodus 13:1",
+"st": 37.634648,
+"d": 2.420385
+},
+{
+"sid": "d23_ex13_v002_0",
+"role": "N",
+"text": "Sanctify unto me all the firstborn, whatsoever openeth the womb among the children of Israel, both of man and of beast: it is mine.",
+"ref": "Exodus 13:2",
+"st": 40.505033,
+"d": 9.566168
+},
+{
+"sid": "d23_ex13_v003_0",
+"role": "N",
+"text": "And Moses said unto the people,",
+"ref": "Exodus 13:3",
+"st": 50.521201,
+"d": 1.882426
+},
+{
+"sid": "d23_ex13_v003_1",
+"role": "Moses",
+"text": "Remember this day, in which ye came out from Egypt, out of the house of bondage; for by strength of hand the LORD brought you out from this place: there shall no leavened bread be eaten.",
+"ref": "Exodus 13:3",
+"st": 52.583627,
+"d": 10.230884
+},
+{
+"sid": "d23_ex13_v004_0",
+"role": "Moses",
+"text": "This day came ye out in the month Abib.",
+"ref": "Exodus 13:4",
+"st": 63.264511,
+"d": 2.349252
+},
+{
+"sid": "d23_ex13_v005_0",
+"role": "Moses",
+"text": "And it shall be when the LORD shall bring thee into the land of the Canaanites, and the Hittites, and the Amorites, and the Hivites, and the Jebusites, which he sware unto thy fathers to give thee, a land flowing with milk and honey, that thou shalt keep this service in this month.",
+"ref": "Exodus 13:5",
+"st": 66.063763,
+"d": 15.10839
+},
+{
+"sid": "d23_ex13_v006_0",
+"role": "Moses",
+"text": "Seven days thou shalt eat unleavened bread, and in the seventh day shall be a feast to the LORD.",
+"ref": "Exodus 13:6",
+"st": 81.622153,
+"d": 5.198549
+},
+{
+"sid": "d23_ex13_v007_0",
+"role": "Moses",
+"text": "Unleavened bread shall be eaten seven days; and there shall no leavened bread be seen with thee, neither shall there be leaven seen with thee in all thy quarters.",
+"ref": "Exodus 13:7",
+"st": 87.270702,
+"d": 8.457891
+},
+{
+"sid": "d23_ex13_v008_0",
+"role": "Moses",
+"text": "And thou shalt shew thy son in that day, saying, This is done because of that which the LORD did unto me when I came forth out of Egypt.",
+"ref": "Exodus 13:8",
+"st": 96.178593,
+"d": 7.313265
+},
+{
+"sid": "d23_ex13_v009_0",
+"role": "Moses",
+"text": "And it shall be for a sign unto thee upon thine hand, and for a memorial between thine eyes, that the LORD's law may be in thy mouth: for with a strong hand hath the LORD brought thee out of Egypt.",
+"ref": "Exodus 13:9",
+"st": 103.94185800000001,
+"d": 10.67898
+},
+{
+"sid": "d23_ex13_v010_0",
+"role": "N",
+"text": "Thou shalt therefore keep this ordinance in his season from year to year.",
+"ref": "Exodus 13:10",
+"st": 115.07083800000001,
+"d": 4.912562
+},
+{
+"sid": "d23_ex13_v011_0",
+"role": "N",
+"text": "And it shall be when the LORD shall bring thee into the land of the Canaanites, as he sware unto thee and to thy fathers, and shall give it thee,",
+"ref": "Exodus 13:11",
+"st": 120.4334,
+"d": 10.642063
+},
+{
+"sid": "d23_ex13_v012_0",
+"role": "N",
+"text": "That thou shalt set apart unto the LORD all that openeth the matrix, and every firstling that cometh of a beast which thou hast; the males shall be the LORD's.",
+"ref": "Exodus 13:12",
+"st": 131.525463,
+"d": 11.761338
+},
+{
+"sid": "d23_ex13_v013_0",
+"role": "N",
+"text": "And every firstling of an ass thou shalt redeem with a lamb; and if thou wilt not redeem it, then thou shalt break his neck: and all the firstborn of man among thy children shalt thou redeem.",
+"ref": "Exodus 13:13",
+"st": 143.736801,
+"d": 14.278639
+},
+{
+"sid": "d23_ex13_v014_0",
+"role": "N",
+"text": "And it shall be when thy son asketh thee in time to come, saying, What is this? that thou shalt say unto him, By strength of hand the LORD brought us out from Egypt, from the house of bondage:",
+"ref": "Exodus 13:14",
+"st": 158.46544,
+"d": 14.289683
+},
+{
+"sid": "d23_ex13_v015_0",
+"role": "N",
+"text": "And it came to pass, when Pharaoh would hardly let us go, that the LORD slew all the firstborn in the land of Egypt, both the firstborn of man, and the firstborn of beast: therefore I sacrifice to the LORD all that openeth the matrix, being males; but all the firstborn of my children I redeem.",
+"ref": "Exodus 13:15",
+"st": 173.20512300000001,
+"d": 21.908753
+},
+{
+"sid": "d23_ex13_v016_0",
+"role": "N",
+"text": "And it shall be for a token upon thine hand, and for frontlets between thine eyes: for by strength of hand the LORD brought us forth out of Egypt.",
+"ref": "Exodus 13:16",
+"st": 195.56387600000002,
+"d": 10.728254
+},
+{
+"sid": "d23_ex13_v017_0",
+"role": "N",
+"text": "And it came to pass, when Pharaoh had let the people go, that God led them not through the way of the land of the Philistines, although that was near; for God said,",
+"ref": "Exodus 13:17",
+"st": 206.74213000000003,
+"d": 12.119796
+},
+{
+"sid": "d23_ex13_v017_1",
+"role": "god",
+"text": "Lest peradventure the people repent when they see war, and they return to Egypt:",
+"ref": "Exodus 13:17",
+"st": 219.04192600000002,
+"d": 5.803333
+},
+{
+"sid": "d23_ex13_v018_0",
+"role": "N",
+"text": "But God led the people about, through the way of the wilderness of the Red sea: and the children of Israel went up harnessed out of the land of Egypt.",
+"ref": "Exodus 13:18",
+"st": 225.29525900000002,
+"d": 11.021474
+},
+{
+"sid": "d23_ex13_v019_0",
+"role": "N",
+"text": "And Moses took the bones of Joseph with him: for he had straitly sworn the children of Israel, saying, God will surely visit you; and ye shall carry up my bones away hence with you.",
+"ref": "Exodus 13:19",
+"st": 236.76673300000002,
+"d": 13.441633
+},
+{
+"sid": "d23_ex13_v020_0",
+"role": "N",
+"text": "And they took their journey from Succoth, and encamped in Etham, in the edge of the wilderness.",
+"ref": "Exodus 13:20",
+"st": 250.658366,
+"d": 6.686803
+},
+{
+"sid": "d23_ex13_v021_0",
+"role": "N",
+"text": "And the LORD went before them by day in a pillar of a cloud, to lead them the way; and by night in a pillar of fire, to give them light; to go by day and night:",
+"ref": "Exodus 13:21",
+"st": 257.795169,
+"d": 11.861043
+},
+{
+"sid": "d23_ex13_v022_0",
+"role": "N",
+"text": "He took not away the pillar of the cloud by day, nor the pillar of fire by night, from before the people.",
+"ref": "Exodus 13:22",
+"st": 270.10621199999997,
+"d": 7.239388
+},
+{
+"sid": "d23_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Pause here. The water is standing up like a wall on both sides. And now listen to Moses and the people sing. This is the first song of praise in the whole Bible. Exodus, chapter 14.",
+"ref": "",
+"st": 278.24559999999997,
+"d": 22.769297
+},
+{
+"sid": "d23_ex14_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Exodus 14:1",
+"st": 301.914897,
+"d": 2.420385
+},
+{
+"sid": "d23_ex14_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, that they turn and encamp before Pi-hahiroth, between Migdol and the sea, over against Baal-zephon: before it shall ye encamp by the sea.",
+"ref": "Exodus 14:2",
+"st": 304.785282,
+"d": 12.758095
+},
+{
+"sid": "d23_ex14_v003_0",
+"role": "N",
+"text": "For Pharaoh will say of the children of Israel, They are entangled in the land, the wilderness hath shut them in.",
+"ref": "Exodus 14:3",
+"st": 317.993377,
+"d": 7.601474
+},
+{
+"sid": "d23_ex14_v004_0",
+"role": "N",
+"text": "And I will harden Pharaoh's heart, that he shall follow after them; and I will be honoured upon Pharaoh, and upon all his host; that the Egyptians may know that I am the LORD. And they did so.",
+"ref": "Exodus 14:4",
+"st": 326.044851,
+"d": 14.260522
+},
+{
+"sid": "d23_ex14_v005_0",
+"role": "N",
+"text": "And it was told the king of Egypt that the people fled: and the heart of Pharaoh and of his servants was turned against the people, and they said,",
+"ref": "Exodus 14:5",
+"st": 340.755373,
+"d": 10.62263
+},
+{
+"sid": "d23_ex14_v005_1",
+"role": "crowd",
+"text": "Why have we done this, that we have let Israel go from serving us?",
+"ref": "Exodus 14:5",
+"st": 351.55800300000004,
+"d": 3.624218
+},
+{
+"sid": "d23_ex14_v006_0",
+"role": "N",
+"text": "And he made ready his chariot, and took his people with him:",
+"ref": "Exodus 14:6",
+"st": 355.632221,
+"d": 3.953764
+},
+{
+"sid": "d23_ex14_v007_0",
+"role": "N",
+"text": "And he took six hundred chosen chariots, and all the chariots of Egypt, and captains over every one of them.",
+"ref": "Exodus 14:7",
+"st": 360.03598500000004,
+"d": 7.768345
+},
+{
+"sid": "d23_ex14_v008_0",
+"role": "N",
+"text": "And the LORD hardened the heart of Pharaoh king of Egypt, and he pursued after the children of Israel: and the children of Israel went out with an high hand.",
+"ref": "Exodus 14:8",
+"st": 368.25433000000004,
+"d": 11.572018
+},
+{
+"sid": "d23_ex14_v009_0",
+"role": "N",
+"text": "But the Egyptians pursued after them, all the horses and chariots of Pharaoh, and his horsemen, and his army, and overtook them encamping by the sea, beside Pi-hahiroth, before Baal-zephon.",
+"ref": "Exodus 14:9",
+"st": 380.27634800000004,
+"d": 14.269002
+},
+{
+"sid": "d23_ex14_v010_0",
+"role": "N",
+"text": "And when Pharaoh drew nigh, the children of Israel lifted up their eyes, and, behold, the Egyptians marched after them; and they were sore afraid: and the children of Israel cried out unto the LORD.",
+"ref": "Exodus 14:10",
+"st": 394.99535000000003,
+"d": 14.468095
+},
+{
+"sid": "d23_ex14_v011_0",
+"role": "N",
+"text": "And they said unto Moses,",
+"ref": "Exodus 14:11",
+"st": 409.913445,
+"d": 1.563923
+},
+{
+"sid": "d23_ex14_v011_1",
+"role": "crowd",
+"text": "Because there were no graves in Egypt, hast thou taken us away to die in the wilderness? wherefore hast thou dealt thus with us, to carry us forth out of Egypt?",
+"ref": "Exodus 14:11",
+"st": 411.657368,
+"d": 9.417755
+},
+{
+"sid": "d23_ex14_v012_0",
+"role": "crowd",
+"text": "Is not this the word that we did tell thee in Egypt, saying, Let us alone, that we may serve the Egyptians? For it had been better for us to serve the Egyptians, than that we should die in the wilderness.",
+"ref": "Exodus 14:12",
+"st": 421.525123,
+"d": 11.548844
+},
+{
+"sid": "d23_ex14_v013_0",
+"role": "N",
+"text": "And Moses said unto the people,",
+"ref": "Exodus 14:13",
+"st": 433.523967,
+"d": 1.882426
+},
+{
+"sid": "d23_ex14_v013_1",
+"role": "Moses",
+"text": "Fear ye not, stand still, and see the salvation of the LORD, which he will shew to you to day: for the Egyptians whom ye have seen to day, ye shall see them again no more for ever.",
+"ref": "Exodus 14:13",
+"st": 435.58639300000004,
+"d": 10.226009
+},
+{
+"sid": "d23_ex14_v014_0",
+"role": "Moses",
+"text": "The LORD shall fight for you, and ye shall hold your peace.",
+"ref": "Exodus 14:14",
+"st": 446.26240200000007,
+"d": 3.363515
+},
+{
+"sid": "d23_ex14_v015_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 14:15",
+"st": 450.07591700000006,
+"d": 1.736213
+},
+{
+"sid": "d23_ex14_v015_1",
+"role": "god",
+"text": "Wherefore criest thou unto me? speak unto the children of Israel, that they go forward:",
+"ref": "Exodus 14:15",
+"st": 451.9921300000001,
+"d": 6.668549
+},
+{
+"sid": "d23_ex14_v016_0",
+"role": "god",
+"text": "But lift thou up thy rod, and stretch out thine hand over the sea, and divide it: and the children of Israel shall go on dry ground through the midst of the sea.",
+"ref": "Exodus 14:16",
+"st": 459.11067900000006,
+"d": 11.300839
+},
+{
+"sid": "d23_ex14_v017_0",
+"role": "god",
+"text": "And I, behold, I will harden the hearts of the Egyptians, and they shall follow them: and I will get me honour upon Pharaoh, and upon all his host, upon his chariots, and upon his horsemen.",
+"ref": "Exodus 14:17",
+"st": 470.86151800000005,
+"d": 14.873129
+},
+{
+"sid": "d23_ex14_v018_0",
+"role": "god",
+"text": "And the Egyptians shall know that I am the LORD, when I have gotten me honour upon Pharaoh, upon his chariots, and upon his horsemen.",
+"ref": "Exodus 14:18",
+"st": 486.18464700000004,
+"d": 9.499751
+},
+{
+"sid": "d23_ex14_v019_0",
+"role": "N",
+"text": "And the angel of God, which went before the camp of Israel, removed and went behind them; and the pillar of the cloud went from before their face, and stood behind them:",
+"ref": "Exodus 14:19",
+"st": 496.13439800000003,
+"d": 12.537506
+},
+{
+"sid": "d23_ex14_v020_0",
+"role": "N",
+"text": "And it came between the camp of the Egyptians and the camp of Israel; and it was a cloud and darkness to them, but it gave light by night to these: so that the one came not near the other all the night.",
+"ref": "Exodus 14:20",
+"st": 509.12190400000003,
+"d": 14.952222
+},
+{
+"sid": "d23_ex14_v021_0",
+"role": "N",
+"text": "And Moses stretched out his hand over the sea; and the LORD caused the sea to go back by a strong east wind all that night, and made the sea dry land, and the waters were divided.",
+"ref": "Exodus 14:21",
+"st": 524.524126,
+"d": 13.281519
+},
+{
+"sid": "d23_ex14_v022_0",
+"role": "N",
+"text": "And the children of Israel went into the midst of the sea upon the dry ground: and the waters were a wall unto them on their right hand, and on their left.",
+"ref": "Exodus 14:22",
+"st": 538.2556450000001,
+"d": 11.414966
+},
+{
+"sid": "d23_ex14_v023_0",
+"role": "N",
+"text": "And the Egyptians pursued, and went in after them to the midst of the sea, even all Pharaoh's horses, his chariots, and his horsemen.",
+"ref": "Exodus 14:23",
+"st": 550.120611,
+"d": 9.829637
+},
+{
+"sid": "d23_ex14_v024_0",
+"role": "N",
+"text": "And it came to pass, that in the morning watch the LORD looked unto the host of the Egyptians through the pillar of fire and of the cloud, and troubled the host of the Egyptians,",
+"ref": "Exodus 14:24",
+"st": 560.400248,
+"d": 13.179728
+},
+{
+"sid": "d23_ex14_v025_0",
+"role": "N",
+"text": "And took off their chariot wheels, that they drave them heavily: so that the Egyptians said, Let us flee from the face of Israel; for the LORD fighteth for them against the Egyptians.",
+"ref": "Exodus 14:25",
+"st": 574.029976,
+"d": 13.584218
+},
+{
+"sid": "d23_ex14_v026_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 14:26",
+"st": 588.064194,
+"d": 1.736213
+},
+{
+"sid": "d23_ex14_v026_1",
+"role": "god",
+"text": "Stretch out thine hand over the sea, that the waters may come again upon the Egyptians, upon their chariots, and upon their horsemen.",
+"ref": "Exodus 14:26",
+"st": 589.980407,
+"d": 9.51322
+},
+{
+"sid": "d23_ex14_v027_0",
+"role": "N",
+"text": "And Moses stretched forth his hand over the sea, and the sea returned to his strength when the morning appeared; and the Egyptians fled against it; and the LORD overthrew the Egyptians in the midst of the sea.",
+"ref": "Exodus 14:27",
+"st": 599.943627,
+"d": 15.616599
+},
+{
+"sid": "d23_ex14_v028_0",
+"role": "N",
+"text": "And the waters returned, and covered the chariots, and the horsemen, and all the host of Pharaoh that came into the sea after them; there remained not so much as one of them.",
+"ref": "Exodus 14:28",
+"st": 616.010226,
+"d": 12.987007
+},
+{
+"sid": "d23_ex14_v029_0",
+"role": "N",
+"text": "But the children of Israel walked upon dry land in the midst of the sea; and the waters were a wall unto them on their right hand, and on their left.",
+"ref": "Exodus 14:29",
+"st": 629.447233,
+"d": 10.924354
+},
+{
+"sid": "d23_ex14_v030_0",
+"role": "N",
+"text": "Thus the LORD saved Israel that day out of the hand of the Egyptians; and Israel saw the Egyptians dead upon the sea shore.",
+"ref": "Exodus 14:30",
+"st": 640.821587,
+"d": 8.919048
+},
+{
+"sid": "d23_ex14_v031_0",
+"role": "N",
+"text": "And Israel saw that great work which the LORD did upon the Egyptians: and the people feared the LORD, and believed the LORD, and his servant Moses.",
+"ref": "Exodus 14:31",
+"st": 650.190635,
+"d": 10.81771
+},
+{
+"sid": "d23_c15",
+"role": "H",
+"text": "Exodus, chapter 15.",
+"ref": "",
+"st": 661.908345,
+"d": 1.075397
+},
+{
+"sid": "d23_ex15_v001_0",
+"role": "N",
+"text": "Then sang Moses and the children of Israel this song unto the LORD, and spake, saying, I will sing unto the LORD, for he hath triumphed gloriously: the horse and his rider hath he thrown into the sea.",
+"ref": "Exodus 15:1",
+"st": 663.8837420000001,
+"d": 14.946667
+},
+{
+"sid": "d23_ex15_v002_0",
+"role": "N",
+"text": "The LORD is my strength and song, and he is become my salvation: he is my God, and I will prepare him an habitation; my father's God, and I will exalt him.",
+"ref": "Exodus 15:2",
+"st": 679.2804090000001,
+"d": 11.412132
+},
+{
+"sid": "d23_ex15_v003_0",
+"role": "N",
+"text": "The LORD is a man of war: the LORD is his name.",
+"ref": "Exodus 15:3",
+"st": 691.142541,
+"d": 2.827642
+},
+{
+"sid": "d23_ex15_v004_0",
+"role": "N",
+"text": "Pharaoh's chariots and his host hath he cast into the sea: his chosen captains also are drowned in the Red sea.",
+"ref": "Exodus 15:4",
+"st": 694.4201830000001,
+"d": 7.947891
+},
+{
+"sid": "d23_ex15_v005_0",
+"role": "N",
+"text": "The depths have covered them: they sank into the bottom as a stone.",
+"ref": "Exodus 15:5",
+"st": 702.818074,
+"d": 4.550091
+},
+{
+"sid": "d23_ex15_v006_0",
+"role": "N",
+"text": "Thy right hand, O LORD, is become glorious in power: thy right hand, O LORD, hath dashed in pieces the enemy.",
+"ref": "Exodus 15:6",
+"st": 707.818165,
+"d": 7.866349
+},
+{
+"sid": "d23_ex15_v007_0",
+"role": "N",
+"text": "And in the greatness of thine excellency thou hast overthrown them that rose up against thee: thou sentest forth thy wrath, which consumed them as stubble.",
+"ref": "Exodus 15:7",
+"st": 716.134514,
+"d": 11.438481
+},
+{
+"sid": "d23_ex15_v008_0",
+"role": "N",
+"text": "And with the blast of thy nostrils the waters were gathered together, the floods stood upright as an heap, and the depths were congealed in the heart of the sea.",
+"ref": "Exodus 15:8",
+"st": 728.0229949999999,
+"d": 11.884376
+},
+{
+"sid": "d23_ex15_v009_0",
+"role": "N",
+"text": "The enemy said, I will pursue, I will overtake, I will divide the spoil; my lust shall be satisfied upon them; I will draw my sword, my hand shall destroy them.",
+"ref": "Exodus 15:9",
+"st": 740.357371,
+"d": 11.753379
+},
+{
+"sid": "d23_ex15_v010_0",
+"role": "N",
+"text": "Thou didst blow with thy wind, the sea covered them: they sank as lead in the mighty waters.",
+"ref": "Exodus 15:10",
+"st": 752.56075,
+"d": 6.321088
+},
+{
+"sid": "d23_ex15_v011_0",
+"role": "N",
+"text": "Who is like unto thee, O LORD, among the gods? who is like thee, glorious in holiness, fearful in praises, doing wonders?",
+"ref": "Exodus 15:11",
+"st": 759.331838,
+"d": 8.912177
+},
+{
+"sid": "d23_ex15_v012_0",
+"role": "N",
+"text": "Thou stretchedst out thy right hand, the earth swallowed them.",
+"ref": "Exodus 15:12",
+"st": 768.6940149999999,
+"d": 3.701338
+},
+{
+"sid": "d23_ex15_v013_0",
+"role": "N",
+"text": "Thou in thy mercy hast led forth the people which thou hast redeemed: thou hast guided them in thy strength unto thy holy habitation.",
+"ref": "Exodus 15:13",
+"st": 772.8453529999999,
+"d": 9.638798
+},
+{
+"sid": "d23_ex15_v014_0",
+"role": "N",
+"text": "The people shall hear, and be afraid: sorrow shall take hold on the inhabitants of Palestina.",
+"ref": "Exodus 15:14",
+"st": 782.9341509999999,
+"d": 6.574263
+},
+{
+"sid": "d23_ex15_v015_0",
+"role": "N",
+"text": "Then the dukes of Edom shall be amazed; the mighty men of Moab, trembling shall take hold upon them; all the inhabitants of Canaan shall melt away.",
+"ref": "Exodus 15:15",
+"st": 789.958414,
+"d": 10.706803
+},
+{
+"sid": "d23_ex15_v016_0",
+"role": "N",
+"text": "Fear and dread shall fall upon them; by the greatness of thine arm they shall be as still as a stone; till thy people pass over, O LORD, till the people pass over, which thou hast purchased.",
+"ref": "Exodus 15:16",
+"st": 801.1152169999999,
+"d": 14.07551
+},
+{
+"sid": "d23_ex15_v017_0",
+"role": "N",
+"text": "Thou shalt bring them in, and plant them in the mountain of thine inheritance, in the place, O LORD, which thou hast made for thee to dwell in, in the Sanctuary, O Lord, which thy hands have established.",
+"ref": "Exodus 15:17",
+"st": 815.640727,
+"d": 15.091429
+},
+{
+"sid": "d23_ex15_v018_0",
+"role": "N",
+"text": "The LORD shall reign for ever and ever.",
+"ref": "Exodus 15:18",
+"st": 831.182156,
+"d": 2.359501
+},
+{
+"sid": "d23_ex15_v019_0",
+"role": "N",
+"text": "For the horse of Pharaoh went in with his chariots and with his horsemen into the sea, and the LORD brought again the waters of the sea upon them; but the children of Israel went on dry land in the midst of the sea.",
+"ref": "Exodus 15:19",
+"st": 833.9916569999999,
+"d": 16.028481
+},
+{
+"sid": "d23_ex15_v020_0",
+"role": "N",
+"text": "And Miriam the prophetess, the sister of Aaron, took a timbrel in her hand; and all the women went out after her with timbrels and with dances.",
+"ref": "Exodus 15:20",
+"st": 850.4701379999999,
+"d": 10.45873
+},
+{
+"sid": "d23_ex15_v021_0",
+"role": "N",
+"text": "And Miriam answered them, Sing ye to the LORD, for he hath triumphed gloriously; the horse and his rider hath he thrown into the sea.",
+"ref": "Exodus 15:21",
+"st": 861.3788679999999,
+"d": 9.728005
+},
+{
+"sid": "d23_ex15_v022_0",
+"role": "N",
+"text": "So Moses brought Israel from the Red sea, and they went out into the wilderness of Shur; and they went three days in the wilderness, and found no water.",
+"ref": "Exodus 15:22",
+"st": 871.5568729999999,
+"d": 11.184308
+},
+{
+"sid": "d23_ex15_v023_0",
+"role": "N",
+"text": "And when they came to Marah, they could not drink of the waters of Marah, for they were bitter: therefore the name of it was called Marah.",
+"ref": "Exodus 15:23",
+"st": 883.1911809999999,
+"d": 10.056803
+},
+{
+"sid": "d23_ex15_v024_0",
+"role": "N",
+"text": "And the people murmured against Moses, saying, What shall we drink?",
+"ref": "Exodus 15:24",
+"st": 893.6979839999999,
+"d": 4.339751
+},
+{
+"sid": "d23_ex15_v025_0",
+"role": "N",
+"text": "And he cried unto the LORD; and the LORD shewed him a tree, which when he had cast into the waters, the waters were made sweet: there he made for them a statute and an ordinance, and there he proved them,",
+"ref": "Exodus 15:25",
+"st": 898.4877349999999,
+"d": 15.326417
+},
+{
+"sid": "d23_ex15_v026_0",
+"role": "N",
+"text": "And said, If thou wilt diligently hearken to the voice of the LORD thy God, and wilt do that which is right in his sight, and wilt give ear to his commandments, and keep all his statutes, I will put none of these diseases upon thee, which I have brought upon the Egyptians: for I am the LORD that healeth thee.",
+"ref": "Exodus 15:26",
+"st": 914.264152,
+"d": 23.346259
+},
+{
+"sid": "d23_ex15_v027_0",
+"role": "N",
+"text": "And they came to Elim, where were twelve wells of water, and threescore and ten palm trees: and they encamped there by the waters.",
+"ref": "Exodus 15:27",
+"st": 938.0604109999999,
+"d": 9.478549
+},
+{
+"sid": "d23_h9",
+"role": "H",
+"text": "So here's my question for you. Where is God telling you to go forward even though you can't see the other side yet? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus sixteen through eighteen. Bread from heaven, water from a rock, and Moses learns he cannot do it all alone. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 948.43896,
+"d": 33.334717
+}
+],
+"missing": [],
+"tot": 985.173677
+}
