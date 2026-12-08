@@ -1,0 +1,26 @@
+name: fnfd4-render
+on: { push: { branches: ["fnfd4-render"] } }
+permissions: { contents: write }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { d: [22,23,24,25,26,27,28,29,30] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg fonts-dejavu-core && pip install -q pillow numpy soundfile
+      - run: |
+          R=https://github.com/${{ github.repository }}
+          mkdir -p her img out
+          for b in $(git ls-remote --heads $R 'fnfd4-k*' 'fnfd4-m*' | awk '{print $2}' | sed 's#refs/heads/##'); do
+            git clone -q --depth 1 -b $b $R t_$b && cp t_$b/out/*.wav her/ 2>/dev/null; rm -rf "t_$b"
+          done
+          git clone -q --depth 1 -b fnfd4-chars $R chars
+          D=${{ matrix.d }}
+          for s in n1 n4; do git clone -q --depth 1 -b fnfd4-img-d${D}_$s $R i_$s && cp i_$s/out/*.webp img/; done
+          ls her | wc -l; ls img
+      - run: python3 render_day4.py ${{ matrix.d }}
+      - run: |
+          D=${{ matrix.d }}
+          cd out && git init -q -b vids-b4-d$D && git config user.name fnfd && git config user.email noreply@anthropic.com
+          git add -A && git commit -qm "Day $D" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vids-b4-d$D
