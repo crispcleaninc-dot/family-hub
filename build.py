@@ -24,20 +24,42 @@ def block(d, y, t, f, fill, w=1080, x=None, gap=8):
     for ln in wrap(d, t, f, w):
         tw = d.textlength(ln, font=f); d.text(((W - tw) / 2 if x is None else x, y), ln, font=f, fill=fill); y += f.size + gap
     return y
+import glob, hashlib
+POOL = sorted(glob.glob('pool/*'))
+def bgpic(key):
+    if not POOL: return Image.new('RGB', (W, H), PL)
+    p = POOL[int(hashlib.md5(str(key).encode()).hexdigest(), 16) % len(POOL)]
+    im = Image.open(p).convert('RGB'); iw, ih = im.size; sc = max(W / iw, H / ih)
+    im = im.resize((int(iw * sc) + 1, int(ih * sc) + 1)); x = (im.width - W) // 2; y = (im.height - H) // 2
+    im = im.crop((x, y, x + W, y + H))
+    from PIL import ImageEnhance
+    im = ImageEnhance.Brightness(im).enhance(0.55)
+    sh = Image.new('L', (W, H), 0); dsh = ImageDraw.Draw(sh)
+    for yy in range(H): dsh.line([(0, yy), (W, yy)], fill=int(90 + 90 * abs(yy - H / 2) / (H / 2)))
+    return Image.composite(Image.new('RGB', (W, H), (12, 8, 18)), im, sh)
+def stext(d, xy, t, f, fill):
+    x, y = xy
+    for dx, dy in ((2, 2), (1, 1)): d.text((x + dx, y + dy), t, font=f, fill=(0, 0, 0))
+    d.text((x, y), t, font=f, fill=fill)
+def sblock(d, y, t, f, fill, w=1080, gap=8):
+    for ln in wrap(d, t, f, w):
+        tw = d.textlength(ln, font=f); stext(d, ((W - tw) / 2, y), ln, f, fill); y += f.size + gap
+    return y
 def reel_card(r, path):
-    im = Image.new('RGB', (W, H), CR); d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, 64], fill=PL); t = 'COMMUNITY COVENANT  ·  WISDOM REELS  ·  LIVE'
-    d.text(((W - d.textlength(t, font=F('sans.ttf', 22))) / 2, 19), t, font=F('sans.ttf', 22), fill=GD)
-    y = block(d, 92, (r.get('topic') or '').upper(), F('sans.ttf', 22), GD)
-    y = block(d, y + 6, r['hook'], F('serif.ttf', 58), PL, 1100, gap=4)
-    y = block(d, y + 10, r.get('thought', ''), F('sans.ttf', 28), INK, 1000)
-    vf = F('serif.ttf', 32); lines = wrap(d, r['verse'], vf, 1000); bh = len(lines) * 40 + 76
-    top = max(y + 18, H - 70 - bh); d.rounded_rectangle([110, top, W - 110, top + bh], radius=22, fill=PL)
+    im = bgpic(r['i']).convert('RGBA'); ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    d.rectangle([0, 0, W, 58], fill=PL + (235,)); t = 'COMMUNITY COVENANT  ·  WISDOM REELS  ·  LIVE'
+    d.text(((W - d.textlength(t, font=F('sans.ttf', 22))) / 2, 16), t, font=F('sans.ttf', 22), fill=GD)
+    vf = F('serif.ttf', 32); lines = wrap(d, r['verse'], vf, 1000); bh = len(lines) * 40 + 76; top = H - 64 - bh
+    d.rounded_rectangle([110, top, W - 110, top + bh], radius=22, fill=PL + (215,))
+    im = Image.alpha_composite(im, ov).convert('RGB'); d = ImageDraw.Draw(im)
+    y = sblock(d, 84, (r.get('topic') or '').upper(), F('sans.ttf', 22), GD)
+    y = sblock(d, y + 6, r['hook'], F('serif.ttf', 60), CR, 1120, gap=4)
+    sblock(d, y + 10, r.get('thought', ''), F('sans.ttf', 28), CR, 1000)
     yy = top + 20
     for ln in lines: d.text(((W - d.textlength(ln, font=vf)) / 2, yy), ln, font=vf, fill=CR); yy += 40
     rf = F('sans.ttf', 24); rt = r['ref'] + ' · KJV'; d.text(((W - d.textlength(rt, font=rf)) / 2, yy + 6), rt, font=rf, fill=GD)
     ft = 'covenant.crispusmundo.com  ·  Read the Word every day with us'; f2 = F('sans.ttf', 20)
-    d.text(((W - d.textlength(ft, font=f2)) / 2, H - 38), ft, font=f2, fill=PL); im.save(path)
+    stext(d, ((W - d.textlength(ft, font=f2)) / 2, H - 34), ft, f2, CR); im.save(path)
 def title_card(path, top, big, sub=''):
     im = Image.new('RGB', (W, H), PL); d = ImageDraw.Draw(im)
     y = block(d, 210, top.upper(), F('sans.ttf', 30), GD); y = block(d, y + 20, big, F('serif.ttf', 74), CR, 1100)
@@ -83,14 +105,50 @@ def reels_block(name, target):
          '[1:a]volume=0.14,afade=t=in:d=3,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t - 4),
          '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, out])
     return out, t
+
+ADS = [
+ ("Like · Subscribe · Ring the bell", "If this Word is blessing you this morning, stop right now and tap Like. Then hit Subscribe. S, U, B, S, C, R, I, B, E. And tap the bell so you never miss the morning Word."),
+ ("Why haven't you subscribed?", "Let me ask you something. Why are you still watching without subscribing? It's free. Tap Subscribe, ring that bell, and the Word will meet you here every morning at five."),
+ ("Share it with one person", "Somebody you know needs this word today. Share this live with one person right now. Then like it, subscribe, and turn on the bell."),
+ ("Read along in the app", "Want to read along? Open the Community Covenant app at covenant dot crispusmundo dot com. And while you're here, like, subscribe, and tap the bell."),
+ ("Are you reading Community Covenant?", "Are you reading Community Covenant? If not, why not? Join us every morning. Like this live, subscribe to the channel, and hit the bell."),
+ ("Faith comes by hearing", "Faith cometh by hearing, and hearing by the word of God. Keep hearing it every day. Subscribe on YouTube, join Faith and Findings on Facebook, and turn on the bell."),
+ ("Don't watch alone", "Don't watch alone. Drop a comment and tell us where you're watching from. Then like, subscribe, and ring the bell so we can keep growing together."),
+]
+def ad_card(title, path, key):
+    im = bgpic('ad' + str(key)).convert('RGBA'); ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+    d.rounded_rectangle([140, 150, W - 140, 560], radius=30, fill=PL + (225,)); im = Image.alpha_composite(im, ov).convert('RGB'); d = ImageDraw.Draw(im)
+    y = sblock(d, 180, title, F('serif.ttf', 56), CR, 960)
+    bf = F('sans.ttf', 34); bx = [('👍  LIKE', (60, 60, 60)), ('SUBSCRIBE', (204, 0, 0)), ('🔔  BELL', (60, 60, 60))]
+    labels = [('LIKE', (70, 70, 70)), ('SUBSCRIBE', (204, 0, 0)), ('TURN ON THE BELL', (70, 70, 70))]
+    ws = [d.textlength(l, font=bf) + 60 for l, _ in labels]; x = (W - sum(ws) - 40) / 2; yb = max(y + 30, 380)
+    for (l, c), w in zip(labels, ws):
+        d.rounded_rectangle([x, yb, x + w, yb + 70], radius=35, fill=c); d.text((x + 30, yb + 14), l, font=bf, fill=(255, 255, 255)); x += w + 20
+    sp = F('sans.ttf', 26); t = 'S · U · B · S · C · R · I · B · E'; d.text(((W - d.textlength(t, font=sp)) / 2, yb + 100), t, font=sp, fill=GD)
+    ft = 'youtube.com/@CommunityCovenantApp  ·  Faith and Findings Forum on Facebook'; f2 = F('sans.ttf', 22)
+    stext(d, ((W - d.textlength(ft, font=f2)) / 2, H - 60), ft, f2, CR); im.save(path)
+AD_N = [0]
+def make_ad():
+    k = ((DAY - dt.date(2026, 12, 8)).days * 3 + AD_N[0]) % len(ADS); AD_N[0] += 1
+    title, line = ADS[k]; png = os.path.join(WD, 'ad%d.png' % AD_N[0]); mp3 = os.path.join(WD, 'ad%d.mp3' % AD_N[0])
+    ad_card(title, png, k); run(['edge-tts', '--voice', 'en-US-AvaMultilingualNeural', '--rate=-4%', '--text', line, '--write-media', mp3])
+    o = os.path.join(WD, 'ad%d.mp4' % AD_N[0]); still(png, round(dur(mp3) + 2.0, 2), o, mp3, 0.6); return o
+NEXT_AD = [2700.0]
 prog = []; segs = []
+def ad_check():
+    t = sum(x[1] for x in segs)
+    if t >= NEXT_AD[0]:
+        a = make_ad(); prog.append(dict(at=round(t, 1), what='Subscribe break')); segs.append((a, dur(a))); NEXT_AD[0] += 2700
 def seg(path, label):
+    ad_check()
     prog.append(dict(at=round(sum(s[1] for s in segs), 1), what=label)); segs.append((path, dur(path)))
 intro = os.path.join(WD, "intro.mp4"); norm(fetch("stream-intro:Community_Covenant_Intro.mp4"), intro)
 ID = dur(intro)
 seg(intro, 'Welcome · Community Covenant')
-A, ta = reels_block('reelsA', 3600 - ID - 6)
-seg(A, 'Wisdom Reels')
+tgt = 3600 - ID - 6; k = 0
+while tgt > 30:
+    now = sum(x[1] for x in segs); chunk = min(tgt, max(60, NEXT_AD[0] - now))
+    A, ta = reels_block('reelsA%d' % k, chunk); seg(A, 'Wisdom Reels'); tgt -= ta; k += 1
 # ---- recap hour
 title_card(os.path.join(WD, 'rc.png'), 'Recap', 'Catch up on what you missed', 'Faith and Findings · Community Covenant')
 still(os.path.join(WD, 'rc.png'), 5, os.path.join(WD, 'rc.mp4')); seg(os.path.join(WD, 'rc.mp4'), 'Recap')
@@ -103,9 +161,7 @@ for c in yday + queue[qi:] + queue[:qi]:
     try: src = fetch(c['ref'])
     except Exception: continue
     d = dur(src) + 4
-    if rt + d > budget + 120:
-        if rt > budget - 300: break
-        continue
+    if rt + d > budget + 120: break
     pick.append(c); rt += d
     if c in queue: ST['recap'] = queue.index(c) + 1
     if rt >= budget: break
@@ -122,8 +178,10 @@ if sn:
     for i, s in enumerate(sn):
         nv = os.path.join(WD, 'sn%d.mp4' % i); norm(fetch(s['ref']), nv); segs.append((nv, dur(nv)))
 used = sum(s[1] for s in segs)
-B, tb = reels_block('reelsB', max(600, 3 * 3600 - used - 40))
-seg(B, 'Wisdom Reels')
+tgt = max(600, 3 * 3600 - used - 40); k = 0
+while tgt > 30:
+    now = sum(x[1] for x in segs); chunk = min(tgt, max(60, NEXT_AD[0] - now))
+    B, tb = reels_block('reelsB%d' % k, chunk); seg(B, 'Wisdom Reels'); tgt -= tb; k += 1
 title_card(os.path.join(WD, 'end.png'), 'Thank you for reading with us', 'Community Covenant', 'covenant.crispusmundo.com · Subscribe @CommunityCovenantApp · Faith and Findings Forum on Facebook · Live again tomorrow 5 AM ET')
 still(os.path.join(WD, 'end.png'), 30, os.path.join(WD, 'end.mp4')); seg(os.path.join(WD, 'end.mp4'), 'Closing')
 concat([s[0] for s in segs], 'program.mp4')
