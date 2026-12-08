@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-12",
+ "seconds": 10819.506396,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2700.9,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2714.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2791.3,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3625.9,
+   "what": "Recap"
+  },
+  {
+   "at": 3630.9,
+   "what": "Recap: Cover to Cover \u00b7 Day 20"
+  },
+  {
+   "at": 4514.4,
+   "what": "Recap: Hebrew Word Study \u00b7 Chesed"
+  },
+  {
+   "at": 4567.9,
+   "what": "Recap: To God Be the Glory \u00b7 Rahab"
+  },
+  {
+   "at": 4697.8,
+   "what": "Recap: Cover to Cover \u00b7 Day 9"
+  },
+  {
+   "at": 5577.0,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5588.0,
+   "what": "Recap: Hebrew Word Study \u00b7 Tohu va-Bohu"
+  },
+  {
+   "at": 5639.8,
+   "what": "Recap: The Left-Handed \u00b7 The Archers"
+  },
+  {
+   "at": 5747.2,
+   "what": "Recap: Cover to Cover \u00b7 Day 10"
+  },
+  {
+   "at": 6381.3,
+   "what": "Recap: Hebrew Word Study \u00b7 Ruach"
+  },
+  {
+   "at": 6433.9,
+   "what": "Recap: The Feasts of the Lord \u00b7 Part 1 \u00b7 God Has a Calendar"
+  },
+  {
+   "at": 6594.1,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 6606.2,
+   "what": "Today's snippet"
+  },
+  {
+   "at": 6632.7,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8118.4,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8137.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8213.2,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10789.5,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-11",
+   "series": "Cover to Cover",
+   "title": "Day 20",
+   "ref": "vids-b3:v/CtC_Day20.mp4"
+  },
+  {
+   "air": "2026-12-11",
+   "series": "Hebrew Word Study",
+   "title": "Chesed",
+   "ref": "v2-videos:v/HW13_Chesed.mp4"
+  },
+  {
+   "air": "2026-12-11",
+   "series": "To God Be the Glory",
+   "title": "Rahab",
+   "ref": "vids-b3:v/Rahab_Glory_Ep3.mp4"
+  },
+  {
+   "air": "2026-11-30",
+   "series": "Cover to Cover",
+   "title": "Day 9",
+   "ref": "cc-redo:Day09_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-30",
+   "series": "Hebrew Word Study",
+   "title": "Tohu va-Bohu",
+   "ref": "v2-videos:v/HW2_TohuVaBohu.mp4"
+  },
+  {
+   "air": "2026-11-30",
+   "series": "The Left-Handed",
+   "title": "The Archers",
+   "ref": "v2-videos:v/out_archers.mp4"
+  },
+  {
+   "air": "2026-12-01",
+   "series": "Cover to Cover",
+   "title": "Day 10",
+   "ref": "cc-redo:Day10_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-01",
+   "series": "Hebrew Word Study",
+   "title": "Ruach",
+   "ref": "v2-videos:v/HW3_Ruach.mp4"
+  },
+  {
+   "air": "2026-12-01",
+   "series": "The Feasts of the Lord",
+   "title": "Part 1 \u00b7 God Has a Calendar",
+   "ref": "v2-videos:v/Feasts_P1.mp4"
+  }
+ ],
+ "snippets": [
+  {
+   "series": "Cover to Cover",
+   "title": "Today \u00b7 Day 21",
+   "ref": "vids-b3:s/Short_en_Day21.mp4"
+  }
+ ]
+}
