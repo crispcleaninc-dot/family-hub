@@ -1,0 +1,718 @@
+{
+"tl": [
+{
+"sid": "d26_h0",
+"role": "H",
+"text": "Okay, family. God doesn't just give big commandments. He gets into the everyday. Your neighbor's ox, the stranger, the widow, the poor man's coat. Would you believe God says, if he cries unto me, I will hear, for I am gracious?",
+"ref": "",
+"st": 1.0,
+"d": 15.552517
+},
+{
+"sid": "d26_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 26 of three hundred sixty-five. Today is Exodus chapters twenty-two, twenty-three and twenty-four, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 22.",
+"ref": "",
+"st": 17.452517,
+"d": 22.24322
+},
+{
+"sid": "d26_ex22_v001_0",
+"role": "N",
+"text": "If a man shall steal an ox, or a sheep, and kill it, or sell it; he shall restore five oxen for an ox, and four sheep for a sheep.",
+"ref": "Exodus 22:1",
+"st": 40.595737,
+"d": 9.570045
+},
+{
+"sid": "d26_ex22_v002_0",
+"role": "N",
+"text": "If a thief be found breaking up, and be smitten that he die, there shall no blood be shed for him.",
+"ref": "Exodus 22:2",
+"st": 50.615781999999996,
+"d": 6.786712
+},
+{
+"sid": "d26_ex22_v003_0",
+"role": "N",
+"text": "If the sun be risen upon him, there shall be blood shed for him; for he should make full restitution; if he have nothing, then he shall be sold for his theft.",
+"ref": "Exodus 22:3",
+"st": 57.85249399999999,
+"d": 11.35102
+},
+{
+"sid": "d26_ex22_v004_0",
+"role": "N",
+"text": "If the theft be certainly found in his hand alive, whether it be ox, or ass, or sheep; he shall restore double.",
+"ref": "Exodus 22:4",
+"st": 69.65351399999999,
+"d": 7.996893
+},
+{
+"sid": "d26_ex22_v005_0",
+"role": "N",
+"text": "If a man shall cause a field or vineyard to be eaten, and shall put in his beast, and shall feed in another man's field; of the best of his own field, and of the best of his own vineyard, shall he make restitution.",
+"ref": "Exodus 22:5",
+"st": 78.10040699999999,
+"d": 15.999728
+},
+{
+"sid": "d26_ex22_v006_0",
+"role": "N",
+"text": "If fire break out, and catch in thorns, so that the stacks of corn, or the standing corn, or the field, be consumed therewith; he that kindled the fire shall surely make restitution.",
+"ref": "Exodus 22:6",
+"st": 94.55013499999998,
+"d": 13.472018
+},
+{
+"sid": "d26_ex22_v007_0",
+"role": "N",
+"text": "If a man shall deliver unto his neighbour money or stuff to keep, and it be stolen out of the man's house; if the thief be found, let him pay double.",
+"ref": "Exodus 22:7",
+"st": 108.47215299999998,
+"d": 11.064512
+},
+{
+"sid": "d26_ex22_v008_0",
+"role": "N",
+"text": "If the thief be not found, then the master of the house shall be brought unto the judges, to see whether he have put his hand unto his neighbour's goods.",
+"ref": "Exodus 22:8",
+"st": 119.98666499999997,
+"d": 11.122585
+},
+{
+"sid": "d26_ex22_v009_0",
+"role": "N",
+"text": "For all manner of trespass, whether it be for ox, for ass, for sheep, for raiment, or for any manner of lost thing, which another challengeth to be his, the cause of both parties shall come before the judges; and whom the judges shall condemn, he shall pay double unto his neighbour.",
+"ref": "Exodus 22:9",
+"st": 131.55924999999996,
+"d": 21.38034
+},
+{
+"sid": "d26_ex22_v010_0",
+"role": "N",
+"text": "If a man deliver unto his neighbour an ass, or an ox, or a sheep, or any beast, to keep; and it die, or be hurt, or driven away, no man seeing it:",
+"ref": "Exodus 22:10",
+"st": 153.38958999999997,
+"d": 10.818549
+},
+{
+"sid": "d26_ex22_v011_0",
+"role": "N",
+"text": "Then shall an oath of the LORD be between them both, that he hath not put his hand unto his neighbour's goods; and the owner of it shall accept thereof, and he shall not make it good.",
+"ref": "Exodus 22:11",
+"st": 164.65813899999998,
+"d": 12.788209
+},
+{
+"sid": "d26_ex22_v012_0",
+"role": "N",
+"text": "And if it be stolen from him, he shall make restitution unto the owner thereof.",
+"ref": "Exodus 22:12",
+"st": 177.896348,
+"d": 5.232585
+},
+{
+"sid": "d26_ex22_v013_0",
+"role": "N",
+"text": "If it be torn in pieces, then let him bring it for witness, and he shall not make good that which was torn.",
+"ref": "Exodus 22:13",
+"st": 183.57893299999998,
+"d": 7.687188
+},
+{
+"sid": "d26_ex22_v014_0",
+"role": "N",
+"text": "And if a man borrow ought of his neighbour, and it be hurt, or die, the owner thereof being not with it, he shall surely make it good.",
+"ref": "Exodus 22:14",
+"st": 191.716121,
+"d": 9.833061
+},
+{
+"sid": "d26_ex22_v015_0",
+"role": "N",
+"text": "But if the owner thereof be with it, he shall not make it good: if it be an hired thing, it came for his hire.",
+"ref": "Exodus 22:15",
+"st": 201.999182,
+"d": 7.714853
+},
+{
+"sid": "d26_ex22_v016_0",
+"role": "N",
+"text": "And if a man entice a maid that is not betrothed, and lie with her, he shall surely endow her to be his wife.",
+"ref": "Exodus 22:16",
+"st": 210.16403499999998,
+"d": 7.862812
+},
+{
+"sid": "d26_ex22_v017_0",
+"role": "N",
+"text": "If her father utterly refuse to give her unto him, he shall pay money according to the dowry of virgins.",
+"ref": "Exodus 22:17",
+"st": 218.476847,
+"d": 7.464308
+},
+{
+"sid": "d26_ex22_v018_0",
+"role": "N",
+"text": "Thou shalt not suffer a witch to live.",
+"ref": "Exodus 22:18",
+"st": 226.391155,
+"d": 2.160431
+},
+{
+"sid": "d26_ex22_v019_0",
+"role": "N",
+"text": "Whosoever lieth with a beast shall surely be put to death.",
+"ref": "Exodus 22:19",
+"st": 229.001586,
+"d": 3.924807
+},
+{
+"sid": "d26_ex22_v020_0",
+"role": "N",
+"text": "He that sacrificeth unto any god, save unto the LORD only, he shall be utterly destroyed.",
+"ref": "Exodus 22:20",
+"st": 233.376393,
+"d": 6.27585
+},
+{
+"sid": "d26_ex22_v021_0",
+"role": "N",
+"text": "Thou shalt neither vex a stranger, nor oppress him: for ye were strangers in the land of Egypt.",
+"ref": "Exodus 22:21",
+"st": 240.10224300000002,
+"d": 6.686893
+},
+{
+"sid": "d26_ex22_v022_0",
+"role": "N",
+"text": "Ye shall not afflict any widow, or fatherless child.",
+"ref": "Exodus 22:22",
+"st": 247.23913600000003,
+"d": 3.526757
+},
+{
+"sid": "d26_ex22_v023_0",
+"role": "N",
+"text": "If thou afflict them in any wise, and they cry at all unto me, I will surely hear their cry;",
+"ref": "Exodus 22:23",
+"st": 251.21589300000002,
+"d": 6.519977
+},
+{
+"sid": "d26_ex22_v024_0",
+"role": "N",
+"text": "And my wrath shall wax hot, and I will kill you with the sword; and your wives shall be widows, and your children fatherless.",
+"ref": "Exodus 22:24",
+"st": 258.18587,
+"d": 9.095147
+},
+{
+"sid": "d26_ex22_v025_0",
+"role": "N",
+"text": "If thou lend money to any of my people that is poor by thee, thou shalt not be to him as an usurer, neither shalt thou lay upon him usury.",
+"ref": "Exodus 22:25",
+"st": 267.731017,
+"d": 10.097052
+},
+{
+"sid": "d26_ex22_v026_0",
+"role": "N",
+"text": "If thou at all take thy neighbour's raiment to pledge, thou shalt deliver it unto him by that the sun goeth down:",
+"ref": "Exodus 22:26",
+"st": 278.278069,
+"d": 8.154512
+},
+{
+"sid": "d26_ex22_v027_0",
+"role": "N",
+"text": "For that is his covering only, it is his raiment for his skin: wherein shall he sleep? and it shall come to pass, when he crieth unto me, that I will hear; for I am gracious.",
+"ref": "Exodus 22:27",
+"st": 286.882581,
+"d": 12.927098
+},
+{
+"sid": "d26_ex22_v028_0",
+"role": "N",
+"text": "Thou shalt not revile the gods, nor curse the ruler of thy people.",
+"ref": "Exodus 22:28",
+"st": 300.259679,
+"d": 4.388005
+},
+{
+"sid": "d26_ex22_v029_0",
+"role": "N",
+"text": "Thou shalt not delay to offer the first of thy ripe fruits, and of thy liquors: the firstborn of thy sons shalt thou give unto me.",
+"ref": "Exodus 22:29",
+"st": 305.097684,
+"d": 9.443719
+},
+{
+"sid": "d26_ex22_v030_0",
+"role": "N",
+"text": "Likewise shalt thou do with thine oxen, and with thy sheep: seven days it shall be with his dam; on the eighth day thou shalt give it me.",
+"ref": "Exodus 22:30",
+"st": 314.991403,
+"d": 9.976145
+},
+{
+"sid": "d26_ex22_v031_0",
+"role": "N",
+"text": "And ye shall be holy men unto me: neither shall ye eat any flesh that is torn of beasts in the field; ye shall cast it to the dogs.",
+"ref": "Exodus 22:31",
+"st": 325.417548,
+"d": 9.556168
+},
+{
+"sid": "d26_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now hold on. Look at how God protects the stranger, the widow and the fatherless. Then He promises to send His angel ahead of them. Listen. Exodus, chapter 23.",
+"ref": "",
+"st": 335.873716,
+"d": 21.212381
+},
+{
+"sid": "d26_ex23_v001_0",
+"role": "N",
+"text": "Thou shalt not raise a false report: put not thine hand with the wicked to be an unrighteous witness.",
+"ref": "Exodus 23:1",
+"st": 357.986097,
+"d": 7.165601
+},
+{
+"sid": "d26_ex23_v002_0",
+"role": "N",
+"text": "Thou shalt not follow a multitude to do evil; neither shalt thou speak in a cause to decline after many to wrest judgment:",
+"ref": "Exodus 23:2",
+"st": 365.601698,
+"d": 8.791134
+},
+{
+"sid": "d26_ex23_v003_0",
+"role": "N",
+"text": "Neither shalt thou countenance a poor man in his cause.",
+"ref": "Exodus 23:3",
+"st": 374.842832,
+"d": 3.6661
+},
+{
+"sid": "d26_ex23_v004_0",
+"role": "N",
+"text": "If thou meet thine enemy's ox or his ass going astray, thou shalt surely bring it back to him again.",
+"ref": "Exodus 23:4",
+"st": 378.958932,
+"d": 7.14381
+},
+{
+"sid": "d26_ex23_v005_0",
+"role": "N",
+"text": "If thou see the ass of him that hateth thee lying under his burden, and wouldest forbear to help him, thou shalt surely help with him.",
+"ref": "Exodus 23:5",
+"st": 386.552742,
+"d": 9.728435
+},
+{
+"sid": "d26_ex23_v006_0",
+"role": "N",
+"text": "Thou shalt not wrest the judgment of thy poor in his cause.",
+"ref": "Exodus 23:6",
+"st": 396.731177,
+"d": 3.894603
+},
+{
+"sid": "d26_ex23_v007_0",
+"role": "N",
+"text": "Keep thee far from a false matter; and the innocent and righteous slay thou not: for I will not justify the wicked.",
+"ref": "Exodus 23:7",
+"st": 401.07578,
+"d": 8.363878
+},
+{
+"sid": "d26_ex23_v008_0",
+"role": "N",
+"text": "And thou shalt take no gift: for the gift blindeth the wise, and perverteth the words of the righteous.",
+"ref": "Exodus 23:8",
+"st": 409.889658,
+"d": 7.378639
+},
+{
+"sid": "d26_ex23_v009_0",
+"role": "N",
+"text": "Also thou shalt not oppress a stranger: for ye know the heart of a stranger, seeing ye were strangers in the land of Egypt.",
+"ref": "Exodus 23:9",
+"st": 417.718297,
+"d": 8.723424
+},
+{
+"sid": "d26_ex23_v010_0",
+"role": "N",
+"text": "And six years thou shalt sow thy land, and shalt gather in the fruits thereof:",
+"ref": "Exodus 23:10",
+"st": 426.891721,
+"d": 5.435896
+},
+{
+"sid": "d26_ex23_v011_0",
+"role": "N",
+"text": "But the seventh year thou shalt let it rest and lie still; that the poor of thy people may eat: and what they leave the beasts of the field shall eat. In like manner thou shalt deal with thy vineyard, and with thy oliveyard.",
+"ref": "Exodus 23:11",
+"st": 432.777617,
+"d": 16.595351
+},
+{
+"sid": "d26_ex23_v012_0",
+"role": "N",
+"text": "Six days thou shalt do thy work, and on the seventh day thou shalt rest: that thine ox and thine ass may rest, and the son of thy handmaid, and the stranger, may be refreshed.",
+"ref": "Exodus 23:12",
+"st": 449.822968,
+"d": 13.053855
+},
+{
+"sid": "d26_ex23_v013_0",
+"role": "N",
+"text": "And in all things that I have said unto you be circumspect: and make no mention of the name of other gods, neither let it be heard out of thy mouth.",
+"ref": "Exodus 23:13",
+"st": 463.326823,
+"d": 10.801633
+},
+{
+"sid": "d26_ex23_v014_0",
+"role": "N",
+"text": "Three times thou shalt keep a feast unto me in the year.",
+"ref": "Exodus 23:14",
+"st": 474.578456,
+"d": 3.643878
+},
+{
+"sid": "d26_ex23_v015_0",
+"role": "N",
+"text": "Thou shalt keep the feast of unleavened bread: (thou shalt eat unleavened bread seven days, as I commanded thee, in the time appointed of the month Abib; for in it thou camest out from Egypt: and none shall appear before me empty:)",
+"ref": "Exodus 23:15",
+"st": 478.67233400000003,
+"d": 17.126463
+},
+{
+"sid": "d26_ex23_v016_0",
+"role": "N",
+"text": "And the feast of harvest, the firstfruits of thy labours, which thou hast sown in the field: and the feast of ingathering, which is in the end of the year, when thou hast gathered in thy labours out of the field.",
+"ref": "Exodus 23:16",
+"st": 496.248797,
+"d": 15.816463
+},
+{
+"sid": "d26_ex23_v017_0",
+"role": "N",
+"text": "Three times in the year all thy males shall appear before the Lord GOD.",
+"ref": "Exodus 23:17",
+"st": 512.51526,
+"d": 4.939342
+},
+{
+"sid": "d26_ex23_v018_0",
+"role": "N",
+"text": "Thou shalt not offer the blood of my sacrifice with leavened bread; neither shall the fat of my sacrifice remain until the morning.",
+"ref": "Exodus 23:18",
+"st": 517.9046020000001,
+"d": 9.399977
+},
+{
+"sid": "d26_ex23_v019_0",
+"role": "N",
+"text": "The first of the firstfruits of thy land thou shalt bring into the house of the LORD thy God. Thou shalt not seethe a kid in his mother's milk.",
+"ref": "Exodus 23:19",
+"st": 527.754579,
+"d": 10.414921
+},
+{
+"sid": "d26_ex23_v020_0",
+"role": "N",
+"text": "Behold, I send an Angel before thee, to keep thee in the way, and to bring thee into the place which I have prepared.",
+"ref": "Exodus 23:20",
+"st": 538.6195,
+"d": 7.947937
+},
+{
+"sid": "d26_ex23_v021_0",
+"role": "N",
+"text": "Beware of him, and obey his voice, provoke him not; for he will not pardon your transgressions: for my name is in him.",
+"ref": "Exodus 23:21",
+"st": 547.017437,
+"d": 8.547551
+},
+{
+"sid": "d26_ex23_v022_0",
+"role": "N",
+"text": "But if thou shalt indeed obey his voice, and do all that I speak; then I will be an enemy unto thine enemies, and an adversary unto thine adversaries.",
+"ref": "Exodus 23:22",
+"st": 556.014988,
+"d": 11.016757
+},
+{
+"sid": "d26_ex23_v023_0",
+"role": "N",
+"text": "For mine Angel shall go before thee, and bring thee in unto the Amorites, and the Hittites, and the Perizzites, and the Canaanites, the Hivites, and the Jebusites: and I will cut them off.",
+"ref": "Exodus 23:23",
+"st": 567.481745,
+"d": 13.886848
+},
+{
+"sid": "d26_ex23_v024_0",
+"role": "N",
+"text": "Thou shalt not bow down to their gods, nor serve them, nor do after their works: but thou shalt utterly overthrow them, and quite break down their images.",
+"ref": "Exodus 23:24",
+"st": 581.8185930000001,
+"d": 11.142426
+},
+{
+"sid": "d26_ex23_v025_0",
+"role": "N",
+"text": "And ye shall serve the LORD your God, and he shall bless thy bread, and thy water; and I will take sickness away from the midst of thee.",
+"ref": "Exodus 23:25",
+"st": 593.4110190000001,
+"d": 9.931338
+},
+{
+"sid": "d26_ex23_v026_0",
+"role": "N",
+"text": "There shall nothing cast their young, nor be barren, in thy land: the number of thy days I will fulfil.",
+"ref": "Exodus 23:26",
+"st": 603.7923570000002,
+"d": 7.175147
+},
+{
+"sid": "d26_ex23_v027_0",
+"role": "N",
+"text": "I will send my fear before thee, and will destroy all the people to whom thou shalt come, and I will make all thine enemies turn their backs unto thee.",
+"ref": "Exodus 23:27",
+"st": 611.4175040000001,
+"d": 11.059592
+},
+{
+"sid": "d26_ex23_v028_0",
+"role": "N",
+"text": "And I will send hornets before thee, which shall drive out the Hivite, the Canaanite, and the Hittite, from before thee.",
+"ref": "Exodus 23:28",
+"st": 622.9270960000001,
+"d": 8.696213
+},
+{
+"sid": "d26_ex23_v029_0",
+"role": "N",
+"text": "I will not drive them out from before thee in one year; lest the land become desolate, and the beast of the field multiply against thee.",
+"ref": "Exodus 23:29",
+"st": 632.0733090000001,
+"d": 9.863084
+},
+{
+"sid": "d26_ex23_v030_0",
+"role": "N",
+"text": "By little and little I will drive them out from before thee, until thou be increased, and inherit the land.",
+"ref": "Exodus 23:30",
+"st": 642.3863930000001,
+"d": 7.689388
+},
+{
+"sid": "d26_ex23_v031_0",
+"role": "N",
+"text": "And I will set thy bounds from the Red sea even unto the sea of the Philistines, and from the desert unto the river: for I will deliver the inhabitants of the land into your hand; and thou shalt drive them out before thee.",
+"ref": "Exodus 23:31",
+"st": 650.5257810000002,
+"d": 16.399433
+},
+{
+"sid": "d26_ex23_v032_0",
+"role": "N",
+"text": "Thou shalt make no covenant with them, nor with their gods.",
+"ref": "Exodus 23:32",
+"st": 667.3752140000001,
+"d": 3.793311
+},
+{
+"sid": "d26_ex23_v033_0",
+"role": "N",
+"text": "They shall not dwell in thy land, lest they make thee sin against me: for if thou serve their gods, it will surely be a snare unto thee.",
+"ref": "Exodus 23:33",
+"st": 671.6185250000001,
+"d": 9.913968
+},
+{
+"sid": "d26_c24",
+"role": "H",
+"text": "Exodus, chapter 24.",
+"ref": "",
+"st": 682.4324930000001,
+"d": 1.099093
+},
+{
+"sid": "d26_ex24_v001_0",
+"role": "N",
+"text": "And he said unto Moses, Come up unto the LORD, thou, and Aaron, Nadab, and Abihu, and seventy of the elders of Israel; and worship ye afar off.",
+"ref": "Exodus 24:1",
+"st": 684.4315860000002,
+"d": 10.59059
+},
+{
+"sid": "d26_ex24_v002_0",
+"role": "N",
+"text": "And Moses alone shall come near the LORD: but they shall not come nigh; neither shall the people go up with him.",
+"ref": "Exodus 24:2",
+"st": 695.4721760000001,
+"d": 7.588753
+},
+{
+"sid": "d26_ex24_v003_0",
+"role": "N",
+"text": "And Moses came and told the people all the words of the LORD, and all the judgments: and all the people answered with one voice, and said, All the words which the LORD hath said will we do.",
+"ref": "Exodus 24:3",
+"st": 703.5109290000001,
+"d": 14.065147
+},
+{
+"sid": "d26_ex24_v004_0",
+"role": "N",
+"text": "And Moses wrote all the words of the LORD, and rose up early in the morning, and builded an altar under the hill, and twelve pillars, according to the twelve tribes of Israel.",
+"ref": "Exodus 24:4",
+"st": 718.0260760000001,
+"d": 12.972313
+},
+{
+"sid": "d26_ex24_v005_0",
+"role": "N",
+"text": "And he sent young men of the children of Israel, which offered burnt offerings, and sacrificed peace offerings of oxen unto the LORD.",
+"ref": "Exodus 24:5",
+"st": 731.4483890000001,
+"d": 9.705306
+},
+{
+"sid": "d26_ex24_v006_0",
+"role": "N",
+"text": "And Moses took half of the blood, and put it in basons; and half of the blood he sprinkled on the altar.",
+"ref": "Exodus 24:6",
+"st": 741.6036950000001,
+"d": 7.457551
+},
+{
+"sid": "d26_ex24_v007_0",
+"role": "N",
+"text": "And he took the book of the covenant, and read in the audience of the people: and they said,",
+"ref": "Exodus 24:7",
+"st": 749.5112460000001,
+"d": 6.312336
+},
+{
+"sid": "d26_ex24_v007_1",
+"role": "crowd",
+"text": "All that the LORD hath said will we do, and be obedient.",
+"ref": "Exodus 24:7",
+"st": 756.0035820000002,
+"d": 3.286213
+},
+{
+"sid": "d26_ex24_v008_0",
+"role": "N",
+"text": "And Moses took the blood, and sprinkled it on the people, and said, Behold the blood of the covenant, which the LORD hath made with you concerning all these words.",
+"ref": "Exodus 24:8",
+"st": 759.7397950000002,
+"d": 12.049592
+},
+{
+"sid": "d26_ex24_v009_0",
+"role": "N",
+"text": "Then went up Moses, and Aaron, Nadab, and Abihu, and seventy of the elders of Israel:",
+"ref": "Exodus 24:9",
+"st": 772.2393870000002,
+"d": 5.978209
+},
+{
+"sid": "d26_ex24_v010_0",
+"role": "N",
+"text": "And they saw the God of Israel: and there was under his feet as it were a paved work of a sapphire stone, and as it were the body of heaven in his clearness.",
+"ref": "Exodus 24:10",
+"st": 778.6675960000002,
+"d": 11.540181
+},
+{
+"sid": "d26_ex24_v011_0",
+"role": "N",
+"text": "And upon the nobles of the children of Israel he laid not his hand: also they saw God, and did eat and drink.",
+"ref": "Exodus 24:11",
+"st": 790.6577770000002,
+"d": 7.861429
+},
+{
+"sid": "d26_ex24_v012_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 24:12",
+"st": 798.9692060000002,
+"d": 1.736213
+},
+{
+"sid": "d26_ex24_v012_1",
+"role": "god",
+"text": "Come up to me into the mount, and be there: and I will give thee tables of stone, and a law, and commandments which I have written; that thou mayest teach them.",
+"ref": "Exodus 24:12",
+"st": 800.8854190000002,
+"d": 11.4361
+},
+{
+"sid": "d26_ex24_v013_0",
+"role": "N",
+"text": "And Moses rose up, and his minister Joshua: and Moses went up into the mount of God.",
+"ref": "Exodus 24:13",
+"st": 812.7715190000001,
+"d": 5.90034
+},
+{
+"sid": "d26_ex24_v014_0",
+"role": "N",
+"text": "And he said unto the elders, Tarry ye here for us, until we come again unto you: and, behold, Aaron and Hur are with you: if any man have any matters to do, let him come unto them.",
+"ref": "Exodus 24:14",
+"st": 819.1218590000001,
+"d": 13.433379
+},
+{
+"sid": "d26_ex24_v015_0",
+"role": "N",
+"text": "And Moses went up into the mount, and a cloud covered the mount.",
+"ref": "Exodus 24:15",
+"st": 833.0052380000001,
+"d": 4.329002
+},
+{
+"sid": "d26_ex24_v016_0",
+"role": "N",
+"text": "And the glory of the LORD abode upon mount Sinai, and the cloud covered it six days: and the seventh day he called unto Moses out of the midst of the cloud.",
+"ref": "Exodus 24:16",
+"st": 837.7842400000001,
+"d": 11.600635
+},
+{
+"sid": "d26_ex24_v017_0",
+"role": "N",
+"text": "And the sight of the glory of the LORD was like devouring fire on the top of the mount in the eyes of the children of Israel.",
+"ref": "Exodus 24:17",
+"st": 849.834875,
+"d": 9.099252
+},
+{
+"sid": "d26_ex24_v018_0",
+"role": "N",
+"text": "And Moses went into the midst of the cloud, and gat him up into the mount: and Moses was in the mount forty days and forty nights.",
+"ref": "Exodus 24:18",
+"st": 859.384127,
+"d": 9.50805
+},
+{
+"sid": "d26_h9",
+"role": "H",
+"text": "So here's my question for you. Who is the stranger, the widow or the fatherless that God is asking you to look out for? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus twenty-five through twenty-seven. God gives the blueprint for a place where He will live among His people. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 869.792177,
+"d": 33.653424
+}
+],
+"missing": [],
+"tot": 906.845601
+}
