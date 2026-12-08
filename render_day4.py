@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 import sys, glob as _g
 DAY = int(sys.argv[1])
 SEG = [tuple(x) for x in json.load(open('days_seg4.json'))[str(DAY)]]
-HER = 'her'; CH = 'chars/out'; IMG = 'img'; W = f'work{DAY:02d}'
+HER = 'her'; CH = 'chars/out'; IMG = 'img'; W = os.path.abspath(f'work{DAY:02d}')
 os.makedirs(W, exist_ok=True)
 FPS = 25; WD, HT = 1280, 720
 def run(c): subprocess.run(c, shell=True, check=True, capture_output=True)
