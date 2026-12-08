@@ -1,0 +1,16 @@
+d31_ex35_v004_1 Moses ok
+d31_ex35_v005_0 Moses ok
+d31_ex35_v030_1 Moses ok
+d31_ex36_v005_1 crowd ok
+d35_le08_v005_1 Moses ok
+d35_le08_v031_1 Moses ok
+d35_le09_v006_1 Moses ok
+d35_le09_v007_1 Moses ok
+d36_le10_v003_1 The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+d36_le10_v003_1 The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md
+d36_le10_v003_1 god ok
+d36_le10_v019_1 Aaron ok
+d38_le16_v002_1 god ok
+d40_le21_v001_1 god ok
+d44_nu03_v040_1 god ok
+d44_nu03_v041_0 god ok
