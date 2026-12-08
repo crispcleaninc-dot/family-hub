@@ -1,0 +1,870 @@
+{
+"tl": [
+{
+"sid": "d29_h0",
+"role": "H",
+"text": "Family, Moses is on the mountain forty days. The people get tired of waiting. Would you believe Aaron takes their earrings, makes a golden calf, and says, these be thy gods? And then Moses comes down the mountain.",
+"ref": "",
+"st": 1.0,
+"d": 14.511769
+},
+{
+"sid": "d29_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 29 of three hundred sixty-five. Today is Exodus chapters thirty, thirty-one and thirty-two, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 30.",
+"ref": "",
+"st": 16.411769,
+"d": 21.736417
+},
+{
+"sid": "d29_ex30_v001_0",
+"role": "N",
+"text": "And thou shalt make an altar to burn incense upon: of shittim wood shalt thou make it.",
+"ref": "Exodus 30:1",
+"st": 39.048186,
+"d": 6.05839
+},
+{
+"sid": "d29_ex30_v002_0",
+"role": "N",
+"text": "A cubit shall be the length thereof, and a cubit the breadth thereof; foursquare shall it be: and two cubits shall be the height thereof: the horns thereof shall be of the same.",
+"ref": "Exodus 30:2",
+"st": 45.556576,
+"d": 13.334172
+},
+{
+"sid": "d29_ex30_v003_0",
+"role": "N",
+"text": "And thou shalt overlay it with pure gold, the top thereof, and the sides thereof round about, and the horns thereof; and thou shalt make unto it a crown of gold round about.",
+"ref": "Exodus 30:3",
+"st": 59.340748,
+"d": 12.826168
+},
+{
+"sid": "d29_ex30_v004_0",
+"role": "N",
+"text": "And two golden rings shalt thou make to it under the crown of it, by the two corners thereof, upon the two sides of it shalt thou make it; and they shall be for places for the staves to bear it withal.",
+"ref": "Exodus 30:4",
+"st": 72.616916,
+"d": 15.00263
+},
+{
+"sid": "d29_ex30_v005_0",
+"role": "N",
+"text": "And thou shalt make the staves of shittim wood, and overlay them with gold.",
+"ref": "Exodus 30:5",
+"st": 88.069546,
+"d": 5.131837
+},
+{
+"sid": "d29_ex30_v006_0",
+"role": "N",
+"text": "And thou shalt put it before the vail that is by the ark of the testimony, before the mercy seat that is over the testimony, where I will meet with thee.",
+"ref": "Exodus 30:6",
+"st": 93.65138300000001,
+"d": 11.279683
+},
+{
+"sid": "d29_ex30_v007_0",
+"role": "N",
+"text": "And Aaron shall burn thereon sweet incense every morning: when he dresseth the lamps, he shall burn incense upon it.",
+"ref": "Exodus 30:7",
+"st": 105.381066,
+"d": 8.405556
+},
+{
+"sid": "d29_ex30_v008_0",
+"role": "N",
+"text": "And when Aaron lighteth the lamps at even, he shall burn incense upon it, a perpetual incense before the LORD throughout your generations.",
+"ref": "Exodus 30:8",
+"st": 114.23662200000001,
+"d": 10.091293
+},
+{
+"sid": "d29_ex30_v009_0",
+"role": "N",
+"text": "Ye shall offer no strange incense thereon, nor burnt sacrifice, nor meat offering; neither shall ye pour drink offering thereon.",
+"ref": "Exodus 30:9",
+"st": 124.77791500000001,
+"d": 9.118345
+},
+{
+"sid": "d29_ex30_v010_0",
+"role": "N",
+"text": "And Aaron shall make an atonement upon the horns of it once in a year with the blood of the sin offering of atonements: once in the year shall he make atonement upon it throughout your generations: it is most holy unto the LORD.",
+"ref": "Exodus 30:10",
+"st": 134.34626,
+"d": 17.133764
+},
+{
+"sid": "d29_ex30_v011_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Exodus 30:11",
+"st": 151.930024,
+"d": 2.420385
+},
+{
+"sid": "d29_ex30_v012_0",
+"role": "N",
+"text": "When thou takest the sum of the children of Israel after their number, then shall they give every man a ransom for his soul unto the LORD, when thou numberest them; that there be no plague among them, when thou numberest them.",
+"ref": "Exodus 30:12",
+"st": 154.800409,
+"d": 16.904671
+},
+{
+"sid": "d29_ex30_v013_0",
+"role": "N",
+"text": "This they shall give, every one that passeth among them that are numbered, half a shekel after the shekel of the sanctuary: (a shekel is twenty gerahs:) an half shekel shall be the offering of the LORD.",
+"ref": "Exodus 30:13",
+"st": 172.15508,
+"d": 15.076349
+},
+{
+"sid": "d29_ex30_v014_0",
+"role": "N",
+"text": "Every one that passeth among them that are numbered, from twenty years old and above, shall give an offering unto the LORD.",
+"ref": "Exodus 30:14",
+"st": 187.681429,
+"d": 8.699478
+},
+{
+"sid": "d29_ex30_v015_0",
+"role": "N",
+"text": "The rich shall not give more, and the poor shall not give less than half a shekel, when they give an offering unto the LORD, to make an atonement for your souls.",
+"ref": "Exodus 30:15",
+"st": 196.830907,
+"d": 11.853719
+},
+{
+"sid": "d29_ex30_v016_0",
+"role": "N",
+"text": "And thou shalt take the atonement money of the children of Israel, and shalt appoint it for the service of the tabernacle of the congregation; that it may be a memorial unto the children of Israel before the LORD, to make an atonement for your souls.",
+"ref": "Exodus 30:16",
+"st": 209.134626,
+"d": 18.810771
+},
+{
+"sid": "d29_ex30_v017_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Exodus 30:17",
+"st": 228.395397,
+"d": 2.420385
+},
+{
+"sid": "d29_ex30_v018_0",
+"role": "N",
+"text": "Thou shalt also make a laver of brass, and his foot also of brass, to wash withal: and thou shalt put it between the tabernacle of the congregation and the altar, and thou shalt put water therein.",
+"ref": "Exodus 30:18",
+"st": 231.265782,
+"d": 14.46746
+},
+{
+"sid": "d29_ex30_v019_0",
+"role": "N",
+"text": "For Aaron and his sons shall wash their hands and their feet thereat:",
+"ref": "Exodus 30:19",
+"st": 246.183242,
+"d": 4.626304
+},
+{
+"sid": "d29_ex30_v020_0",
+"role": "N",
+"text": "When they go into the tabernacle of the congregation, they shall wash with water, that they die not; or when they come near to the altar to minister, to burn offering made by fire unto the LORD:",
+"ref": "Exodus 30:20",
+"st": 251.259546,
+"d": 14.249048
+},
+{
+"sid": "d29_ex30_v021_0",
+"role": "N",
+"text": "So they shall wash their hands and their feet, that they die not: and it shall be a statute for ever to them, even to him and to his seed throughout their generations.",
+"ref": "Exodus 30:21",
+"st": 265.958594,
+"d": 12.353084
+},
+{
+"sid": "d29_ex30_v022_0",
+"role": "N",
+"text": "Moreover the LORD spake unto Moses, saying,",
+"ref": "Exodus 30:22",
+"st": 278.761678,
+"d": 2.716009
+},
+{
+"sid": "d29_ex30_v023_0",
+"role": "N",
+"text": "Take thou also unto thee principal spices, of pure myrrh five hundred shekels, and of sweet cinnamon half so much, even two hundred and fifty shekels, and of sweet calamus two hundred and fifty shekels,",
+"ref": "Exodus 30:23",
+"st": 281.927687,
+"d": 15.112585
+},
+{
+"sid": "d29_ex30_v024_0",
+"role": "N",
+"text": "And of cassia five hundred shekels, after the shekel of the sanctuary, and of oil olive an hin:",
+"ref": "Exodus 30:24",
+"st": 297.490272,
+"d": 6.849048
+},
+{
+"sid": "d29_ex30_v025_0",
+"role": "N",
+"text": "And thou shalt make it an oil of holy ointment, an ointment compound after the art of the apothecary: it shall be an holy anointing oil.",
+"ref": "Exodus 30:25",
+"st": 304.78932000000003,
+"d": 9.938889
+},
+{
+"sid": "d29_ex30_v026_0",
+"role": "N",
+"text": "And thou shalt anoint the tabernacle of the congregation therewith, and the ark of the testimony,",
+"ref": "Exodus 30:26",
+"st": 315.17820900000004,
+"d": 6.912721
+},
+{
+"sid": "d29_ex30_v027_0",
+"role": "N",
+"text": "And the table and all his vessels, and the candlestick and his vessels, and the altar of incense,",
+"ref": "Exodus 30:27",
+"st": 322.54093000000006,
+"d": 6.883084
+},
+{
+"sid": "d29_ex30_v028_0",
+"role": "N",
+"text": "And the altar of burnt offering with all his vessels, and the laver and his foot.",
+"ref": "Exodus 30:28",
+"st": 329.87401400000005,
+"d": 5.716417
+},
+{
+"sid": "d29_ex30_v029_0",
+"role": "N",
+"text": "And thou shalt sanctify them, that they may be most holy: whatsoever toucheth them shall be holy.",
+"ref": "Exodus 30:29",
+"st": 336.04043100000007,
+"d": 6.927392
+},
+{
+"sid": "d29_ex30_v030_0",
+"role": "N",
+"text": "And thou shalt anoint Aaron and his sons, and consecrate them, that they may minister unto me in the priest's office.",
+"ref": "Exodus 30:30",
+"st": 343.41782300000006,
+"d": 8.475669
+},
+{
+"sid": "d29_ex30_v031_0",
+"role": "N",
+"text": "And thou shalt speak unto the children of Israel, saying, This shall be an holy anointing oil unto me throughout your generations.",
+"ref": "Exodus 30:31",
+"st": 352.3434920000001,
+"d": 9.50746
+},
+{
+"sid": "d29_ex30_v032_0",
+"role": "N",
+"text": "Upon man's flesh shall it not be poured, neither shall ye make any other like it, after the composition of it: it is holy, and it shall be holy unto you.",
+"ref": "Exodus 30:32",
+"st": 362.3009520000001,
+"d": 11.249683
+},
+{
+"sid": "d29_ex30_v033_0",
+"role": "N",
+"text": "Whosoever compoundeth any like it, or whosoever putteth any of it upon a stranger, shall even be cut off from his people.",
+"ref": "Exodus 30:33",
+"st": 374.0006350000001,
+"d": 8.905261
+},
+{
+"sid": "d29_ex30_v034_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 30:34",
+"st": 383.3558960000001,
+"d": 1.736213
+},
+{
+"sid": "d29_ex30_v034_1",
+"role": "god",
+"text": "Take unto thee sweet spices, stacte, and onycha, and galbanum; these sweet spices with pure frankincense: of each shall there be a like weight:",
+"ref": "Exodus 30:34",
+"st": 385.2721090000001,
+"d": 11.253333
+},
+{
+"sid": "d29_ex30_v035_0",
+"role": "god",
+"text": "And thou shalt make it a perfume, a confection after the art of the apothecary, tempered together, pure and holy:",
+"ref": "Exodus 30:35",
+"st": 396.9754420000001,
+"d": 9.142517
+},
+{
+"sid": "d29_ex30_v036_0",
+"role": "god",
+"text": "And thou shalt beat some of it very small, and put of it before the testimony in the tabernacle of the congregation, where I will meet with thee: it shall be unto you most holy.",
+"ref": "Exodus 30:36",
+"st": 406.5679590000001,
+"d": 11.875896
+},
+{
+"sid": "d29_ex30_v037_0",
+"role": "god",
+"text": "And as for the perfume which thou shalt make, ye shall not make to yourselves according to the composition thereof: it shall be unto thee holy for the LORD.",
+"ref": "Exodus 30:37",
+"st": 418.8938550000001,
+"d": 10.080522
+},
+{
+"sid": "d29_ex30_v038_0",
+"role": "N",
+"text": "Whosoever shall make like unto that, to smell thereto, shall even be cut off from his people.",
+"ref": "Exodus 30:38",
+"st": 429.4243770000001,
+"d": 6.487052
+},
+{
+"sid": "d29_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Pause right here. God fills a man named Bezaleel with His Spirit for art and craftsmanship. Then He gives the Sabbath as a sign. Listen. Exodus, chapter 31.",
+"ref": "",
+"st": 436.8114290000001,
+"d": 20.917098
+},
+{
+"sid": "d29_ex31_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Exodus 31:1",
+"st": 458.6285270000001,
+"d": 2.420385
+},
+{
+"sid": "d29_ex31_v002_0",
+"role": "N",
+"text": "See, I have called by name Bezaleel the son of Uri, the son of Hur, of the tribe of Judah:",
+"ref": "Exodus 31:2",
+"st": 461.4989120000001,
+"d": 6.441723
+},
+{
+"sid": "d29_ex31_v003_0",
+"role": "N",
+"text": "And I have filled him with the spirit of God, in wisdom, and in understanding, and in knowledge, and in all manner of workmanship,",
+"ref": "Exodus 31:3",
+"st": 468.3906350000001,
+"d": 9.458639
+},
+{
+"sid": "d29_ex31_v004_0",
+"role": "N",
+"text": "To devise cunning works, to work in gold, and in silver, and in brass,",
+"ref": "Exodus 31:4",
+"st": 478.2992740000001,
+"d": 4.892676
+},
+{
+"sid": "d29_ex31_v005_0",
+"role": "N",
+"text": "And in cutting of stones, to set them, and in carving of timber, to work in all manner of workmanship.",
+"ref": "Exodus 31:5",
+"st": 483.64195000000007,
+"d": 7.390726
+},
+{
+"sid": "d29_ex31_v006_0",
+"role": "N",
+"text": "And I, behold, I have given with him Aholiab, the son of Ahisamach, of the tribe of Dan: and in the hearts of all that are wise hearted I have put wisdom, that they may make all that I have commanded thee;",
+"ref": "Exodus 31:6",
+"st": 491.4826760000001,
+"d": 15.336168
+},
+{
+"sid": "d29_ex31_v007_0",
+"role": "N",
+"text": "The tabernacle of the congregation, and the ark of the testimony, and the mercy seat that is thereupon, and all the furniture of the tabernacle,",
+"ref": "Exodus 31:7",
+"st": 507.26884400000006,
+"d": 10.284603
+},
+{
+"sid": "d29_ex31_v008_0",
+"role": "N",
+"text": "And the table and his furniture, and the pure candlestick with all his furniture, and the altar of incense,",
+"ref": "Exodus 31:8",
+"st": 518.003447,
+"d": 7.476304
+},
+{
+"sid": "d29_ex31_v009_0",
+"role": "N",
+"text": "And the altar of burnt offering with all his furniture, and the laver and his foot,",
+"ref": "Exodus 31:9",
+"st": 525.929751,
+"d": 5.800227
+},
+{
+"sid": "d29_ex31_v010_0",
+"role": "N",
+"text": "And the cloths of service, and the holy garments for Aaron the priest, and the garments of his sons, to minister in the priest's office,",
+"ref": "Exodus 31:10",
+"st": 532.179978,
+"d": 10.046463
+},
+{
+"sid": "d29_ex31_v011_0",
+"role": "N",
+"text": "And the anointing oil, and sweet incense for the holy place: according to all that I have commanded thee shall they do.",
+"ref": "Exodus 31:11",
+"st": 542.676441,
+"d": 8.655397
+},
+{
+"sid": "d29_ex31_v012_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Exodus 31:12",
+"st": 551.781838,
+"d": 2.420385
+},
+{
+"sid": "d29_ex31_v013_0",
+"role": "N",
+"text": "Speak thou also unto the children of Israel, saying, Verily my sabbaths ye shall keep: for it is a sign between me and you throughout your generations; that ye may know that I am the LORD that doth sanctify you.",
+"ref": "Exodus 31:13",
+"st": 554.652223,
+"d": 15.158844
+},
+{
+"sid": "d29_ex31_v014_0",
+"role": "N",
+"text": "Ye shall keep the sabbath therefore; for it is holy unto you: every one that defileth it shall surely be put to death: for whosoever doeth any work therein, that soul shall be cut off from among his people.",
+"ref": "Exodus 31:14",
+"st": 570.261067,
+"d": 15.424671
+},
+{
+"sid": "d29_ex31_v015_0",
+"role": "N",
+"text": "Six days may work be done; but in the seventh is the sabbath of rest, holy to the LORD: whosoever doeth any work in the sabbath day, he shall surely be put to death.",
+"ref": "Exodus 31:15",
+"st": 586.1357380000001,
+"d": 12.238186
+},
+{
+"sid": "d29_ex31_v016_0",
+"role": "N",
+"text": "Wherefore the children of Israel shall keep the sabbath, to observe the sabbath throughout their generations, for a perpetual covenant.",
+"ref": "Exodus 31:16",
+"st": 598.823924,
+"d": 9.679342
+},
+{
+"sid": "d29_ex31_v017_0",
+"role": "N",
+"text": "It is a sign between me and the children of Israel for ever: for in six days the LORD made heaven and earth, and on the seventh day he rested, and was refreshed.",
+"ref": "Exodus 31:17",
+"st": 608.953266,
+"d": 12.086508
+},
+{
+"sid": "d29_ex31_v018_0",
+"role": "N",
+"text": "And he gave unto Moses, when he had made an end of communing with him upon mount Sinai, two tables of testimony, tables of stone, written with the finger of God.",
+"ref": "Exodus 31:18",
+"st": 621.489774,
+"d": 11.984671
+},
+{
+"sid": "d29_c32",
+"role": "H",
+"text": "Exodus, chapter 32.",
+"ref": "",
+"st": 634.374445,
+"d": 1.096667
+},
+{
+"sid": "d29_ex32_v001_0",
+"role": "N",
+"text": "And when the people saw that Moses delayed to come down out of the mount, the people gathered themselves together unto Aaron, and said unto him, Up, make us gods, which shall go before us; for as for this Moses, the man that brought us up out of the land of Egypt, we wot not what is become of him.",
+"ref": "Exodus 32:1",
+"st": 636.371112,
+"d": 22.203469
+},
+{
+"sid": "d29_ex32_v002_0",
+"role": "N",
+"text": "And Aaron said unto them,",
+"ref": "Exodus 32:2",
+"st": 659.024581,
+"d": 1.404671
+},
+{
+"sid": "d29_ex32_v002_1",
+"role": "Aaron",
+"text": "Break off the golden earrings, which are in the ears of your wives, of your sons, and of your daughters, and bring them unto me.",
+"ref": "Exodus 32:2",
+"st": 660.609252,
+"d": 7.231882
+},
+{
+"sid": "d29_ex32_v003_0",
+"role": "N",
+"text": "And all the people brake off the golden earrings which were in their ears, and brought them unto Aaron.",
+"ref": "Exodus 32:3",
+"st": 668.2911339999999,
+"d": 7.379751
+},
+{
+"sid": "d29_ex32_v004_0",
+"role": "N",
+"text": "And he received them at their hand, and fashioned it with a graving tool, after he had made it a molten calf: and they said,",
+"ref": "Exodus 32:4",
+"st": 676.1208849999999,
+"d": 8.986145
+},
+{
+"sid": "d29_ex32_v004_1",
+"role": "crowd",
+"text": "These be thy gods, O Israel, which brought thee up out of the land of Egypt.",
+"ref": "Exodus 32:4",
+"st": 685.28703,
+"d": 4.18839
+},
+{
+"sid": "d29_ex32_v005_0",
+"role": "N",
+"text": "And when Aaron saw it, he built an altar before it; and Aaron made proclamation, and said, To morrow is a feast to the LORD.",
+"ref": "Exodus 32:5",
+"st": 689.9254199999999,
+"d": 9.028639
+},
+{
+"sid": "d29_ex32_v006_0",
+"role": "N",
+"text": "And they rose up early on the morrow, and offered burnt offerings, and brought peace offerings; and the people sat down to eat and to drink, and rose up to play.",
+"ref": "Exodus 32:6",
+"st": 699.404059,
+"d": 11.991633
+},
+{
+"sid": "d29_ex32_v007_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 32:7",
+"st": 711.845692,
+"d": 1.736213
+},
+{
+"sid": "d29_ex32_v007_1",
+"role": "god",
+"text": "Go, get thee down; for thy people, which thou broughtest out of the land of Egypt, have corrupted themselves:",
+"ref": "Exodus 32:7",
+"st": 713.761905,
+"d": 8.355397
+},
+{
+"sid": "d29_ex32_v008_0",
+"role": "god",
+"text": "They have turned aside quickly out of the way which I commanded them: they have made them a molten calf, and have worshipped it, and have sacrificed thereunto,",
+"ref": "Exodus 32:8",
+"st": 722.5673019999999,
+"d": 11.21898
+},
+{
+"sid": "d29_ex32_v008_1",
+"role": "N",
+"text": "and said, These be thy gods, O Israel, which have brought thee up out of the land of Egypt.",
+"ref": "Exodus 32:8",
+"st": 733.966282,
+"d": 6.621519
+},
+{
+"sid": "d29_ex32_v009_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 32:9",
+"st": 741.037801,
+"d": 1.736213
+},
+{
+"sid": "d29_ex32_v009_1",
+"role": "god",
+"text": "I have seen this people, and, behold, it is a stiffnecked people:",
+"ref": "Exodus 32:9",
+"st": 742.9540139999999,
+"d": 4.66576
+},
+{
+"sid": "d29_ex32_v010_0",
+"role": "god",
+"text": "Now therefore let me alone, that my wrath may wax hot against them, and that I may consume them: and I will make of thee a great nation.",
+"ref": "Exodus 32:10",
+"st": 748.0697739999999,
+"d": 10.18381
+},
+{
+"sid": "d29_ex32_v011_0",
+"role": "N",
+"text": "And Moses besought the LORD his God, and said, LORD, why doth thy wrath wax hot against thy people, which thou hast brought forth out of the land of Egypt with great power, and with a mighty hand?: Heb. the face of the LORD",
+"ref": "Exodus 32:11",
+"st": 758.703584,
+"d": 16.709932
+},
+{
+"sid": "d29_ex32_v012_0",
+"role": "N",
+"text": "Wherefore should the Egyptians speak, and say, For mischief did he bring them out, to slay them in the mountains, and to consume them from the face of the earth? Turn from thy fierce wrath, and repent of this evil against thy people.",
+"ref": "Exodus 32:12",
+"st": 775.863516,
+"d": 16.891179
+},
+{
+"sid": "d29_ex32_v013_0",
+"role": "N",
+"text": "Remember Abraham, Isaac, and Israel, thy servants, to whom thou swarest by thine own self, and saidst unto them, I will multiply your seed as the stars of heaven, and all this land that I have spoken of will I give unto your seed, and they shall inherit it for ever.",
+"ref": "Exodus 32:13",
+"st": 793.204695,
+"d": 19.692381
+},
+{
+"sid": "d29_ex32_v014_0",
+"role": "N",
+"text": "And the LORD repented of the evil which he thought to do unto his people.",
+"ref": "Exodus 32:14",
+"st": 813.347076,
+"d": 5.051973
+},
+{
+"sid": "d29_ex32_v015_0",
+"role": "N",
+"text": "And Moses turned, and went down from the mount, and the two tables of the testimony were in his hand: the tables were written on both their sides; on the one side and on the other were they written.",
+"ref": "Exodus 32:15",
+"st": 818.849049,
+"d": 14.764966
+},
+{
+"sid": "d29_ex32_v016_0",
+"role": "N",
+"text": "And the tables were the work of God, and the writing was the writing of God, graven upon the tables.",
+"ref": "Exodus 32:16",
+"st": 834.064015,
+"d": 7.103515
+},
+{
+"sid": "d29_ex32_v017_0",
+"role": "N",
+"text": "And when Joshua heard the noise of the people as they shouted, he said unto Moses, There is a noise of war in the camp.",
+"ref": "Exodus 32:17",
+"st": 841.61753,
+"d": 8.598685
+},
+{
+"sid": "d29_ex32_v018_0",
+"role": "N",
+"text": "And he said, It is not the voice of them that shout for mastery, neither is it the voice of them that cry for being overcome: but the noise of them that sing do I hear.",
+"ref": "Exodus 32:18",
+"st": 850.666215,
+"d": 12.463923
+},
+{
+"sid": "d29_ex32_v019_0",
+"role": "N",
+"text": "And it came to pass, as soon as he came nigh unto the camp, that he saw the calf, and the dancing: and Moses' anger waxed hot, and he cast the tables out of his hands, and brake them beneath the mount.",
+"ref": "Exodus 32:19",
+"st": 863.5801379999999,
+"d": 15.004762
+},
+{
+"sid": "d29_ex32_v020_0",
+"role": "N",
+"text": "And he took the calf which they had made, and burnt it in the fire, and ground it to powder, and strawed it upon the water, and made the children of Israel drink of it.",
+"ref": "Exodus 32:20",
+"st": 879.0348999999999,
+"d": 12.172177
+},
+{
+"sid": "d29_ex32_v021_0",
+"role": "N",
+"text": "And Moses said unto Aaron,",
+"ref": "Exodus 32:21",
+"st": 891.6570769999998,
+"d": 1.509728
+},
+{
+"sid": "d29_ex32_v021_1",
+"role": "Moses",
+"text": "What did this people unto thee, that thou hast brought so great a sin upon them?",
+"ref": "Exodus 32:21",
+"st": 893.3468049999998,
+"d": 4.056757
+},
+{
+"sid": "d29_ex32_v022_0",
+"role": "N",
+"text": "And Aaron said,",
+"ref": "Exodus 32:22",
+"st": 897.8535619999998,
+"d": 0.910522
+},
+{
+"sid": "d29_ex32_v022_1",
+"role": "Aaron",
+"text": "Let not the anger of my lord wax hot: thou knowest the people, that they are set on mischief.",
+"ref": "Exodus 32:22",
+"st": 898.9440839999997,
+"d": 5.074218
+},
+{
+"sid": "d29_ex32_v023_0",
+"role": "N",
+"text": "For they said unto me,",
+"ref": "Exodus 32:23",
+"st": 904.4683019999998,
+"d": 1.207596
+},
+{
+"sid": "d29_ex32_v023_1",
+"role": "crowd",
+"text": "Make us gods, which shall go before us: for as for this Moses, the man that brought us up out of the land of Egypt, we wot not what is become of him.",
+"ref": "Exodus 32:23",
+"st": 905.8558979999998,
+"d": 7.872517
+},
+{
+"sid": "d29_ex32_v024_0",
+"role": "N",
+"text": "And I said unto them, Whosoever hath any gold, let them break it off. So they gave it me: then I cast it into the fire, and there came out this calf.",
+"ref": "Exodus 32:24",
+"st": 914.1784149999997,
+"d": 10.863175
+},
+{
+"sid": "d29_ex32_v025_0",
+"role": "N",
+"text": "And when Moses saw that the people were naked; (for Aaron had made them naked unto their shame among their enemies:)",
+"ref": "Exodus 32:25",
+"st": 925.4915899999997,
+"d": 8.390295
+},
+{
+"sid": "d29_ex32_v026_0",
+"role": "N",
+"text": "Then Moses stood in the gate of the camp, and said, Who is on the LORD's side? let him come unto me. And all the sons of Levi gathered themselves together unto him.",
+"ref": "Exodus 32:26",
+"st": 934.3318849999997,
+"d": 12.008005
+},
+{
+"sid": "d29_ex32_v027_0",
+"role": "N",
+"text": "And he said unto them, Thus saith the LORD God of Israel, Put every man his sword by his side, and go in and out from gate to gate throughout the camp, and slay every man his brother, and every man his companion, and every man his neighbour.",
+"ref": "Exodus 32:27",
+"st": 946.7898899999997,
+"d": 17.98839
+},
+{
+"sid": "d29_ex32_v028_0",
+"role": "N",
+"text": "And the children of Levi did according to the word of Moses: and there fell of the people that day about three thousand men.",
+"ref": "Exodus 32:28",
+"st": 965.2282799999997,
+"d": 8.954626
+},
+{
+"sid": "d29_ex32_v029_0",
+"role": "N",
+"text": "For Moses had said,",
+"ref": "Exodus 32:29",
+"st": 974.6329059999997,
+"d": 1.172676
+},
+{
+"sid": "d29_ex32_v029_1",
+"role": "Moses",
+"text": "Consecrate yourselves to day to the LORD, even every man upon his son, and upon his brother; that he may bestow upon you a blessing this day., because every man hath been against his brother, etc",
+"ref": "Exodus 32:29",
+"st": 975.9855819999997,
+"d": 11.068435
+},
+{
+"sid": "d29_ex32_v030_0",
+"role": "N",
+"text": "And it came to pass on the morrow, that Moses said unto the people,",
+"ref": "Exodus 32:30",
+"st": 987.5040169999996,
+"d": 4.373673
+},
+{
+"sid": "d29_ex32_v030_1",
+"role": "Moses",
+"text": "Ye have sinned a great sin: and now I will go up unto the LORD; peradventure I shall make an atonement for your sin.",
+"ref": "Exodus 32:30",
+"st": 992.0576899999996,
+"d": 6.33068
+},
+{
+"sid": "d29_ex32_v031_0",
+"role": "N",
+"text": "And Moses returned unto the LORD, and said, Oh, this people have sinned a great sin, and have made them gods of gold.",
+"ref": "Exodus 32:31",
+"st": 998.8383699999996,
+"d": 8.459887
+},
+{
+"sid": "d29_ex32_v032_0",
+"role": "N",
+"text": "Yet now, if thou wilt forgive their sin\u2014; and if not, blot me, I pray thee, out of thy book which thou hast written.",
+"ref": "Exodus 32:32",
+"st": 1007.7482569999996,
+"d": 8.514875
+},
+{
+"sid": "d29_ex32_v033_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 32:33",
+"st": 1016.7131319999996,
+"d": 1.736213
+},
+{
+"sid": "d29_ex32_v033_1",
+"role": "god",
+"text": "Whosoever hath sinned against me, him will I blot out of my book.",
+"ref": "Exodus 32:33",
+"st": 1018.6293449999996,
+"d": 4.890884
+},
+{
+"sid": "d29_ex32_v034_0",
+"role": "god",
+"text": "Therefore now go, lead the people unto the place of which I have spoken unto thee: behold, mine Angel shall go before thee: nevertheless in the day when I visit I will visit their sin upon them.",
+"ref": "Exodus 32:34",
+"st": 1023.9702289999996,
+"d": 14.00576
+},
+{
+"sid": "d29_ex32_v035_0",
+"role": "N",
+"text": "And the LORD plagued the people, because they made the calf, which Aaron made.",
+"ref": "Exodus 32:35",
+"st": 1038.4259889999996,
+"d": 5.198005
+},
+{
+"sid": "d29_h9",
+"role": "H",
+"text": "So here's my question for you. What have you been tempted to build for yourself while you were waiting on God? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus thirty-three and thirty-four. Moses asks to see God's glory, and his face shines. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 1044.5239939999997,
+"d": 31.201678
+}
+],
+"missing": [],
+"tot": 1079.1256719999997
+}
