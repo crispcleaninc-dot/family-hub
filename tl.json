@@ -1,0 +1,846 @@
+{
+"tl": [
+{
+"sid": "d24_h0",
+"role": "H",
+"text": "Okay, family. Only a month out of Egypt, and the people are already saying they wish they had died with full bellies. Would you believe God answers with bread falling from the sky? Every morning. Except one.",
+"ref": "",
+"st": 1.0,
+"d": 14.37805
+},
+{
+"sid": "d24_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 24 of three hundred sixty-five. Today is Exodus chapters sixteen, seventeen and eighteen, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 16.",
+"ref": "",
+"st": 16.27805,
+"d": 21.592766
+},
+{
+"sid": "d24_ex16_v001_0",
+"role": "N",
+"text": "And they took their journey from Elim, and all the congregation of the children of Israel came unto the wilderness of Sin, which is between Elim and Sinai, on the fifteenth day of the second month after their departing out of the land of Egypt.",
+"ref": "Exodus 16:1",
+"st": 38.770815999999996,
+"d": 18.166893
+},
+{
+"sid": "d24_ex16_v002_0",
+"role": "N",
+"text": "And the whole congregation of the children of Israel murmured against Moses and Aaron in the wilderness:",
+"ref": "Exodus 16:2",
+"st": 57.387709,
+"d": 7.506213
+},
+{
+"sid": "d24_ex16_v003_0",
+"role": "N",
+"text": "And the children of Israel said unto them,",
+"ref": "Exodus 16:3",
+"st": 65.343922,
+"d": 2.42839
+},
+{
+"sid": "d24_ex16_v003_1",
+"role": "Israel",
+"text": "Would to God we had died by the hand of the LORD in the land of Egypt, when we sat by the flesh pots, and when we did eat bread to the full; for ye have brought us forth into this wilderness, to kill this whole assembly with hunger.",
+"ref": "Exodus 16:3",
+"st": 67.952312,
+"d": 12.073673
+},
+{
+"sid": "d24_ex16_v004_0",
+"role": "Israel",
+"text": "Then said the LORD unto Moses, Behold, I will rain bread from heaven for you; and the people shall go out and gather a certain rate every day, that I may prove them, whether they will walk in my law, or no.",
+"ref": "Exodus 16:4",
+"st": 80.47598500000001,
+"d": 11.7978
+},
+{
+"sid": "d24_ex16_v005_0",
+"role": "N",
+"text": "And it shall come to pass, that on the sixth day they shall prepare that which they bring in; and it shall be twice as much as they gather daily.",
+"ref": "Exodus 16:5",
+"st": 92.723785,
+"d": 10.515147
+},
+{
+"sid": "d24_ex16_v006_0",
+"role": "N",
+"text": "And Moses and Aaron said unto all the children of Israel,",
+"ref": "Exodus 16:6",
+"st": 103.68893200000001,
+"d": 3.846213
+},
+{
+"sid": "d24_ex16_v006_1",
+"role": "Aaron",
+"text": "At even, then ye shall know that the LORD hath brought you out from the land of Egypt:",
+"ref": "Exodus 16:6",
+"st": 107.715145,
+"d": 4.189252
+},
+{
+"sid": "d24_ex16_v007_0",
+"role": "Aaron",
+"text": "And in the morning, then ye shall see the glory of the LORD; for that he heareth your murmurings against the LORD: and what are we, that ye murmur against us?",
+"ref": "Exodus 16:7",
+"st": 112.354397,
+"d": 8.451088
+},
+{
+"sid": "d24_ex16_v008_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Exodus 16:8",
+"st": 121.25548500000001,
+"d": 0.93873
+},
+{
+"sid": "d24_ex16_v008_1",
+"role": "Moses",
+"text": "This shall be, when the LORD shall give you in the evening flesh to eat, and in the morning bread to the full; for that the LORD heareth your murmurings which ye murmur against him: and what are we? your murmurings are not against us, but against the LORD.",
+"ref": "Exodus 16:8",
+"st": 122.374215,
+"d": 14.112562
+},
+{
+"sid": "d24_ex16_v009_0",
+"role": "N",
+"text": "And Moses spake unto Aaron,",
+"ref": "Exodus 16:9",
+"st": 136.936777,
+"d": 1.666009
+},
+{
+"sid": "d24_ex16_v009_1",
+"role": "Moses",
+"text": "Say unto all the congregation of the children of Israel, Come near before the LORD: for he hath heard your murmurings.",
+"ref": "Exodus 16:9",
+"st": 138.78278600000002,
+"d": 6.293605
+},
+{
+"sid": "d24_ex16_v010_0",
+"role": "N",
+"text": "And it came to pass, as Aaron spake unto the whole congregation of the children of Israel, that they looked toward the wilderness, and, behold, the glory of the LORD appeared in the cloud.",
+"ref": "Exodus 16:10",
+"st": 145.52639100000002,
+"d": 13.985805
+},
+{
+"sid": "d24_ex16_v011_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Exodus 16:11",
+"st": 159.962196,
+"d": 2.420385
+},
+{
+"sid": "d24_ex16_v012_0",
+"role": "N",
+"text": "I have heard the murmurings of the children of Israel: speak unto them, saying, At even ye shall eat flesh, and in the morning ye shall be filled with bread; and ye shall know that I am the LORD your God.",
+"ref": "Exodus 16:12",
+"st": 162.832581,
+"d": 15.232336
+},
+{
+"sid": "d24_ex16_v013_0",
+"role": "N",
+"text": "And it came to pass, that at even the quails came up, and covered the camp: and in the morning the dew lay round about the host.",
+"ref": "Exodus 16:13",
+"st": 178.514917,
+"d": 9.319977
+},
+{
+"sid": "d24_ex16_v014_0",
+"role": "N",
+"text": "And when the dew that lay was gone up, behold, upon the face of the wilderness there lay a small round thing, as small as the hoar frost on the ground.",
+"ref": "Exodus 16:14",
+"st": 188.284894,
+"d": 11.10585
+},
+{
+"sid": "d24_ex16_v015_0",
+"role": "N",
+"text": "And when the children of Israel saw it, they said one to another, It is manna: for they wist not what it was. And Moses said unto them,",
+"ref": "Exodus 16:15",
+"st": 199.840744,
+"d": 9.868549
+},
+{
+"sid": "d24_ex16_v015_1",
+"role": "Moses",
+"text": "This is the bread which the LORD hath given you to eat.",
+"ref": "Exodus 16:15",
+"st": 209.889293,
+"d": 2.549728
+},
+{
+"sid": "d24_ex16_v016_0",
+"role": "N",
+"text": "This is the thing which the LORD hath commanded,",
+"ref": "Exodus 16:16",
+"st": 212.889021,
+"d": 2.823719
+},
+{
+"sid": "d24_ex16_v016_1",
+"role": "god",
+"text": "Gather of it every man according to his eating, an omer for every man, according to the number of your persons; take ye every man for them which are in his tents.",
+"ref": "Exodus 16:16",
+"st": 215.89274,
+"d": 11.650136
+},
+{
+"sid": "d24_ex16_v017_0",
+"role": "N",
+"text": "And the children of Israel did so, and gathered, some more, some less.",
+"ref": "Exodus 16:17",
+"st": 227.992876,
+"d": 4.846893
+},
+{
+"sid": "d24_ex16_v018_0",
+"role": "N",
+"text": "And when they did mete it with an omer, he that gathered much had nothing over, and he that gathered little had no lack; they gathered every man according to his eating.",
+"ref": "Exodus 16:18",
+"st": 233.289769,
+"d": 12.389546
+},
+{
+"sid": "d24_ex16_v019_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Exodus 16:19",
+"st": 246.12931500000002,
+"d": 0.93873
+},
+{
+"sid": "d24_ex16_v019_1",
+"role": "Moses",
+"text": "Let no man leave of it till the morning.",
+"ref": "Exodus 16:19",
+"st": 247.24804500000002,
+"d": 2.11517
+},
+{
+"sid": "d24_ex16_v020_0",
+"role": "N",
+"text": "Notwithstanding they hearkened not unto Moses; but some of them left of it until the morning, and it bred worms, and stank: and Moses was wroth with them.",
+"ref": "Exodus 16:20",
+"st": 249.813215,
+"d": 11.251134
+},
+{
+"sid": "d24_ex16_v021_0",
+"role": "N",
+"text": "And they gathered it every morning, every man according to his eating: and when the sun waxed hot, it melted.",
+"ref": "Exodus 16:21",
+"st": 261.51434900000004,
+"d": 7.893333
+},
+{
+"sid": "d24_ex16_v022_0",
+"role": "N",
+"text": "And it came to pass, that on the sixth day they gathered twice as much bread, two omers for one man: and all the rulers of the congregation came and told Moses.",
+"ref": "Exodus 16:22",
+"st": 269.857682,
+"d": 11.829138
+},
+{
+"sid": "d24_ex16_v023_0",
+"role": "N",
+"text": "And he said unto them, This is that which the LORD hath said,",
+"ref": "Exodus 16:23",
+"st": 282.13682,
+"d": 4.034853
+},
+{
+"sid": "d24_ex16_v023_1",
+"role": "god",
+"text": "To morrow is the rest of the holy sabbath unto the LORD: bake that which ye will bake to day, and seethe that ye will seethe; and that which remaineth over lay up for you to be kept until the morning.",
+"ref": "Exodus 16:23",
+"st": 286.351673,
+"d": 12.568889
+},
+{
+"sid": "d24_ex16_v024_0",
+"role": "N",
+"text": "And they laid it up till the morning, as Moses bade: and it did not stink, neither was there any worm therein.",
+"ref": "Exodus 16:24",
+"st": 299.370562,
+"d": 7.890431
+},
+{
+"sid": "d24_ex16_v025_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Exodus 16:25",
+"st": 307.71099300000003,
+"d": 0.93873
+},
+{
+"sid": "d24_ex16_v025_1",
+"role": "Moses",
+"text": "Eat that to day; for to day is a sabbath unto the LORD: to day ye shall not find it in the field.",
+"ref": "Exodus 16:25",
+"st": 308.82972300000006,
+"d": 5.664127
+},
+{
+"sid": "d24_ex16_v026_0",
+"role": "Moses",
+"text": "Six days ye shall gather it; but on the seventh day, which is the sabbath, in it there shall be none.",
+"ref": "Exodus 16:26",
+"st": 314.94385000000005,
+"d": 5.710884
+},
+{
+"sid": "d24_ex16_v027_0",
+"role": "N",
+"text": "And it came to pass, that there went out some of the people on the seventh day for to gather, and they found none.",
+"ref": "Exodus 16:27",
+"st": 321.10473400000006,
+"d": 8.24127
+},
+{
+"sid": "d24_ex16_v028_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 16:28",
+"st": 329.79600400000004,
+"d": 1.736213
+},
+{
+"sid": "d24_ex16_v028_1",
+"role": "god",
+"text": "How long refuse ye to keep my commandments and my laws?",
+"ref": "Exodus 16:28",
+"st": 331.71221700000007,
+"d": 3.979683
+},
+{
+"sid": "d24_ex16_v029_0",
+"role": "god",
+"text": "See, for that the LORD hath given you the sabbath, therefore he giveth you on the sixth day the bread of two days; abide ye every man in his place, let no man go out of his place on the seventh day.",
+"ref": "Exodus 16:29",
+"st": 336.1419000000001,
+"d": 13.58746
+},
+{
+"sid": "d24_ex16_v030_0",
+"role": "N",
+"text": "So the people rested on the seventh day.",
+"ref": "Exodus 16:30",
+"st": 350.1793600000001,
+"d": 2.048345
+},
+{
+"sid": "d24_ex16_v031_0",
+"role": "N",
+"text": "And the house of Israel called the name thereof Manna: and it was like coriander seed, white; and the taste of it was like wafers made with honey.",
+"ref": "Exodus 16:31",
+"st": 352.67770500000006,
+"d": 10.735397
+},
+{
+"sid": "d24_ex16_v032_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Exodus 16:32",
+"st": 363.8631020000001,
+"d": 0.93873
+},
+{
+"sid": "d24_ex16_v032_1",
+"role": "Moses",
+"text": "This is the thing which the LORD commandeth, Fill an omer of it to be kept for your generations; that they may see the bread wherewith I have fed you in the wilderness, when I brought you forth from the land of Egypt.",
+"ref": "Exodus 16:32",
+"st": 364.9818320000001,
+"d": 11.032585
+},
+{
+"sid": "d24_ex16_v033_0",
+"role": "N",
+"text": "And Moses said unto Aaron,",
+"ref": "Exodus 16:33",
+"st": 376.4644170000001,
+"d": 1.509728
+},
+{
+"sid": "d24_ex16_v033_1",
+"role": "Moses",
+"text": "Take a pot, and put an omer full of manna therein, and lay it up before the LORD, to be kept for your generations.",
+"ref": "Exodus 16:33",
+"st": 378.1541450000001,
+"d": 6.576349
+},
+{
+"sid": "d24_ex16_v034_0",
+"role": "N",
+"text": "As the LORD commanded Moses, so Aaron laid it up before the Testimony, to be kept.",
+"ref": "Exodus 16:34",
+"st": 385.18049400000007,
+"d": 5.851587
+},
+{
+"sid": "d24_ex16_v035_0",
+"role": "N",
+"text": "And the children of Israel did eat manna forty years, until they came to a land inhabited; they did eat manna, until they came unto the borders of the land of Canaan.",
+"ref": "Exodus 16:35",
+"st": 391.48208100000005,
+"d": 12.223016
+},
+{
+"sid": "d24_ex16_v036_0",
+"role": "N",
+"text": "Now an omer is the tenth part of an ephah.",
+"ref": "Exodus 16:36",
+"st": 404.15509700000007,
+"d": 2.435215
+},
+{
+"sid": "d24_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now watch this. The battle with Amalek turns on one thing: whether Moses' hands stay up. And when he gets tired, two men hold up his arms. Listen. Exodus, chapter 17.",
+"ref": "",
+"st": 407.4903120000001,
+"d": 21.692086
+},
+{
+"sid": "d24_ex17_v001_0",
+"role": "N",
+"text": "And all the congregation of the children of Israel journeyed from the wilderness of Sin, after their journeys, according to the commandment of the LORD, and pitched in Rephidim: and there was no water for the people to drink.",
+"ref": "Exodus 17:1",
+"st": 430.08239800000007,
+"d": 16.899093
+},
+{
+"sid": "d24_ex17_v002_0",
+"role": "N",
+"text": "Wherefore the people did chide with Moses, and said, Give us water that we may drink. And Moses said unto them,",
+"ref": "Exodus 17:2",
+"st": 447.43149100000005,
+"d": 7.869388
+},
+{
+"sid": "d24_ex17_v002_1",
+"role": "Moses",
+"text": "Why chide ye with me? wherefore do ye tempt the LORD?",
+"ref": "Exodus 17:2",
+"st": 455.4808790000001,
+"d": 4.085601
+},
+{
+"sid": "d24_ex17_v003_0",
+"role": "N",
+"text": "And the people thirsted there for water; and the people murmured against Moses, and said, Wherefore is this that thou hast brought us up out of Egypt, to kill us and our children and our cattle with thirst?",
+"ref": "Exodus 17:3",
+"st": 460.01648000000006,
+"d": 15.444354
+},
+{
+"sid": "d24_ex17_v004_0",
+"role": "N",
+"text": "And Moses cried unto the LORD, saying,",
+"ref": "Exodus 17:4",
+"st": 475.9108340000001,
+"d": 2.325896
+},
+{
+"sid": "d24_ex17_v004_1",
+"role": "Moses",
+"text": "What shall I do unto this people? they be almost ready to stone me.",
+"ref": "Exodus 17:4",
+"st": 478.4167300000001,
+"d": 4.556009
+},
+{
+"sid": "d24_ex17_v005_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 17:5",
+"st": 483.4227390000001,
+"d": 1.736213
+},
+{
+"sid": "d24_ex17_v005_1",
+"role": "god",
+"text": "Go on before the people, and take with thee of the elders of Israel; and thy rod, wherewith thou smotest the river, take in thine hand, and go.",
+"ref": "Exodus 17:5",
+"st": 485.3389520000001,
+"d": 10.131542
+},
+{
+"sid": "d24_ex17_v006_0",
+"role": "god",
+"text": "Behold, I will stand before thee there upon the rock in Horeb; and thou shalt smite the rock, and there shall come water out of it, that the people may drink.",
+"ref": "Exodus 17:6",
+"st": 495.92049400000013,
+"d": 11.041587
+},
+{
+"sid": "d24_ex17_v006_1",
+"role": "N",
+"text": "And Moses did so in the sight of the elders of Israel.",
+"ref": "Exodus 17:6",
+"st": 507.14208100000013,
+"d": 3.570884
+},
+{
+"sid": "d24_ex17_v007_0",
+"role": "N",
+"text": "And he called the name of the place Massah, and Meribah, because of the chiding of the children of Israel, and because they tempted the LORD, saying, Is the LORD among us, or not?",
+"ref": "Exodus 17:7",
+"st": 511.16296500000016,
+"d": 13.146395
+},
+{
+"sid": "d24_ex17_v008_0",
+"role": "N",
+"text": "Then came Amalek, and fought with Israel in Rephidim.",
+"ref": "Exodus 17:8",
+"st": 524.7593600000001,
+"d": 3.52068
+},
+{
+"sid": "d24_ex17_v009_0",
+"role": "N",
+"text": "And Moses said unto Joshua,",
+"ref": "Exodus 17:9",
+"st": 528.7300400000001,
+"d": 1.831519
+},
+{
+"sid": "d24_ex17_v009_1",
+"role": "Moses",
+"text": "Choose us out men, and go out, fight with Amalek: to morrow I will stand on the top of the hill with the rod of God in mine hand.",
+"ref": "Exodus 17:9",
+"st": 530.7415590000002,
+"d": 7.084875
+},
+{
+"sid": "d24_ex17_v010_0",
+"role": "N",
+"text": "So Joshua did as Moses had said to him, and fought with Amalek: and Moses, Aaron, and Hur went up to the top of the hill.",
+"ref": "Exodus 17:10",
+"st": 538.2764340000002,
+"d": 8.775556
+},
+{
+"sid": "d24_ex17_v011_0",
+"role": "N",
+"text": "And it came to pass, when Moses held up his hand, that Israel prevailed: and when he let down his hand, Amalek prevailed.",
+"ref": "Exodus 17:11",
+"st": 547.5019900000002,
+"d": 8.8
+},
+{
+"sid": "d24_ex17_v012_0",
+"role": "N",
+"text": "But Moses' hands were heavy; and they took a stone, and put it under him, and he sat thereon; and Aaron and Hur stayed up his hands, the one on the one side, and the other on the other side; and his hands were steady until the going down of the sun.",
+"ref": "Exodus 17:12",
+"st": 556.7519900000002,
+"d": 17.907846
+},
+{
+"sid": "d24_ex17_v013_0",
+"role": "N",
+"text": "And Joshua discomfited Amalek and his people with the edge of the sword.",
+"ref": "Exodus 17:13",
+"st": 575.1098360000002,
+"d": 4.960181
+},
+{
+"sid": "d24_ex17_v014_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Exodus 17:14",
+"st": 580.5200170000002,
+"d": 1.736213
+},
+{
+"sid": "d24_ex17_v014_1",
+"role": "god",
+"text": "Write this for a memorial in a book, and rehearse it in the ears of Joshua: for I will utterly put out the remembrance of Amalek from under heaven.",
+"ref": "Exodus 17:14",
+"st": 582.4362300000001,
+"d": 9.928798
+},
+{
+"sid": "d24_ex17_v015_0",
+"role": "N",
+"text": "And Moses built an altar, and called the name of it Jehovah-nissi: my banner",
+"ref": "Exodus 17:15",
+"st": 592.8150280000001,
+"d": 5.288209
+},
+{
+"sid": "d24_ex17_v016_0",
+"role": "N",
+"text": "For he said, Because the LORD hath sworn that the LORD will have war with Amalek from generation to generation., therefore, etc hath\u2026: Heb. the hand upon the throne of the LORD",
+"ref": "Exodus 17:16",
+"st": 598.5532370000001,
+"d": 13.255646
+},
+{
+"sid": "d24_c18",
+"role": "H",
+"text": "Exodus, chapter 18.",
+"ref": "",
+"st": 612.7088830000001,
+"d": 1.100975
+},
+{
+"sid": "d24_ex18_v001_0",
+"role": "N",
+"text": "When Jethro, the priest of Midian, Moses' father in law, heard of all that God had done for Moses, and for Israel his people, and that the LORD had brought Israel out of Egypt;",
+"ref": "Exodus 18:1",
+"st": 614.7098580000002,
+"d": 12.806463
+},
+{
+"sid": "d24_ex18_v002_0",
+"role": "N",
+"text": "Then Jethro, Moses' father in law, took Zipporah, Moses' wife, after he had sent her back,",
+"ref": "Exodus 18:2",
+"st": 627.9663210000002,
+"d": 6.394263
+},
+{
+"sid": "d24_ex18_v003_0",
+"role": "N",
+"text": "And her two sons; of which the name of the one was Gershom; for he said, I have been an alien in a strange land:",
+"ref": "Exodus 18:3",
+"st": 634.8105840000002,
+"d": 8.084014
+},
+{
+"sid": "d24_ex18_v004_0",
+"role": "N",
+"text": "And the name of the other was Eliezer; for the God of my father, said he, was mine help, and delivered me from the sword of Pharaoh:",
+"ref": "Exodus 18:4",
+"st": 643.3445980000001,
+"d": 9.642018
+},
+{
+"sid": "d24_ex18_v005_0",
+"role": "N",
+"text": "And Jethro, Moses' father in law, came with his sons and his wife unto Moses into the wilderness, where he encamped at the mount of God:",
+"ref": "Exodus 18:5",
+"st": 653.4366160000002,
+"d": 9.966259
+},
+{
+"sid": "d24_ex18_v006_0",
+"role": "N",
+"text": "And he said unto Moses, I thy father in law Jethro am come unto thee, and thy wife, and her two sons with her.",
+"ref": "Exodus 18:6",
+"st": 663.8528750000002,
+"d": 7.896712
+},
+{
+"sid": "d24_ex18_v007_0",
+"role": "N",
+"text": "And Moses went out to meet his father in law, and did obeisance, and kissed him; and they asked each other of their welfare; and they came into the tent.",
+"ref": "Exodus 18:7",
+"st": 672.1995870000002,
+"d": 11.218005
+},
+{
+"sid": "d24_ex18_v008_0",
+"role": "N",
+"text": "And Moses told his father in law all that the LORD had done unto Pharaoh and to the Egyptians for Israel's sake, and all the travail that had come upon them by the way, and how the LORD delivered them.",
+"ref": "Exodus 18:8",
+"st": 683.8675920000002,
+"d": 14.998481
+},
+{
+"sid": "d24_ex18_v009_0",
+"role": "N",
+"text": "And Jethro rejoiced for all the goodness which the LORD had done to Israel, whom he had delivered out of the hand of the Egyptians.",
+"ref": "Exodus 18:9",
+"st": 699.3160730000002,
+"d": 9.549433
+},
+{
+"sid": "d24_ex18_v010_0",
+"role": "N",
+"text": "And Jethro said,",
+"ref": "Exodus 18:10",
+"st": 709.3155060000001,
+"d": 0.98059
+},
+{
+"sid": "d24_ex18_v010_1",
+"role": "Jethro",
+"text": "Blessed be the LORD, who hath delivered you out of the hand of the Egyptians, and out of the hand of Pharaoh, who hath delivered the people from under the hand of the Egyptians.",
+"ref": "Exodus 18:10",
+"st": 710.4760960000001,
+"d": 11.6878
+},
+{
+"sid": "d24_ex18_v011_0",
+"role": "Jethro",
+"text": "Now I know that the LORD is greater than all gods: for in the thing wherein they dealt proudly he was above them.",
+"ref": "Exodus 18:11",
+"st": 722.6138960000001,
+"d": 8.24585
+},
+{
+"sid": "d24_ex18_v012_0",
+"role": "N",
+"text": "And Jethro, Moses' father in law, took a burnt offering and sacrifices for God: and Aaron came, and all the elders of Israel, to eat bread with Moses' father in law before God.",
+"ref": "Exodus 18:12",
+"st": 731.309746,
+"d": 13.081383
+},
+{
+"sid": "d24_ex18_v013_0",
+"role": "N",
+"text": "And it came to pass on the morrow, that Moses sat to judge the people: and the people stood by Moses from the morning unto the evening.",
+"ref": "Exodus 18:13",
+"st": 744.841129,
+"d": 9.788639
+},
+{
+"sid": "d24_ex18_v014_0",
+"role": "N",
+"text": "And when Moses' father in law saw all that he did to the people, he said, What is this thing that thou doest to the people? why sittest thou thyself alone, and all the people stand by thee from morning unto even?",
+"ref": "Exodus 18:14",
+"st": 755.0797680000001,
+"d": 15.81068
+},
+{
+"sid": "d24_ex18_v015_0",
+"role": "N",
+"text": "And Moses said unto his father in law,",
+"ref": "Exodus 18:15",
+"st": 771.340448,
+"d": 2.325306
+},
+{
+"sid": "d24_ex18_v015_1",
+"role": "Moses",
+"text": "Because the people come unto me to enquire of God:",
+"ref": "Exodus 18:15",
+"st": 773.845754,
+"d": 2.56127
+},
+{
+"sid": "d24_ex18_v016_0",
+"role": "Moses",
+"text": "When they have a matter, they come unto me; and I judge between one and another, and I do make them know the statutes of God, and his laws.",
+"ref": "Exodus 18:16",
+"st": 776.857024,
+"d": 7.574422
+},
+{
+"sid": "d24_ex18_v017_0",
+"role": "N",
+"text": "And Moses' father in law said unto him,",
+"ref": "Exodus 18:17",
+"st": 784.881446,
+"d": 2.400295
+},
+{
+"sid": "d24_ex18_v017_1",
+"role": "Moses",
+"text": "The thing that thou doest is not good.",
+"ref": "Exodus 18:17",
+"st": 787.461741,
+"d": 2.147438
+},
+{
+"sid": "d24_ex18_v018_0",
+"role": "Moses",
+"text": "Thou wilt surely wear away, both thou, and this people that is with thee: for this thing is too heavy for thee; thou art not able to perform it thyself alone.",
+"ref": "Exodus 18:18",
+"st": 790.059179,
+"d": 8.811043
+},
+{
+"sid": "d24_ex18_v019_0",
+"role": "Moses",
+"text": "Hearken now unto my voice, I will give thee counsel, and God shall be with thee: Be thou for the people to God-ward, that thou mayest bring the causes unto God:",
+"ref": "Exodus 18:19",
+"st": 799.320222,
+"d": 8.749841
+},
+{
+"sid": "d24_ex18_v020_0",
+"role": "Moses",
+"text": "And thou shalt teach them ordinances and laws, and shalt shew them the way wherein they must walk, and the work that they must do.",
+"ref": "Exodus 18:20",
+"st": 808.5200629999999,
+"d": 7.033515
+},
+{
+"sid": "d24_ex18_v021_0",
+"role": "Moses",
+"text": "Moreover thou shalt provide out of all the people able men, such as fear God, men of truth, hating covetousness; and place such over them, to be rulers of thousands, and rulers of hundreds, rulers of fifties, and rulers of tens:",
+"ref": "Exodus 18:21",
+"st": 816.003578,
+"d": 13.98551
+},
+{
+"sid": "d24_ex18_v022_0",
+"role": "Moses",
+"text": "And let them judge the people at all seasons: and it shall be, that every great matter they shall bring unto thee, but every small matter they shall judge: so shall it be easier for thyself, and they shall bear the burden with thee.",
+"ref": "Exodus 18:22",
+"st": 830.439088,
+"d": 12.262517
+},
+{
+"sid": "d24_ex18_v023_0",
+"role": "Moses",
+"text": "If thou shalt do this thing, and God command thee so, then thou shalt be able to endure, and all this people shall also go to their place in peace.",
+"ref": "Exodus 18:23",
+"st": 843.151605,
+"d": 8.380839
+},
+{
+"sid": "d24_ex18_v024_0",
+"role": "N",
+"text": "So Moses hearkened to the voice of his father in law, and did all that he had said.",
+"ref": "Exodus 18:24",
+"st": 851.982444,
+"d": 5.8361
+},
+{
+"sid": "d24_ex18_v025_0",
+"role": "N",
+"text": "And Moses chose able men out of all Israel, and made them heads over the people, rulers of thousands, rulers of hundreds, rulers of fifties, and rulers of tens.",
+"ref": "Exodus 18:25",
+"st": 858.268544,
+"d": 11.905102
+},
+{
+"sid": "d24_ex18_v026_0",
+"role": "N",
+"text": "And they judged the people at all seasons: the hard causes they brought unto Moses, but every small matter they judged themselves.",
+"ref": "Exodus 18:26",
+"st": 870.623646,
+"d": 9.474671
+},
+{
+"sid": "d24_ex18_v027_0",
+"role": "N",
+"text": "And Moses let his father in law depart; and he went his way into his own land.",
+"ref": "Exodus 18:27",
+"st": 880.548317,
+"d": 5.404422
+},
+{
+"sid": "d24_h9",
+"role": "H",
+"text": "So here's my question for you. Who has been holding up your arms when you were too tired to keep going? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus nineteen through twenty-one. The mountain shakes, and God speaks the Ten Commandments. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 886.852739,
+"d": 31.086508
+}
+],
+"missing": [],
+"tot": 921.339247
+}
