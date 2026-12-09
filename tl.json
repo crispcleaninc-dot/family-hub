@@ -1,0 +1,886 @@
+{
+"tl": [
+{
+"sid": "d31_h0",
+"role": "H",
+"text": "Okay, family. The people bring gold, silver, linen, skins, and their own skill with their hands. Would you believe they gave so much that Moses had to send word through the camp: stop bringing, we have more than enough?",
+"ref": "",
+"st": 1.0,
+"d": 14.962812
+},
+{
+"sid": "d31_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 31 of three hundred sixty-five. Today is Exodus chapters thirty-five, thirty-six and thirty-seven, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 35.",
+"ref": "",
+"st": 16.862811999999998,
+"d": 21.939093
+},
+{
+"sid": "d31_ex35_v001_0",
+"role": "N",
+"text": "And Moses gathered all the congregation of the children of Israel together, and said unto them, These are the words which the LORD hath commanded, that ye should do them.",
+"ref": "Exodus 35:1",
+"st": 39.701905,
+"d": 12.594218
+},
+{
+"sid": "d31_ex35_v002_0",
+"role": "N",
+"text": "Six days shall work be done, but on the seventh day there shall be to you an holy day, a sabbath of rest to the LORD: whosoever doeth work therein shall be put to death.",
+"ref": "Exodus 35:2",
+"st": 52.746123,
+"d": 12.594014
+},
+{
+"sid": "d31_ex35_v003_0",
+"role": "N",
+"text": "Ye shall kindle no fire throughout your habitations upon the sabbath day.",
+"ref": "Exodus 35:3",
+"st": 65.790137,
+"d": 5.052562
+},
+{
+"sid": "d31_ex35_v004_0",
+"role": "N",
+"text": "And Moses spake unto all the congregation of the children of Israel, saying,",
+"ref": "Exodus 35:4",
+"st": 71.292699,
+"d": 5.308481
+},
+{
+"sid": "d31_ex35_v004_1",
+"role": "Moses",
+"text": "This is the thing which the LORD commanded, saying,",
+"ref": "Exodus 35:4",
+"st": 76.78117999999999,
+"d": 2.703129
+},
+{
+"sid": "d31_ex35_v005_0",
+"role": "Moses",
+"text": "Take ye from among you an offering unto the LORD: whosoever is of a willing heart, let him bring it, an offering of the LORD; gold, and silver, and brass,",
+"ref": "Exodus 35:5",
+"st": 79.934309,
+"d": 9.148209
+},
+{
+"sid": "d31_ex35_v006_0",
+"role": "N",
+"text": "And blue, and purple, and scarlet, and fine linen, and goats' hair,",
+"ref": "Exodus 35:6",
+"st": 89.532518,
+"d": 4.668209
+},
+{
+"sid": "d31_ex35_v007_0",
+"role": "N",
+"text": "And rams' skins dyed red, and badgers' skins, and shittim wood,",
+"ref": "Exodus 35:7",
+"st": 94.65072699999999,
+"d": 4.32059
+},
+{
+"sid": "d31_ex35_v008_0",
+"role": "N",
+"text": "And oil for the light, and spices for anointing oil, and for the sweet incense,",
+"ref": "Exodus 35:8",
+"st": 99.42131699999999,
+"d": 5.566259
+},
+{
+"sid": "d31_ex35_v009_0",
+"role": "N",
+"text": "And onyx stones, and stones to be set for the ephod, and for the breastplate.",
+"ref": "Exodus 35:9",
+"st": 105.43757599999999,
+"d": 5.392336
+},
+{
+"sid": "d31_ex35_v010_0",
+"role": "N",
+"text": "And every wise hearted among you shall come, and make all that the LORD hath commanded;",
+"ref": "Exodus 35:10",
+"st": 111.279912,
+"d": 5.637642
+},
+{
+"sid": "d31_ex35_v011_0",
+"role": "N",
+"text": "The tabernacle, his tent, and his covering, his taches, and his boards, his bars, his pillars, and his sockets,",
+"ref": "Exodus 35:11",
+"st": 117.367554,
+"d": 8.107846
+},
+{
+"sid": "d31_ex35_v012_0",
+"role": "N",
+"text": "The ark, and the staves thereof, with the mercy seat, and the vail of the covering,",
+"ref": "Exodus 35:12",
+"st": 125.9254,
+"d": 5.771587
+},
+{
+"sid": "d31_ex35_v013_0",
+"role": "N",
+"text": "The table, and his staves, and all his vessels, and the shewbread,",
+"ref": "Exodus 35:13",
+"st": 132.146987,
+"d": 4.729796
+},
+{
+"sid": "d31_ex35_v014_0",
+"role": "N",
+"text": "The candlestick also for the light, and his furniture, and his lamps, with the oil for the light,",
+"ref": "Exodus 35:14",
+"st": 137.326783,
+"d": 6.880136
+},
+{
+"sid": "d31_ex35_v015_0",
+"role": "N",
+"text": "And the incense altar, and his staves, and the anointing oil, and the sweet incense, and the hanging for the door at the entering in of the tabernacle,",
+"ref": "Exodus 35:15",
+"st": 144.65691900000002,
+"d": 11.127937
+},
+{
+"sid": "d31_ex35_v016_0",
+"role": "N",
+"text": "The altar of burnt offering, with his brasen grate, his staves, and all his vessels, the laver and his foot,",
+"ref": "Exodus 35:16",
+"st": 156.234856,
+"d": 7.71322
+},
+{
+"sid": "d31_ex35_v017_0",
+"role": "N",
+"text": "The hangings of the court, his pillars, and their sockets, and the hanging for the door of the court,",
+"ref": "Exodus 35:17",
+"st": 164.398076,
+"d": 7.158844
+},
+{
+"sid": "d31_ex35_v018_0",
+"role": "N",
+"text": "The pins of the tabernacle, and the pins of the court, and their cords,",
+"ref": "Exodus 35:18",
+"st": 172.00692,
+"d": 4.832562
+},
+{
+"sid": "d31_ex35_v019_0",
+"role": "N",
+"text": "The cloths of service, to do service in the holy place, the holy garments for Aaron the priest, and the garments of his sons, to minister in the priest's office.",
+"ref": "Exodus 35:19",
+"st": 177.28948200000002,
+"d": 11.8661
+},
+{
+"sid": "d31_ex35_v020_0",
+"role": "N",
+"text": "And all the congregation of the children of Israel departed from the presence of Moses.",
+"ref": "Exodus 35:20",
+"st": 189.60558200000003,
+"d": 5.736349
+},
+{
+"sid": "d31_ex35_v021_0",
+"role": "N",
+"text": "And they came, every one whose heart stirred him up, and every one whom his spirit made willing, and they brought the LORD's offering to the work of the tabernacle of the congregation, and for all his service, and for the holy garments.",
+"ref": "Exodus 35:21",
+"st": 195.79193100000003,
+"d": 17.481429
+},
+{
+"sid": "d31_ex35_v022_0",
+"role": "N",
+"text": "And they came, both men and women, as many as were willing hearted, and brought bracelets, and earrings, and rings, and tablets, all jewels of gold: and every man that offered offered an offering of gold unto the LORD.",
+"ref": "Exodus 35:22",
+"st": 213.72336000000004,
+"d": 16.326893
+},
+{
+"sid": "d31_ex35_v023_0",
+"role": "N",
+"text": "And every man, with whom was found blue, and purple, and scarlet, and fine linen, and goats' hair, and red skins of rams, and badgers' skins, brought them.",
+"ref": "Exodus 35:23",
+"st": 230.50025300000004,
+"d": 11.524966
+},
+{
+"sid": "d31_ex35_v024_0",
+"role": "N",
+"text": "Every one that did offer an offering of silver and brass brought the LORD's offering: and every man, with whom was found shittim wood for any work of the service, brought it.",
+"ref": "Exodus 35:24",
+"st": 242.47521900000004,
+"d": 12.902721
+},
+{
+"sid": "d31_ex35_v025_0",
+"role": "N",
+"text": "And all the women that were wise hearted did spin with their hands, and brought that which they had spun, both of blue, and of purple, and of scarlet, and of fine linen.",
+"ref": "Exodus 35:25",
+"st": 255.82794000000004,
+"d": 12.509887
+},
+{
+"sid": "d31_ex35_v026_0",
+"role": "N",
+"text": "And all the women whose heart stirred them up in wisdom spun goats' hair.",
+"ref": "Exodus 35:26",
+"st": 268.78782700000005,
+"d": 5.071927
+},
+{
+"sid": "d31_ex35_v027_0",
+"role": "N",
+"text": "And the rulers brought onyx stones, and stones to be set, for the ephod, and for the breastplate;",
+"ref": "Exodus 35:27",
+"st": 274.30975400000005,
+"d": 6.944218
+},
+{
+"sid": "d31_ex35_v028_0",
+"role": "N",
+"text": "And spice, and oil for the light, and for the anointing oil, and for the sweet incense.",
+"ref": "Exodus 35:28",
+"st": 281.7039720000001,
+"d": 6.322766
+},
+{
+"sid": "d31_ex35_v029_0",
+"role": "N",
+"text": "The children of Israel brought a willing offering unto the LORD, every man and woman, whose heart made them willing to bring for all manner of work, which the LORD had commanded to be made by the hand of Moses.",
+"ref": "Exodus 35:29",
+"st": 288.47673800000007,
+"d": 15.683515
+},
+{
+"sid": "d31_ex35_v030_0",
+"role": "N",
+"text": "And Moses said unto the children of Israel,",
+"ref": "Exodus 35:30",
+"st": 304.61025300000006,
+"d": 2.698481
+},
+{
+"sid": "d31_ex35_v030_1",
+"role": "Moses",
+"text": "See, the LORD hath called by name Bezaleel the son of Uri, the son of Hur, of the tribe of Judah;",
+"ref": "Exodus 35:30",
+"st": 307.4887340000001,
+"d": 5.453175
+},
+{
+"sid": "d31_ex35_v031_0",
+"role": "N",
+"text": "And he hath filled him with the spirit of God, in wisdom, in understanding, and in knowledge, and in all manner of workmanship;",
+"ref": "Exodus 35:31",
+"st": 313.39190900000006,
+"d": 9.228254
+},
+{
+"sid": "d31_ex35_v032_0",
+"role": "N",
+"text": "And to devise curious works, to work in gold, and in silver, and in brass,",
+"ref": "Exodus 35:32",
+"st": 323.07016300000004,
+"d": 5.156508
+},
+{
+"sid": "d31_ex35_v033_0",
+"role": "N",
+"text": "And in the cutting of stones, to set them, and in carving of wood, to make any manner of cunning work.",
+"ref": "Exodus 35:33",
+"st": 328.67667100000006,
+"d": 7.176349
+},
+{
+"sid": "d31_ex35_v034_0",
+"role": "N",
+"text": "And he hath put in his heart that he may teach, both he, and Aholiab, the son of Ahisamach, of the tribe of Dan.",
+"ref": "Exodus 35:34",
+"st": 336.30302000000006,
+"d": 8.080431
+},
+{
+"sid": "d31_ex35_v035_0",
+"role": "N",
+"text": "Them hath he filled with wisdom of heart, to work all manner of work, of the engraver, and of the cunning workman, and of the embroiderer, in blue, and in purple, in scarlet, and in fine linen, and of the weaver, even of them that do any work, and of those that devise cunning work.",
+"ref": "Exodus 35:35",
+"st": 344.8334510000001,
+"d": 20.996599
+},
+{
+"sid": "d31_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now watch this. Bezaleel and Aholiab start building. Curtains, boards, the ark, the mercy seat with the cherubims. Everything God showed Moses on the mountain is now being made by hand. Listen. Exodus, chapter 36.",
+"ref": "",
+"st": 366.73005000000006,
+"d": 25.062925
+},
+{
+"sid": "d31_ex36_v001_0",
+"role": "N",
+"text": "Then wrought Bezaleel and Aholiab, and every wise hearted man, in whom the LORD put wisdom and understanding to know how to work all manner of work for the service of the sanctuary, according to all that the LORD had commanded.",
+"ref": "Exodus 36:1",
+"st": 392.69297500000005,
+"d": 16.817506
+},
+{
+"sid": "d31_ex36_v002_0",
+"role": "N",
+"text": "And Moses called Bezaleel and Aholiab, and every wise hearted man, in whose heart the LORD had put wisdom, even every one whose heart stirred him up to come unto the work to do it:",
+"ref": "Exodus 36:2",
+"st": 409.9604810000001,
+"d": 13.365896
+},
+{
+"sid": "d31_ex36_v003_0",
+"role": "N",
+"text": "And they received of Moses all the offering, which the children of Israel had brought for the work of the service of the sanctuary, to make it withal. And they brought yet unto him free offerings every morning.",
+"ref": "Exodus 36:3",
+"st": 423.7763770000001,
+"d": 15.691723
+},
+{
+"sid": "d31_ex36_v004_0",
+"role": "N",
+"text": "And all the wise men, that wrought all the work of the sanctuary, came every man from his work which they made;",
+"ref": "Exodus 36:4",
+"st": 439.9181000000001,
+"d": 8.019297
+},
+{
+"sid": "d31_ex36_v005_0",
+"role": "N",
+"text": "And they spake unto Moses, saying,",
+"ref": "Exodus 36:5",
+"st": 448.3873970000001,
+"d": 2.111088
+},
+{
+"sid": "d31_ex36_v005_1",
+"role": "crowd",
+"text": "The people bring much more than enough for the service of the work, which the LORD commanded to make.",
+"ref": "Exodus 36:5",
+"st": 450.6784850000001,
+"d": 4.958844
+},
+{
+"sid": "d31_ex36_v006_0",
+"role": "N",
+"text": "And Moses gave commandment, and they caused it to be proclaimed throughout the camp, saying, Let neither man nor woman make any more work for the offering of the sanctuary. So the people were restrained from bringing.",
+"ref": "Exodus 36:6",
+"st": 456.08732900000007,
+"d": 16.007642
+},
+{
+"sid": "d31_ex36_v007_0",
+"role": "N",
+"text": "For the stuff they had was sufficient for all the work to make it, and too much.",
+"ref": "Exodus 36:7",
+"st": 472.5449710000001,
+"d": 5.41839
+},
+{
+"sid": "d31_ex36_v008_0",
+"role": "N",
+"text": "And every wise hearted man among them that wrought the work of the tabernacle made ten curtains of fine twined linen, and blue, and purple, and scarlet: with cherubims of cunning work made he them.",
+"ref": "Exodus 36:8",
+"st": 478.41336100000007,
+"d": 14.692925
+},
+{
+"sid": "d31_ex36_v009_0",
+"role": "N",
+"text": "The length of one curtain was twenty and eight cubits, and the breadth of one curtain four cubits: the curtains were all of one size.",
+"ref": "Exodus 36:9",
+"st": 493.55628600000006,
+"d": 9.702676
+},
+{
+"sid": "d31_ex36_v010_0",
+"role": "N",
+"text": "And he coupled the five curtains one unto another: and the other five curtains he coupled one unto another.",
+"ref": "Exodus 36:10",
+"st": 503.70896200000004,
+"d": 7.680771
+},
+{
+"sid": "d31_ex36_v011_0",
+"role": "N",
+"text": "And he made loops of blue on the edge of one curtain from the selvedge in the coupling: likewise he made in the uttermost side of another curtain, in the coupling of the second.",
+"ref": "Exodus 36:11",
+"st": 511.839733,
+"d": 13.129184
+},
+{
+"sid": "d31_ex36_v012_0",
+"role": "N",
+"text": "Fifty loops made he in one curtain, and fifty loops made he in the edge of the curtain which was in the coupling of the second: the loops held one curtain to another.",
+"ref": "Exodus 36:12",
+"st": 525.4189170000001,
+"d": 12.269342
+},
+{
+"sid": "d31_ex36_v013_0",
+"role": "N",
+"text": "And he made fifty taches of gold, and coupled the curtains one unto another with the taches: so it became one tabernacle.",
+"ref": "Exodus 36:13",
+"st": 538.1382590000001,
+"d": 8.873379
+},
+{
+"sid": "d31_ex36_v014_0",
+"role": "N",
+"text": "And he made curtains of goats' hair for the tent over the tabernacle: eleven curtains he made them.",
+"ref": "Exodus 36:14",
+"st": 547.4616380000001,
+"d": 7.095964
+},
+{
+"sid": "d31_ex36_v015_0",
+"role": "N",
+"text": "The length of one curtain was thirty cubits, and four cubits was the breadth of one curtain: the eleven curtains were of one size.",
+"ref": "Exodus 36:15",
+"st": 555.0076020000001,
+"d": 9.463265
+},
+{
+"sid": "d31_ex36_v016_0",
+"role": "N",
+"text": "And he coupled five curtains by themselves, and six curtains by themselves.",
+"ref": "Exodus 36:16",
+"st": 564.9208670000002,
+"d": 5.078209
+},
+{
+"sid": "d31_ex36_v017_0",
+"role": "N",
+"text": "And he made fifty loops upon the uttermost edge of the curtain in the coupling, and fifty loops made he upon the edge of the curtain which coupleth the second.",
+"ref": "Exodus 36:17",
+"st": 570.4490760000001,
+"d": 11.765918
+},
+{
+"sid": "d31_ex36_v018_0",
+"role": "N",
+"text": "And he made fifty taches of brass to couple the tent together, that it might be one.",
+"ref": "Exodus 36:18",
+"st": 582.6649940000001,
+"d": 5.961224
+},
+{
+"sid": "d31_ex36_v019_0",
+"role": "N",
+"text": "And he made a covering for the tent of rams' skins dyed red, and a covering of badgers' skins above that.",
+"ref": "Exodus 36:19",
+"st": 589.076218,
+"d": 7.592222
+},
+{
+"sid": "d31_ex36_v020_0",
+"role": "N",
+"text": "And he made boards for the tabernacle of shittim wood, standing up.",
+"ref": "Exodus 36:20",
+"st": 597.1184400000001,
+"d": 4.460884
+},
+{
+"sid": "d31_ex36_v021_0",
+"role": "N",
+"text": "The length of a board was ten cubits, and the breadth of a board one cubit and a half.",
+"ref": "Exodus 36:21",
+"st": 602.0293240000001,
+"d": 5.986848
+},
+{
+"sid": "d31_ex36_v022_0",
+"role": "N",
+"text": "One board had two tenons, equally distant one from another: thus did he make for all the boards of the tabernacle.",
+"ref": "Exodus 36:22",
+"st": 608.4661720000001,
+"d": 8.126644
+},
+{
+"sid": "d31_ex36_v023_0",
+"role": "N",
+"text": "And he made boards for the tabernacle; twenty boards for the south side southward:",
+"ref": "Exodus 36:23",
+"st": 617.0428160000001,
+"d": 5.504172
+},
+{
+"sid": "d31_ex36_v024_0",
+"role": "N",
+"text": "And forty sockets of silver he made under the twenty boards; two sockets under one board for his two tenons, and two sockets under another board for his two tenons.",
+"ref": "Exodus 36:24",
+"st": 622.9969880000001,
+"d": 12.1
+},
+{
+"sid": "d31_ex36_v025_0",
+"role": "N",
+"text": "And for the other side of the tabernacle, which is toward the north corner, he made twenty boards,",
+"ref": "Exodus 36:25",
+"st": 635.546988,
+"d": 6.761723
+},
+{
+"sid": "d31_ex36_v026_0",
+"role": "N",
+"text": "And their forty sockets of silver; two sockets under one board, and two sockets under another board.",
+"ref": "Exodus 36:26",
+"st": 642.7587110000001,
+"d": 7.114921
+},
+{
+"sid": "d31_ex36_v027_0",
+"role": "N",
+"text": "And for the sides of the tabernacle westward he made six boards.",
+"ref": "Exodus 36:27",
+"st": 650.3236320000001,
+"d": 4.35059
+},
+{
+"sid": "d31_ex36_v028_0",
+"role": "N",
+"text": "And two boards made he for the corners of the tabernacle in the two sides.",
+"ref": "Exodus 36:28",
+"st": 655.1242220000001,
+"d": 5.141088
+},
+{
+"sid": "d31_ex36_v029_0",
+"role": "N",
+"text": "And they were coupled beneath, and coupled together at the head thereof, to one ring: thus he did to both of them in both the corners.",
+"ref": "Exodus 36:29",
+"st": 660.7153100000002,
+"d": 9.807302
+},
+{
+"sid": "d31_ex36_v030_0",
+"role": "N",
+"text": "And there were eight boards; and their sockets were sixteen sockets of silver, under every board two sockets.",
+"ref": "Exodus 36:30",
+"st": 670.9726120000001,
+"d": 7.89127
+},
+{
+"sid": "d31_ex36_v031_0",
+"role": "N",
+"text": "And he made bars of shittim wood; five for the boards of the one side of the tabernacle,",
+"ref": "Exodus 36:31",
+"st": 679.3138820000001,
+"d": 5.722472
+},
+{
+"sid": "d31_ex36_v032_0",
+"role": "N",
+"text": "And five bars for the boards of the other side of the tabernacle, and five bars for the boards of the tabernacle for the sides westward.",
+"ref": "Exodus 36:32",
+"st": 685.4863540000001,
+"d": 9.973333
+},
+{
+"sid": "d31_ex36_v033_0",
+"role": "N",
+"text": "And he made the middle bar to shoot through the boards from the one end to the other.",
+"ref": "Exodus 36:33",
+"st": 695.9096870000001,
+"d": 5.78
+},
+{
+"sid": "d31_ex36_v034_0",
+"role": "N",
+"text": "And he overlaid the boards with gold, and made their rings of gold to be places for the bars, and overlaid the bars with gold.",
+"ref": "Exodus 36:34",
+"st": 702.1396870000001,
+"d": 9.162721
+},
+{
+"sid": "d31_ex36_v035_0",
+"role": "N",
+"text": "And he made a vail of blue, and purple, and scarlet, and fine twined linen: with cherubims made he it of cunning work.",
+"ref": "Exodus 36:35",
+"st": 711.7524080000001,
+"d": 8.649637
+},
+{
+"sid": "d31_ex36_v036_0",
+"role": "N",
+"text": "And he made thereunto four pillars of shittim wood, and overlaid them with gold: their hooks were of gold; and he cast for them four sockets of silver.",
+"ref": "Exodus 36:36",
+"st": 720.8520450000001,
+"d": 11.081224
+},
+{
+"sid": "d31_ex36_v037_0",
+"role": "N",
+"text": "And he made an hanging for the tabernacle door of blue, and purple, and scarlet, and fine twined linen, of needlework;",
+"ref": "Exodus 36:37",
+"st": 732.383269,
+"d": 8.549501
+},
+{
+"sid": "d31_ex36_v038_0",
+"role": "N",
+"text": "And the five pillars of it with their hooks: and he overlaid their chapiters and their fillets with gold: but their five sockets were of brass.",
+"ref": "Exodus 36:38",
+"st": 741.38277,
+"d": 10.486644
+},
+{
+"sid": "d31_cex37",
+"role": "H",
+"text": "Exodus, chapter 37.",
+"ref": "",
+"st": 752.7694140000001,
+"d": 1.095714
+},
+{
+"sid": "d31_ex37_v001_0",
+"role": "N",
+"text": "And Bezaleel made the ark of shittim wood: two cubits and a half was the length of it, and a cubit and a half the breadth of it, and a cubit and a half the height of it:",
+"ref": "Exodus 37:1",
+"st": 754.7651280000001,
+"d": 12.251814
+},
+{
+"sid": "d31_ex37_v002_0",
+"role": "N",
+"text": "And he overlaid it with pure gold within and without, and made a crown of gold to it round about.",
+"ref": "Exodus 37:2",
+"st": 767.4669420000001,
+"d": 6.91585
+},
+{
+"sid": "d31_ex37_v003_0",
+"role": "N",
+"text": "And he cast for it four rings of gold, to be set by the four corners of it; even two rings upon the one side of it, and two rings upon the other side of it.",
+"ref": "Exodus 37:3",
+"st": 774.8327920000002,
+"d": 11.349342
+},
+{
+"sid": "d31_ex37_v004_0",
+"role": "N",
+"text": "And he made staves of shittim wood, and overlaid them with gold.",
+"ref": "Exodus 37:4",
+"st": 786.6321340000002,
+"d": 4.319342
+},
+{
+"sid": "d31_ex37_v005_0",
+"role": "N",
+"text": "And he put the staves into the rings by the sides of the ark, to bear the ark.",
+"ref": "Exodus 37:5",
+"st": 791.4014760000002,
+"d": 5.45542
+},
+{
+"sid": "d31_ex37_v006_0",
+"role": "N",
+"text": "And he made the mercy seat of pure gold: two cubits and a half was the length thereof, and one cubit and a half the breadth thereof.",
+"ref": "Exodus 37:6",
+"st": 797.3068960000003,
+"d": 9.654467
+},
+{
+"sid": "d31_ex37_v007_0",
+"role": "N",
+"text": "And he made two cherubims of gold, beaten out of one piece made he them, on the two ends of the mercy seat;",
+"ref": "Exodus 37:7",
+"st": 807.4113630000003,
+"d": 7.739977
+},
+{
+"sid": "d31_ex37_v008_0",
+"role": "N",
+"text": "One cherub on the end on this side, and another cherub on the other end on that side: out of the mercy seat made he the cherubims on the two ends thereof.",
+"ref": "Exodus 37:8",
+"st": 815.6013400000003,
+"d": 11.437755
+},
+{
+"sid": "d31_ex37_v009_0",
+"role": "N",
+"text": "And the cherubims spread out their wings on high, and covered with their wings over the mercy seat, with their faces one to another; even to the mercy seatward were the faces of the cherubims.",
+"ref": "Exodus 37:9",
+"st": 827.4890950000002,
+"d": 13.89873
+},
+{
+"sid": "d31_ex37_v010_0",
+"role": "N",
+"text": "And he made the table of shittim wood: two cubits was the length thereof, and a cubit the breadth thereof, and a cubit and a half the height thereof:",
+"ref": "Exodus 37:10",
+"st": 841.8378250000003,
+"d": 10.849637
+},
+{
+"sid": "d31_ex37_v011_0",
+"role": "N",
+"text": "And he overlaid it with pure gold, and made thereunto a crown of gold round about.",
+"ref": "Exodus 37:11",
+"st": 853.1374620000003,
+"d": 5.538844
+},
+{
+"sid": "d31_ex37_v012_0",
+"role": "N",
+"text": "Also he made thereunto a border of an handbreadth round about; and made a crown of gold for the border thereof round about.",
+"ref": "Exodus 37:12",
+"st": 859.1263060000002,
+"d": 9.127211
+},
+{
+"sid": "d31_ex37_v013_0",
+"role": "N",
+"text": "And he cast for it four rings of gold, and put the rings upon the four corners that were in the four feet thereof.",
+"ref": "Exodus 37:13",
+"st": 868.7035170000003,
+"d": 8.149478
+},
+{
+"sid": "d31_ex37_v014_0",
+"role": "N",
+"text": "Over against the border were the rings, the places for the staves to bear the table.",
+"ref": "Exodus 37:14",
+"st": 877.3029950000002,
+"d": 5.798209
+},
+{
+"sid": "d31_ex37_v015_0",
+"role": "N",
+"text": "And he made the staves of shittim wood, and overlaid them with gold, to bear the table.",
+"ref": "Exodus 37:15",
+"st": 883.5512040000002,
+"d": 6.063311
+},
+{
+"sid": "d31_ex37_v016_0",
+"role": "N",
+"text": "And he made the vessels which were upon the table, his dishes, and his spoons, and his bowls, and his covers to cover withal, of pure gold.",
+"ref": "Exodus 37:16",
+"st": 890.0645150000003,
+"d": 10.212676
+},
+{
+"sid": "d31_ex37_v017_0",
+"role": "N",
+"text": "And he made the candlestick of pure gold: of beaten work made he the candlestick; his shaft, and his branch, his bowls, his knops, and his flowers, were of the same:",
+"ref": "Exodus 37:17",
+"st": 900.7271910000003,
+"d": 12.276961
+},
+{
+"sid": "d31_ex37_v018_0",
+"role": "N",
+"text": "And six branches going out of the sides thereof; three branches of the candlestick out of the one side thereof, and three branches of the candlestick out of the other side thereof:",
+"ref": "Exodus 37:18",
+"st": 913.4541520000002,
+"d": 13.135964
+},
+{
+"sid": "d31_ex37_v019_0",
+"role": "N",
+"text": "Three bowls made after the fashion of almonds in one branch, a knop and a flower; and three bowls made like almonds in another branch, a knop and a flower: so throughout the six branches going out of the candlestick.",
+"ref": "Exodus 37:19",
+"st": 927.0401160000002,
+"d": 16.046213
+},
+{
+"sid": "d31_ex37_v020_0",
+"role": "N",
+"text": "And in the candlestick were four bowls made like almonds, his knops, and his flowers:",
+"ref": "Exodus 37:20",
+"st": 943.5363290000003,
+"d": 6.026395
+},
+{
+"sid": "d31_ex37_v021_0",
+"role": "N",
+"text": "And a knop under two branches of the same, and a knop under two branches of the same, and a knop under two branches of the same, according to the six branches going out of it.",
+"ref": "Exodus 37:21",
+"st": 950.0127240000003,
+"d": 12.771678
+},
+{
+"sid": "d31_ex37_v022_0",
+"role": "N",
+"text": "Their knops and their branches were of the same: all of it was one beaten work of pure gold.",
+"ref": "Exodus 37:22",
+"st": 963.2344020000003,
+"d": 6.402426
+},
+{
+"sid": "d31_ex37_v023_0",
+"role": "N",
+"text": "And he made his seven lamps, and his snuffers, and his snuffdishes, of pure gold.",
+"ref": "Exodus 37:23",
+"st": 970.0868280000003,
+"d": 5.715306
+},
+{
+"sid": "d31_ex37_v024_0",
+"role": "N",
+"text": "Of a talent of pure gold made he it, and all the vessels thereof.",
+"ref": "Exodus 37:24",
+"st": 976.2521340000003,
+"d": 4.47127
+},
+{
+"sid": "d31_ex37_v025_0",
+"role": "N",
+"text": "And he made the incense altar of shittim wood: the length of it was a cubit, and the breadth of it a cubit; it was foursquare; and two cubits was the height of it; the horns thereof were of the same.",
+"ref": "Exodus 37:25",
+"st": 981.1734040000003,
+"d": 14.822132
+},
+{
+"sid": "d31_ex37_v026_0",
+"role": "N",
+"text": "And he overlaid it with pure gold, both the top of it, and the sides thereof round about, and the horns of it: also he made unto it a crown of gold round about.",
+"ref": "Exodus 37:26",
+"st": 996.4455360000004,
+"d": 11.7978
+},
+{
+"sid": "d31_ex37_v027_0",
+"role": "N",
+"text": "And he made two rings of gold for it under the crown thereof, by the two corners of it, upon the two sides thereof, to be places for the staves to bear it withal.",
+"ref": "Exodus 37:27",
+"st": 1008.6933360000004,
+"d": 12.051678
+},
+{
+"sid": "d31_ex37_v028_0",
+"role": "N",
+"text": "And he made the staves of shittim wood, and overlaid them with gold.",
+"ref": "Exodus 37:28",
+"st": 1021.1950140000004,
+"d": 4.557937
+},
+{
+"sid": "d31_ex37_v029_0",
+"role": "N",
+"text": "And he made the holy anointing oil, and the pure incense of sweet spices, according to the work of the apothecary.",
+"ref": "Exodus 37:29",
+"st": 1026.2029510000004,
+"d": 8.23127
+},
+{
+"sid": "d31_h9",
+"role": "H",
+"text": "So here's my question for you. When was the last time you gave to God so freely that somebody had to tell you it was enough? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus thirty-eight and thirty-nine. The altar, the court, and the holy garments, all made just as the Lord commanded. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 1035.3342210000005,
+"d": 34.374127
+}
+],
+"missing": [],
+"tot": 1073.1083480000004
+}
