@@ -1,0 +1,726 @@
+{
+"tl": [
+{
+"sid": "d40_h0",
+"role": "H",
+"text": "Family, God says it plain: I have severed you from other people, that ye should be mine. Would you believe God wanted Israel to look different from every nation around them, on purpose?",
+"ref": "",
+"st": 1.0,
+"d": 12.577098
+},
+{
+"sid": "d40_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 40 of three hundred sixty-five. Today is Leviticus chapters twenty, twenty-one and twenty-two, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 20.",
+"ref": "",
+"st": 14.477098,
+"d": 22.166508
+},
+{
+"sid": "d40_le20_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 20:1",
+"st": 37.543606,
+"d": 2.420385
+},
+{
+"sid": "d40_le20_v002_0",
+"role": "N",
+"text": "Again, thou shalt say to the children of Israel, Whosoever he be of the children of Israel, or of the strangers that sojourn in Israel, that giveth any of his seed unto Molech; he shall surely be put to death: the people of the land shall stone him with stones.",
+"ref": "Leviticus 20:2",
+"st": 40.413990999999996,
+"d": 18.790181
+},
+{
+"sid": "d40_le20_v003_0",
+"role": "N",
+"text": "And I will set my face against that man, and will cut him off from among his people; because he hath given of his seed unto Molech, to defile my sanctuary, and to profane my holy name.",
+"ref": "Leviticus 20:3",
+"st": 59.654171999999996,
+"d": 13.398186
+},
+{
+"sid": "d40_le20_v004_0",
+"role": "N",
+"text": "And if the people of the land do any ways hide their eyes from the man, when he giveth of his seed unto Molech, and kill him not:",
+"ref": "Leviticus 20:4",
+"st": 73.502358,
+"d": 9.449796
+},
+{
+"sid": "d40_le20_v005_0",
+"role": "N",
+"text": "Then I will set my face against that man, and against his family, and will cut him off, and all that go a whoring after him, to commit whoredom with Molech, from among their people.",
+"ref": "Leviticus 20:5",
+"st": 83.402154,
+"d": 13.367506
+},
+{
+"sid": "d40_le20_v006_0",
+"role": "N",
+"text": "And the soul that turneth after such as have familiar spirits, and after wizards, to go a whoring after them, I will even set my face against that soul, and will cut him off from among his people.",
+"ref": "Leviticus 20:6",
+"st": 97.21965999999999,
+"d": 14.577846
+},
+{
+"sid": "d40_le20_v007_0",
+"role": "N",
+"text": "Sanctify yourselves therefore, and be ye holy: for I am the LORD your God.",
+"ref": "Leviticus 20:7",
+"st": 112.24750599999999,
+"d": 5.114308
+},
+{
+"sid": "d40_le20_v008_0",
+"role": "N",
+"text": "And ye shall keep my statutes, and do them: I am the LORD which sanctify you.",
+"ref": "Leviticus 20:8",
+"st": 117.81181399999998,
+"d": 5.356939
+},
+{
+"sid": "d40_le20_v009_0",
+"role": "N",
+"text": "For every one that curseth his father or his mother shall be surely put to death: he hath cursed his father or his mother; his blood shall be upon him.",
+"ref": "Leviticus 20:9",
+"st": 123.61875299999998,
+"d": 11.00746
+},
+{
+"sid": "d40_le20_v010_0",
+"role": "N",
+"text": "And the man that committeth adultery with another man's wife, even he that committeth adultery with his neighbour's wife, the adulterer and the adulteress shall surely be put to death.",
+"ref": "Leviticus 20:10",
+"st": 135.076213,
+"d": 13.667596
+},
+{
+"sid": "d40_le20_v011_0",
+"role": "N",
+"text": "And the man that lieth with his father's wife hath uncovered his father's nakedness: both of them shall surely be put to death; their blood shall be upon them.",
+"ref": "Leviticus 20:11",
+"st": 149.193809,
+"d": 11.689002
+},
+{
+"sid": "d40_le20_v012_0",
+"role": "N",
+"text": "And if a man lie with his daughter in law, both of them shall surely be put to death: they have wrought confusion; their blood shall be upon them.",
+"ref": "Leviticus 20:12",
+"st": 161.332811,
+"d": 10.519184
+},
+{
+"sid": "d40_le20_v013_0",
+"role": "N",
+"text": "If a man also lie with mankind, as he lieth with a woman, both of them have committed an abomination: they shall surely be put to death; their blood shall be upon them.",
+"ref": "Leviticus 20:13",
+"st": 172.30199499999998,
+"d": 12.478753
+},
+{
+"sid": "d40_le20_v014_0",
+"role": "N",
+"text": "And if a man take a wife and her mother, it is wickedness: they shall be burnt with fire, both he and they; that there be no wickedness among you.",
+"ref": "Leviticus 20:14",
+"st": 185.23074799999998,
+"d": 10.771088
+},
+{
+"sid": "d40_le20_v015_0",
+"role": "N",
+"text": "And if a man lie with a beast, he shall surely be put to death: and ye shall slay the beast.",
+"ref": "Leviticus 20:15",
+"st": 196.451836,
+"d": 6.56771
+},
+{
+"sid": "d40_le20_v016_0",
+"role": "N",
+"text": "And if a woman approach unto any beast, and lie down thereto, thou shalt kill the woman, and the beast: they shall surely be put to death; their blood shall be upon them.",
+"ref": "Leviticus 20:16",
+"st": 203.46954599999998,
+"d": 12.387438
+},
+{
+"sid": "d40_le20_v017_0",
+"role": "N",
+"text": "And if a man shall take his sister, his father's daughter, or his mother's daughter, and see her nakedness, and she see his nakedness; it is a wicked thing; and they shall be cut off in the sight of their people: he hath uncovered his sister's nakedness; he shall bear his iniquity.",
+"ref": "Leviticus 20:17",
+"st": 216.30698399999997,
+"d": 20.814014
+},
+{
+"sid": "d40_le20_v018_0",
+"role": "N",
+"text": "And if a man shall lie with a woman having her sickness, and shall uncover her nakedness; he hath discovered her fountain, and she hath uncovered the fountain of her blood: and both of them shall be cut off from among their people.",
+"ref": "Leviticus 20:18",
+"st": 237.57099799999997,
+"d": 17.26288
+},
+{
+"sid": "d40_le20_v019_0",
+"role": "N",
+"text": "And thou shalt not uncover the nakedness of thy mother's sister, nor of thy father's sister: for he uncovereth his near kin: they shall bear their iniquity.",
+"ref": "Leviticus 20:19",
+"st": 255.28387799999996,
+"d": 11.498141
+},
+{
+"sid": "d40_le20_v020_0",
+"role": "N",
+"text": "And if a man shall lie with his uncle's wife, he hath uncovered his uncle's nakedness: they shall bear their sin; they shall die childless.",
+"ref": "Leviticus 20:20",
+"st": 267.232019,
+"d": 10.238639
+},
+{
+"sid": "d40_le20_v021_0",
+"role": "N",
+"text": "And if a man shall take his brother's wife, it is an unclean thing: he hath uncovered his brother's nakedness; they shall be childless.",
+"ref": "Leviticus 20:21",
+"st": 277.920658,
+"d": 9.852381
+},
+{
+"sid": "d40_le20_v022_0",
+"role": "N",
+"text": "Ye shall therefore keep all my statutes, and all my judgments, and do them: that the land, whither I bring you to dwell therein, spue you not out.",
+"ref": "Leviticus 20:22",
+"st": 288.223039,
+"d": 10.610227
+},
+{
+"sid": "d40_le20_v023_0",
+"role": "N",
+"text": "And ye shall not walk in the manners of the nation, which I cast out before you: for they committed all these things, and therefore I abhorred them.",
+"ref": "Leviticus 20:23",
+"st": 299.283266,
+"d": 10.751383
+},
+{
+"sid": "d40_le20_v024_0",
+"role": "N",
+"text": "But I have said unto you, Ye shall inherit their land, and I will give it unto you to possess it, a land that floweth with milk and honey: I am the LORD your God, which have separated you from other people.",
+"ref": "Leviticus 20:24",
+"st": 310.48464900000005,
+"d": 15.336417
+},
+{
+"sid": "d40_le20_v025_0",
+"role": "N",
+"text": "Ye shall therefore put difference between clean beasts and unclean, and between unclean fowls and clean: and ye shall not make your souls abominable by beast, or by fowl, or by any manner of living thing that creepeth on the ground, which I have separated from you as unclean.",
+"ref": "Leviticus 20:25",
+"st": 326.271066,
+"d": 20.772336
+},
+{
+"sid": "d40_le20_v026_0",
+"role": "N",
+"text": "And ye shall be holy unto me: for I the LORD am holy, and have severed you from other people, that ye should be mine.",
+"ref": "Leviticus 20:26",
+"st": 347.493402,
+"d": 8.480771
+},
+{
+"sid": "d40_le20_v027_0",
+"role": "N",
+"text": "A man also or woman that hath a familiar spirit, or that is a wizard, shall surely be put to death: they shall stone them with stones: their blood shall be upon them.",
+"ref": "Leviticus 20:27",
+"st": 356.424173,
+"d": 12.32322
+},
+{
+"sid": "d40_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now watch this. The priests are held to an even higher standard. Who they marry, how they mourn, what they offer. Listen to why God says, I the Lord do sanctify them. Leviticus, chapter 21.",
+"ref": "",
+"st": 369.647393,
+"d": 23.334127
+},
+{
+"sid": "d40_le21_v001_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Leviticus 21:1",
+"st": 393.88152,
+"d": 1.736213
+},
+{
+"sid": "d40_le21_v001_1",
+"role": "god",
+"text": "Speak unto the priests the sons of Aaron, and say unto them, There shall none be defiled for the dead among his people:",
+"ref": "Leviticus 21:1",
+"st": 395.79773300000005,
+"d": 7.87059
+},
+{
+"sid": "d40_le21_v002_0",
+"role": "N",
+"text": "But for his kin, that is near unto him, that is, for his mother, and for his father, and for his son, and for his daughter, and for his brother,",
+"ref": "Leviticus 21:2",
+"st": 404.11832300000003,
+"d": 10.329501
+},
+{
+"sid": "d40_le21_v003_0",
+"role": "N",
+"text": "And for his sister a virgin, that is nigh unto him, which hath had no husband; for her may he be defiled.",
+"ref": "Leviticus 21:3",
+"st": 414.897824,
+"d": 7.526054
+},
+{
+"sid": "d40_le21_v004_0",
+"role": "N",
+"text": "But he shall not defile himself, being a chief man among his people, to profane himself.",
+"ref": "Leviticus 21:4",
+"st": 422.873878,
+"d": 6.093084
+},
+{
+"sid": "d40_le21_v005_0",
+"role": "N",
+"text": "They shall not make baldness upon their head, neither shall they shave off the corner of their beard, nor make any cuttings in their flesh.",
+"ref": "Leviticus 21:5",
+"st": 429.416962,
+"d": 9.679796
+},
+{
+"sid": "d40_le21_v006_0",
+"role": "N",
+"text": "They shall be holy unto their God, and not profane the name of their God: for the offerings of the LORD made by fire, and the bread of their God, they do offer: therefore they shall be holy.",
+"ref": "Leviticus 21:6",
+"st": 439.546758,
+"d": 13.899184
+},
+{
+"sid": "d40_le21_v007_0",
+"role": "N",
+"text": "They shall not take a wife that is a whore, or profane; neither shall they take a woman put away from her husband: for he is holy unto his God.",
+"ref": "Leviticus 21:7",
+"st": 453.895942,
+"d": 10.493061
+},
+{
+"sid": "d40_le21_v008_0",
+"role": "N",
+"text": "Thou shalt sanctify him therefore; for he offereth the bread of thy God: he shall be holy unto thee: for I the LORD, which sanctify you, am holy.",
+"ref": "Leviticus 21:8",
+"st": 464.839003,
+"d": 10.654263
+},
+{
+"sid": "d40_le21_v009_0",
+"role": "N",
+"text": "And the daughter of any priest, if she profane herself by playing the whore, she profaneth her father: she shall be burnt with fire.",
+"ref": "Leviticus 21:9",
+"st": 475.943266,
+"d": 9.461882
+},
+{
+"sid": "d40_le21_v010_0",
+"role": "N",
+"text": "And he that is the high priest among his brethren, upon whose head the anointing oil was poured, and that is consecrated to put on the garments, shall not uncover his head, nor rend his clothes;",
+"ref": "Leviticus 21:10",
+"st": 485.855148,
+"d": 14.234059
+},
+{
+"sid": "d40_le21_v011_0",
+"role": "N",
+"text": "Neither shall he go in to any dead body, nor defile himself for his father, or for his mother;",
+"ref": "Leviticus 21:11",
+"st": 500.539207,
+"d": 6.679433
+},
+{
+"sid": "d40_le21_v012_0",
+"role": "N",
+"text": "Neither shall he go out of the sanctuary, nor profane the sanctuary of his God; for the crown of the anointing oil of his God is upon him: I am the LORD.",
+"ref": "Leviticus 21:12",
+"st": 507.66864,
+"d": 11.298095
+},
+{
+"sid": "d40_le21_v013_0",
+"role": "N",
+"text": "And he shall take a wife in her virginity.",
+"ref": "Leviticus 21:13",
+"st": 519.416735,
+"d": 2.39873
+},
+{
+"sid": "d40_le21_v014_0",
+"role": "N",
+"text": "A widow, or a divorced woman, or profane, or an harlot, these shall he not take: but he shall take a virgin of his own people to wife.",
+"ref": "Leviticus 21:14",
+"st": 522.2654650000001,
+"d": 9.734603
+},
+{
+"sid": "d40_le21_v015_0",
+"role": "N",
+"text": "Neither shall he profane his seed among his people: for I the LORD do sanctify him.",
+"ref": "Leviticus 21:15",
+"st": 532.4500680000001,
+"d": 5.75873
+},
+{
+"sid": "d40_le21_v016_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 21:16",
+"st": 538.658798,
+"d": 2.420385
+},
+{
+"sid": "d40_le21_v017_0",
+"role": "N",
+"text": "Speak unto Aaron, saying, Whosoever he be of thy seed in their generations that hath any blemish, let him not approach to offer the bread of his God.",
+"ref": "Leviticus 21:17",
+"st": 541.5291830000001,
+"d": 10.961678
+},
+{
+"sid": "d40_le21_v018_0",
+"role": "N",
+"text": "For whatsoever man he be that hath a blemish, he shall not approach: a blind man, or a lame, or he that hath a flat nose, or any thing superfluous,",
+"ref": "Leviticus 21:18",
+"st": 552.9408610000002,
+"d": 10.734966
+},
+{
+"sid": "d40_le21_v019_0",
+"role": "N",
+"text": "Or a man that is brokenfooted, or brokenhanded,",
+"ref": "Leviticus 21:19",
+"st": 564.1258270000002,
+"d": 2.919297
+},
+{
+"sid": "d40_le21_v020_0",
+"role": "N",
+"text": "Or crookbackt, or a dwarf, or that hath a blemish in his eye, or be scurvy, or scabbed, or hath his stones broken;",
+"ref": "Leviticus 21:20",
+"st": 567.4951240000001,
+"d": 8.531519
+},
+{
+"sid": "d40_le21_v021_0",
+"role": "N",
+"text": "No man that hath a blemish of the seed of Aaron the priest shall come nigh to offer the offerings of the LORD made by fire: he hath a blemish; he shall not come nigh to offer the bread of his God.",
+"ref": "Leviticus 21:21",
+"st": 576.4766430000002,
+"d": 14.594376
+},
+{
+"sid": "d40_le21_v022_0",
+"role": "N",
+"text": "He shall eat the bread of his God, both of the most holy, and of the holy.",
+"ref": "Leviticus 21:22",
+"st": 591.5210190000003,
+"d": 4.879796
+},
+{
+"sid": "d40_le21_v023_0",
+"role": "N",
+"text": "Only he shall not go in unto the vail, nor come nigh unto the altar, because he hath a blemish; that he profane not my sanctuaries: for I the LORD do sanctify them.",
+"ref": "Leviticus 21:23",
+"st": 596.8508150000002,
+"d": 12.07898
+},
+{
+"sid": "d40_le21_v024_0",
+"role": "N",
+"text": "And Moses told it unto Aaron, and to his sons, and unto all the children of Israel.",
+"ref": "Leviticus 21:24",
+"st": 609.3797950000003,
+"d": 5.831043
+},
+{
+"sid": "d40_cle22",
+"role": "H",
+"text": "Leviticus, chapter 22.",
+"ref": "",
+"st": 616.1108380000003,
+"d": 1.336757
+},
+{
+"sid": "d40_le22_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 22:1",
+"st": 618.3475950000003,
+"d": 2.420385
+},
+{
+"sid": "d40_le22_v002_0",
+"role": "N",
+"text": "Speak unto Aaron and to his sons, that they separate themselves from the holy things of the children of Israel, and that they profane not my holy name in those things which they hallow unto me: I am the LORD.",
+"ref": "Leviticus 22:2",
+"st": 621.2179800000004,
+"d": 15.572313
+},
+{
+"sid": "d40_le22_v003_0",
+"role": "N",
+"text": "Say unto them, Whosoever he be of all your seed among your generations, that goeth unto the holy things, which the children of Israel hallow unto the LORD, having his uncleanness upon him, that soul shall be cut off from my presence: I am the LORD.",
+"ref": "Leviticus 22:3",
+"st": 637.2402930000004,
+"d": 18.650045
+},
+{
+"sid": "d40_le22_v004_0",
+"role": "N",
+"text": "What man soever of the seed of Aaron is a leper, or hath a running issue; he shall not eat of the holy things, until he be clean. And whoso toucheth any thing that is unclean by the dead, or a man whose seed goeth from him;",
+"ref": "Leviticus 22:4",
+"st": 656.3403380000004,
+"d": 16.580272
+},
+{
+"sid": "d40_le22_v005_0",
+"role": "N",
+"text": "Or whosoever toucheth any creeping thing, whereby he may be made unclean, or a man of whom he may take uncleanness, whatsoever uncleanness he hath;",
+"ref": "Leviticus 22:5",
+"st": 673.3706100000004,
+"d": 10.787098
+},
+{
+"sid": "d40_le22_v006_0",
+"role": "N",
+"text": "The soul which hath touched any such shall be unclean until even, and shall not eat of the holy things, unless he wash his flesh with water.",
+"ref": "Leviticus 22:6",
+"st": 684.6077080000003,
+"d": 10.241723
+},
+{
+"sid": "d40_le22_v007_0",
+"role": "N",
+"text": "And when the sun is down, he shall be clean, and shall afterward eat of the holy things; because it is his food.",
+"ref": "Leviticus 22:7",
+"st": 695.2994310000004,
+"d": 8.076757
+},
+{
+"sid": "d40_le22_v008_0",
+"role": "N",
+"text": "That which dieth of itself, or is torn with beasts, he shall not eat to defile himself therewith: I am the LORD.",
+"ref": "Leviticus 22:8",
+"st": 703.8261880000003,
+"d": 8.104603
+},
+{
+"sid": "d40_le22_v009_0",
+"role": "N",
+"text": "They shall therefore keep mine ordinance, lest they bear sin for it, and die therefore, if they profane it: I the LORD do sanctify them.",
+"ref": "Leviticus 22:9",
+"st": 712.3807910000004,
+"d": 9.802585
+},
+{
+"sid": "d40_le22_v010_0",
+"role": "N",
+"text": "There shall no stranger eat of the holy thing: a sojourner of the priest, or an hired servant, shall not eat of the holy thing.",
+"ref": "Leviticus 22:10",
+"st": 722.6333760000003,
+"d": 9.238753
+},
+{
+"sid": "d40_le22_v011_0",
+"role": "N",
+"text": "But if the priest buy any soul with his money, he shall eat of it, and he that is born in his house: they shall eat of his meat.",
+"ref": "Leviticus 22:11",
+"st": 732.3221290000004,
+"d": 9.096168
+},
+{
+"sid": "d40_le22_v012_0",
+"role": "N",
+"text": "If the priest's daughter also be married unto a stranger, she may not eat of an offering of the holy things.",
+"ref": "Leviticus 22:12",
+"st": 741.8682970000003,
+"d": 7.801542
+},
+{
+"sid": "d40_le22_v013_0",
+"role": "N",
+"text": "But if the priest's daughter be a widow, or divorced, and have no child, and is returned unto her father's house, as in her youth, she shall eat of her father's meat: but there shall no stranger eat thereof.",
+"ref": "Leviticus 22:13",
+"st": 750.1198390000003,
+"d": 15.153515
+},
+{
+"sid": "d40_le22_v014_0",
+"role": "N",
+"text": "And if a man eat of the holy thing unwittingly, then he shall put the fifth part thereof unto it, and shall give it unto the priest with the holy thing.",
+"ref": "Leviticus 22:14",
+"st": 765.7233540000003,
+"d": 11.239728
+},
+{
+"sid": "d40_le22_v015_0",
+"role": "N",
+"text": "And they shall not profane the holy things of the children of Israel, which they offer unto the LORD;",
+"ref": "Leviticus 22:15",
+"st": 777.4130820000003,
+"d": 7.226961
+},
+{
+"sid": "d40_le22_v016_0",
+"role": "N",
+"text": "Or suffer them to bear the iniquity of trespass, when they eat their holy things: for I the LORD do sanctify them.",
+"ref": "Leviticus 22:16",
+"st": 785.0900430000003,
+"d": 8.17288
+},
+{
+"sid": "d40_le22_v017_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 22:17",
+"st": 793.7129230000003,
+"d": 2.420385
+},
+{
+"sid": "d40_le22_v018_0",
+"role": "N",
+"text": "Speak unto Aaron, and to his sons, and unto all the children of Israel, and say unto them, Whatsoever he be of the house of Israel, or of the strangers in Israel, that will offer his oblation for all his vows, and for all his freewill offerings, which they will offer unto the LORD for a burnt offering;",
+"ref": "Leviticus 22:18",
+"st": 796.5833080000003,
+"d": 22.680544
+},
+{
+"sid": "d40_le22_v019_0",
+"role": "N",
+"text": "Ye shall offer at your own will a male without blemish, of the beeves, of the sheep, or of the goats.",
+"ref": "Leviticus 22:19",
+"st": 819.7138520000003,
+"d": 7.360839
+},
+{
+"sid": "d40_le22_v020_0",
+"role": "N",
+"text": "But whatsoever hath a blemish, that shall ye not offer: for it shall not be acceptable for you.",
+"ref": "Leviticus 22:20",
+"st": 827.5246910000003,
+"d": 6.746599
+},
+{
+"sid": "d40_le22_v021_0",
+"role": "N",
+"text": "And whosoever offereth a sacrifice of peace offerings unto the LORD to accomplish his vow, or a freewill offering in beeves or sheep, it shall be perfect to be accepted; there shall be no blemish therein.",
+"ref": "Leviticus 22:21",
+"st": 834.7212900000003,
+"d": 15.255805
+},
+{
+"sid": "d40_le22_v022_0",
+"role": "N",
+"text": "Blind, or broken, or maimed, or having a wen, or scurvy, or scabbed, ye shall not offer these unto the LORD, nor make an offering by fire of them upon the altar unto the LORD.",
+"ref": "Leviticus 22:22",
+"st": 850.4270950000003,
+"d": 13.038005
+},
+{
+"sid": "d40_le22_v023_0",
+"role": "N",
+"text": "Either a bullock or a lamb that hath any thing superfluous or lacking in his parts, that mayest thou offer for a freewill offering; but for a vow it shall not be accepted.",
+"ref": "Leviticus 22:23",
+"st": 863.9151000000004,
+"d": 12.694263
+},
+{
+"sid": "d40_le22_v024_0",
+"role": "N",
+"text": "Ye shall not offer unto the LORD that which is bruised, or crushed, or broken, or cut; neither shall ye make any offering thereof in your land.",
+"ref": "Leviticus 22:24",
+"st": 877.0593630000004,
+"d": 10.618481
+},
+{
+"sid": "d40_le22_v025_0",
+"role": "N",
+"text": "Neither from a stranger's hand shall ye offer the bread of your God of any of these; because their corruption is in them, and blemishes be in them: they shall not be accepted for you.",
+"ref": "Leviticus 22:25",
+"st": 888.1278440000004,
+"d": 13.526508
+},
+{
+"sid": "d40_le22_v026_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 22:26",
+"st": 902.1043520000004,
+"d": 2.420385
+},
+{
+"sid": "d40_le22_v027_0",
+"role": "N",
+"text": "When a bullock, or a sheep, or a goat, is brought forth, then it shall be seven days under the dam; and from the eighth day and thenceforth it shall be accepted for an offering made by fire unto the LORD.",
+"ref": "Leviticus 22:27",
+"st": 904.9747370000005,
+"d": 15.268299
+},
+{
+"sid": "d40_le22_v028_0",
+"role": "N",
+"text": "And whether it be cow or ewe, ye shall not kill it and her young both in one day.",
+"ref": "Leviticus 22:28",
+"st": 920.6930360000005,
+"d": 5.661293
+},
+{
+"sid": "d40_le22_v029_0",
+"role": "N",
+"text": "And when ye will offer a sacrifice of thanksgiving unto the LORD, offer it at your own will.",
+"ref": "Leviticus 22:29",
+"st": 926.8043290000005,
+"d": 6.529433
+},
+{
+"sid": "d40_le22_v030_0",
+"role": "N",
+"text": "On the same day it shall be eaten up; ye shall leave none of it until the morrow: I am the LORD.",
+"ref": "Leviticus 22:30",
+"st": 933.7837620000005,
+"d": 6.654263
+},
+{
+"sid": "d40_le22_v031_0",
+"role": "N",
+"text": "Therefore shall ye keep my commandments, and do them: I am the LORD.",
+"ref": "Leviticus 22:31",
+"st": 940.8880250000004,
+"d": 4.420431
+},
+{
+"sid": "d40_le22_v032_0",
+"role": "N",
+"text": "Neither shall ye profane my holy name; but I will be hallowed among the children of Israel: I am the LORD which hallow you,",
+"ref": "Leviticus 22:32",
+"st": 945.7584560000005,
+"d": 8.936803
+},
+{
+"sid": "d40_le22_v033_0",
+"role": "N",
+"text": "That brought you out of the land of Egypt, to be your God: I am the LORD.",
+"ref": "Leviticus 22:33",
+"st": 955.1452590000005,
+"d": 4.55093
+},
+{
+"sid": "d40_h9",
+"role": "H",
+"text": "So here's my question for you. In what part of your life is God asking you to look different from the people around you? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus twenty-three and twenty-four. The feasts of the Lord, His appointed times. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 960.5961890000004,
+"d": 31.510635
+}
+],
+"missing": [],
+"tot": 995.5068240000004
+}
