@@ -1,0 +1,582 @@
+{
+"tl": [
+{
+"sid": "d38_h0",
+"role": "H",
+"text": "Family, once a year the high priest goes behind the veil, into the most holy place, with a cloud of incense so he does not die. Would you believe one goat carries the sins of the whole nation away into the wilderness, never to come back?",
+"ref": "",
+"st": 1.0,
+"d": 16.264921
+},
+{
+"sid": "d38_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 38 of three hundred sixty-five. Today is Leviticus chapters fifteen and sixteen, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 15.",
+"ref": "",
+"st": 18.164921,
+"d": 21.164512
+},
+{
+"sid": "d38_le15_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses and to Aaron, saying,",
+"ref": "Leviticus 15:1",
+"st": 40.229433,
+"d": 3.362086
+},
+{
+"sid": "d38_le15_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, and say unto them, When any man hath a running issue out of his flesh, because of his issue he is unclean.",
+"ref": "Leviticus 15:2",
+"st": 44.041519,
+"d": 9.911088
+},
+{
+"sid": "d38_le15_v003_0",
+"role": "N",
+"text": "And this shall be his uncleanness in his issue: whether his flesh run with his issue, or his flesh be stopped from his issue, it is his uncleanness.",
+"ref": "Leviticus 15:3",
+"st": 54.402607,
+"d": 10.860045
+},
+{
+"sid": "d38_le15_v004_0",
+"role": "N",
+"text": "Every bed, whereon he lieth that hath the issue, is unclean: and every thing, whereon he sitteth, shall be unclean.",
+"ref": "Leviticus 15:4",
+"st": 65.712652,
+"d": 8.318798
+},
+{
+"sid": "d38_le15_v005_0",
+"role": "N",
+"text": "And whosoever toucheth his bed shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:5",
+"st": 74.48145000000001,
+"d": 8.199388
+},
+{
+"sid": "d38_le15_v006_0",
+"role": "N",
+"text": "And he that sitteth on any thing whereon he sat that hath the issue shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:6",
+"st": 83.13083800000001,
+"d": 11.089048
+},
+{
+"sid": "d38_le15_v007_0",
+"role": "N",
+"text": "And he that toucheth the flesh of him that hath the issue shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:7",
+"st": 94.669886,
+"d": 10.232834
+},
+{
+"sid": "d38_le15_v008_0",
+"role": "N",
+"text": "And if he that hath the issue spit upon him that is clean; then he shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:8",
+"st": 105.35272,
+"d": 11.068005
+},
+{
+"sid": "d38_le15_v009_0",
+"role": "N",
+"text": "And what saddle soever he rideth upon that hath the issue shall be unclean.",
+"ref": "Leviticus 15:9",
+"st": 116.87072500000001,
+"d": 5.195805
+},
+{
+"sid": "d38_le15_v010_0",
+"role": "N",
+"text": "And whosoever toucheth any thing that was under him shall be unclean until the even: and he that beareth any of those things shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:10",
+"st": 122.51653,
+"d": 15.495351
+},
+{
+"sid": "d38_le15_v011_0",
+"role": "N",
+"text": "And whomsoever he toucheth that hath the issue, and hath not rinsed his hands in water, he shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:11",
+"st": 138.461881,
+"d": 12.807596
+},
+{
+"sid": "d38_le15_v012_0",
+"role": "N",
+"text": "And the vessel of earth, that he toucheth which hath the issue, shall be broken: and every vessel of wood shall be rinsed in water.",
+"ref": "Leviticus 15:12",
+"st": 151.719477,
+"d": 9.544807
+},
+{
+"sid": "d38_le15_v013_0",
+"role": "N",
+"text": "And when he that hath an issue is cleansed of his issue; then he shall number to himself seven days for his cleansing, and wash his clothes, and bathe his flesh in running water, and shall be clean.",
+"ref": "Leviticus 15:13",
+"st": 161.71428400000002,
+"d": 14.763311
+},
+{
+"sid": "d38_le15_v014_0",
+"role": "N",
+"text": "And on the eighth day he shall take to him two turtledoves, or two young pigeons, and come before the LORD unto the door of the tabernacle of the congregation, and give them unto the priest:",
+"ref": "Leviticus 15:14",
+"st": 176.92759500000003,
+"d": 14.15381
+},
+{
+"sid": "d38_le15_v015_0",
+"role": "N",
+"text": "And the priest shall offer them, the one for a sin offering, and the other for a burnt offering; and the priest shall make an atonement for him before the LORD for his issue.",
+"ref": "Leviticus 15:15",
+"st": 191.53140500000003,
+"d": 12.411519
+},
+{
+"sid": "d38_le15_v016_0",
+"role": "N",
+"text": "And if any man's seed of copulation go out from him, then he shall wash all his flesh in water, and be unclean until the even.",
+"ref": "Leviticus 15:16",
+"st": 204.39292400000002,
+"d": 9.230635
+},
+{
+"sid": "d38_le15_v017_0",
+"role": "N",
+"text": "And every garment, and every skin, whereon is the seed of copulation, shall be washed with water, and be unclean until the even.",
+"ref": "Leviticus 15:17",
+"st": 214.07355900000002,
+"d": 9.279887
+},
+{
+"sid": "d38_le15_v018_0",
+"role": "N",
+"text": "The woman also with whom man shall lie with seed of copulation, they shall both bathe themselves in water, and be unclean until the even.",
+"ref": "Leviticus 15:18",
+"st": 223.803446,
+"d": 9.967551
+},
+{
+"sid": "d38_le15_v019_0",
+"role": "N",
+"text": "And if a woman have an issue, and her issue in her flesh be blood, she shall be put apart seven days: and whosoever toucheth her shall be unclean until the even.",
+"ref": "Leviticus 15:19",
+"st": 234.220997,
+"d": 11.839546
+},
+{
+"sid": "d38_le15_v020_0",
+"role": "N",
+"text": "And every thing that she lieth upon in her separation shall be unclean: every thing also that she sitteth upon shall be unclean.",
+"ref": "Leviticus 15:20",
+"st": 246.510543,
+"d": 9.327302
+},
+{
+"sid": "d38_le15_v021_0",
+"role": "N",
+"text": "And whosoever toucheth her bed shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:21",
+"st": 256.287845,
+"d": 8.153311
+},
+{
+"sid": "d38_le15_v022_0",
+"role": "N",
+"text": "And whosoever toucheth any thing that she sat upon shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:22",
+"st": 264.891156,
+"d": 9.683265
+},
+{
+"sid": "d38_le15_v023_0",
+"role": "N",
+"text": "And if it be on her bed, or on any thing whereon she sitteth, when he toucheth it, he shall be unclean until the even.",
+"ref": "Leviticus 15:23",
+"st": 275.024421,
+"d": 8.542063
+},
+{
+"sid": "d38_le15_v024_0",
+"role": "N",
+"text": "And if any man lie with her at all, and her flowers be upon him, he shall be unclean seven days; and all the bed whereon he lieth shall be unclean.",
+"ref": "Leviticus 15:24",
+"st": 284.016484,
+"d": 10.848844
+},
+{
+"sid": "d38_le15_v025_0",
+"role": "N",
+"text": "And if a woman have an issue of her blood many days out of the time of her separation, or if it run beyond the time of her separation; all the days of the issue of her uncleanness shall be as the days of her separation: she shall be unclean.",
+"ref": "Leviticus 15:25",
+"st": 295.31532799999997,
+"d": 17.884966
+},
+{
+"sid": "d38_le15_v026_0",
+"role": "N",
+"text": "Every bed whereon she lieth all the days of her issue shall be unto her as the bed of her separation: and whatsoever she sitteth upon shall be unclean, as the uncleanness of her separation.",
+"ref": "Leviticus 15:26",
+"st": 313.650294,
+"d": 14.065215
+},
+{
+"sid": "d38_le15_v027_0",
+"role": "N",
+"text": "And whosoever toucheth those things shall be unclean, and shall wash his clothes, and bathe himself in water, and be unclean until the even.",
+"ref": "Leviticus 15:27",
+"st": 328.165509,
+"d": 10.242086
+},
+{
+"sid": "d38_le15_v028_0",
+"role": "N",
+"text": "But if she be cleansed of her issue, then she shall number to herself seven days, and after that she shall be clean.",
+"ref": "Leviticus 15:28",
+"st": 338.857595,
+"d": 8.161134
+},
+{
+"sid": "d38_le15_v029_0",
+"role": "N",
+"text": "And on the eighth day she shall take unto her two turtles, or two young pigeons, and bring them unto the priest, to the door of the tabernacle of the congregation.",
+"ref": "Leviticus 15:29",
+"st": 347.468729,
+"d": 12.010771
+},
+{
+"sid": "d38_le15_v030_0",
+"role": "N",
+"text": "And the priest shall offer the one for a sin offering, and the other for a burnt offering; and the priest shall make an atonement for her before the LORD for the issue of her uncleanness.",
+"ref": "Leviticus 15:30",
+"st": 359.9295,
+"d": 13.432766
+},
+{
+"sid": "d38_le15_v031_0",
+"role": "N",
+"text": "Thus shall ye separate the children of Israel from their uncleanness; that they die not in their uncleanness, when they defile my tabernacle that is among them.",
+"ref": "Leviticus 15:31",
+"st": 373.812266,
+"d": 11.717642
+},
+{
+"sid": "d38_le15_v032_0",
+"role": "N",
+"text": "This is the law of him that hath an issue, and of him whose seed goeth from him, and is defiled therewith;",
+"ref": "Leviticus 15:32",
+"st": 385.979908,
+"d": 7.327959
+},
+{
+"sid": "d38_le15_v033_0",
+"role": "N",
+"text": "And of her that is sick of her flowers, and of him that hath an issue, of the man, and of the woman, and of him that lieth with her that is unclean.",
+"ref": "Leviticus 15:33",
+"st": 393.75786700000003,
+"d": 10.886893
+},
+{
+"sid": "d38_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now stop here. This is the Day of Atonement. Aaron lays both hands on the live goat and confesses all the sins of Israel over it. Listen to every step. Leviticus, chapter 16.",
+"ref": "",
+"st": 405.54476000000005,
+"d": 22.272517
+},
+{
+"sid": "d38_le16_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses after the death of the two sons of Aaron, when they offered before the LORD, and died;",
+"ref": "Leviticus 16:1",
+"st": 428.7172770000001,
+"d": 8.409501
+},
+{
+"sid": "d38_le16_v002_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Leviticus 16:2",
+"st": 437.5767780000001,
+"d": 1.736213
+},
+{
+"sid": "d38_le16_v002_1",
+"role": "god",
+"text": "Speak unto Aaron thy brother, that he come not at all times into the holy place within the vail before the mercy seat, which is upon the ark; that he die not: for I will appear in the cloud upon the mercy seat.",
+"ref": "Leviticus 16:2",
+"st": 439.49299100000013,
+"d": 13.99034
+},
+{
+"sid": "d38_le16_v003_0",
+"role": "N",
+"text": "Thus shall Aaron come into the holy place: with a young bullock for a sin offering, and a ram for a burnt offering.",
+"ref": "Leviticus 16:3",
+"st": 453.9333310000001,
+"d": 8.041224
+},
+{
+"sid": "d38_le16_v004_0",
+"role": "N",
+"text": "He shall put on the holy linen coat, and he shall have the linen breeches upon his flesh, and shall be girded with a linen girdle, and with the linen mitre shall he be attired: these are holy garments; therefore shall he wash his flesh in water, and so put them on.",
+"ref": "Leviticus 16:4",
+"st": 462.4245550000001,
+"d": 19.445102
+},
+{
+"sid": "d38_le16_v005_0",
+"role": "N",
+"text": "And he shall take of the congregation of the children of Israel two kids of the goats for a sin offering, and one ram for a burnt offering.",
+"ref": "Leviticus 16:5",
+"st": 482.3196570000001,
+"d": 10.203424
+},
+{
+"sid": "d38_le16_v006_0",
+"role": "N",
+"text": "And Aaron shall offer his bullock of the sin offering, which is for himself, and make an atonement for himself, and for his house.",
+"ref": "Leviticus 16:6",
+"st": 492.9730810000001,
+"d": 9.498005
+},
+{
+"sid": "d38_le16_v007_0",
+"role": "N",
+"text": "And he shall take the two goats, and present them before the LORD at the door of the tabernacle of the congregation.",
+"ref": "Leviticus 16:7",
+"st": 502.9210860000001,
+"d": 8.344558
+},
+{
+"sid": "d38_le16_v008_0",
+"role": "N",
+"text": "And Aaron shall cast lots upon the two goats; one lot for the LORD, and the other lot for the scapegoat.",
+"ref": "Leviticus 16:8",
+"st": 511.7156440000001,
+"d": 7.461882
+},
+{
+"sid": "d38_le16_v009_0",
+"role": "N",
+"text": "And Aaron shall bring the goat upon which the LORD's lot fell, and offer him for a sin offering.",
+"ref": "Leviticus 16:9",
+"st": 519.6275260000001,
+"d": 6.857098
+},
+{
+"sid": "d38_le16_v010_0",
+"role": "N",
+"text": "But the goat, on which the lot fell to be the scapegoat, shall be presented alive before the LORD, to make an atonement with him, and to let him go for a scapegoat into the wilderness.",
+"ref": "Leviticus 16:10",
+"st": 526.9346240000001,
+"d": 13.658934
+},
+{
+"sid": "d38_le16_v011_0",
+"role": "N",
+"text": "And Aaron shall bring the bullock of the sin offering, which is for himself, and shall make an atonement for himself, and for his house, and shall kill the bullock of the sin offering which is for himself:",
+"ref": "Leviticus 16:11",
+"st": 541.0435580000001,
+"d": 15.2178
+},
+{
+"sid": "d38_le16_v012_0",
+"role": "N",
+"text": "And he shall take a censer full of burning coals of fire from off the altar before the LORD, and his hands full of sweet incense beaten small, and bring it within the vail:",
+"ref": "Leviticus 16:12",
+"st": 556.711358,
+"d": 12.839297
+},
+{
+"sid": "d38_le16_v013_0",
+"role": "N",
+"text": "And he shall put the incense upon the fire before the LORD, that the cloud of the incense may cover the mercy seat that is upon the testimony, that he die not:",
+"ref": "Leviticus 16:13",
+"st": 570.000655,
+"d": 11.769683
+},
+{
+"sid": "d38_le16_v014_0",
+"role": "N",
+"text": "And he shall take of the blood of the bullock, and sprinkle it with his finger upon the mercy seat eastward; and before the mercy seat shall he sprinkle of the blood with his finger seven times.",
+"ref": "Leviticus 16:14",
+"st": 582.2203380000001,
+"d": 14.454172
+},
+{
+"sid": "d38_le16_v015_0",
+"role": "N",
+"text": "Then shall he kill the goat of the sin offering, that is for the people, and bring his blood within the vail, and do with that blood as he did with the blood of the bullock, and sprinkle it upon the mercy seat, and before the mercy seat:",
+"ref": "Leviticus 16:15",
+"st": 597.1245100000001,
+"d": 16.99127
+},
+{
+"sid": "d38_le16_v016_0",
+"role": "N",
+"text": "And he shall make an atonement for the holy place, because of the uncleanness of the children of Israel, and because of their transgressions in all their sins: and so shall he do for the tabernacle of the congregation, that remaineth among them in the midst of their uncleanness.",
+"ref": "Leviticus 16:16",
+"st": 614.5657800000001,
+"d": 20.594853
+},
+{
+"sid": "d38_le16_v017_0",
+"role": "N",
+"text": "And there shall be no man in the tabernacle of the congregation when he goeth in to make an atonement in the holy place, until he come out, and have made an atonement for himself, and for his household, and for all the congregation of Israel.",
+"ref": "Leviticus 16:17",
+"st": 635.6106330000001,
+"d": 18.192766
+},
+{
+"sid": "d38_le16_v018_0",
+"role": "N",
+"text": "And he shall go out unto the altar that is before the LORD, and make an atonement for it; and shall take of the blood of the bullock, and of the blood of the goat, and put it upon the horns of the altar round about.",
+"ref": "Leviticus 16:18",
+"st": 654.2533990000002,
+"d": 15.599932
+},
+{
+"sid": "d38_le16_v019_0",
+"role": "N",
+"text": "And he shall sprinkle of the blood upon it with his finger seven times, and cleanse it, and hallow it from the uncleanness of the children of Israel.",
+"ref": "Leviticus 16:19",
+"st": 670.3033310000002,
+"d": 10.964376
+},
+{
+"sid": "d38_le16_v020_0",
+"role": "N",
+"text": "And when he hath made an end of reconciling the holy place, and the tabernacle of the congregation, and the altar, he shall bring the live goat:",
+"ref": "Leviticus 16:20",
+"st": 681.7177070000001,
+"d": 10.580431
+},
+{
+"sid": "d38_le16_v021_0",
+"role": "N",
+"text": "And Aaron shall lay both his hands upon the head of the live goat, and confess over him all the iniquities of the children of Israel, and all their transgressions in all their sins, putting them upon the head of the goat, and shall send him away by the hand of a fit man into the wilderness:",
+"ref": "Leviticus 16:21",
+"st": 692.7481380000002,
+"d": 21.746395
+},
+{
+"sid": "d38_le16_v022_0",
+"role": "N",
+"text": "And the goat shall bear upon him all their iniquities unto a land not inhabited: and he shall let go the goat in the wilderness.",
+"ref": "Leviticus 16:22",
+"st": 714.9445330000002,
+"d": 9.417846
+},
+{
+"sid": "d38_le16_v023_0",
+"role": "N",
+"text": "And Aaron shall come into the tabernacle of the congregation, and shall put off the linen garments, which he put on when he went into the holy place, and shall leave them there:",
+"ref": "Leviticus 16:23",
+"st": 724.8123790000002,
+"d": 13.14746
+},
+{
+"sid": "d38_le16_v024_0",
+"role": "N",
+"text": "And he shall wash his flesh with water in the holy place, and put on his garments, and come forth, and offer his burnt offering, and the burnt offering of the people, and make an atonement for himself, and for the people.",
+"ref": "Leviticus 16:24",
+"st": 738.4098390000001,
+"d": 16.446961
+},
+{
+"sid": "d38_le16_v025_0",
+"role": "N",
+"text": "And the fat of the sin offering shall he burn upon the altar.",
+"ref": "Leviticus 16:25",
+"st": 755.3068000000002,
+"d": 4.145805
+},
+{
+"sid": "d38_le16_v026_0",
+"role": "N",
+"text": "And he that let go the goat for the scapegoat shall wash his clothes, and bathe his flesh in water, and afterward come into the camp.",
+"ref": "Leviticus 16:26",
+"st": 759.9026050000002,
+"d": 9.70517
+},
+{
+"sid": "d38_le16_v027_0",
+"role": "N",
+"text": "And the bullock for the sin offering, and the goat for the sin offering, whose blood was brought in to make atonement in the holy place, shall one carry forth without the camp; and they shall burn in the fire their skins, and their flesh, and their dung.",
+"ref": "Leviticus 16:27",
+"st": 770.0577750000002,
+"d": 18.644376
+},
+{
+"sid": "d38_le16_v028_0",
+"role": "N",
+"text": "And he that burneth them shall wash his clothes, and bathe his flesh in water, and afterward he shall come into the camp.",
+"ref": "Leviticus 16:28",
+"st": 789.1521510000002,
+"d": 8.348254
+},
+{
+"sid": "d38_le16_v029_0",
+"role": "N",
+"text": "And this shall be a statute for ever unto you: that in the seventh month, on the tenth day of the month, ye shall afflict your souls, and do no work at all, whether it be one of your own country, or a stranger that sojourneth among you:",
+"ref": "Leviticus 16:29",
+"st": 797.9504050000003,
+"d": 17.490839
+},
+{
+"sid": "d38_le16_v030_0",
+"role": "N",
+"text": "For on that day shall the priest make an atonement for you, to cleanse you, that ye may be clean from all your sins before the LORD.",
+"ref": "Leviticus 16:30",
+"st": 815.8912440000003,
+"d": 9.569546
+},
+{
+"sid": "d38_le16_v031_0",
+"role": "N",
+"text": "It shall be a sabbath of rest unto you, and ye shall afflict your souls, by a statute for ever.",
+"ref": "Leviticus 16:31",
+"st": 825.9107900000002,
+"d": 6.824717
+},
+{
+"sid": "d38_le16_v032_0",
+"role": "N",
+"text": "And the priest, whom he shall anoint, and whom he shall consecrate to minister in the priest's office in his father's stead, shall make the atonement, and shall put on the linen clothes, even the holy garments:",
+"ref": "Leviticus 16:32",
+"st": 833.1855070000003,
+"d": 15.787188
+},
+{
+"sid": "d38_le16_v033_0",
+"role": "N",
+"text": "And he shall make an atonement for the holy sanctuary, and he shall make an atonement for the tabernacle of the congregation, and for the altar, and he shall make an atonement for the priests, and for all the people of the congregation.",
+"ref": "Leviticus 16:33",
+"st": 849.4226950000002,
+"d": 17.653764
+},
+{
+"sid": "d38_le16_v034_0",
+"role": "N",
+"text": "And this shall be an everlasting statute unto you, to make an atonement for the children of Israel for all their sins once a year. And he did as the LORD commanded Moses.",
+"ref": "Leviticus 16:34",
+"st": 867.5264590000002,
+"d": 12.59263
+},
+{
+"sid": "d38_h9",
+"role": "H",
+"text": "So here's my question for you. What sin are you still carrying that God has already sent away? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus seventeen through nineteen. Love thy neighbour as thyself. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 881.0190890000001,
+"d": 28.630091
+}
+],
+"missing": [],
+"tot": 913.0491800000001
+}
