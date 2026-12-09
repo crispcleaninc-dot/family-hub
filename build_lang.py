@@ -7,6 +7,8 @@ L = json.load(open('lang.json'))[LANG]
 TARGET = 2 * 3600
 BOOKS = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation']
 BIB = json.load(open(L['bible']))['books'] if L['bible'] else None
+DARBY = json.load(open('bib/FreJND.json'))['books'] if LANG == 'fr' else None
+RVC = json.load(open('bib/SpaRV.json'))['books'] if LANG == 'fr' else None   # KJV-numbered verse counts, to catch Darby's Hebrew numbering
 # ---- translations: NLLB machine translation (tr_all.json) with hand translations layered on top (hand_<lang>.json)
 TR = {}
 for f in ('tr_all.json', 'hand_%s.json' % LANG):
@@ -18,16 +20,22 @@ def parse_ref(ref):
     m = re.match(r'^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$', ref.strip())
     b = m.group(1); b = 'Psalms' if b == 'Psalm' else b
     return BOOKS.index(b), int(m.group(2)), m.group(3) and int(m.group(3)), m.group(4) and int(m.group(4))
+VER = [L['ver']]
 def verse(r):
     """Scripture in the language: es Reina-Valera 1909, fr Synodale 1921 (public domain), sw machine translation of the KJV."""
     if BIB:
         bi, c, v1, v2 = parse_ref(r['ref'])
-        vs = BIB[bi]['chapters'][c - 1]['verses']
+        src, VER[0] = BIB, L['ver']
+        if DARBY and 18 != bi < 39:
+            src, VER[0] = DARBY, 'Darby 1885'
+            if len(DARBY[bi]['chapters'][c - 1]['verses']) != len(RVC[bi]['chapters'][c - 1]['verses']): raise KeyError('numbering')
+        vs = src[bi]['chapters'][c - 1]['verses']
         if v1 is None: v1, v2 = 1, min(6, len(vs))
         txt = ' '.join(x['text'].strip() for x in vs if v1 <= x['verse'] <= (v2 or v1))
         if bi == 18 and v1 == 1:
             m = re.match(r'^((Salmo|Al Músico|Masquil|Mictam|Cántico|Oración|Psaume|Au chef|Cantique|Prière|Maskil|Hymne|Méditation)[^.;]*[.;])\s+(.+)$', txt)
             if m: txt = m.group(3)
+        if LANG == 'fr': txt = re.sub(r"([\u2019'])\s+", r'\1', txt)
         if txt: return txt
         raise KeyError('verse')
     return TR['verse:%d' % r['i']]
@@ -66,7 +74,7 @@ def reel_card(r, t, path):
         vs -= 2
     vy0 = y
     for ln in vl[:8]: items.append((x0 + 20, y, ln, FI(vs), CR)); y += int(vs * 1.3)
-    items.append((x0 + 20, y + 4, t['ref'] + ' (' + L['ver'] + ')', F('sans.ttf', 20), GOLD2)); y += 44
+    items.append((x0 + 20, y + 4, t['ref'] + ' (' + t.get('ver', L['ver']) + ')', F('sans.ttf', 20), GOLD2)); y += 44
     if t.get('think'):
         for ln in wrap(d, L['think'] + '  ·  ' + t['think'], F('sans.ttf', 20), wd)[:2]: items.append((x0, y, ln, F('sans.ttf', 20), GOLD2)); y += 28
     items.append((x0, H - 62, L['foot'], F('sans.ttf', 18), (215, 205, 232)))
@@ -77,7 +85,8 @@ def reel_card(r, t, path):
     d.line([(x0 + 4, vy0 + 4), (x0 + 4, y - 50)], fill=GOLD2, width=3)
     for x, yy, tx, f, c in items: d.text((x, yy), tx, font=f, fill=c)
     im.convert('RGB').save(path)
-R = [r for r in json.load(open(CC + '/tools/share_data.json'))['reels'] if 'hook:%d' % r['i'] in TR and (BIB or 'verse:%d' % r['i'] in TR)]
+HAND = json.load(open('hand_%s.json' % LANG))
+R = [r for r in json.load(open(CC + '/tools/share_data.json'))['reels'] if '%s:hook:%d' % (LANG, r['i']) in HAND and (BIB or 'verse:%d' % r['i'] in TR)]
 print('reels available in', LANG, len(R), flush=True)
 mus = json.load(open(CC + '/assets/streamsafe/streamsafe.json'))['tracks']
 POS = {'reel': ((DAY - dt.date(2026, 12, 9)).days * 100 + {'es': 0, 'fr': 117, 'sw': 61}[LANG]) % len(R), 'mus': 0}
@@ -86,7 +95,7 @@ def reel_t(r):
     g = lambda f: TR['%s:%d' % (f, r['i'])] if r.get(f) else ''
     shown, said = ref_names(r['ref'])
     return dict(hook=g('hook'), thought=g('thought'), think=g('think'), topic=TR.get('topic:' + (r.get('topic') or ''), ''),
-                verse=verse(r), ref=shown, said=said)
+                verse=verse(r), ref=shown, said=said, ver=VER[0])
 def reels_block(name, target):
     parts, t = [], 0.0
     while t < target:
