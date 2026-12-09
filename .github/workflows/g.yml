@@ -1,5 +1,5 @@
 name: fnfd5-img
-on: { push: { branches: ["d34_n4,d34_n5,d34_n6","d38_n1,d38_n2,d38_n3","d38_n4,d38_n5,d38_n6","d39_n1,d39_n2,d39_n3","d39_n4,d39_n5,d39_n6","d40_n1,d40_n2,d40_n3","d40_n4,d40_n5,d40_n6","d41_n1,d41_n2,d41_n3","d41_n4,d41_n5,d41_n6","d42_n1,d42_n2,d42_n3","d42_n4,d42_n5,d42_n6","d43_n1,d43_n2,d43_n3","d43_n4,d43_n5,d43_n6","d44_n1,d44_n2,d44_n3","d44_n4,d44_n5,d44_n6"] } }
+on: { push: { branches: ["fnfd5-img"] } }
 permissions: { contents: write }
 jobs:
   img:
