@@ -1,0 +1,630 @@
+{
+"tl": [
+{
+"sid": "d32_h0",
+"role": "H",
+"text": "Family, the women gave their looking glasses, their mirrors of brass, and they became the laver for washing. Would you believe a whole nation's gifts were weighed and counted down to the last talent and shekel?",
+"ref": "",
+"st": 1.0,
+"d": 14.329887
+},
+{
+"sid": "d32_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 32 of three hundred sixty-five. Today is Exodus chapters thirty-eight and thirty-nine, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 38.",
+"ref": "",
+"st": 16.229886999999998,
+"d": 21.37576
+},
+{
+"sid": "d32_ex38_v001_0",
+"role": "N",
+"text": "And he made the altar of burnt offering of shittim wood: five cubits was the length thereof, and five cubits the breadth thereof; it was foursquare; and three cubits the height thereof.",
+"ref": "Exodus 38:1",
+"st": 38.505646999999996,
+"d": 13.751474
+},
+{
+"sid": "d32_ex38_v002_0",
+"role": "N",
+"text": "And he made the horns thereof on the four corners of it; the horns thereof were of the same: and he overlaid it with brass.",
+"ref": "Exodus 38:2",
+"st": 52.707120999999994,
+"d": 8.9461
+},
+{
+"sid": "d32_ex38_v003_0",
+"role": "N",
+"text": "And he made all the vessels of the altar, the pots, and the shovels, and the basons, and the fleshhooks, and the firepans: all the vessels thereof made he of brass.",
+"ref": "Exodus 38:3",
+"st": 62.10322099999999,
+"d": 12.015351
+},
+{
+"sid": "d32_ex38_v004_0",
+"role": "N",
+"text": "And he made for the altar a brasen grate of network under the compass thereof beneath unto the midst of it.",
+"ref": "Exodus 38:4",
+"st": 74.56857199999999,
+"d": 7.703061
+},
+{
+"sid": "d32_ex38_v005_0",
+"role": "N",
+"text": "And he cast four rings for the four ends of the grate of brass, to be places for the staves.",
+"ref": "Exodus 38:5",
+"st": 82.72163299999998,
+"d": 6.606145
+},
+{
+"sid": "d32_ex38_v006_0",
+"role": "N",
+"text": "And he made the staves of shittim wood, and overlaid them with brass.",
+"ref": "Exodus 38:6",
+"st": 89.77777799999998,
+"d": 4.661678
+},
+{
+"sid": "d32_ex38_v007_0",
+"role": "N",
+"text": "And he put the staves into the rings on the sides of the altar, to bear it withal; he made the altar hollow with boards.",
+"ref": "Exodus 38:7",
+"st": 94.88945599999998,
+"d": 8.701429
+},
+{
+"sid": "d32_ex38_v008_0",
+"role": "N",
+"text": "And he made the laver of brass, and the foot of it of brass, of the lookingglasses of the women assembling, which assembled at the door of the tabernacle of the congregation.",
+"ref": "Exodus 38:8",
+"st": 104.04088499999997,
+"d": 12.836712
+},
+{
+"sid": "d32_ex38_v009_0",
+"role": "N",
+"text": "And he made the court: on the south side southward the hangings of the court were of fine twined linen, an hundred cubits:",
+"ref": "Exodus 38:9",
+"st": 117.32759699999997,
+"d": 8.868685
+},
+{
+"sid": "d32_ex38_v010_0",
+"role": "N",
+"text": "Their pillars were twenty, and their brasen sockets twenty; the hooks of the pillars and their fillets were of silver.",
+"ref": "Exodus 38:10",
+"st": 126.64628199999997,
+"d": 8.516259
+},
+{
+"sid": "d32_ex38_v011_0",
+"role": "N",
+"text": "And for the north side the hangings were an hundred cubits, their pillars were twenty, and their sockets of brass twenty; the hooks of the pillars and their fillets of silver.",
+"ref": "Exodus 38:11",
+"st": 135.61254099999996,
+"d": 12.768209
+},
+{
+"sid": "d32_ex38_v012_0",
+"role": "N",
+"text": "And for the west side were hangings of fifty cubits, their pillars ten, and their sockets ten; the hooks of the pillars and their fillets of silver.",
+"ref": "Exodus 38:12",
+"st": 148.83074999999997,
+"d": 10.833424
+},
+{
+"sid": "d32_ex38_v013_0",
+"role": "N",
+"text": "And for the east side eastward fifty cubits.",
+"ref": "Exodus 38:13",
+"st": 160.11417399999996,
+"d": 2.786644
+},
+{
+"sid": "d32_ex38_v014_0",
+"role": "N",
+"text": "The hangings of the one side of the gate were fifteen cubits; their pillars three, and their sockets three.",
+"ref": "Exodus 38:14",
+"st": 163.35081799999998,
+"d": 7.647506
+},
+{
+"sid": "d32_ex38_v015_0",
+"role": "N",
+"text": "And for the other side of the court gate, on this hand and that hand, were hangings of fifteen cubits; their pillars three, and their sockets three.",
+"ref": "Exodus 38:15",
+"st": 171.44832399999999,
+"d": 10.851769
+},
+{
+"sid": "d32_ex38_v016_0",
+"role": "N",
+"text": "All the hangings of the court round about were of fine twined linen.",
+"ref": "Exodus 38:16",
+"st": 182.750093,
+"d": 4.664717
+},
+{
+"sid": "d32_ex38_v017_0",
+"role": "N",
+"text": "And the sockets for the pillars were of brass; the hooks of the pillars and their fillets of silver; and the overlaying of their chapiters of silver; and all the pillars of the court were filleted with silver.",
+"ref": "Exodus 38:17",
+"st": 187.86481,
+"d": 14.754626
+},
+{
+"sid": "d32_ex38_v018_0",
+"role": "N",
+"text": "And the hanging for the gate of the court was needlework, of blue, and purple, and scarlet, and fine twined linen: and twenty cubits was the length, and the height in the breadth was five cubits, answerable to the hangings of the court.",
+"ref": "Exodus 38:18",
+"st": 203.069436,
+"d": 17.717959
+},
+{
+"sid": "d32_ex38_v019_0",
+"role": "N",
+"text": "And their pillars were four, and their sockets of brass four; their hooks of silver, and the overlaying of their chapiters and their fillets of silver.",
+"ref": "Exodus 38:19",
+"st": 221.237395,
+"d": 11.149478
+},
+{
+"sid": "d32_ex38_v020_0",
+"role": "N",
+"text": "And all the pins of the tabernacle, and of the court round about, were of brass.",
+"ref": "Exodus 38:20",
+"st": 232.836873,
+"d": 5.36068
+},
+{
+"sid": "d32_ex38_v021_0",
+"role": "N",
+"text": "This is the sum of the tabernacle, even of the tabernacle of testimony, as it was counted, according to the commandment of Moses, for the service of the Levites, by the hand of Ithamar, son to Aaron the priest.",
+"ref": "Exodus 38:21",
+"st": 238.647553,
+"d": 15.67551
+},
+{
+"sid": "d32_ex38_v022_0",
+"role": "N",
+"text": "And Bezaleel the son of Uri, the son of Hur, of the tribe of Judah, made all that the LORD commanded Moses.",
+"ref": "Exodus 38:22",
+"st": 254.77306299999998,
+"d": 7.678685
+},
+{
+"sid": "d32_ex38_v023_0",
+"role": "N",
+"text": "And with him was Aholiab, son of Ahisamach, of the tribe of Dan, an engraver, and a cunning workman, and an embroiderer in blue, and in purple, and in scarlet, and fine linen.",
+"ref": "Exodus 38:23",
+"st": 262.901748,
+"d": 13.031587
+},
+{
+"sid": "d32_ex38_v024_0",
+"role": "N",
+"text": "All the gold that was occupied for the work in all the work of the holy place, even the gold of the offering, was twenty and nine talents, and seven hundred and thirty shekels, after the shekel of the sanctuary.",
+"ref": "Exodus 38:24",
+"st": 276.383335,
+"d": 15.572971
+},
+{
+"sid": "d32_ex38_v025_0",
+"role": "N",
+"text": "And the silver of them that were numbered of the congregation was an hundred talents, and a thousand seven hundred and threescore and fifteen shekels, after the shekel of the sanctuary:",
+"ref": "Exodus 38:25",
+"st": 292.406306,
+"d": 13.751088
+},
+{
+"sid": "d32_ex38_v026_0",
+"role": "N",
+"text": "A bekah for every man, that is, half a shekel, after the shekel of the sanctuary, for every one that went to be numbered, from twenty years old and upward, for six hundred thousand and three thousand and five hundred and fifty men.",
+"ref": "Exodus 38:26",
+"st": 306.607394,
+"d": 17.527211
+},
+{
+"sid": "d32_ex38_v027_0",
+"role": "N",
+"text": "And of the hundred talents of silver were cast the sockets of the sanctuary, and the sockets of the vail; an hundred sockets of the hundred talents, a talent for a socket.",
+"ref": "Exodus 38:27",
+"st": 324.584605,
+"d": 12.587438
+},
+{
+"sid": "d32_ex38_v028_0",
+"role": "N",
+"text": "And of the thousand seven hundred seventy and five shekels he made hooks for the pillars, and overlaid their chapiters, and filleted them.",
+"ref": "Exodus 38:28",
+"st": 337.622043,
+"d": 10.001837
+},
+{
+"sid": "d32_ex38_v029_0",
+"role": "N",
+"text": "And the brass of the offering was seventy talents, and two thousand and four hundred shekels.",
+"ref": "Exodus 38:29",
+"st": 348.07388000000003,
+"d": 6.680975
+},
+{
+"sid": "d32_ex38_v030_0",
+"role": "N",
+"text": "And therewith he made the sockets to the door of the tabernacle of the congregation, and the brasen altar, and the brasen grate for it, and all the vessels of the altar,",
+"ref": "Exodus 38:30",
+"st": 355.204855,
+"d": 12.509592
+},
+{
+"sid": "d32_ex38_v031_0",
+"role": "N",
+"text": "And the sockets of the court round about, and the sockets of the court gate, and all the pins of the tabernacle, and all the pins of the court round about.",
+"ref": "Exodus 38:31",
+"st": 368.164447,
+"d": 10.944512
+},
+{
+"sid": "d32_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Pause here. The priest's garments are being finished. A plate of pure gold on the forehead, engraved Holiness to the Lord. Then Moses inspects every piece. Listen to what he finds. Exodus, chapter 39.",
+"ref": "",
+"st": 380.008959,
+"d": 24.034966
+},
+{
+"sid": "d32_ex39_v001_0",
+"role": "N",
+"text": "And of the blue, and purple, and scarlet, they made cloths of service, to do service in the holy place, and made the holy garments for Aaron; as the LORD commanded Moses.",
+"ref": "Exodus 39:1",
+"st": 404.943925,
+"d": 12.640385
+},
+{
+"sid": "d32_ex39_v002_0",
+"role": "N",
+"text": "And he made the ephod of gold, blue, and purple, and scarlet, and fine twined linen.",
+"ref": "Exodus 39:2",
+"st": 418.03431,
+"d": 5.994558
+},
+{
+"sid": "d32_ex39_v003_0",
+"role": "N",
+"text": "And they did beat the gold into thin plates, and cut it into wires, to work it in the blue, and in the purple, and in the scarlet, and in the fine linen, with cunning work.",
+"ref": "Exodus 39:3",
+"st": 424.478868,
+"d": 12.823719
+},
+{
+"sid": "d32_ex39_v004_0",
+"role": "N",
+"text": "They made shoulderpieces for it, to couple it together: by the two edges was it coupled together.",
+"ref": "Exodus 39:4",
+"st": 437.75258699999995,
+"d": 6.860136
+},
+{
+"sid": "d32_ex39_v005_0",
+"role": "N",
+"text": "And the curious girdle of his ephod, that was upon it, was of the same, according to the work thereof; of gold, blue, and purple, and scarlet, and fine twined linen; as the LORD commanded Moses.",
+"ref": "Exodus 39:5",
+"st": 445.06272299999995,
+"d": 14.506553
+},
+{
+"sid": "d32_ex39_v006_0",
+"role": "N",
+"text": "And they wrought onyx stones inclosed in ouches of gold, graven, as signets are graven, with the names of the children of Israel.",
+"ref": "Exodus 39:6",
+"st": 460.01927599999993,
+"d": 9.38873
+},
+{
+"sid": "d32_ex39_v007_0",
+"role": "N",
+"text": "And he put them on the shoulders of the ephod, that they should be stones for a memorial to the children of Israel; as the LORD commanded Moses.",
+"ref": "Exodus 39:7",
+"st": 469.85800599999993,
+"d": 10.314218
+},
+{
+"sid": "d32_ex39_v008_0",
+"role": "N",
+"text": "And he made the breastplate of cunning work, like the work of the ephod; of gold, blue, and purple, and scarlet, and fine twined linen.",
+"ref": "Exodus 39:8",
+"st": 480.62222399999996,
+"d": 9.840227
+},
+{
+"sid": "d32_ex39_v009_0",
+"role": "N",
+"text": "It was foursquare; they made the breastplate double: a span was the length thereof, and a span the breadth thereof, being doubled.",
+"ref": "Exodus 39:9",
+"st": 490.912451,
+"d": 9.474308
+},
+{
+"sid": "d32_ex39_v010_0",
+"role": "N",
+"text": "And they set in it four rows of stones: the first row was a sardius, a topaz, and a carbuncle: this was the first row.",
+"ref": "Exodus 39:10",
+"st": 500.836759,
+"d": 8.662336
+},
+{
+"sid": "d32_ex39_v011_0",
+"role": "N",
+"text": "And the second row, an emerald, a sapphire, and a diamond.",
+"ref": "Exodus 39:11",
+"st": 509.94909499999994,
+"d": 3.923764
+},
+{
+"sid": "d32_ex39_v012_0",
+"role": "N",
+"text": "And the third row, a ligure, an agate, and an amethyst.",
+"ref": "Exodus 39:12",
+"st": 514.322859,
+"d": 3.73898
+},
+{
+"sid": "d32_ex39_v013_0",
+"role": "N",
+"text": "And the fourth row, a beryl, an onyx, and a jasper: they were inclosed in ouches of gold in their inclosings.",
+"ref": "Exodus 39:13",
+"st": 518.511839,
+"d": 7.840295
+},
+{
+"sid": "d32_ex39_v014_0",
+"role": "N",
+"text": "And the stones were according to the names of the children of Israel, twelve, according to their names, like the engravings of a signet, every one with his name, according to the twelve tribes.",
+"ref": "Exodus 39:14",
+"st": 526.802134,
+"d": 14.377642
+},
+{
+"sid": "d32_ex39_v015_0",
+"role": "N",
+"text": "And they made upon the breastplate chains at the ends, of wreathen work of pure gold.",
+"ref": "Exodus 39:15",
+"st": 541.629776,
+"d": 5.768141
+},
+{
+"sid": "d32_ex39_v016_0",
+"role": "N",
+"text": "And they made two ouches of gold, and two gold rings; and put the two rings in the two ends of the breastplate.",
+"ref": "Exodus 39:16",
+"st": 547.8479169999999,
+"d": 7.974104
+},
+{
+"sid": "d32_ex39_v017_0",
+"role": "N",
+"text": "And they put the two wreathen chains of gold in the two rings on the ends of the breastplate.",
+"ref": "Exodus 39:17",
+"st": 556.272021,
+"d": 6.598141
+},
+{
+"sid": "d32_ex39_v018_0",
+"role": "N",
+"text": "And the two ends of the two wreathen chains they fastened in the two ouches, and put them on the shoulderpieces of the ephod, before it.",
+"ref": "Exodus 39:18",
+"st": 563.320162,
+"d": 9.755669
+},
+{
+"sid": "d32_ex39_v019_0",
+"role": "N",
+"text": "And they made two rings of gold, and put them on the two ends of the breastplate, upon the border of it, which was on the side of the ephod inward.",
+"ref": "Exodus 39:19",
+"st": 573.5258309999999,
+"d": 10.783311
+},
+{
+"sid": "d32_ex39_v020_0",
+"role": "N",
+"text": "And they made two other golden rings, and put them on the two sides of the ephod underneath, toward the forepart of it, over against the other coupling thereof, above the curious girdle of the ephod.",
+"ref": "Exodus 39:20",
+"st": 584.7591419999999,
+"d": 14.558299
+},
+{
+"sid": "d32_ex39_v021_0",
+"role": "N",
+"text": "And they did bind the breastplate by his rings unto the rings of the ephod with a lace of blue, that it might be above the curious girdle of the ephod, and that the breastplate might not be loosed from the ephod; as the LORD commanded Moses.",
+"ref": "Exodus 39:21",
+"st": 599.7674409999998,
+"d": 18.091542
+},
+{
+"sid": "d32_ex39_v022_0",
+"role": "N",
+"text": "And he made the robe of the ephod of woven work, all of blue.",
+"ref": "Exodus 39:22",
+"st": 618.3089829999999,
+"d": 4.108798
+},
+{
+"sid": "d32_ex39_v023_0",
+"role": "N",
+"text": "And there was an hole in the midst of the robe, as the hole of an habergeon, with a band round about the hole, that it should not rend.",
+"ref": "Exodus 39:23",
+"st": 622.8677809999999,
+"d": 9.868435
+},
+{
+"sid": "d32_ex39_v024_0",
+"role": "N",
+"text": "And they made upon the hems of the robe pomegranates of blue, and purple, and scarlet, and twined linen.",
+"ref": "Exodus 39:24",
+"st": 633.186216,
+"d": 7.465601
+},
+{
+"sid": "d32_ex39_v025_0",
+"role": "N",
+"text": "And they made bells of pure gold, and put the bells between the pomegranates upon the hem of the robe, round about between the pomegranates;",
+"ref": "Exodus 39:25",
+"st": 641.101817,
+"d": 10.251474
+},
+{
+"sid": "d32_ex39_v026_0",
+"role": "N",
+"text": "A bell and a pomegranate, a bell and a pomegranate, round about the hem of the robe to minister in; as the LORD commanded Moses.",
+"ref": "Exodus 39:26",
+"st": 651.803291,
+"d": 9.317937
+},
+{
+"sid": "d32_ex39_v027_0",
+"role": "N",
+"text": "And they made coats of fine linen of woven work for Aaron, and for his sons,",
+"ref": "Exodus 39:27",
+"st": 661.5712279999999,
+"d": 5.305215
+},
+{
+"sid": "d32_ex39_v028_0",
+"role": "N",
+"text": "And a mitre of fine linen, and goodly bonnets of fine linen, and linen breeches of fine twined linen,",
+"ref": "Exodus 39:28",
+"st": 667.3264429999999,
+"d": 7.275601
+},
+{
+"sid": "d32_ex39_v029_0",
+"role": "N",
+"text": "And a girdle of fine twined linen, and blue, and purple, and scarlet, of needlework; as the LORD commanded Moses.",
+"ref": "Exodus 39:29",
+"st": 675.0520439999999,
+"d": 8.210431
+},
+{
+"sid": "d32_ex39_v030_0",
+"role": "N",
+"text": "And they made the plate of the holy crown of pure gold, and wrote upon it a writing, like to the engravings of a signet, HOLINESS TO THE LORD.",
+"ref": "Exodus 39:30",
+"st": 683.7124749999999,
+"d": 10.442517
+},
+{
+"sid": "d32_ex39_v031_0",
+"role": "N",
+"text": "And they tied unto it a lace of blue, to fasten it on high upon the mitre; as the LORD commanded Moses.",
+"ref": "Exodus 39:31",
+"st": 694.6049919999999,
+"d": 7.372472
+},
+{
+"sid": "d32_ex39_v032_0",
+"role": "N",
+"text": "Thus was all the work of the tabernacle of the tent of the congregation finished: and the children of Israel did according to all that the LORD commanded Moses, so did they.",
+"ref": "Exodus 39:32",
+"st": 702.4274639999999,
+"d": 12.823129
+},
+{
+"sid": "d32_ex39_v033_0",
+"role": "N",
+"text": "And they brought the tabernacle unto Moses, the tent, and all his furniture, his taches, his boards, his bars, and his pillars, and his sockets,",
+"ref": "Exodus 39:33",
+"st": 715.7005929999999,
+"d": 10.596213
+},
+{
+"sid": "d32_ex39_v034_0",
+"role": "N",
+"text": "And the covering of rams' skins dyed red, and the covering of badgers' skins, and the vail of the covering,",
+"ref": "Exodus 39:34",
+"st": 726.7468059999999,
+"d": 7.691973
+},
+{
+"sid": "d32_ex39_v035_0",
+"role": "N",
+"text": "The ark of the testimony, and the staves thereof, and the mercy seat,",
+"ref": "Exodus 39:35",
+"st": 734.8887789999999,
+"d": 4.758685
+},
+{
+"sid": "d32_ex39_v036_0",
+"role": "N",
+"text": "The table, and all the vessels thereof, and the shewbread,",
+"ref": "Exodus 39:36",
+"st": 740.0974639999998,
+"d": 3.857438
+},
+{
+"sid": "d32_ex39_v037_0",
+"role": "N",
+"text": "The pure candlestick, with the lamps thereof, even with the lamps to be set in order, and all the vessels thereof, and the oil for light,",
+"ref": "Exodus 39:37",
+"st": 744.4049019999999,
+"d": 9.99322
+},
+{
+"sid": "d32_ex39_v038_0",
+"role": "N",
+"text": "And the golden altar, and the anointing oil, and the sweet incense, and the hanging for the tabernacle door,",
+"ref": "Exodus 39:38",
+"st": 754.8481219999999,
+"d": 7.744921
+},
+{
+"sid": "d32_ex39_v039_0",
+"role": "N",
+"text": "The brasen altar, and his grate of brass, his staves, and all his vessels, the laver and his foot,",
+"ref": "Exodus 39:39",
+"st": 763.0430429999999,
+"d": 6.96517
+},
+{
+"sid": "d32_ex39_v040_0",
+"role": "N",
+"text": "The hangings of the court, his pillars, and his sockets, and the hanging for the court gate, his cords, and his pins, and all the vessels of the service of the tabernacle, for the tent of the congregation,",
+"ref": "Exodus 39:40",
+"st": 770.4582129999999,
+"d": 15.241043
+},
+{
+"sid": "d32_ex39_v041_0",
+"role": "N",
+"text": "The cloths of service to do service in the holy place, and the holy garments for Aaron the priest, and his sons' garments, to minister in the priest's office.",
+"ref": "Exodus 39:41",
+"st": 786.1492559999999,
+"d": 11.635805
+},
+{
+"sid": "d32_ex39_v042_0",
+"role": "N",
+"text": "According to all that the LORD commanded Moses, so the children of Israel made all the work.",
+"ref": "Exodus 39:42",
+"st": 798.235061,
+"d": 6.25034
+},
+{
+"sid": "d32_ex39_v043_0",
+"role": "N",
+"text": "And Moses did look upon all the work, and, behold, they had done it as the LORD had commanded, even so had they done it: and Moses blessed them.",
+"ref": "Exodus 39:43",
+"st": 804.935401,
+"d": 10.567007
+},
+{
+"sid": "d32_h9",
+"role": "H",
+"text": "So here's my question for you. What would it look like for your work this week to be done just as the Lord commanded? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Exodus forty, and the first three chapters of Leviticus. The glory fills the tabernacle. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 816.4024079999999,
+"d": 31.856349
+}
+],
+"missing": [],
+"tot": 851.6587569999999
+}
