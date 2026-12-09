@@ -1,0 +1,718 @@
+{
+"tl": [
+{
+"sid": "d34_h0",
+"role": "H",
+"text": "Family, God makes a way back even when a person sins and didn't know it. Would you believe the poor man who couldn't afford a lamb could bring two birds, and if he couldn't afford birds, a little flour? Nobody was too poor to come back to God.",
+"ref": "",
+"st": 1.0,
+"d": 16.67839
+},
+{
+"sid": "d34_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 34 of three hundred sixty-five. Today is Leviticus chapters four, five and six, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 4.",
+"ref": "",
+"st": 18.57839,
+"d": 21.300726
+},
+{
+"sid": "d34_le04_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 4:1",
+"st": 40.779116,
+"d": 2.420385
+},
+{
+"sid": "d34_le04_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, saying, If a soul shall sin through ignorance against any of the commandments of the LORD concerning things which ought not to be done, and shall do against any of them:",
+"ref": "Leviticus 4:2",
+"st": 43.649501,
+"d": 14.828503
+},
+{
+"sid": "d34_le04_v003_0",
+"role": "N",
+"text": "If the priest that is anointed do sin according to the sin of the people; then let him bring for his sin, which he hath sinned, a young bullock without blemish unto the LORD for a sin offering.",
+"ref": "Leviticus 4:3",
+"st": 58.928004,
+"d": 13.875397
+},
+{
+"sid": "d34_le04_v004_0",
+"role": "N",
+"text": "And he shall bring the bullock unto the door of the tabernacle of the congregation before the LORD; and shall lay his hand upon the bullock's head, and kill the bullock before the LORD.",
+"ref": "Leviticus 4:4",
+"st": 73.253401,
+"d": 13.751088
+},
+{
+"sid": "d34_le04_v005_0",
+"role": "N",
+"text": "And the priest that is anointed shall take of the bullock's blood, and bring it to the tabernacle of the congregation:",
+"ref": "Leviticus 4:5",
+"st": 87.454489,
+"d": 8.581519
+},
+{
+"sid": "d34_le04_v006_0",
+"role": "N",
+"text": "And the priest shall dip his finger in the blood, and sprinkle of the blood seven times before the LORD, before the vail of the sanctuary.",
+"ref": "Leviticus 4:6",
+"st": 96.486008,
+"d": 9.591474
+},
+{
+"sid": "d34_le04_v007_0",
+"role": "N",
+"text": "And the priest shall put some of the blood upon the horns of the altar of sweet incense before the LORD, which is in the tabernacle of the congregation; and shall pour all the blood of the bullock at the bottom of the altar of the burnt offering, which is at the door of the tabernacle of the congregation.",
+"ref": "Leviticus 4:7",
+"st": 106.52748199999999,
+"d": 22.902971
+},
+{
+"sid": "d34_le04_v008_0",
+"role": "N",
+"text": "And he shall take off from it all the fat of the bullock for the sin offering; the fat that covereth the inwards, and all the fat that is upon the inwards,",
+"ref": "Leviticus 4:8",
+"st": 129.880453,
+"d": 11.420771
+},
+{
+"sid": "d34_le04_v009_0",
+"role": "N",
+"text": "And the two kidneys, and the fat that is upon them, which is by the flanks, and the caul above the liver, with the kidneys, it shall he take away,",
+"ref": "Leviticus 4:9",
+"st": 141.75122399999998,
+"d": 10.770181
+},
+{
+"sid": "d34_le04_v010_0",
+"role": "N",
+"text": "As it was taken off from the bullock of the sacrifice of peace offerings: and the priest shall burn them upon the altar of the burnt offering.",
+"ref": "Leviticus 4:10",
+"st": 152.97140499999998,
+"d": 10.372562
+},
+{
+"sid": "d34_le04_v011_0",
+"role": "N",
+"text": "And the skin of the bullock, and all his flesh, with his head, and with his legs, and his inwards, and his dung,",
+"ref": "Leviticus 4:11",
+"st": 163.79396699999998,
+"d": 8.100839
+},
+{
+"sid": "d34_le04_v012_0",
+"role": "N",
+"text": "Even the whole bullock shall he carry forth without the camp unto a clean place, where the ashes are poured out, and burn him on the wood with fire: where the ashes are poured out shall he be burnt.",
+"ref": "Leviticus 4:12",
+"st": 172.34480599999998,
+"d": 14.63805
+},
+{
+"sid": "d34_le04_v013_0",
+"role": "N",
+"text": "And if the whole congregation of Israel sin through ignorance, and the thing be hid from the eyes of the assembly, and they have done somewhat against any of the commandments of the LORD concerning things which should not be done, and are guilty;",
+"ref": "Leviticus 4:13",
+"st": 187.432856,
+"d": 18.277551
+},
+{
+"sid": "d34_le04_v014_0",
+"role": "N",
+"text": "When the sin, which they have sinned against it, is known, then the congregation shall offer a young bullock for the sin, and bring him before the tabernacle of the congregation.",
+"ref": "Leviticus 4:14",
+"st": 206.160407,
+"d": 13.066848
+},
+{
+"sid": "d34_le04_v015_0",
+"role": "N",
+"text": "And the elders of the congregation shall lay their hands upon the head of the bullock before the LORD: and the bullock shall be killed before the LORD.",
+"ref": "Leviticus 4:15",
+"st": 219.677255,
+"d": 11.10576
+},
+{
+"sid": "d34_le04_v016_0",
+"role": "N",
+"text": "And the priest that is anointed shall bring of the bullock's blood to the tabernacle of the congregation:",
+"ref": "Leviticus 4:16",
+"st": 231.233015,
+"d": 7.584172
+},
+{
+"sid": "d34_le04_v017_0",
+"role": "N",
+"text": "And the priest shall dip his finger in some of the blood, and sprinkle it seven times before the LORD, even before the vail.",
+"ref": "Leviticus 4:17",
+"st": 239.267187,
+"d": 9.012426
+},
+{
+"sid": "d34_le04_v018_0",
+"role": "N",
+"text": "And he shall put some of the blood upon the horns of the altar which is before the LORD, that is in the tabernacle of the congregation, and shall pour out all the blood at the bottom of the altar of the burnt offering, which is at the door of the tabernacle of the congregation.",
+"ref": "Leviticus 4:18",
+"st": 248.729613,
+"d": 20.643061
+},
+{
+"sid": "d34_le04_v019_0",
+"role": "N",
+"text": "And he shall take all his fat from him, and burn it upon the altar.",
+"ref": "Leviticus 4:19",
+"st": 269.822674,
+"d": 4.365669
+},
+{
+"sid": "d34_le04_v020_0",
+"role": "N",
+"text": "And he shall do with the bullock as he did with the bullock for a sin offering, so shall he do with this: and the priest shall make an atonement for them, and it shall be forgiven them.",
+"ref": "Leviticus 4:20",
+"st": 274.638343,
+"d": 13.655601
+},
+{
+"sid": "d34_le04_v021_0",
+"role": "N",
+"text": "And he shall carry forth the bullock without the camp, and burn him as he burned the first bullock: it is a sin offering for the congregation.",
+"ref": "Leviticus 4:21",
+"st": 288.743944,
+"d": 10.412268
+},
+{
+"sid": "d34_le04_v022_0",
+"role": "N",
+"text": "When a ruler hath sinned, and done somewhat through ignorance against any of the commandments of the LORD his God concerning things which should not be done, and is guilty;",
+"ref": "Leviticus 4:22",
+"st": 299.60621199999997,
+"d": 12.813878
+},
+{
+"sid": "d34_le04_v023_0",
+"role": "N",
+"text": "Or if his sin, wherein he hath sinned, come to his knowledge; he shall bring his offering, a kid of the goats, a male without blemish:",
+"ref": "Leviticus 4:23",
+"st": 312.87008999999995,
+"d": 9.714354
+},
+{
+"sid": "d34_le04_v024_0",
+"role": "N",
+"text": "And he shall lay his hand upon the head of the goat, and kill it in the place where they kill the burnt offering before the LORD: it is a sin offering.",
+"ref": "Leviticus 4:24",
+"st": 323.03444399999995,
+"d": 10.810975
+},
+{
+"sid": "d34_le04_v025_0",
+"role": "N",
+"text": "And the priest shall take of the blood of the sin offering with his finger, and put it upon the horns of the altar of burnt offering, and shall pour out his blood at the bottom of the altar of burnt offering.",
+"ref": "Leviticus 4:25",
+"st": 334.2954189999999,
+"d": 15.607642
+},
+{
+"sid": "d34_le04_v026_0",
+"role": "N",
+"text": "And he shall burn all his fat upon the altar, as the fat of the sacrifice of peace offerings: and the priest shall make an atonement for him as concerning his sin, and it shall be forgiven him.",
+"ref": "Leviticus 4:26",
+"st": 350.3530609999999,
+"d": 14.366009
+},
+{
+"sid": "d34_le04_v027_0",
+"role": "N",
+"text": "And if any one of the common people sin through ignorance, while he doeth somewhat against any of the commandments of the LORD concerning things which ought not to be done, and be guilty;",
+"ref": "Leviticus 4:27",
+"st": 365.1690699999999,
+"d": 13.917891
+},
+{
+"sid": "d34_le04_v028_0",
+"role": "N",
+"text": "Or if his sin, which he hath sinned, come to his knowledge: then he shall bring his offering, a kid of the goats, a female without blemish, for his sin which he hath sinned.",
+"ref": "Leviticus 4:28",
+"st": 379.5369609999999,
+"d": 12.754308
+},
+{
+"sid": "d34_le04_v029_0",
+"role": "N",
+"text": "And he shall lay his hand upon the head of the sin offering, and slay the sin offering in the place of the burnt offering.",
+"ref": "Leviticus 4:29",
+"st": 392.74126899999993,
+"d": 8.851814
+},
+{
+"sid": "d34_le04_v030_0",
+"role": "N",
+"text": "And the priest shall take of the blood thereof with his finger, and put it upon the horns of the altar of burnt offering, and shall pour out all the blood thereof at the bottom of the altar.",
+"ref": "Leviticus 4:30",
+"st": 402.0430829999999,
+"d": 14.236395
+},
+{
+"sid": "d34_le04_v031_0",
+"role": "N",
+"text": "And he shall take away all the fat thereof, as the fat is taken away from off the sacrifice of peace offerings; and the priest shall burn it upon the altar for a sweet savour unto the LORD; and the priest shall make an atonement for him, and it shall be forgiven him.",
+"ref": "Leviticus 4:31",
+"st": 416.7294779999999,
+"d": 19.735465
+},
+{
+"sid": "d34_le04_v032_0",
+"role": "N",
+"text": "And if he bring a lamb for a sin offering, he shall bring it a female without blemish.",
+"ref": "Leviticus 4:32",
+"st": 436.91494299999994,
+"d": 5.663515
+},
+{
+"sid": "d34_le04_v033_0",
+"role": "N",
+"text": "And he shall lay his hand upon the head of the sin offering, and slay it for a sin offering in the place where they kill the burnt offering.",
+"ref": "Leviticus 4:33",
+"st": 443.02845799999994,
+"d": 10.283175
+},
+{
+"sid": "d34_le04_v034_0",
+"role": "N",
+"text": "And the priest shall take of the blood of the sin offering with his finger, and put it upon the horns of the altar of burnt offering, and shall pour out all the blood thereof at the bottom of the altar:",
+"ref": "Leviticus 4:34",
+"st": 453.76163299999996,
+"d": 15.168186
+},
+{
+"sid": "d34_le04_v035_0",
+"role": "N",
+"text": "And he shall take away all the fat thereof, as the fat of the lamb is taken away from the sacrifice of the peace offerings; and the priest shall burn them upon the altar, according to the offerings made by fire unto the LORD: and the priest shall make an atonement for his sin that he hath committed, and it shall be forgiven him.",
+"ref": "Leviticus 4:35",
+"st": 469.37981899999994,
+"d": 24.689683
+},
+{
+"sid": "d34_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Pause right here. If you took something from your neighbor, you give it back, add a fifth part, and then bring your offering. Making it right with God starts with making it right with people. And the fire on the altar shall never go out. Listen. Leviticus, chapter 5.",
+"ref": "",
+"st": 494.9695019999999,
+"d": 28.910884
+},
+{
+"sid": "d34_le05_v001_0",
+"role": "N",
+"text": "And if a soul sin, and hear the voice of swearing, and is a witness, whether he hath seen or known of it; if he do not utter it, then he shall bear his iniquity.",
+"ref": "Leviticus 5:1",
+"st": 524.7803859999999,
+"d": 11.909093
+},
+{
+"sid": "d34_le05_v002_0",
+"role": "N",
+"text": "Or if a soul touch any unclean thing, whether it be a carcase of an unclean beast, or a carcase of unclean cattle, or the carcase of unclean creeping things, and if it be hidden from him; he also shall be unclean, and guilty.",
+"ref": "Leviticus 5:2",
+"st": 537.1394789999999,
+"d": 16.783764
+},
+{
+"sid": "d34_le05_v003_0",
+"role": "N",
+"text": "Or if he touch the uncleanness of man, whatsoever uncleanness it be that a man shall be defiled withal, and it be hid from him; when he knoweth of it, then he shall be guilty.",
+"ref": "Leviticus 5:3",
+"st": 554.3732429999999,
+"d": 13.007596
+},
+{
+"sid": "d34_le05_v004_0",
+"role": "N",
+"text": "Or if a soul swear, pronouncing with his lips to do evil, or to do good, whatsoever it be that a man shall pronounce with an oath, and it be hid from him; when he knoweth of it, then he shall be guilty in one of these.",
+"ref": "Leviticus 5:4",
+"st": 567.8308389999999,
+"d": 16.359229
+},
+{
+"sid": "d34_le05_v005_0",
+"role": "N",
+"text": "And it shall be, when he shall be guilty in one of these things, that he shall confess that he hath sinned in that thing:",
+"ref": "Leviticus 5:5",
+"st": 584.6400679999998,
+"d": 8.786145
+},
+{
+"sid": "d34_le05_v006_0",
+"role": "N",
+"text": "And he shall bring his trespass offering unto the LORD for his sin which he hath sinned, a female from the flock, a lamb or a kid of the goats, for a sin offering; and the priest shall make an atonement for him concerning his sin.",
+"ref": "Leviticus 5:6",
+"st": 593.8762129999998,
+"d": 17.249592
+},
+{
+"sid": "d34_le05_v007_0",
+"role": "N",
+"text": "And if he be not able to bring a lamb, then he shall bring for his trespass, which he hath committed, two turtledoves, or two young pigeons, unto the LORD; one for a sin offering, and the other for a burnt offering.",
+"ref": "Leviticus 5:7",
+"st": 611.5758049999998,
+"d": 16.058141
+},
+{
+"sid": "d34_le05_v008_0",
+"role": "N",
+"text": "And he shall bring them unto the priest, who shall offer that which is for the sin offering first, and wring off his head from his neck, but shall not divide it asunder:",
+"ref": "Leviticus 5:8",
+"st": 628.0839459999999,
+"d": 12.46068
+},
+{
+"sid": "d34_le05_v009_0",
+"role": "N",
+"text": "And he shall sprinkle of the blood of the sin offering upon the side of the altar; and the rest of the blood shall be wrung out at the bottom of the altar: it is a sin offering.",
+"ref": "Leviticus 5:9",
+"st": 640.9946259999998,
+"d": 13.132562
+},
+{
+"sid": "d34_le05_v010_0",
+"role": "N",
+"text": "And he shall offer the second for a burnt offering, according to the manner: and the priest shall make an atonement for him for his sin which he hath sinned, and it shall be forgiven him.",
+"ref": "Leviticus 5:10",
+"st": 654.5771879999999,
+"d": 13.710726
+},
+{
+"sid": "d34_le05_v011_0",
+"role": "N",
+"text": "But if he be not able to bring two turtledoves, or two young pigeons, then he that sinned shall bring for his offering the tenth part of an ephah of fine flour for a sin offering; he shall put no oil upon it, neither shall he put any frankincense thereon: for it is a sin offering.",
+"ref": "Leviticus 5:11",
+"st": 668.7379139999998,
+"d": 20.925556
+},
+{
+"sid": "d34_le05_v012_0",
+"role": "N",
+"text": "Then shall he bring it to the priest, and the priest shall take his handful of it, even a memorial thereof, and burn it on the altar, according to the offerings made by fire unto the LORD: it is a sin offering.",
+"ref": "Leviticus 5:12",
+"st": 690.1134699999998,
+"d": 15.492268
+},
+{
+"sid": "d34_le05_v013_0",
+"role": "N",
+"text": "And the priest shall make an atonement for him as touching his sin that he hath sinned in one of these, and it shall be forgiven him: and the remnant shall be the priest's, as a meat offering.",
+"ref": "Leviticus 5:13",
+"st": 706.0557379999998,
+"d": 14.350771
+},
+{
+"sid": "d34_le05_v014_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 5:14",
+"st": 720.8565089999998,
+"d": 2.420385
+},
+{
+"sid": "d34_le05_v015_0",
+"role": "N",
+"text": "If a soul commit a trespass, and sin through ignorance, in the holy things of the LORD; then he shall bring for his trespass unto the LORD a ram without blemish out of the flocks, with thy estimation by shekels of silver, after the shekel of the sanctuary, for a trespass offering:",
+"ref": "Leviticus 5:15",
+"st": 723.7268939999999,
+"d": 20.808503
+},
+{
+"sid": "d34_le05_v016_0",
+"role": "N",
+"text": "And he shall make amends for the harm that he hath done in the holy thing, and shall add the fifth part thereto, and give it unto the priest: and the priest shall make an atonement for him with the ram of the trespass offering, and it shall be forgiven him.",
+"ref": "Leviticus 5:16",
+"st": 744.9853969999999,
+"d": 18.900794
+},
+{
+"sid": "d34_le05_v017_0",
+"role": "N",
+"text": "And if a soul sin, and commit any of these things which are forbidden to be done by the commandments of the LORD; though he wist it not, yet is he guilty, and shall bear his iniquity.",
+"ref": "Leviticus 5:17",
+"st": 764.3361909999999,
+"d": 13.5661
+},
+{
+"sid": "d34_le05_v018_0",
+"role": "N",
+"text": "And he shall bring a ram without blemish out of the flock, with thy estimation, for a trespass offering, unto the priest: and the priest shall make an atonement for him concerning his ignorance wherein he erred and wist it not, and it shall be forgiven him.",
+"ref": "Leviticus 5:18",
+"st": 778.3522909999999,
+"d": 19.196961
+},
+{
+"sid": "d34_le05_v019_0",
+"role": "N",
+"text": "It is a trespass offering: he hath certainly trespassed against the LORD.",
+"ref": "Leviticus 5:19",
+"st": 797.999252,
+"d": 5.053878
+},
+{
+"sid": "d34_cle06",
+"role": "H",
+"text": "Leviticus, chapter 6.",
+"ref": "",
+"st": 803.95313,
+"d": 1.258141
+},
+{
+"sid": "d34_le06_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 6:1",
+"st": 806.111271,
+"d": 2.420385
+},
+{
+"sid": "d34_le06_v002_0",
+"role": "N",
+"text": "If a soul sin, and commit a trespass against the LORD, and lie unto his neighbour in that which was delivered him to keep, or in fellowship, or in a thing taken away by violence, or hath deceived his neighbour;",
+"ref": "Leviticus 6:2",
+"st": 808.981656,
+"d": 15.68093
+},
+{
+"sid": "d34_le06_v003_0",
+"role": "N",
+"text": "Or have found that which was lost, and lieth concerning it, and sweareth falsely; in any of all these that a man doeth, sinning therein:",
+"ref": "Leviticus 6:3",
+"st": 825.1125860000001,
+"d": 9.941633
+},
+{
+"sid": "d34_le06_v004_0",
+"role": "N",
+"text": "Then it shall be, because he hath sinned, and is guilty, that he shall restore that which he took violently away, or the thing which he hath deceitfully gotten, or that which was delivered him to keep, or the lost thing which he found,",
+"ref": "Leviticus 6:4",
+"st": 835.504219,
+"d": 17.612562
+},
+{
+"sid": "d34_le06_v005_0",
+"role": "N",
+"text": "Or all that about which he hath sworn falsely; he shall even restore it in the principal, and shall add the fifth part more thereto, and give it unto him to whom it appertaineth, in the day of his trespass offering.",
+"ref": "Leviticus 6:5",
+"st": 853.566781,
+"d": 15.837846
+},
+{
+"sid": "d34_le06_v006_0",
+"role": "N",
+"text": "And he shall bring his trespass offering unto the LORD, a ram without blemish out of the flock, with thy estimation, for a trespass offering, unto the priest:",
+"ref": "Leviticus 6:6",
+"st": 869.8546269999999,
+"d": 11.652268
+},
+{
+"sid": "d34_le06_v007_0",
+"role": "N",
+"text": "And the priest shall make an atonement for him before the LORD: and it shall be forgiven him for any thing of all that he hath done in trespassing therein.",
+"ref": "Leviticus 6:7",
+"st": 881.9568949999999,
+"d": 11.491542
+},
+{
+"sid": "d34_le06_v008_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 6:8",
+"st": 893.898437,
+"d": 2.420385
+},
+{
+"sid": "d34_le06_v009_0",
+"role": "N",
+"text": "Command Aaron and his sons, saying, This is the law of the burnt offering: It is the burnt offering, because of the burning upon the altar all night unto the morning, and the fire of the altar shall be burning in it.",
+"ref": "Leviticus 6:9",
+"st": 896.768822,
+"d": 15.960227
+},
+{
+"sid": "d34_le06_v010_0",
+"role": "N",
+"text": "And the priest shall put on his linen garment, and his linen breeches shall he put upon his flesh, and take up the ashes which the fire hath consumed with the burnt offering on the altar, and he shall put them beside the altar.",
+"ref": "Leviticus 6:10",
+"st": 913.179049,
+"d": 16.530522
+},
+{
+"sid": "d34_le06_v011_0",
+"role": "N",
+"text": "And he shall put off his garments, and put on other garments, and carry forth the ashes without the camp unto a clean place.",
+"ref": "Leviticus 6:11",
+"st": 930.1595709999999,
+"d": 9.01127
+},
+{
+"sid": "d34_le06_v012_0",
+"role": "N",
+"text": "And the fire upon the altar shall be burning in it; it shall not be put out: and the priest shall burn wood on it every morning, and lay the burnt offering in order upon it; and he shall burn thereon the fat of the peace offerings.",
+"ref": "Leviticus 6:12",
+"st": 939.6208409999999,
+"d": 16.850227
+},
+{
+"sid": "d34_le06_v013_0",
+"role": "N",
+"text": "The fire shall ever be burning upon the altar; it shall never go out.",
+"ref": "Leviticus 6:13",
+"st": 956.9210679999999,
+"d": 4.648934
+},
+{
+"sid": "d34_le06_v014_0",
+"role": "N",
+"text": "And this is the law of the meat offering: the sons of Aaron shall offer it before the LORD, before the altar.",
+"ref": "Leviticus 6:14",
+"st": 962.0200019999999,
+"d": 7.789796
+},
+{
+"sid": "d34_le06_v015_0",
+"role": "N",
+"text": "And he shall take of it his handful, of the flour of the meat offering, and of the oil thereof, and all the frankincense which is upon the meat offering, and shall burn it upon the altar for a sweet savour, even the memorial of it, unto the LORD.",
+"ref": "Leviticus 6:15",
+"st": 970.2597979999998,
+"d": 18.314467
+},
+{
+"sid": "d34_le06_v016_0",
+"role": "N",
+"text": "And the remainder thereof shall Aaron and his sons eat: with unleavened bread shall it be eaten in the holy place; in the court of the tabernacle of the congregation they shall eat it.",
+"ref": "Leviticus 6:16",
+"st": 989.0242649999998,
+"d": 13.559388
+},
+{
+"sid": "d34_le06_v017_0",
+"role": "N",
+"text": "It shall not be baken with leaven. I have given it unto them for their portion of my offerings made by fire; it is most holy, as is the sin offering, and as the trespass offering.",
+"ref": "Leviticus 6:17",
+"st": 1003.0336529999997,
+"d": 13.213764
+},
+{
+"sid": "d34_le06_v018_0",
+"role": "N",
+"text": "All the males among the children of Aaron shall eat of it. It shall be a statute for ever in your generations concerning the offerings of the LORD made by fire: every one that toucheth them shall be holy.",
+"ref": "Leviticus 6:18",
+"st": 1016.6974169999997,
+"d": 15.284717
+},
+{
+"sid": "d34_le06_v019_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 6:19",
+"st": 1032.4321339999997,
+"d": 2.420385
+},
+{
+"sid": "d34_le06_v020_0",
+"role": "N",
+"text": "This is the offering of Aaron and of his sons, which they shall offer unto the LORD in the day when he is anointed; the tenth part of an ephah of fine flour for a meat offering perpetual, half of it in the morning, and half thereof at night.",
+"ref": "Leviticus 6:20",
+"st": 1035.3025189999996,
+"d": 18.212721
+},
+{
+"sid": "d34_le06_v021_0",
+"role": "N",
+"text": "In a pan it shall be made with oil; and when it is baken, thou shalt bring it in: and the baken pieces of the meat offering shalt thou offer for a sweet savour unto the LORD.",
+"ref": "Leviticus 6:21",
+"st": 1053.9652399999995,
+"d": 12.946009
+},
+{
+"sid": "d34_le06_v022_0",
+"role": "N",
+"text": "And the priest of his sons that is anointed in his stead shall offer it: it is a statute for ever unto the LORD; it shall be wholly burnt.",
+"ref": "Leviticus 6:22",
+"st": 1067.3612489999996,
+"d": 10.17288
+},
+{
+"sid": "d34_le06_v023_0",
+"role": "N",
+"text": "For every meat offering for the priest shall be wholly burnt: it shall not be eaten.",
+"ref": "Leviticus 6:23",
+"st": 1077.9841289999995,
+"d": 5.737937
+},
+{
+"sid": "d34_le06_v024_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 6:24",
+"st": 1084.1720659999994,
+"d": 2.420385
+},
+{
+"sid": "d34_le06_v025_0",
+"role": "N",
+"text": "Speak unto Aaron and to his sons, saying, This is the law of the sin offering: In the place where the burnt offering is killed shall the sin offering be killed before the LORD: it is most holy.",
+"ref": "Leviticus 6:25",
+"st": 1087.0424509999993,
+"d": 14.390295
+},
+{
+"sid": "d34_le06_v026_0",
+"role": "N",
+"text": "The priest that offereth it for sin shall eat it: in the holy place shall it be eaten, in the court of the tabernacle of the congregation.",
+"ref": "Leviticus 6:26",
+"st": 1101.8827459999993,
+"d": 9.11576
+},
+{
+"sid": "d34_le06_v027_0",
+"role": "N",
+"text": "Whatsoever shall touch the flesh thereof shall be holy: and when there is sprinkled of the blood thereof upon any garment, thou shalt wash that whereon it was sprinkled in the holy place.",
+"ref": "Leviticus 6:27",
+"st": 1111.4485059999993,
+"d": 13.942222
+},
+{
+"sid": "d34_le06_v028_0",
+"role": "N",
+"text": "But the earthen vessel wherein it is sodden shall be broken: and if it be sodden in a brasen pot, it shall be both scoured, and rinsed in water.",
+"ref": "Leviticus 6:28",
+"st": 1125.8407279999992,
+"d": 10.529592
+},
+{
+"sid": "d34_le06_v029_0",
+"role": "N",
+"text": "All the males among the priests shall eat thereof: it is most holy.",
+"ref": "Leviticus 6:29",
+"st": 1136.8203199999991,
+"d": 4.575964
+},
+{
+"sid": "d34_le06_v030_0",
+"role": "N",
+"text": "And no sin offering, whereof any of the blood is brought into the tabernacle of the congregation to reconcile withal in the holy place, shall be eaten: it shall be burnt in the fire.",
+"ref": "Leviticus 6:30",
+"st": 1141.846283999999,
+"d": 13.525147
+},
+{
+"sid": "d34_h9",
+"role": "H",
+"text": "So here's my question for you. Is there anything you need to give back, or make right, before you come to God? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus seven through nine. Aaron and his sons are ordained, and fire comes out from before the Lord. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 1156.271430999999,
+"d": 32.174512
+}
+],
+"missing": [],
+"tot": 1191.845942999999
+}
