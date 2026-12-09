@@ -1,0 +1,710 @@
+{
+"tl": [
+{
+"sid": "d39_h0",
+"role": "H",
+"text": "Okay, family. Most people think love thy neighbour as thyself is in the New Testament. Would you believe it is right here in Leviticus nineteen? Right next to leave the corners of your field for the poor and the stranger.",
+"ref": "",
+"st": 1.0,
+"d": 14.92059
+},
+{
+"sid": "d39_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 39 of three hundred sixty-five. Today is Leviticus chapters seventeen, eighteen and nineteen, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 17.",
+"ref": "",
+"st": 16.820590000000003,
+"d": 21.951837
+},
+{
+"sid": "d39_le17_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 17:1",
+"st": 39.672427,
+"d": 2.420385
+},
+{
+"sid": "d39_le17_v002_0",
+"role": "N",
+"text": "Speak unto Aaron, and unto his sons, and unto all the children of Israel, and say unto them; This is the thing which the LORD hath commanded, saying,",
+"ref": "Leviticus 17:2",
+"st": 42.542812,
+"d": 10.96805
+},
+{
+"sid": "d39_le17_v003_0",
+"role": "N",
+"text": "What man soever there be of the house of Israel, that killeth an ox, or lamb, or goat, in the camp, or that killeth it out of the camp,",
+"ref": "Leviticus 17:3",
+"st": 53.960862,
+"d": 9.713923
+},
+{
+"sid": "d39_le17_v004_0",
+"role": "N",
+"text": "And bringeth it not unto the door of the tabernacle of the congregation, to offer an offering unto the LORD before the tabernacle of the LORD; blood shall be imputed unto that man; he hath shed blood; and that man shall be cut off from among his people:",
+"ref": "Leviticus 17:4",
+"st": 64.124785,
+"d": 19.065964
+},
+{
+"sid": "d39_le17_v005_0",
+"role": "N",
+"text": "To the end that the children of Israel may bring their sacrifices, which they offer in the open field, even that they may bring them unto the LORD, unto the door of the tabernacle of the congregation, unto the priest, and offer them for peace offerings unto the LORD.",
+"ref": "Leviticus 17:5",
+"st": 83.640749,
+"d": 19.886803
+},
+{
+"sid": "d39_le17_v006_0",
+"role": "N",
+"text": "And the priest shall sprinkle the blood upon the altar of the LORD at the door of the tabernacle of the congregation, and burn the fat for a sweet savour unto the LORD.",
+"ref": "Leviticus 17:6",
+"st": 103.977552,
+"d": 12.530181
+},
+{
+"sid": "d39_le17_v007_0",
+"role": "N",
+"text": "And they shall no more offer their sacrifices unto devils, after whom they have gone a whoring. This shall be a statute for ever unto them throughout their generations.",
+"ref": "Leviticus 17:7",
+"st": 116.957733,
+"d": 12.433628
+},
+{
+"sid": "d39_le17_v008_0",
+"role": "N",
+"text": "And thou shalt say unto them, Whatsoever man there be of the house of Israel, or of the strangers which sojourn among you, that offereth a burnt offering or sacrifice,",
+"ref": "Leviticus 17:8",
+"st": 129.841361,
+"d": 12.347211
+},
+{
+"sid": "d39_le17_v009_0",
+"role": "N",
+"text": "And bringeth it not unto the door of the tabernacle of the congregation, to offer it unto the LORD; even that man shall be cut off from among his people.",
+"ref": "Leviticus 17:9",
+"st": 142.638572,
+"d": 11.299433
+},
+{
+"sid": "d39_le17_v010_0",
+"role": "N",
+"text": "And whatsoever man there be of the house of Israel, or of the strangers that sojourn among you, that eateth any manner of blood; I will even set my face against that soul that eateth blood, and will cut him off from among his people.",
+"ref": "Leviticus 17:10",
+"st": 154.38800500000002,
+"d": 17.409478
+},
+{
+"sid": "d39_le17_v011_0",
+"role": "N",
+"text": "For the life of the flesh is in the blood: and I have given it to you upon the altar to make an atonement for your souls: for it is the blood that maketh an atonement for the soul.",
+"ref": "Leviticus 17:11",
+"st": 172.24748300000002,
+"d": 13.404422
+},
+{
+"sid": "d39_le17_v012_0",
+"role": "N",
+"text": "Therefore I said unto the children of Israel, No soul of you shall eat blood, neither shall any stranger that sojourneth among you eat blood.",
+"ref": "Leviticus 17:12",
+"st": 186.10190500000002,
+"d": 10.374853
+},
+{
+"sid": "d39_le17_v013_0",
+"role": "N",
+"text": "And whatsoever man there be of the children of Israel, or of the strangers that sojourn among you, which hunteth and catcheth any beast or fowl that may be eaten; he shall even pour out the blood thereof, and cover it with dust.",
+"ref": "Leviticus 17:13",
+"st": 196.926758,
+"d": 17.107211
+},
+{
+"sid": "d39_le17_v014_0",
+"role": "N",
+"text": "For it is the life of all flesh; the blood of it is for the life thereof: therefore I said unto the children of Israel, Ye shall eat the blood of no manner of flesh: for the life of all flesh is the blood thereof: whosoever eateth it shall be cut off.",
+"ref": "Leviticus 17:14",
+"st": 214.483969,
+"d": 18.807347
+},
+{
+"sid": "d39_le17_v015_0",
+"role": "N",
+"text": "And every soul that eateth that which died of itself, or that which was torn with beasts, whether it be one of your own country, or a stranger, he shall both wash his clothes, and bathe himself in water, and be unclean until the even: then shall he be clean.",
+"ref": "Leviticus 17:15",
+"st": 233.741316,
+"d": 19.430476
+},
+{
+"sid": "d39_le17_v016_0",
+"role": "N",
+"text": "But if he wash them not, nor bathe his flesh; then he shall bear his iniquity.",
+"ref": "Leviticus 17:16",
+"st": 253.621792,
+"d": 5.417188
+},
+{
+"sid": "d39_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Pause right here. God says, ye shall not do after the doings of the land of Egypt, nor of Canaan. Then He gives the rules for family and for neighbors. Listen to how much of this is about how we treat people. Leviticus, chapter 18.",
+"ref": "",
+"st": 259.93898,
+"d": 26.328549
+},
+{
+"sid": "d39_le18_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 18:1",
+"st": 287.167529,
+"d": 2.420385
+},
+{
+"sid": "d39_le18_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, and say unto them, I am the LORD your God.",
+"ref": "Leviticus 18:2",
+"st": 290.037914,
+"d": 4.945601
+},
+{
+"sid": "d39_le18_v003_0",
+"role": "N",
+"text": "After the doings of the land of Egypt, wherein ye dwelt, shall ye not do: and after the doings of the land of Canaan, whither I bring you, shall ye not do: neither shall ye walk in their ordinances.",
+"ref": "Leviticus 18:3",
+"st": 295.433515,
+"d": 14.526757
+},
+{
+"sid": "d39_le18_v004_0",
+"role": "N",
+"text": "Ye shall do my judgments, and keep mine ordinances, to walk therein: I am the LORD your God.",
+"ref": "Leviticus 18:4",
+"st": 310.410272,
+"d": 6.496848
+},
+{
+"sid": "d39_le18_v005_0",
+"role": "N",
+"text": "Ye shall therefore keep my statutes, and my judgments: which if a man do, he shall live in them: I am the LORD.",
+"ref": "Leviticus 18:5",
+"st": 317.35712,
+"d": 7.91576
+},
+{
+"sid": "d39_le18_v006_0",
+"role": "N",
+"text": "None of you shall approach to any that is near of kin to him, to uncover their nakedness: I am the LORD.",
+"ref": "Leviticus 18:6",
+"st": 325.72288000000003,
+"d": 7.514807
+},
+{
+"sid": "d39_le18_v007_0",
+"role": "N",
+"text": "The nakedness of thy father, or the nakedness of thy mother, shalt thou not uncover: she is thy mother; thou shalt not uncover her nakedness.",
+"ref": "Leviticus 18:7",
+"st": 333.68768700000004,
+"d": 10.302222
+},
+{
+"sid": "d39_le18_v008_0",
+"role": "N",
+"text": "The nakedness of thy father's wife shalt thou not uncover: it is thy father's nakedness.",
+"ref": "Leviticus 18:8",
+"st": 344.43990900000006,
+"d": 6.191814
+},
+{
+"sid": "d39_le18_v009_0",
+"role": "N",
+"text": "The nakedness of thy sister, the daughter of thy father, or daughter of thy mother, whether she be born at home, or born abroad, even their nakedness thou shalt not uncover.",
+"ref": "Leviticus 18:9",
+"st": 351.08172300000007,
+"d": 12.647438
+},
+{
+"sid": "d39_le18_v010_0",
+"role": "N",
+"text": "The nakedness of thy son's daughter, or of thy daughter's daughter, even their nakedness thou shalt not uncover: for theirs is thine own nakedness.",
+"ref": "Leviticus 18:10",
+"st": 364.1791610000001,
+"d": 10.769252
+},
+{
+"sid": "d39_le18_v011_0",
+"role": "N",
+"text": "The nakedness of thy father's wife's daughter, begotten of thy father, she is thy sister, thou shalt not uncover her nakedness.",
+"ref": "Leviticus 18:11",
+"st": 375.39841300000006,
+"d": 9.181338
+},
+{
+"sid": "d39_le18_v012_0",
+"role": "N",
+"text": "Thou shalt not uncover the nakedness of thy father's sister: she is thy father's near kinswoman.",
+"ref": "Leviticus 18:12",
+"st": 385.02975100000003,
+"d": 6.716395
+},
+{
+"sid": "d39_le18_v013_0",
+"role": "N",
+"text": "Thou shalt not uncover the nakedness of thy mother's sister: for she is thy mother's near kinswoman.",
+"ref": "Leviticus 18:13",
+"st": 392.19614600000006,
+"d": 7.070476
+},
+{
+"sid": "d39_le18_v014_0",
+"role": "N",
+"text": "Thou shalt not uncover the nakedness of thy father's brother, thou shalt not approach to his wife: she is thine aunt.",
+"ref": "Leviticus 18:14",
+"st": 399.71662200000003,
+"d": 8.401587
+},
+{
+"sid": "d39_le18_v015_0",
+"role": "N",
+"text": "Thou shalt not uncover the nakedness of thy daughter in law: she is thy son's wife; thou shalt not uncover her nakedness.",
+"ref": "Leviticus 18:15",
+"st": 408.568209,
+"d": 8.724603
+},
+{
+"sid": "d39_le18_v016_0",
+"role": "N",
+"text": "Thou shalt not uncover the nakedness of thy brother's wife: it is thy brother's nakedness.",
+"ref": "Leviticus 18:16",
+"st": 417.742812,
+"d": 6.304263
+},
+{
+"sid": "d39_le18_v017_0",
+"role": "N",
+"text": "Thou shalt not uncover the nakedness of a woman and her daughter, neither shalt thou take her son's daughter, or her daughter's daughter, to uncover her nakedness; for they are her near kinswomen: it is wickedness.",
+"ref": "Leviticus 18:17",
+"st": 424.497075,
+"d": 15.927959
+},
+{
+"sid": "d39_le18_v018_0",
+"role": "N",
+"text": "Neither shalt thou take a wife to her sister, to vex her, to uncover her nakedness, beside the other in her life time.",
+"ref": "Leviticus 18:18",
+"st": 440.87503399999997,
+"d": 8.416848
+},
+{
+"sid": "d39_le18_v019_0",
+"role": "N",
+"text": "Also thou shalt not approach unto a woman to uncover her nakedness, as long as she is put apart for her uncleanness.",
+"ref": "Leviticus 18:19",
+"st": 449.741882,
+"d": 8.584467
+},
+{
+"sid": "d39_le18_v020_0",
+"role": "N",
+"text": "Moreover thou shalt not lie carnally with thy neighbour's wife, to defile thyself with her.",
+"ref": "Leviticus 18:20",
+"st": 458.776349,
+"d": 6.470522
+},
+{
+"sid": "d39_le18_v021_0",
+"role": "N",
+"text": "And thou shalt not let any of thy seed pass through the fire to Molech, neither shalt thou profane the name of thy God: I am the LORD.",
+"ref": "Leviticus 18:21",
+"st": 465.696871,
+"d": 9.799841
+},
+{
+"sid": "d39_le18_v022_0",
+"role": "N",
+"text": "Thou shalt not lie with mankind, as with womankind: it is abomination.",
+"ref": "Leviticus 18:22",
+"st": 475.946712,
+"d": 4.667846
+},
+{
+"sid": "d39_le18_v023_0",
+"role": "N",
+"text": "Neither shalt thou lie with any beast to defile thyself therewith: neither shall any woman stand before a beast to lie down thereto: it is confusion.",
+"ref": "Leviticus 18:23",
+"st": 481.064558,
+"d": 11.001837
+},
+{
+"sid": "d39_le18_v024_0",
+"role": "N",
+"text": "Defile not ye yourselves in any of these things: for in all these the nations are defiled which I cast out before you:",
+"ref": "Leviticus 18:24",
+"st": 492.516395,
+"d": 8.548594
+},
+{
+"sid": "d39_le18_v025_0",
+"role": "N",
+"text": "And the land is defiled: therefore I do visit the iniquity thereof upon it, and the land itself vomiteth out her inhabitants.",
+"ref": "Leviticus 18:25",
+"st": 501.514989,
+"d": 9.139048
+},
+{
+"sid": "d39_le18_v026_0",
+"role": "N",
+"text": "Ye shall therefore keep my statutes and my judgments, and shall not commit any of these abominations; neither any of your own nation, nor any stranger that sojourneth among you:",
+"ref": "Leviticus 18:26",
+"st": 511.104037,
+"d": 13.158299
+},
+{
+"sid": "d39_le18_v027_0",
+"role": "N",
+"text": "(For all these abominations have the men of the land done, which were before you, and the land is defiled;)",
+"ref": "Leviticus 18:27",
+"st": 524.712336,
+"d": 7.643719
+},
+{
+"sid": "d39_le18_v028_0",
+"role": "N",
+"text": "That the land spue not you out also, when ye defile it, as it spued out the nations that were before you.",
+"ref": "Leviticus 18:28",
+"st": 532.806055,
+"d": 7.532971
+},
+{
+"sid": "d39_le18_v029_0",
+"role": "N",
+"text": "For whosoever shall commit any of these abominations, even the souls that commit them shall be cut off from among their people.",
+"ref": "Leviticus 18:29",
+"st": 540.789026,
+"d": 9.132268
+},
+{
+"sid": "d39_le18_v030_0",
+"role": "N",
+"text": "Therefore shall ye keep mine ordinance, that ye commit not any one of these abominable customs, which were committed before you, and that ye defile not yourselves therein: I am the LORD your God.",
+"ref": "Leviticus 18:30",
+"st": 550.371294,
+"d": 14.285714
+},
+{
+"sid": "d39_cle19",
+"role": "H",
+"text": "Leviticus, chapter 19.",
+"ref": "",
+"st": 565.557008,
+"d": 1.342517
+},
+{
+"sid": "d39_le19_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 19:1",
+"st": 567.799525,
+"d": 2.420385
+},
+{
+"sid": "d39_le19_v002_0",
+"role": "N",
+"text": "Speak unto all the congregation of the children of Israel, and say unto them, Ye shall be holy: for I the LORD your God am holy.",
+"ref": "Leviticus 19:2",
+"st": 570.6699100000001,
+"d": 9.308209
+},
+{
+"sid": "d39_le19_v003_0",
+"role": "N",
+"text": "Ye shall fear every man his mother, and his father, and keep my sabbaths: I am the LORD your God.",
+"ref": "Leviticus 19:3",
+"st": 580.428119,
+"d": 6.816349
+},
+{
+"sid": "d39_le19_v004_0",
+"role": "N",
+"text": "Turn ye not unto idols, nor make to yourselves molten gods: I am the LORD your God.",
+"ref": "Leviticus 19:4",
+"st": 587.694468,
+"d": 5.916168
+},
+{
+"sid": "d39_le19_v005_0",
+"role": "N",
+"text": "And if ye offer a sacrifice of peace offerings unto the LORD, ye shall offer it at your own will.",
+"ref": "Leviticus 19:5",
+"st": 594.060636,
+"d": 6.950431
+},
+{
+"sid": "d39_le19_v006_0",
+"role": "N",
+"text": "It shall be eaten the same day ye offer it, and on the morrow: and if ought remain until the third day, it shall be burnt in the fire.",
+"ref": "Leviticus 19:6",
+"st": 601.4610670000001,
+"d": 9.486168
+},
+{
+"sid": "d39_le19_v007_0",
+"role": "N",
+"text": "And if it be eaten at all on the third day, it is abominable; it shall not be accepted.",
+"ref": "Leviticus 19:7",
+"st": 611.397235,
+"d": 6.1378
+},
+{
+"sid": "d39_le19_v008_0",
+"role": "N",
+"text": "Therefore every one that eateth it shall bear his iniquity, because he hath profaned the hallowed thing of the LORD: and that soul shall be cut off from among his people.",
+"ref": "Leviticus 19:8",
+"st": 617.985035,
+"d": 12.639093
+},
+{
+"sid": "d39_le19_v009_0",
+"role": "N",
+"text": "And when ye reap the harvest of your land, thou shalt not wholly reap the corners of thy field, neither shalt thou gather the gleanings of thy harvest.",
+"ref": "Leviticus 19:9",
+"st": 631.0741280000001,
+"d": 11.039093
+},
+{
+"sid": "d39_le19_v010_0",
+"role": "N",
+"text": "And thou shalt not glean thy vineyard, neither shalt thou gather every grape of thy vineyard; thou shalt leave them for the poor and stranger: I am the LORD your God.",
+"ref": "Leviticus 19:10",
+"st": 642.5632210000001,
+"d": 12.282971
+},
+{
+"sid": "d39_le19_v011_0",
+"role": "N",
+"text": "Ye shall not steal, neither deal falsely, neither lie one to another.",
+"ref": "Leviticus 19:11",
+"st": 655.2961920000001,
+"d": 4.757438
+},
+{
+"sid": "d39_le19_v012_0",
+"role": "N",
+"text": "And ye shall not swear by my name falsely, neither shalt thou profane the name of thy God: I am the LORD.",
+"ref": "Leviticus 19:12",
+"st": 660.5036300000002,
+"d": 7.53381
+},
+{
+"sid": "d39_le19_v013_0",
+"role": "N",
+"text": "Thou shalt not defraud thy neighbour, neither rob him: the wages of him that is hired shall not abide with thee all night until the morning.",
+"ref": "Leviticus 19:13",
+"st": 668.4874400000001,
+"d": 10.17093
+},
+{
+"sid": "d39_le19_v014_0",
+"role": "N",
+"text": "Thou shalt not curse the deaf, nor put a stumblingblock before the blind, but shalt fear thy God: I am the LORD.",
+"ref": "Leviticus 19:14",
+"st": 679.1083700000001,
+"d": 7.942971
+},
+{
+"sid": "d39_le19_v015_0",
+"role": "N",
+"text": "Ye shall do no unrighteousness in judgment: thou shalt not respect the person of the poor, nor honour the person of the mighty: but in righteousness shalt thou judge thy neighbour.",
+"ref": "Leviticus 19:15",
+"st": 687.5013410000001,
+"d": 13.125714
+},
+{
+"sid": "d39_le19_v016_0",
+"role": "N",
+"text": "Thou shalt not go up and down as a talebearer among thy people: neither shalt thou stand against the blood of thy neighbour: I am the LORD.",
+"ref": "Leviticus 19:16",
+"st": 701.0770550000001,
+"d": 10.122313
+},
+{
+"sid": "d39_le19_v017_0",
+"role": "N",
+"text": "Thou shalt not hate thy brother in thine heart: thou shalt in any wise rebuke thy neighbour, and not suffer sin upon him.",
+"ref": "Leviticus 19:17",
+"st": 711.6493680000001,
+"d": 8.458639
+},
+{
+"sid": "d39_le19_v018_0",
+"role": "N",
+"text": "Thou shalt not avenge, nor bear any grudge against the children of thy people, but thou shalt love thy neighbour as thyself: I am the LORD.",
+"ref": "Leviticus 19:18",
+"st": 720.5580070000001,
+"d": 10.115011
+},
+{
+"sid": "d39_le19_v019_0",
+"role": "N",
+"text": "Ye shall keep my statutes. Thou shalt not let thy cattle gender with a diverse kind: thou shalt not sow thy field with mingled seed: neither shall a garment mingled of linen and woollen come upon thee.",
+"ref": "Leviticus 19:19",
+"st": 731.1230180000001,
+"d": 15.173424
+},
+{
+"sid": "d39_le19_v020_0",
+"role": "N",
+"text": "And whosoever lieth carnally with a woman, that is a bondmaid, betrothed to an husband, and not at all redeemed, nor freedom given her; she shall be scourged; they shall not be put to death, because she was not free.",
+"ref": "Leviticus 19:20",
+"st": 746.7464420000001,
+"d": 16.057392
+},
+{
+"sid": "d39_le19_v021_0",
+"role": "N",
+"text": "And he shall bring his trespass offering unto the LORD, unto the door of the tabernacle of the congregation, even a ram for a trespass offering.",
+"ref": "Leviticus 19:21",
+"st": 763.2538340000001,
+"d": 10.553379
+},
+{
+"sid": "d39_le19_v022_0",
+"role": "N",
+"text": "And the priest shall make an atonement for him with the ram of the trespass offering before the LORD for his sin which he hath done: and the sin which he hath done shall be forgiven him.",
+"ref": "Leviticus 19:22",
+"st": 774.2572130000001,
+"d": 13.411088
+},
+{
+"sid": "d39_le19_v023_0",
+"role": "N",
+"text": "And when ye shall come into the land, and shall have planted all manner of trees for food, then ye shall count the fruit thereof as uncircumcised: three years shall it be as uncircumcised unto you: it shall not be eaten of.",
+"ref": "Leviticus 19:23",
+"st": 788.1183010000001,
+"d": 16.729478
+},
+{
+"sid": "d39_le19_v024_0",
+"role": "N",
+"text": "But in the fourth year all the fruit thereof shall be holy to praise the LORD withal.",
+"ref": "Leviticus 19:24",
+"st": 805.2977790000001,
+"d": 5.904717
+},
+{
+"sid": "d39_le19_v025_0",
+"role": "N",
+"text": "And in the fifth year shall ye eat of the fruit thereof, that it may yield unto you the increase thereof: I am the LORD your God.",
+"ref": "Leviticus 19:25",
+"st": 811.6524960000002,
+"d": 9.428254
+},
+{
+"sid": "d39_le19_v026_0",
+"role": "N",
+"text": "Ye shall not eat any thing with the blood: neither shall ye use enchantment, nor observe times.",
+"ref": "Leviticus 19:26",
+"st": 821.5307500000001,
+"d": 6.757506
+},
+{
+"sid": "d39_le19_v027_0",
+"role": "N",
+"text": "Ye shall not round the corners of your heads, neither shalt thou mar the corners of thy beard.",
+"ref": "Leviticus 19:27",
+"st": 828.7382560000001,
+"d": 6.454875
+},
+{
+"sid": "d39_le19_v028_0",
+"role": "N",
+"text": "Ye shall not make any cuttings in your flesh for the dead, nor print any marks upon you: I am the LORD.",
+"ref": "Leviticus 19:28",
+"st": 835.643131,
+"d": 7.379138
+},
+{
+"sid": "d39_le19_v029_0",
+"role": "N",
+"text": "Do not prostitute thy daughter, to cause her to be a whore; lest the land fall to whoredom, and the land become full of wickedness.",
+"ref": "Leviticus 19:29",
+"st": 843.4722690000001,
+"d": 9.526757
+},
+{
+"sid": "d39_le19_v030_0",
+"role": "N",
+"text": "Ye shall keep my sabbaths, and reverence my sanctuary: I am the LORD.",
+"ref": "Leviticus 19:30",
+"st": 853.4490260000001,
+"d": 4.863764
+},
+{
+"sid": "d39_le19_v031_0",
+"role": "N",
+"text": "Regard not them that have familiar spirits, neither seek after wizards, to be defiled by them: I am the LORD your God.",
+"ref": "Leviticus 19:31",
+"st": 858.7627900000001,
+"d": 8.552381
+},
+{
+"sid": "d39_le19_v032_0",
+"role": "N",
+"text": "Thou shalt rise up before the hoary head, and honour the face of the old man, and fear thy God: I am the LORD.",
+"ref": "Leviticus 19:32",
+"st": 867.7651710000001,
+"d": 7.749138
+},
+{
+"sid": "d39_le19_v033_0",
+"role": "N",
+"text": "And if a stranger sojourn with thee in your land, ye shall not vex him.",
+"ref": "Leviticus 19:33",
+"st": 875.9643090000001,
+"d": 4.651587
+},
+{
+"sid": "d39_le19_v034_0",
+"role": "N",
+"text": "But the stranger that dwelleth with you shall be unto you as one born among you, and thou shalt love him as thyself; for ye were strangers in the land of Egypt: I am the LORD your God.",
+"ref": "Leviticus 19:34",
+"st": 881.0658960000001,
+"d": 13.658209
+},
+{
+"sid": "d39_le19_v035_0",
+"role": "N",
+"text": "Ye shall do no unrighteousness in judgment, in meteyard, in weight, or in measure.",
+"ref": "Leviticus 19:35",
+"st": 895.174105,
+"d": 5.654059
+},
+{
+"sid": "d39_le19_v036_0",
+"role": "N",
+"text": "Just balances, just weights, a just ephah, and a just hin, shall ye have: I am the LORD your God, which brought you out of the land of Egypt.",
+"ref": "Leviticus 19:36",
+"st": 901.2781640000001,
+"d": 10.361429
+},
+{
+"sid": "d39_le19_v037_0",
+"role": "N",
+"text": "Therefore shall ye observe all my statutes, and all my judgments, and do them: I am the LORD.",
+"ref": "Leviticus 19:37",
+"st": 912.089593,
+"d": 6.589841
+},
+{
+"sid": "d39_h9",
+"role": "H",
+"text": "So here's my question for you. Who is the neighbor God is asking you to love as yourself this week? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus twenty through twenty-two. Be holy, for I the Lord am holy. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 919.579434,
+"d": 28.985351
+}
+],
+"missing": [],
+"tot": 951.964785
+}
