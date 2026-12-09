@@ -1,0 +1,742 @@
+{
+"tl": [
+{
+"sid": "d43_h0",
+"role": "H",
+"text": "Okay, family. Leviticus ends with vows, what a promise to God is worth, and the tithe that is holy unto the Lord. Would you believe Numbers starts with God counting every man able to go to war, tribe by tribe?",
+"ref": "",
+"st": 1.0,
+"d": 14.275601
+},
+{
+"sid": "d43_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 43 of three hundred sixty-five. Today is Leviticus chapter twenty-seven, and Numbers chapter one, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 27.",
+"ref": "",
+"st": 16.175601,
+"d": 22.369433
+},
+{
+"sid": "d43_le27_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 27:1",
+"st": 39.445034,
+"d": 2.420385
+},
+{
+"sid": "d43_le27_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, and say unto them, When a man shall make a singular vow, the persons shall be for the LORD by thy estimation.",
+"ref": "Leviticus 27:2",
+"st": 42.315419,
+"d": 10.462132
+},
+{
+"sid": "d43_le27_v003_0",
+"role": "N",
+"text": "And thy estimation shall be of the male from twenty years old even unto sixty years old, even thy estimation shall be fifty shekels of silver, after the shekel of the sanctuary.",
+"ref": "Leviticus 27:3",
+"st": 53.227551,
+"d": 13.181542
+},
+{
+"sid": "d43_le27_v004_0",
+"role": "N",
+"text": "And if it be a female, then thy estimation shall be thirty shekels.",
+"ref": "Leviticus 27:4",
+"st": 66.859093,
+"d": 4.623016
+},
+{
+"sid": "d43_le27_v005_0",
+"role": "N",
+"text": "And if it be from five years old even unto twenty years old, then thy estimation shall be of the male twenty shekels, and for the female ten shekels.",
+"ref": "Leviticus 27:5",
+"st": 71.932109,
+"d": 11.008005
+},
+{
+"sid": "d43_le27_v006_0",
+"role": "N",
+"text": "And if it be from a month old even unto five years old, then thy estimation shall be of the male five shekels of silver, and for the female thy estimation shall be three shekels of silver.",
+"ref": "Leviticus 27:6",
+"st": 83.390114,
+"d": 13.989388
+},
+{
+"sid": "d43_le27_v007_0",
+"role": "N",
+"text": "And if it be from sixty years old and above; if it be a male, then thy estimation shall be fifteen shekels, and for the female ten shekels.",
+"ref": "Leviticus 27:7",
+"st": 97.82950199999999,
+"d": 10.289093
+},
+{
+"sid": "d43_le27_v008_0",
+"role": "N",
+"text": "But if he be poorer than thy estimation, then he shall present himself before the priest, and the priest shall value him; according to his ability that vowed shall the priest value him.",
+"ref": "Leviticus 27:8",
+"st": 108.56859499999999,
+"d": 13.551293
+},
+{
+"sid": "d43_le27_v009_0",
+"role": "N",
+"text": "And if it be a beast, whereof men bring an offering unto the LORD, all that any man giveth of such unto the LORD shall be holy.",
+"ref": "Leviticus 27:9",
+"st": 122.56988799999999,
+"d": 9.288753
+},
+{
+"sid": "d43_le27_v010_0",
+"role": "N",
+"text": "He shall not alter it, nor change it, a good for a bad, or a bad for a good: and if he shall at all change beast for beast, then it and the exchange thereof shall be holy.",
+"ref": "Leviticus 27:10",
+"st": 132.308641,
+"d": 12.691134
+},
+{
+"sid": "d43_le27_v011_0",
+"role": "N",
+"text": "And if it be any unclean beast, of which they do not offer a sacrifice unto the LORD, then he shall present the beast before the priest:",
+"ref": "Leviticus 27:11",
+"st": 145.449775,
+"d": 9.978254
+},
+{
+"sid": "d43_le27_v012_0",
+"role": "N",
+"text": "And the priest shall value it, whether it be good or bad: as thou valuest it, who art the priest, so shall it be.",
+"ref": "Leviticus 27:12",
+"st": 155.878029,
+"d": 8.158209
+},
+{
+"sid": "d43_le27_v013_0",
+"role": "N",
+"text": "But if he will at all redeem it, then he shall add a fifth part thereof unto thy estimation.",
+"ref": "Leviticus 27:13",
+"st": 164.486238,
+"d": 6.290771
+},
+{
+"sid": "d43_le27_v014_0",
+"role": "N",
+"text": "And when a man shall sanctify his house to be holy unto the LORD, then the priest shall estimate it, whether it be good or bad: as the priest shall estimate it, so shall it stand.",
+"ref": "Leviticus 27:14",
+"st": 171.22700899999998,
+"d": 13.189796
+},
+{
+"sid": "d43_le27_v015_0",
+"role": "N",
+"text": "And if he that sanctified it will redeem his house, then he shall add the fifth part of the money of thy estimation unto it, and it shall be his.",
+"ref": "Leviticus 27:15",
+"st": 184.86680499999997,
+"d": 10.635102
+},
+{
+"sid": "d43_le27_v016_0",
+"role": "N",
+"text": "And if a man shall sanctify unto the LORD some part of a field of his possession, then thy estimation shall be according to the seed thereof: an homer of barley seed shall be valued at fifty shekels of silver.",
+"ref": "Leviticus 27:16",
+"st": 195.95190699999998,
+"d": 15.684807
+},
+{
+"sid": "d43_le27_v017_0",
+"role": "N",
+"text": "If he sanctify his field from the year of jubile, according to thy estimation it shall stand.",
+"ref": "Leviticus 27:17",
+"st": 212.08671399999997,
+"d": 5.783469
+},
+{
+"sid": "d43_le27_v018_0",
+"role": "N",
+"text": "But if he sanctify his field after the jubile, then the priest shall reckon unto him the money according to the years that remain, even unto the year of the jubile, and it shall be abated from thy estimation.",
+"ref": "Leviticus 27:18",
+"st": 218.320183,
+"d": 15.503084
+},
+{
+"sid": "d43_le27_v019_0",
+"role": "N",
+"text": "And if he that sanctified the field will in any wise redeem it, then he shall add the fifth part of the money of thy estimation unto it, and it shall be assured to him.",
+"ref": "Leviticus 27:19",
+"st": 234.27326699999998,
+"d": 12.434467
+},
+{
+"sid": "d43_le27_v020_0",
+"role": "N",
+"text": "And if he will not redeem the field, or if he have sold the field to another man, it shall not be redeemed any more.",
+"ref": "Leviticus 27:20",
+"st": 247.15773399999998,
+"d": 8.134853
+},
+{
+"sid": "d43_le27_v021_0",
+"role": "N",
+"text": "But the field, when it goeth out in the jubile, shall be holy unto the LORD, as a field devoted; the possession thereof shall be the priest's.",
+"ref": "Leviticus 27:21",
+"st": 255.742587,
+"d": 9.904263
+},
+{
+"sid": "d43_le27_v022_0",
+"role": "N",
+"text": "And if a man sanctify unto the LORD a field which he hath bought, which is not of the fields of his possession;",
+"ref": "Leviticus 27:22",
+"st": 266.09684999999996,
+"d": 8.036213
+},
+{
+"sid": "d43_le27_v023_0",
+"role": "N",
+"text": "Then the priest shall reckon unto him the worth of thy estimation, even unto the year of the jubile: and he shall give thine estimation in that day, as a holy thing unto the LORD.",
+"ref": "Leviticus 27:23",
+"st": 274.583063,
+"d": 13.189433
+},
+{
+"sid": "d43_le27_v024_0",
+"role": "N",
+"text": "In the year of the jubile the field shall return unto him of whom it was bought, even to him to whom the possession of the land did belong.",
+"ref": "Leviticus 27:24",
+"st": 288.222496,
+"d": 10.229796
+},
+{
+"sid": "d43_le27_v025_0",
+"role": "N",
+"text": "And all thy estimations shall be according to the shekel of the sanctuary: twenty gerahs shall be the shekel.",
+"ref": "Leviticus 27:25",
+"st": 298.902292,
+"d": 7.850476
+},
+{
+"sid": "d43_le27_v026_0",
+"role": "N",
+"text": "Only the firstling of the beasts, which should be the LORD's firstling, no man shall sanctify it; whether it be ox, or sheep: it is the LORD's.",
+"ref": "Leviticus 27:26",
+"st": 307.202768,
+"d": 10.542585
+},
+{
+"sid": "d43_le27_v027_0",
+"role": "N",
+"text": "And if it be of an unclean beast, then he shall redeem it according to thine estimation, and shall add a fifth part of it thereto: or if it be not redeemed, then it shall be sold according to thy estimation.",
+"ref": "Leviticus 27:27",
+"st": 318.195353,
+"d": 15.334966
+},
+{
+"sid": "d43_le27_v028_0",
+"role": "N",
+"text": "Notwithstanding no devoted thing, that a man shall devote unto the LORD of all that he hath, both of man and beast, and of the field of his possession, shall be sold or redeemed: every devoted thing is most holy unto the LORD.",
+"ref": "Leviticus 27:28",
+"st": 333.980319,
+"d": 16.879184
+},
+{
+"sid": "d43_le27_v029_0",
+"role": "N",
+"text": "None devoted, which shall be devoted of men, shall be redeemed; but shall surely be put to death.",
+"ref": "Leviticus 27:29",
+"st": 351.309503,
+"d": 6.783469
+},
+{
+"sid": "d43_le27_v030_0",
+"role": "N",
+"text": "And all the tithe of the land, whether of the seed of the land, or of the fruit of the tree, is the LORD's: it is holy unto the LORD.",
+"ref": "Leviticus 27:30",
+"st": 358.542972,
+"d": 9.714308
+},
+{
+"sid": "d43_le27_v031_0",
+"role": "N",
+"text": "And if a man will at all redeem ought of his tithes, he shall add thereto the fifth part thereof.",
+"ref": "Leviticus 27:31",
+"st": 368.70728,
+"d": 6.892517
+},
+{
+"sid": "d43_le27_v032_0",
+"role": "N",
+"text": "And concerning the tithe of the herd, or of the flock, even of whatsoever passeth under the rod, the tenth shall be holy unto the LORD.",
+"ref": "Leviticus 27:32",
+"st": 376.049797,
+"d": 9.641973
+},
+{
+"sid": "d43_le27_v033_0",
+"role": "N",
+"text": "He shall not search whether it be good or bad, neither shall he change it: and if he change it at all, then both it and the change thereof shall be holy; it shall not be redeemed.",
+"ref": "Leviticus 27:33",
+"st": 386.14177,
+"d": 13.387755
+},
+{
+"sid": "d43_le27_v034_0",
+"role": "N",
+"text": "These are the commandments, which the LORD commanded Moses for the children of Israel in mount Sinai.",
+"ref": "Leviticus 27:34",
+"st": 399.979525,
+"d": 7.226667
+},
+{
+"sid": "d43_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now we start the book of Numbers, in the wilderness of Sinai. Every name, every tribe, every number. And then listen to who is not counted, and why. Numbers, chapter 1.",
+"ref": "",
+"st": 408.106192,
+"d": 21.76576
+},
+{
+"sid": "d43_nu01_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses in the wilderness of Sinai, in the tabernacle of the congregation, on the first day of the second month, in the second year after they were come out of the land of Egypt, saying,",
+"ref": "Numbers 1:1",
+"st": 430.771952,
+"d": 15.577052
+},
+{
+"sid": "d43_nu01_v002_0",
+"role": "N",
+"text": "Take ye the sum of all the congregation of the children of Israel, after their families, by the house of their fathers, with the number of their names, every male by their polls;",
+"ref": "Numbers 1:2",
+"st": 446.799004,
+"d": 13.2078
+},
+{
+"sid": "d43_nu01_v003_0",
+"role": "N",
+"text": "From twenty years old and upward, all that are able to go forth to war in Israel: thou and Aaron shall number them by their armies.",
+"ref": "Numbers 1:3",
+"st": 460.45680400000003,
+"d": 9.586009
+},
+{
+"sid": "d43_nu01_v004_0",
+"role": "N",
+"text": "And with you there shall be a man of every tribe; every one head of the house of his fathers.",
+"ref": "Numbers 1:4",
+"st": 470.492813,
+"d": 6.084172
+},
+{
+"sid": "d43_nu01_v005_0",
+"role": "N",
+"text": "And these are the names of the men that shall stand with you: of the tribe of Reuben; Elizur the son of Shedeur.",
+"ref": "Numbers 1:5",
+"st": 477.026985,
+"d": 8.076599
+},
+{
+"sid": "d43_nu01_v006_0",
+"role": "N",
+"text": "Of Simeon; Shelumiel the son of Zurishaddai.",
+"ref": "Numbers 1:6",
+"st": 485.553584,
+"d": 2.785011
+},
+{
+"sid": "d43_nu01_v007_0",
+"role": "N",
+"text": "Of Judah; Nahshon the son of Amminadab.",
+"ref": "Numbers 1:7",
+"st": 488.788595,
+"d": 2.380431
+},
+{
+"sid": "d43_nu01_v008_0",
+"role": "N",
+"text": "Of Issachar; Nethaneel the son of Zuar.",
+"ref": "Numbers 1:8",
+"st": 491.61902599999996,
+"d": 2.447052
+},
+{
+"sid": "d43_nu01_v009_0",
+"role": "N",
+"text": "Of Zebulun; Eliab the son of Helon.",
+"ref": "Numbers 1:9",
+"st": 494.51607799999994,
+"d": 2.296553
+},
+{
+"sid": "d43_nu01_v010_0",
+"role": "N",
+"text": "Of the children of Joseph: of Ephraim; Elishama the son of Ammihud: of Manasseh; Gamaliel the son of Pedahzur.",
+"ref": "Numbers 1:10",
+"st": 497.26263099999994,
+"d": 7.806395
+},
+{
+"sid": "d43_nu01_v011_0",
+"role": "N",
+"text": "Of Benjamin; Abidan the son of Gideoni.",
+"ref": "Numbers 1:11",
+"st": 505.51902599999994,
+"d": 2.399887
+},
+{
+"sid": "d43_nu01_v012_0",
+"role": "N",
+"text": "Of Dan; Ahiezer the son of Ammishaddai.",
+"ref": "Numbers 1:12",
+"st": 508.36891299999996,
+"d": 2.398435
+},
+{
+"sid": "d43_nu01_v013_0",
+"role": "N",
+"text": "Of Asher; Pagiel the son of Ocran.",
+"ref": "Numbers 1:13",
+"st": 511.21734799999996,
+"d": 2.005646
+},
+{
+"sid": "d43_nu01_v014_0",
+"role": "N",
+"text": "Of Gad; Eliasaph the son of Deuel.",
+"ref": "Numbers 1:14",
+"st": 513.6729939999999,
+"d": 2.033605
+},
+{
+"sid": "d43_nu01_v015_0",
+"role": "N",
+"text": "Of Naphtali; Ahira the son of Enan.",
+"ref": "Numbers 1:15",
+"st": 516.1565989999999,
+"d": 2.08771
+},
+{
+"sid": "d43_nu01_v016_0",
+"role": "N",
+"text": "These were the renowned of the congregation, princes of the tribes of their fathers, heads of thousands in Israel.",
+"ref": "Numbers 1:16",
+"st": 518.6943089999999,
+"d": 7.978685
+},
+{
+"sid": "d43_nu01_v017_0",
+"role": "N",
+"text": "And Moses and Aaron took these men which are expressed by their names:",
+"ref": "Numbers 1:17",
+"st": 527.1229939999998,
+"d": 4.827211
+},
+{
+"sid": "d43_nu01_v018_0",
+"role": "N",
+"text": "And they assembled all the congregation together on the first day of the second month, and they declared their pedigrees after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, by their polls.",
+"ref": "Numbers 1:18",
+"st": 532.4002049999998,
+"d": 19.427098
+},
+{
+"sid": "d43_nu01_v019_0",
+"role": "N",
+"text": "As the LORD commanded Moses, so he numbered them in the wilderness of Sinai.",
+"ref": "Numbers 1:19",
+"st": 552.2773029999998,
+"d": 5.044376
+},
+{
+"sid": "d43_nu01_v020_0",
+"role": "N",
+"text": "And the children of Reuben, Israel's eldest son, by their generations, after their families, by the house of their fathers, according to the number of the names, by their polls, every male from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:20",
+"st": 557.7716789999998,
+"d": 19.186463
+},
+{
+"sid": "d43_nu01_v021_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Reuben, were forty and six thousand and five hundred.",
+"ref": "Numbers 1:21",
+"st": 577.4081419999999,
+"d": 7.621224
+},
+{
+"sid": "d43_nu01_v022_0",
+"role": "N",
+"text": "Of the children of Simeon, by their generations, after their families, by the house of their fathers, those that were numbered of them, according to the number of the names, by their polls, every male from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:22",
+"st": 585.4793659999999,
+"d": 19.867846
+},
+{
+"sid": "d43_nu01_v023_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Simeon, were fifty and nine thousand and three hundred.",
+"ref": "Numbers 1:23",
+"st": 605.797212,
+"d": 7.786213
+},
+{
+"sid": "d43_nu01_v024_0",
+"role": "N",
+"text": "Of the children of Gad, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:24",
+"st": 614.033425,
+"d": 14.813333
+},
+{
+"sid": "d43_nu01_v025_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Gad, were forty and five thousand six hundred and fifty.",
+"ref": "Numbers 1:25",
+"st": 629.296758,
+"d": 8.002517
+},
+{
+"sid": "d43_nu01_v026_0",
+"role": "N",
+"text": "Of the children of Judah, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:26",
+"st": 637.7492749999999,
+"d": 14.956463
+},
+{
+"sid": "d43_nu01_v027_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Judah, were threescore and fourteen thousand and six hundred.",
+"ref": "Numbers 1:27",
+"st": 653.1557379999999,
+"d": 8.38093
+},
+{
+"sid": "d43_nu01_v028_0",
+"role": "N",
+"text": "Of the children of Issachar, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:28",
+"st": 661.9866679999999,
+"d": 15.524558
+},
+{
+"sid": "d43_nu01_v029_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Issachar, were fifty and four thousand and four hundred.",
+"ref": "Numbers 1:29",
+"st": 677.9612259999999,
+"d": 7.930975
+},
+{
+"sid": "d43_nu01_v030_0",
+"role": "N",
+"text": "Of the children of Zebulun, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:30",
+"st": 686.3422009999999,
+"d": 15.461927
+},
+{
+"sid": "d43_nu01_v031_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Zebulun, were fifty and seven thousand and four hundred.",
+"ref": "Numbers 1:31",
+"st": 702.2541279999999,
+"d": 8.000181
+},
+{
+"sid": "d43_nu01_v032_0",
+"role": "N",
+"text": "Of the children of Joseph, namely, of the children of Ephraim, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:32",
+"st": 710.704309,
+"d": 17.781338
+},
+{
+"sid": "d43_nu01_v033_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Ephraim, were forty thousand and five hundred.",
+"ref": "Numbers 1:33",
+"st": 728.935647,
+"d": 7.017302
+},
+{
+"sid": "d43_nu01_v034_0",
+"role": "N",
+"text": "Of the children of Manasseh, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:34",
+"st": 736.402949,
+"d": 15.181587
+},
+{
+"sid": "d43_nu01_v035_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Manasseh, were thirty and two thousand and two hundred.",
+"ref": "Numbers 1:35",
+"st": 752.034536,
+"d": 7.549138
+},
+{
+"sid": "d43_nu01_v036_0",
+"role": "N",
+"text": "Of the children of Benjamin, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:36",
+"st": 760.033674,
+"d": 15.523061
+},
+{
+"sid": "d43_nu01_v037_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Benjamin, were thirty and five thousand and four hundred.",
+"ref": "Numbers 1:37",
+"st": 776.006735,
+"d": 7.95517
+},
+{
+"sid": "d43_nu01_v038_0",
+"role": "N",
+"text": "Of the children of Dan, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:38",
+"st": 784.411905,
+"d": 14.81288
+},
+{
+"sid": "d43_nu01_v039_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Dan, were threescore and two thousand and seven hundred.",
+"ref": "Numbers 1:39",
+"st": 799.674785,
+"d": 7.798435
+},
+{
+"sid": "d43_nu01_v040_0",
+"role": "N",
+"text": "Of the children of Asher, by their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:40",
+"st": 807.92322,
+"d": 14.969592
+},
+{
+"sid": "d43_nu01_v041_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Asher, were forty and one thousand and five hundred.",
+"ref": "Numbers 1:41",
+"st": 823.342812,
+"d": 7.677143
+},
+{
+"sid": "d43_nu01_v042_0",
+"role": "N",
+"text": "Of the children of Naphtali, throughout their generations, after their families, by the house of their fathers, according to the number of the names, from twenty years old and upward, all that were able to go forth to war;",
+"ref": "Numbers 1:42",
+"st": 831.469955,
+"d": 16.148435
+},
+{
+"sid": "d43_nu01_v043_0",
+"role": "N",
+"text": "Those that were numbered of them, even of the tribe of Naphtali, were fifty and three thousand and four hundred.",
+"ref": "Numbers 1:43",
+"st": 848.06839,
+"d": 8.009478
+},
+{
+"sid": "d43_nu01_v044_0",
+"role": "N",
+"text": "These are those that were numbered, which Moses and Aaron numbered, and the princes of Israel, being twelve men: each one was for the house of his fathers.",
+"ref": "Numbers 1:44",
+"st": 856.527868,
+"d": 11.533764
+},
+{
+"sid": "d43_nu01_v045_0",
+"role": "N",
+"text": "So were all those that were numbered of the children of Israel, by the house of their fathers, from twenty years old and upward, all that were able to go forth to war in Israel;",
+"ref": "Numbers 1:45",
+"st": 868.511632,
+"d": 13.143719
+},
+{
+"sid": "d43_nu01_v046_0",
+"role": "N",
+"text": "Even all they that were numbered were six hundred thousand and three thousand and five hundred and fifty.",
+"ref": "Numbers 1:46",
+"st": 882.1053509999999,
+"d": 7.52542
+},
+{
+"sid": "d43_nu01_v047_0",
+"role": "N",
+"text": "But the Levites after the tribe of their fathers were not numbered among them.",
+"ref": "Numbers 1:47",
+"st": 890.0807709999999,
+"d": 4.774376
+},
+{
+"sid": "d43_nu01_v048_0",
+"role": "N",
+"text": "For the LORD had spoken unto Moses, saying,",
+"ref": "Numbers 1:48",
+"st": 895.3051469999999,
+"d": 2.745556
+},
+{
+"sid": "d43_nu01_v049_0",
+"role": "N",
+"text": "Only thou shalt not number the tribe of Levi, neither take the sum of them among the children of Israel:",
+"ref": "Numbers 1:49",
+"st": 898.5007029999999,
+"d": 7.251769
+},
+{
+"sid": "d43_nu01_v050_0",
+"role": "N",
+"text": "But thou shalt appoint the Levites over the tabernacle of testimony, and over all the vessels thereof, and over all things that belong to it: they shall bear the tabernacle, and all the vessels thereof; and they shall minister unto it, and shall encamp round about the tabernacle.",
+"ref": "Numbers 1:50",
+"st": 906.202472,
+"d": 20.844127
+},
+{
+"sid": "d43_nu01_v051_0",
+"role": "N",
+"text": "And when the tabernacle setteth forward, the Levites shall take it down: and when the tabernacle is to be pitched, the Levites shall set it up: and the stranger that cometh nigh shall be put to death.",
+"ref": "Numbers 1:51",
+"st": 927.496599,
+"d": 14.676168
+},
+{
+"sid": "d43_nu01_v052_0",
+"role": "N",
+"text": "And the children of Israel shall pitch their tents, every man by his own camp, and every man by his own standard, throughout their hosts.",
+"ref": "Numbers 1:52",
+"st": 942.622767,
+"d": 9.814558
+},
+{
+"sid": "d43_nu01_v053_0",
+"role": "N",
+"text": "But the Levites shall pitch round about the tabernacle of testimony, that there be no wrath upon the congregation of the children of Israel: and the Levites shall keep the charge of the tabernacle of testimony.",
+"ref": "Numbers 1:53",
+"st": 952.8873249999999,
+"d": 15.69263
+},
+{
+"sid": "d43_nu01_v054_0",
+"role": "N",
+"text": "And the children of Israel did according to all that the LORD commanded Moses, so did they.",
+"ref": "Numbers 1:54",
+"st": 969.029955,
+"d": 6.286009
+},
+{
+"sid": "d43_h9",
+"role": "H",
+"text": "So here's my question for you. Have you made God a promise you have not kept yet? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Numbers chapters two and three. Every tribe gets its place around the tabernacle. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 976.215964,
+"d": 28.534127
+}
+],
+"missing": [],
+"tot": 1008.150091
+}
