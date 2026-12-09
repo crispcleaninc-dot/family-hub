@@ -1,0 +1,670 @@
+{
+"tl": [
+{
+"sid": "d36_h0",
+"role": "H",
+"text": "Family, the very next thing after the fire falls: Nadab and Abihu, two of Aaron's sons, offer strange fire that God did not command. Would you believe fire goes out from the Lord and they die right there? And Aaron held his peace.",
+"ref": "",
+"st": 1.0,
+"d": 15.828594
+},
+{
+"sid": "d36_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 36 of three hundred sixty-five. Today is Leviticus chapters ten, eleven and twelve, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 10.",
+"ref": "",
+"st": 17.728594,
+"d": 21.386667
+},
+{
+"sid": "d36_le10_v001_0",
+"role": "N",
+"text": "And Nadab and Abihu, the sons of Aaron, took either of them his censer, and put fire therein, and put incense thereon, and offered strange fire before the LORD, which he commanded them not.",
+"ref": "Leviticus 10:1",
+"st": 40.015260999999995,
+"d": 14.06381
+},
+{
+"sid": "d36_le10_v002_0",
+"role": "N",
+"text": "And there went out fire from the LORD, and devoured them, and they died before the LORD.",
+"ref": "Leviticus 10:2",
+"st": 54.529070999999995,
+"d": 6.204422
+},
+{
+"sid": "d36_le10_v003_0",
+"role": "N",
+"text": "Then Moses said unto Aaron, This is it that the LORD spake, saying,",
+"ref": "Leviticus 10:3",
+"st": 61.183493,
+"d": 4.574059
+},
+{
+"sid": "d36_le10_v003_1",
+"role": "god",
+"text": "I will be sanctified in them that come nigh me, and before all the people I will be glorified.",
+"ref": "Leviticus 10:3",
+"st": 65.937552,
+"d": 6.836599
+},
+{
+"sid": "d36_le10_v003_2",
+"role": "N",
+"text": "And Aaron held his peace.",
+"ref": "Leviticus 10:3",
+"st": 72.954151,
+"d": 1.427551
+},
+{
+"sid": "d36_le10_v004_0",
+"role": "N",
+"text": "And Moses called Mishael and Elzaphan, the sons of Uzziel the uncle of Aaron, and said unto them, Come near, carry your brethren from before the sanctuary out of the camp.",
+"ref": "Leviticus 10:4",
+"st": 74.83170199999999,
+"d": 12.654263
+},
+{
+"sid": "d36_le10_v005_0",
+"role": "N",
+"text": "So they went near, and carried them in their coats out of the camp; as Moses had said.",
+"ref": "Leviticus 10:5",
+"st": 87.935965,
+"d": 6.031043
+},
+{
+"sid": "d36_le10_v006_0",
+"role": "N",
+"text": "And Moses said unto Aaron, and unto Eleazar and unto Ithamar, his sons, Uncover not your heads, neither rend your clothes; lest ye die, and lest wrath come upon all the people: but let your brethren, the whole house of Israel, bewail the burning which the LORD hath kindled.",
+"ref": "Leviticus 10:6",
+"st": 94.417008,
+"d": 20.433469
+},
+{
+"sid": "d36_le10_v007_0",
+"role": "N",
+"text": "And ye shall not go out from the door of the tabernacle of the congregation, lest ye die: for the anointing oil of the LORD is upon you. And they did according to the word of Moses.",
+"ref": "Leviticus 10:7",
+"st": 115.300477,
+"d": 13.449592
+},
+{
+"sid": "d36_le10_v008_0",
+"role": "N",
+"text": "And the LORD spake unto Aaron, saying,",
+"ref": "Leviticus 10:8",
+"st": 129.200069,
+"d": 2.326304
+},
+{
+"sid": "d36_le10_v009_0",
+"role": "N",
+"text": "Do not drink wine nor strong drink, thou, nor thy sons with thee, when ye go into the tabernacle of the congregation, lest ye die: it shall be a statute for ever throughout your generations:",
+"ref": "Leviticus 10:9",
+"st": 131.97637300000002,
+"d": 14.119297
+},
+{
+"sid": "d36_le10_v010_0",
+"role": "N",
+"text": "And that ye may put difference between holy and unholy, and between unclean and clean;",
+"ref": "Leviticus 10:10",
+"st": 146.54567000000003,
+"d": 6.073379
+},
+{
+"sid": "d36_le10_v011_0",
+"role": "N",
+"text": "And that ye may teach the children of Israel all the statutes which the LORD hath spoken unto them by the hand of Moses.",
+"ref": "Leviticus 10:11",
+"st": 153.06904900000004,
+"d": 8.679932
+},
+{
+"sid": "d36_le10_v012_0",
+"role": "N",
+"text": "And Moses spake unto Aaron, and unto Eleazar and unto Ithamar, his sons that were left, Take the meat offering that remaineth of the offerings of the LORD made by fire, and eat it without leaven beside the altar: for it is most holy:",
+"ref": "Leviticus 10:12",
+"st": 162.19898100000003,
+"d": 17.488798
+},
+{
+"sid": "d36_le10_v013_0",
+"role": "N",
+"text": "And ye shall eat it in the holy place, because it is thy due, and thy sons' due, of the sacrifices of the LORD made by fire: for so I am commanded.",
+"ref": "Leviticus 10:13",
+"st": 180.13777900000002,
+"d": 10.803923
+},
+{
+"sid": "d36_le10_v014_0",
+"role": "N",
+"text": "And the wave breast and heave shoulder shall ye eat in a clean place; thou, and thy sons, and thy daughters with thee: for they be thy due, and thy sons' due, which are given out of the sacrifices of peace offerings of the children of Israel.",
+"ref": "Leviticus 10:14",
+"st": 191.391702,
+"d": 17.967347
+},
+{
+"sid": "d36_le10_v015_0",
+"role": "N",
+"text": "The heave shoulder and the wave breast shall they bring with the offerings made by fire of the fat, to wave it for a wave offering before the LORD; and it shall be thine, and thy sons' with thee, by a statute for ever; as the LORD hath commanded.",
+"ref": "Leviticus 10:15",
+"st": 209.80904900000002,
+"d": 18.26585
+},
+{
+"sid": "d36_le10_v016_0",
+"role": "N",
+"text": "And Moses diligently sought the goat of the sin offering, and, behold, it was burnt: and he was angry with Eleazar and Ithamar, the sons of Aaron which were left alive, saying,",
+"ref": "Leviticus 10:16",
+"st": 228.524899,
+"d": 13.055896
+},
+{
+"sid": "d36_le10_v017_0",
+"role": "N",
+"text": "Wherefore have ye not eaten the sin offering in the holy place, seeing it is most holy, and God hath given it you to bear the iniquity of the congregation, to make atonement for them before the LORD?",
+"ref": "Leviticus 10:17",
+"st": 242.030795,
+"d": 14.806508
+},
+{
+"sid": "d36_le10_v018_0",
+"role": "N",
+"text": "Behold, the blood of it was not brought in within the holy place: ye should indeed have eaten it in the holy place, as I commanded.",
+"ref": "Leviticus 10:18",
+"st": 257.287303,
+"d": 9.601814
+},
+{
+"sid": "d36_le10_v019_0",
+"role": "N",
+"text": "And Aaron said unto Moses,",
+"ref": "Leviticus 10:19",
+"st": 267.339117,
+"d": 1.748889
+},
+{
+"sid": "d36_le10_v019_1",
+"role": "Aaron",
+"text": "Behold, this day have they offered their sin offering and their burnt offering before the LORD; and such things have befallen me: and if I had eaten the sin offering to day, should it have been accepted in the sight of the LORD?",
+"ref": "Leviticus 10:19",
+"st": 269.268006,
+"d": 11.7978
+},
+{
+"sid": "d36_le10_v020_0",
+"role": "N",
+"text": "And when Moses heard that, he was content.",
+"ref": "Leviticus 10:20",
+"st": 281.515806,
+"d": 2.634172
+},
+{
+"sid": "d36_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Pause here. God gives Israel a list of what they may eat and what they may not. And then He tells them why. Be holy, for I am holy. Listen. Leviticus, chapter 11.",
+"ref": "",
+"st": 285.049978,
+"d": 21.418889
+},
+{
+"sid": "d36_le11_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses and to Aaron, saying unto them,",
+"ref": "Leviticus 11:1",
+"st": 307.368867,
+"d": 4.219546
+},
+{
+"sid": "d36_le11_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, saying, These are the beasts which ye shall eat among all the beasts that are on the earth.",
+"ref": "Leviticus 11:2",
+"st": 312.03841300000005,
+"d": 9.141519
+},
+{
+"sid": "d36_le11_v003_0",
+"role": "N",
+"text": "Whatsoever parteth the hoof, and is clovenfooted, and cheweth the cud, among the beasts, that shall ye eat.",
+"ref": "Leviticus 11:3",
+"st": 321.62993200000005,
+"d": 7.844626
+},
+{
+"sid": "d36_le11_v004_0",
+"role": "N",
+"text": "Nevertheless these shall ye not eat of them that chew the cud, or of them that divide the hoof: as the camel, because he cheweth the cud, but divideth not the hoof; he is unclean unto you.",
+"ref": "Leviticus 11:4",
+"st": 329.92455800000005,
+"d": 14.021043
+},
+{
+"sid": "d36_le11_v005_0",
+"role": "N",
+"text": "And the coney, because he cheweth the cud, but divideth not the hoof; he is unclean unto you.",
+"ref": "Leviticus 11:5",
+"st": 344.39560100000006,
+"d": 6.653719
+},
+{
+"sid": "d36_le11_v006_0",
+"role": "N",
+"text": "And the hare, because he cheweth the cud, but divideth not the hoof; he is unclean unto you.",
+"ref": "Leviticus 11:6",
+"st": 351.49932000000007,
+"d": 6.569841
+},
+{
+"sid": "d36_le11_v007_0",
+"role": "N",
+"text": "And the swine, though he divide the hoof, and be clovenfooted, yet he cheweth not the cud; he is unclean to you.",
+"ref": "Leviticus 11:7",
+"st": 358.51916100000005,
+"d": 8.285556
+},
+{
+"sid": "d36_le11_v008_0",
+"role": "N",
+"text": "Of their flesh shall ye not eat, and their carcase shall ye not touch; they are unclean to you.",
+"ref": "Leviticus 11:8",
+"st": 367.254717,
+"d": 6.545669
+},
+{
+"sid": "d36_le11_v009_0",
+"role": "N",
+"text": "These shall ye eat of all that are in the waters: whatsoever hath fins and scales in the waters, in the seas, and in the rivers, them shall ye eat.",
+"ref": "Leviticus 11:9",
+"st": 374.25038600000005,
+"d": 10.804603
+},
+{
+"sid": "d36_le11_v010_0",
+"role": "N",
+"text": "And all that have not fins and scales in the seas, and in the rivers, of all that move in the waters, and of any living thing which is in the waters, they shall be an abomination unto you:",
+"ref": "Leviticus 11:10",
+"st": 385.504989,
+"d": 13.985147
+},
+{
+"sid": "d36_le11_v011_0",
+"role": "N",
+"text": "They shall be even an abomination unto you; ye shall not eat of their flesh, but ye shall have their carcases in abomination.",
+"ref": "Leviticus 11:11",
+"st": 399.940136,
+"d": 8.853673
+},
+{
+"sid": "d36_le11_v012_0",
+"role": "N",
+"text": "Whatsoever hath no fins nor scales in the waters, that shall be an abomination unto you.",
+"ref": "Leviticus 11:12",
+"st": 409.243809,
+"d": 6.425057
+},
+{
+"sid": "d36_le11_v013_0",
+"role": "N",
+"text": "And these are they which ye shall have in abomination among the fowls; they shall not be eaten, they are an abomination: the eagle, and the ossifrage, and the ospray,",
+"ref": "Leviticus 11:13",
+"st": 416.118866,
+"d": 12.283379
+},
+{
+"sid": "d36_le11_v014_0",
+"role": "N",
+"text": "And the vulture, and the kite after his kind;",
+"ref": "Leviticus 11:14",
+"st": 428.85224500000004,
+"d": 2.668934
+},
+{
+"sid": "d36_le11_v015_0",
+"role": "N",
+"text": "Every raven after his kind;",
+"ref": "Leviticus 11:15",
+"st": 431.97117900000006,
+"d": 1.586508
+},
+{
+"sid": "d36_le11_v016_0",
+"role": "N",
+"text": "And the owl, and the night hawk, and the cuckow, and the hawk after his kind,",
+"ref": "Leviticus 11:16",
+"st": 434.0076870000001,
+"d": 5.361224
+},
+{
+"sid": "d36_le11_v017_0",
+"role": "N",
+"text": "And the little owl, and the cormorant, and the great owl,",
+"ref": "Leviticus 11:17",
+"st": 439.81891100000007,
+"d": 3.765147
+},
+{
+"sid": "d36_le11_v018_0",
+"role": "N",
+"text": "And the swan, and the pelican, and the gier eagle,",
+"ref": "Leviticus 11:18",
+"st": 444.0340580000001,
+"d": 2.860476
+},
+{
+"sid": "d36_le11_v019_0",
+"role": "N",
+"text": "And the stork, the heron after her kind, and the lapwing, and the bat.",
+"ref": "Leviticus 11:19",
+"st": 447.34453400000007,
+"d": 4.836939
+},
+{
+"sid": "d36_le11_v020_0",
+"role": "N",
+"text": "All fowls that creep, going upon all four, shall be an abomination unto you.",
+"ref": "Leviticus 11:20",
+"st": 452.6314730000001,
+"d": 5.325306
+},
+{
+"sid": "d36_le11_v021_0",
+"role": "N",
+"text": "Yet these may ye eat of every flying creeping thing that goeth upon all four, which have legs above their feet, to leap withal upon the earth;",
+"ref": "Leviticus 11:21",
+"st": 458.4067790000001,
+"d": 10.435011
+},
+{
+"sid": "d36_le11_v022_0",
+"role": "N",
+"text": "Even these of them ye may eat; the locust after his kind, and the bald locust after his kind, and the beetle after his kind, and the grasshopper after his kind.",
+"ref": "Leviticus 11:22",
+"st": 469.2917900000001,
+"d": 11.729048
+},
+{
+"sid": "d36_le11_v023_0",
+"role": "N",
+"text": "But all other flying creeping things, which have four feet, shall be an abomination unto you.",
+"ref": "Leviticus 11:23",
+"st": 481.47083800000013,
+"d": 6.556757
+},
+{
+"sid": "d36_le11_v024_0",
+"role": "N",
+"text": "And for these ye shall be unclean: whosoever toucheth the carcase of them shall be unclean until the even.",
+"ref": "Leviticus 11:24",
+"st": 488.4775950000001,
+"d": 7.634059
+},
+{
+"sid": "d36_le11_v025_0",
+"role": "N",
+"text": "And whosoever beareth ought of the carcase of them shall wash his clothes, and be unclean until the even.",
+"ref": "Leviticus 11:25",
+"st": 496.56165400000015,
+"d": 7.538005
+},
+{
+"sid": "d36_le11_v026_0",
+"role": "N",
+"text": "The carcases of every beast which divideth the hoof, and is not clovenfooted, nor cheweth the cud, are unclean unto you: every one that toucheth them shall be unclean.",
+"ref": "Leviticus 11:26",
+"st": 504.54965900000013,
+"d": 12.327687
+},
+{
+"sid": "d36_le11_v027_0",
+"role": "N",
+"text": "And whatsoever goeth upon his paws, among all manner of beasts that go on all four, those are unclean unto you: whoso toucheth their carcase shall be unclean until the even.",
+"ref": "Leviticus 11:27",
+"st": 517.3273460000001,
+"d": 12.847052
+},
+{
+"sid": "d36_le11_v028_0",
+"role": "N",
+"text": "And he that beareth the carcase of them shall wash his clothes, and be unclean until the even: they are unclean unto you.",
+"ref": "Leviticus 11:28",
+"st": 530.6243980000002,
+"d": 8.819184
+},
+{
+"sid": "d36_le11_v029_0",
+"role": "N",
+"text": "These also shall be unclean unto you among the creeping things that creep upon the earth; the weasel, and the mouse, and the tortoise after his kind,",
+"ref": "Leviticus 11:29",
+"st": 539.8935820000002,
+"d": 10.961383
+},
+{
+"sid": "d36_le11_v030_0",
+"role": "N",
+"text": "And the ferret, and the chameleon, and the lizard, and the snail, and the mole.",
+"ref": "Leviticus 11:30",
+"st": 551.3049650000002,
+"d": 5.595964
+},
+{
+"sid": "d36_le11_v031_0",
+"role": "N",
+"text": "These are unclean to you among all that creep: whosoever doth touch them, when they be dead, shall be unclean until the even.",
+"ref": "Leviticus 11:31",
+"st": 557.3509290000002,
+"d": 9.113628
+},
+{
+"sid": "d36_le11_v032_0",
+"role": "N",
+"text": "And upon whatsoever any of them, when they are dead, doth fall, it shall be unclean; whether it be any vessel of wood, or raiment, or skin, or sack, whatsoever vessel it be, wherein any work is done, it must be put into water, and it shall be unclean until the even; so it shall be cleansed.",
+"ref": "Leviticus 11:32",
+"st": 566.9145570000002,
+"d": 21.592812
+},
+{
+"sid": "d36_le11_v033_0",
+"role": "N",
+"text": "And every earthen vessel, whereinto any of them falleth, whatsoever is in it shall be unclean; and ye shall break it.",
+"ref": "Leviticus 11:33",
+"st": 588.9573690000002,
+"d": 8.49381
+},
+{
+"sid": "d36_le11_v034_0",
+"role": "N",
+"text": "Of all meat which may be eaten, that on which such water cometh shall be unclean: and all drink that may be drunk in every such vessel shall be unclean.",
+"ref": "Leviticus 11:34",
+"st": 597.9011790000002,
+"d": 11.215147
+},
+{
+"sid": "d36_le11_v035_0",
+"role": "N",
+"text": "And every thing whereupon any part of their carcase falleth shall be unclean; whether it be oven, or ranges for pots, they shall be broken down: for they are unclean, and shall be unclean unto you.",
+"ref": "Leviticus 11:35",
+"st": 609.5663260000002,
+"d": 14.641224
+},
+{
+"sid": "d36_le11_v036_0",
+"role": "N",
+"text": "Nevertheless a fountain or pit, wherein there is plenty of water, shall be clean: but that which toucheth their carcase shall be unclean.",
+"ref": "Leviticus 11:36",
+"st": 624.6575500000002,
+"d": 9.988209
+},
+{
+"sid": "d36_le11_v037_0",
+"role": "N",
+"text": "And if any part of their carcase fall upon any sowing seed which is to be sown, it shall be clean.",
+"ref": "Leviticus 11:37",
+"st": 635.0957590000003,
+"d": 7.070091
+},
+{
+"sid": "d36_le11_v038_0",
+"role": "N",
+"text": "But if any water be put upon the seed, and any part of their carcase fall thereon, it shall be unclean unto you.",
+"ref": "Leviticus 11:38",
+"st": 642.6158500000003,
+"d": 7.87746
+},
+{
+"sid": "d36_le11_v039_0",
+"role": "N",
+"text": "And if any beast, of which ye may eat, die; he that toucheth the carcase thereof shall be unclean until the even.",
+"ref": "Leviticus 11:39",
+"st": 650.9433100000002,
+"d": 8.183333
+},
+{
+"sid": "d36_le11_v040_0",
+"role": "N",
+"text": "And he that eateth of the carcase of it shall wash his clothes, and be unclean until the even: he also that beareth the carcase of it shall wash his clothes, and be unclean until the even.",
+"ref": "Leviticus 11:40",
+"st": 659.5766430000002,
+"d": 13.937438
+},
+{
+"sid": "d36_le11_v041_0",
+"role": "N",
+"text": "And every creeping thing that creepeth upon the earth shall be an abomination; it shall not be eaten.",
+"ref": "Leviticus 11:41",
+"st": 673.9640810000002,
+"d": 7.248503
+},
+{
+"sid": "d36_le11_v042_0",
+"role": "N",
+"text": "Whatsoever goeth upon the belly, and whatsoever goeth upon all four, or whatsoever hath more feet among all creeping things that creep upon the earth, them ye shall not eat; for they are an abomination.",
+"ref": "Leviticus 11:42",
+"st": 681.6625840000002,
+"d": 14.923333
+},
+{
+"sid": "d36_le11_v043_0",
+"role": "N",
+"text": "Ye shall not make yourselves abominable with any creeping thing that creepeth, neither shall ye make yourselves unclean with them, that ye should be defiled thereby.",
+"ref": "Leviticus 11:43",
+"st": 697.0359170000002,
+"d": 11.702562
+},
+{
+"sid": "d36_le11_v044_0",
+"role": "N",
+"text": "For I am the LORD your God: ye shall therefore sanctify yourselves, and ye shall be holy; for I am holy: neither shall ye defile yourselves with any manner of creeping thing that creepeth upon the earth.",
+"ref": "Leviticus 11:44",
+"st": 709.1884790000001,
+"d": 15.081088
+},
+{
+"sid": "d36_le11_v045_0",
+"role": "N",
+"text": "For I am the LORD that bringeth you up out of the land of Egypt, to be your God: ye shall therefore be holy, for I am holy.",
+"ref": "Leviticus 11:45",
+"st": 724.7195670000001,
+"d": 8.864263
+},
+{
+"sid": "d36_le11_v046_0",
+"role": "N",
+"text": "This is the law of the beasts, and of the fowl, and of every living creature that moveth in the waters, and of every creature that creepeth upon the earth:",
+"ref": "Leviticus 11:46",
+"st": 734.0338300000001,
+"d": 11.285646
+},
+{
+"sid": "d36_le11_v047_0",
+"role": "N",
+"text": "To make a difference between the unclean and the clean, and between the beast that may be eaten and the beast that may not be eaten.",
+"ref": "Leviticus 11:47",
+"st": 745.769476,
+"d": 9.722426
+},
+{
+"sid": "d36_cle12",
+"role": "H",
+"text": "Leviticus, chapter 12.",
+"ref": "",
+"st": 756.3919020000001,
+"d": 1.341338
+},
+{
+"sid": "d36_le12_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 12:1",
+"st": 758.6332400000001,
+"d": 2.420385
+},
+{
+"sid": "d36_le12_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, saying, If a woman have conceived seed, and born a man child: then she shall be unclean seven days; according to the days of the separation for her infirmity shall she be unclean.",
+"ref": "Leviticus 12:2",
+"st": 761.5036250000002,
+"d": 16.007642
+},
+{
+"sid": "d36_le12_v003_0",
+"role": "N",
+"text": "And in the eighth day the flesh of his foreskin shall be circumcised.",
+"ref": "Leviticus 12:3",
+"st": 777.9612670000001,
+"d": 4.679184
+},
+{
+"sid": "d36_le12_v004_0",
+"role": "N",
+"text": "And she shall then continue in the blood of her purifying three and thirty days; she shall touch no hallowed thing, nor come into the sanctuary, until the days of her purifying be fulfilled.",
+"ref": "Leviticus 12:4",
+"st": 783.0904510000001,
+"d": 14.215215
+},
+{
+"sid": "d36_le12_v005_0",
+"role": "N",
+"text": "But if she bear a maid child, then she shall be unclean two weeks, as in her separation: and she shall continue in the blood of her purifying threescore and six days.",
+"ref": "Leviticus 12:5",
+"st": 797.7556660000001,
+"d": 12.282925
+},
+{
+"sid": "d36_le12_v006_0",
+"role": "N",
+"text": "And when the days of her purifying are fulfilled, for a son, or for a daughter, she shall bring a lamb of the first year for a burnt offering, and a young pigeon, or a turtledove, for a sin offering, unto the door of the tabernacle of the congregation, unto the priest:",
+"ref": "Leviticus 12:6",
+"st": 810.4885910000002,
+"d": 20.039683
+},
+{
+"sid": "d36_le12_v007_0",
+"role": "N",
+"text": "Who shall offer it before the LORD, and make an atonement for her; and she shall be cleansed from the issue of her blood. This is the law for her that hath born a male or a female.",
+"ref": "Leviticus 12:7",
+"st": 830.9782740000002,
+"d": 13.264966
+},
+{
+"sid": "d36_le12_v008_0",
+"role": "N",
+"text": "And if she be not able to bring a lamb, then she shall bring two turtles, or two young pigeons; the one for the burnt offering, and the other for a sin offering: and the priest shall make an atonement for her, and she shall be clean.",
+"ref": "Leviticus 12:8",
+"st": 844.6932400000002,
+"d": 17.310884
+},
+{
+"sid": "d36_h9",
+"role": "H",
+"text": "So here's my question for you. Where have you been offering God what you wanted to give, instead of what He asked for? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus thirteen and fourteen. The priest looks at the skin, and a cleansed man is brought back into the camp. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 862.9041240000001,
+"d": 33.350385
+}
+],
+"missing": [],
+"tot": 899.6545090000002
+}
