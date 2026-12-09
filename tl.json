@@ -1,0 +1,870 @@
+{
+"tl": [
+{
+"sid": "d35_h0",
+"role": "H",
+"text": "Okay, family. For seven days Aaron and his sons cannot leave the door of the tabernacle. Then on the eighth day, Aaron lifts his hands and blesses the people. Would you believe fire comes out from before the Lord and consumes the offering, and the whole nation shouts and falls on their faces?",
+"ref": "",
+"st": 1.0,
+"d": 20.014218
+},
+{
+"sid": "d35_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 35 of three hundred sixty-five. Today is Leviticus chapters seven, eight and nine, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 7.",
+"ref": "",
+"st": 21.914217999999998,
+"d": 21.235601
+},
+{
+"sid": "d35_le07_v001_0",
+"role": "N",
+"text": "Likewise this is the law of the trespass offering: it is most holy.",
+"ref": "Leviticus 7:1",
+"st": 44.049819,
+"d": 4.627551
+},
+{
+"sid": "d35_le07_v002_0",
+"role": "N",
+"text": "In the place where they kill the burnt offering shall they kill the trespass offering: and the blood thereof shall he sprinkle round about upon the altar.",
+"ref": "Leviticus 7:2",
+"st": 49.12737,
+"d": 11.377052
+},
+{
+"sid": "d35_le07_v003_0",
+"role": "N",
+"text": "And he shall offer of it all the fat thereof; the rump, and the fat that covereth the inwards,",
+"ref": "Leviticus 7:3",
+"st": 60.954422,
+"d": 6.544104
+},
+{
+"sid": "d35_le07_v004_0",
+"role": "N",
+"text": "And the two kidneys, and the fat that is on them, which is by the flanks, and the caul that is above the liver, with the kidneys, it shall he take away:",
+"ref": "Leviticus 7:4",
+"st": 67.948526,
+"d": 11.249184
+},
+{
+"sid": "d35_le07_v005_0",
+"role": "N",
+"text": "And the priest shall burn them upon the altar for an offering made by fire unto the LORD: it is a trespass offering.",
+"ref": "Leviticus 7:5",
+"st": 79.64771,
+"d": 8.466349
+},
+{
+"sid": "d35_le07_v006_0",
+"role": "N",
+"text": "Every male among the priests shall eat thereof: it shall be eaten in the holy place: it is most holy.",
+"ref": "Leviticus 7:6",
+"st": 88.564059,
+"d": 7.227392
+},
+{
+"sid": "d35_le07_v007_0",
+"role": "N",
+"text": "As the sin offering is, so is the trespass offering: there is one law for them: the priest that maketh atonement therewith shall have it.",
+"ref": "Leviticus 7:7",
+"st": 96.241451,
+"d": 10.140884
+},
+{
+"sid": "d35_le07_v008_0",
+"role": "N",
+"text": "And the priest that offereth any man's burnt offering, even the priest shall have to himself the skin of the burnt offering which he hath offered.",
+"ref": "Leviticus 7:8",
+"st": 106.832335,
+"d": 10.729501
+},
+{
+"sid": "d35_le07_v009_0",
+"role": "N",
+"text": "And all the meat offering that is baken in the oven, and all that is dressed in the fryingpan, and in the pan, shall be the priest's that offereth it.",
+"ref": "Leviticus 7:9",
+"st": 118.011836,
+"d": 11.035805
+},
+{
+"sid": "d35_le07_v010_0",
+"role": "N",
+"text": "And every meat offering, mingled with oil, and dry, shall all the sons of Aaron have, one as much as another.",
+"ref": "Leviticus 7:10",
+"st": 129.497641,
+"d": 7.819002
+},
+{
+"sid": "d35_le07_v011_0",
+"role": "N",
+"text": "And this is the law of the sacrifice of peace offerings, which he shall offer unto the LORD.",
+"ref": "Leviticus 7:11",
+"st": 137.766643,
+"d": 6.470431
+},
+{
+"sid": "d35_le07_v012_0",
+"role": "N",
+"text": "If he offer it for a thanksgiving, then he shall offer with the sacrifice of thanksgiving unleavened cakes mingled with oil, and unleavened wafers anointed with oil, and cakes mingled with oil, of fine flour, fried.",
+"ref": "Leviticus 7:12",
+"st": 144.687074,
+"d": 16.147347
+},
+{
+"sid": "d35_le07_v013_0",
+"role": "N",
+"text": "Besides the cakes, he shall offer for his offering leavened bread with the sacrifice of thanksgiving of his peace offerings.",
+"ref": "Leviticus 7:13",
+"st": 161.284421,
+"d": 9.013311
+},
+{
+"sid": "d35_le07_v014_0",
+"role": "N",
+"text": "And of it he shall offer one out of the whole oblation for an heave offering unto the LORD, and it shall be the priest's that sprinkleth the blood of the peace offerings.",
+"ref": "Leviticus 7:14",
+"st": 170.747732,
+"d": 12.624376
+},
+{
+"sid": "d35_le07_v015_0",
+"role": "N",
+"text": "And the flesh of the sacrifice of his peace offerings for thanksgiving shall be eaten the same day that it is offered; he shall not leave any of it until the morning.",
+"ref": "Leviticus 7:15",
+"st": 183.82210800000001,
+"d": 12.240181
+},
+{
+"sid": "d35_le07_v016_0",
+"role": "N",
+"text": "But if the sacrifice of his offering be a vow, or a voluntary offering, it shall be eaten the same day that he offereth his sacrifice: and on the morrow also the remainder of it shall be eaten:",
+"ref": "Leviticus 7:16",
+"st": 196.512289,
+"d": 14.365306
+},
+{
+"sid": "d35_le07_v017_0",
+"role": "N",
+"text": "But the remainder of the flesh of the sacrifice on the third day shall be burnt with fire.",
+"ref": "Leviticus 7:17",
+"st": 211.327595,
+"d": 6.364104
+},
+{
+"sid": "d35_le07_v018_0",
+"role": "N",
+"text": "And if any of the flesh of the sacrifice of his peace offerings be eaten at all on the third day, it shall not be accepted, neither shall it be imputed unto him that offereth it: it shall be an abomination, and the soul that eateth of it shall bear his iniquity.",
+"ref": "Leviticus 7:18",
+"st": 218.14169900000002,
+"d": 19.750726
+},
+{
+"sid": "d35_le07_v019_0",
+"role": "N",
+"text": "And the flesh that toucheth any unclean thing shall not be eaten; it shall be burnt with fire: and as for the flesh, all that be clean shall eat thereof.",
+"ref": "Leviticus 7:19",
+"st": 238.34242500000002,
+"d": 11.371542
+},
+{
+"sid": "d35_le07_v020_0",
+"role": "N",
+"text": "But the soul that eateth of the flesh of the sacrifice of peace offerings, that pertain unto the LORD, having his uncleanness upon him, even that soul shall be cut off from his people.",
+"ref": "Leviticus 7:20",
+"st": 250.163967,
+"d": 13.500272
+},
+{
+"sid": "d35_le07_v021_0",
+"role": "N",
+"text": "Moreover the soul that shall touch any unclean thing, as the uncleanness of man, or any unclean beast, or any abominable unclean thing, and eat of the flesh of the sacrifice of peace offerings, which pertain unto the LORD, even that soul shall be cut off from his people.",
+"ref": "Leviticus 7:21",
+"st": 264.114239,
+"d": 20.211927
+},
+{
+"sid": "d35_le07_v022_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 7:22",
+"st": 284.776166,
+"d": 2.420385
+},
+{
+"sid": "d35_le07_v023_0",
+"role": "N",
+"text": "Speak unto the children of Israel, saying, Ye shall eat no manner of fat, of ox, or of sheep, or of goat.",
+"ref": "Leviticus 7:23",
+"st": 287.646551,
+"d": 7.612721
+},
+{
+"sid": "d35_le07_v024_0",
+"role": "N",
+"text": "And the fat of the beast that dieth of itself, and the fat of that which is torn with beasts, may be used in any other use: but ye shall in no wise eat of it.",
+"ref": "Leviticus 7:24",
+"st": 295.709272,
+"d": 11.683333
+},
+{
+"sid": "d35_le07_v025_0",
+"role": "N",
+"text": "For whosoever eateth the fat of the beast, of which men offer an offering made by fire unto the LORD, even the soul that eateth it shall be cut off from his people.",
+"ref": "Leviticus 7:25",
+"st": 307.842605,
+"d": 12.005011
+},
+{
+"sid": "d35_le07_v026_0",
+"role": "N",
+"text": "Moreover ye shall eat no manner of blood, whether it be of fowl or of beast, in any of your dwellings.",
+"ref": "Leviticus 7:26",
+"st": 320.297616,
+"d": 7.307551
+},
+{
+"sid": "d35_le07_v027_0",
+"role": "N",
+"text": "Whatsoever soul it be that eateth any manner of blood, even that soul shall be cut off from his people.",
+"ref": "Leviticus 7:27",
+"st": 328.055167,
+"d": 7.411134
+},
+{
+"sid": "d35_le07_v028_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 7:28",
+"st": 335.916301,
+"d": 2.420385
+},
+{
+"sid": "d35_le07_v029_0",
+"role": "N",
+"text": "Speak unto the children of Israel, saying, He that offereth the sacrifice of his peace offerings unto the LORD shall bring his oblation unto the LORD of the sacrifice of his peace offerings.",
+"ref": "Leviticus 7:29",
+"st": 338.786686,
+"d": 13.739093
+},
+{
+"sid": "d35_le07_v030_0",
+"role": "N",
+"text": "His own hands shall bring the offerings of the LORD made by fire, the fat with the breast, it shall he bring, that the breast may be waved for a wave offering before the LORD.",
+"ref": "Leviticus 7:30",
+"st": 352.975779,
+"d": 13.071633
+},
+{
+"sid": "d35_le07_v031_0",
+"role": "N",
+"text": "And the priest shall burn the fat upon the altar: but the breast shall be Aaron's and his sons'.",
+"ref": "Leviticus 7:31",
+"st": 366.497412,
+"d": 6.627347
+},
+{
+"sid": "d35_le07_v032_0",
+"role": "N",
+"text": "And the right shoulder shall ye give unto the priest for an heave offering of the sacrifices of your peace offerings.",
+"ref": "Leviticus 7:32",
+"st": 373.574759,
+"d": 8.482971
+},
+{
+"sid": "d35_le07_v033_0",
+"role": "N",
+"text": "He among the sons of Aaron, that offereth the blood of the peace offerings, and the fat, shall have the right shoulder for his part.",
+"ref": "Leviticus 7:33",
+"st": 382.50773,
+"d": 9.612132
+},
+{
+"sid": "d35_le07_v034_0",
+"role": "N",
+"text": "For the wave breast and the heave shoulder have I taken of the children of Israel from off the sacrifices of their peace offerings, and have given them unto Aaron the priest and unto his sons by a statute for ever from among the children of Israel.",
+"ref": "Leviticus 7:34",
+"st": 392.569862,
+"d": 18.54
+},
+{
+"sid": "d35_le07_v035_0",
+"role": "N",
+"text": "This is the portion of the anointing of Aaron, and of the anointing of his sons, out of the offerings of the LORD made by fire, in the day when he presented them to minister unto the LORD in the priest's office;",
+"ref": "Leviticus 7:35",
+"st": 411.559862,
+"d": 15.509546
+},
+{
+"sid": "d35_le07_v036_0",
+"role": "N",
+"text": "Which the LORD commanded to be given them of the children of Israel, in the day that he anointed them, by a statute for ever throughout their generations.",
+"ref": "Leviticus 7:36",
+"st": 427.519408,
+"d": 11.241134
+},
+{
+"sid": "d35_le07_v037_0",
+"role": "N",
+"text": "This is the law of the burnt offering, of the meat offering, and of the sin offering, and of the trespass offering, and of the consecrations, and of the sacrifice of the peace offerings;",
+"ref": "Leviticus 7:37",
+"st": 439.210542,
+"d": 13.567438
+},
+{
+"sid": "d35_le07_v038_0",
+"role": "N",
+"text": "Which the LORD commanded Moses in mount Sinai, in the day that he commanded the children of Israel to offer their oblations unto the LORD, in the wilderness of Sinai.",
+"ref": "Leviticus 7:38",
+"st": 453.22798,
+"d": 12.524263
+},
+{
+"sid": "d35_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now stop. Moses is washing Aaron, dressing him, and anointing him with oil. Blood on the right ear, the thumb and the great toe. Listen to how a priest is set apart. Leviticus, chapter 8.",
+"ref": "",
+"st": 466.652243,
+"d": 23.196667
+},
+{
+"sid": "d35_le08_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 8:1",
+"st": 490.74891,
+"d": 2.420385
+},
+{
+"sid": "d35_le08_v002_0",
+"role": "N",
+"text": "Take Aaron and his sons with him, and the garments, and the anointing oil, and a bullock for the sin offering, and two rams, and a basket of unleavened bread;",
+"ref": "Leviticus 8:2",
+"st": 493.619295,
+"d": 11.627256
+},
+{
+"sid": "d35_le08_v003_0",
+"role": "N",
+"text": "And gather thou all the congregation together unto the door of the tabernacle of the congregation.",
+"ref": "Leviticus 8:3",
+"st": 505.696551,
+"d": 7.022812
+},
+{
+"sid": "d35_le08_v004_0",
+"role": "N",
+"text": "And Moses did as the LORD commanded him; and the assembly was gathered together unto the door of the tabernacle of the congregation.",
+"ref": "Leviticus 8:4",
+"st": 513.169363,
+"d": 9.634308
+},
+{
+"sid": "d35_le08_v005_0",
+"role": "N",
+"text": "And Moses said unto the congregation,",
+"ref": "Leviticus 8:5",
+"st": 523.2536709999999,
+"d": 2.241814
+},
+{
+"sid": "d35_le08_v005_1",
+"role": "Moses",
+"text": "This is the thing which the LORD commanded to be done.",
+"ref": "Leviticus 8:5",
+"st": 525.675485,
+"d": 2.703515
+},
+{
+"sid": "d35_le08_v006_0",
+"role": "N",
+"text": "And Moses brought Aaron and his sons, and washed them with water.",
+"ref": "Leviticus 8:6",
+"st": 528.829,
+"d": 4.420975
+},
+{
+"sid": "d35_le08_v007_0",
+"role": "N",
+"text": "And he put upon him the coat, and girded him with the girdle, and clothed him with the robe, and put the ephod upon him, and he girded him with the curious girdle of the ephod, and bound it unto him therewith.",
+"ref": "Leviticus 8:7",
+"st": 533.699975,
+"d": 14.811519
+},
+{
+"sid": "d35_le08_v008_0",
+"role": "N",
+"text": "And he put the breastplate upon him: also he put in the breastplate the Urim and the Thummim.",
+"ref": "Leviticus 8:8",
+"st": 548.961494,
+"d": 6.564807
+},
+{
+"sid": "d35_le08_v009_0",
+"role": "N",
+"text": "And he put the mitre upon his head; also upon the mitre, even upon his forefront, did he put the golden plate, the holy crown; as the LORD commanded Moses.",
+"ref": "Leviticus 8:9",
+"st": 555.976301,
+"d": 11.22093
+},
+{
+"sid": "d35_le08_v010_0",
+"role": "N",
+"text": "And Moses took the anointing oil, and anointed the tabernacle and all that was therein, and sanctified them.",
+"ref": "Leviticus 8:10",
+"st": 567.647231,
+"d": 7.702585
+},
+{
+"sid": "d35_le08_v011_0",
+"role": "N",
+"text": "And he sprinkled thereof upon the altar seven times, and anointed the altar and all his vessels, both the laver and his foot, to sanctify them.",
+"ref": "Leviticus 8:11",
+"st": 575.7998160000001,
+"d": 10.418685
+},
+{
+"sid": "d35_le08_v012_0",
+"role": "N",
+"text": "And he poured of the anointing oil upon Aaron's head, and anointed him, to sanctify him.",
+"ref": "Leviticus 8:12",
+"st": 586.6685010000001,
+"d": 6.006168
+},
+{
+"sid": "d35_le08_v013_0",
+"role": "N",
+"text": "And Moses brought Aaron's sons, and put coats upon them, and girded them with girdles, and put bonnets upon them; as the LORD commanded Moses.",
+"ref": "Leviticus 8:13",
+"st": 593.1246690000002,
+"d": 10.419478
+},
+{
+"sid": "d35_le08_v014_0",
+"role": "N",
+"text": "And he brought the bullock for the sin offering: and Aaron and his sons laid their hands upon the head of the bullock for the sin offering.",
+"ref": "Leviticus 8:14",
+"st": 603.9941470000001,
+"d": 10.185011
+},
+{
+"sid": "d35_le08_v015_0",
+"role": "N",
+"text": "And he slew it; and Moses took the blood, and put it upon the horns of the altar round about with his finger, and purified the altar, and poured the blood at the bottom of the altar, and sanctified it, to make reconciliation upon it.",
+"ref": "Leviticus 8:15",
+"st": 614.6291580000001,
+"d": 17.247846
+},
+{
+"sid": "d35_le08_v016_0",
+"role": "N",
+"text": "And he took all the fat that was upon the inwards, and the caul above the liver, and the two kidneys, and their fat, and Moses burned it upon the altar.",
+"ref": "Leviticus 8:16",
+"st": 632.3270040000001,
+"d": 11.040091
+},
+{
+"sid": "d35_le08_v017_0",
+"role": "N",
+"text": "But the bullock, and his hide, his flesh, and his dung, he burnt with fire without the camp; as the LORD commanded Moses.",
+"ref": "Leviticus 8:17",
+"st": 643.8170950000001,
+"d": 8.573764
+},
+{
+"sid": "d35_le08_v018_0",
+"role": "N",
+"text": "And he brought the ram for the burnt offering: and Aaron and his sons laid their hands upon the head of the ram.",
+"ref": "Leviticus 8:18",
+"st": 652.8408590000001,
+"d": 8.079048
+},
+{
+"sid": "d35_le08_v019_0",
+"role": "N",
+"text": "And he killed it; and Moses sprinkled the blood upon the altar round about.",
+"ref": "Leviticus 8:19",
+"st": 661.3699070000001,
+"d": 5.174104
+},
+{
+"sid": "d35_le08_v020_0",
+"role": "N",
+"text": "And he cut the ram into pieces; and Moses burnt the head, and the pieces, and the fat.",
+"ref": "Leviticus 8:20",
+"st": 666.9940110000001,
+"d": 6.004104
+},
+{
+"sid": "d35_le08_v021_0",
+"role": "N",
+"text": "And he washed the inwards and the legs in water; and Moses burnt the whole ram upon the altar: it was a burnt sacrifice for a sweet savour, and an offering made by fire unto the LORD; as the LORD commanded Moses.",
+"ref": "Leviticus 8:21",
+"st": 673.4481150000001,
+"d": 15.949184
+},
+{
+"sid": "d35_le08_v022_0",
+"role": "N",
+"text": "And he brought the other ram, the ram of consecration: and Aaron and his sons laid their hands upon the head of the ram.",
+"ref": "Leviticus 8:22",
+"st": 689.8472990000001,
+"d": 8.793719
+},
+{
+"sid": "d35_le08_v023_0",
+"role": "N",
+"text": "And he slew it; and Moses took of the blood of it, and put it upon the tip of Aaron's right ear, and upon the thumb of his right hand, and upon the great toe of his right foot.",
+"ref": "Leviticus 8:23",
+"st": 699.0910180000001,
+"d": 12.809932
+},
+{
+"sid": "d35_le08_v024_0",
+"role": "N",
+"text": "And he brought Aaron's sons, and Moses put of the blood upon the tip of their right ear, and upon the thumbs of their right hands, and upon the great toes of their right feet: and Moses sprinkled the blood upon the altar round about.",
+"ref": "Leviticus 8:24",
+"st": 712.3509500000001,
+"d": 17.241882
+},
+{
+"sid": "d35_le08_v025_0",
+"role": "N",
+"text": "And he took the fat, and the rump, and all the fat that was upon the inwards, and the caul above the liver, and the two kidneys, and their fat, and the right shoulder:",
+"ref": "Leviticus 8:25",
+"st": 730.0428320000001,
+"d": 12.189592
+},
+{
+"sid": "d35_le08_v026_0",
+"role": "N",
+"text": "And out of the basket of unleavened bread, that was before the LORD, he took one unleavened cake, and a cake of oiled bread, and one wafer, and put them on the fat, and upon the right shoulder:",
+"ref": "Leviticus 8:26",
+"st": 742.6824240000001,
+"d": 14.359229
+},
+{
+"sid": "d35_le08_v027_0",
+"role": "N",
+"text": "And he put all upon Aaron's hands, and upon his sons' hands, and waved them for a wave offering before the LORD.",
+"ref": "Leviticus 8:27",
+"st": 757.491653,
+"d": 8.072222
+},
+{
+"sid": "d35_le08_v028_0",
+"role": "N",
+"text": "And Moses took them from off their hands, and burnt them on the altar upon the burnt offering: they were consecrations for a sweet savour: it is an offering made by fire unto the LORD.",
+"ref": "Leviticus 8:28",
+"st": 766.0138750000001,
+"d": 13.685102
+},
+{
+"sid": "d35_le08_v029_0",
+"role": "N",
+"text": "And Moses took the breast, and waved it for a wave offering before the LORD: for of the ram of consecration it was Moses' part; as the LORD commanded Moses.",
+"ref": "Leviticus 8:29",
+"st": 780.1489770000001,
+"d": 11.613129
+},
+{
+"sid": "d35_le08_v030_0",
+"role": "N",
+"text": "And Moses took of the anointing oil, and of the blood which was upon the altar, and sprinkled it upon Aaron, and upon his garments, and upon his sons, and upon his sons' garments with him; and sanctified Aaron, and his garments, and his sons, and his sons' garments with him.",
+"ref": "Leviticus 8:30",
+"st": 792.2121060000001,
+"d": 20.508005
+},
+{
+"sid": "d35_le08_v031_0",
+"role": "N",
+"text": "And Moses said unto Aaron and to his sons,",
+"ref": "Leviticus 8:31",
+"st": 813.170111,
+"d": 2.746848
+},
+{
+"sid": "d35_le08_v031_1",
+"role": "Moses",
+"text": "Boil the flesh at the door of the tabernacle of the congregation: and there eat it with the bread that is in the basket of consecrations,",
+"ref": "Leviticus 8:31",
+"st": 816.096959,
+"d": 6.87576
+},
+{
+"sid": "d35_le08_v031_2",
+"role": "N",
+"text": "as I commanded, saying, Aaron and his sons shall eat it.",
+"ref": "Leviticus 8:31",
+"st": 823.1527189999999,
+"d": 3.827007
+},
+{
+"sid": "d35_le08_v032_0",
+"role": "N",
+"text": "And that which remaineth of the flesh and of the bread shall ye burn with fire.",
+"ref": "Leviticus 8:32",
+"st": 827.429726,
+"d": 5.504467
+},
+{
+"sid": "d35_le08_v033_0",
+"role": "N",
+"text": "And ye shall not go out of the door of the tabernacle of the congregation in seven days, until the days of your consecration be at an end: for seven days shall he consecrate you.",
+"ref": "Leviticus 8:33",
+"st": 833.384193,
+"d": 13.243424
+},
+{
+"sid": "d35_le08_v034_0",
+"role": "N",
+"text": "As he hath done this day, so the LORD hath commanded to do, to make an atonement for you.",
+"ref": "Leviticus 8:34",
+"st": 847.077617,
+"d": 6.394921
+},
+{
+"sid": "d35_le08_v035_0",
+"role": "N",
+"text": "Therefore shall ye abide at the door of the tabernacle of the congregation day and night seven days, and keep the charge of the LORD, that ye die not: for so I am commanded.",
+"ref": "Leviticus 8:35",
+"st": 853.922538,
+"d": 12.872426
+},
+{
+"sid": "d35_le08_v036_0",
+"role": "N",
+"text": "So Aaron and his sons did all things which the LORD commanded by the hand of Moses.",
+"ref": "Leviticus 8:36",
+"st": 867.244964,
+"d": 5.829478
+},
+{
+"sid": "d35_cle09",
+"role": "H",
+"text": "Leviticus, chapter 9.",
+"ref": "",
+"st": 873.974442,
+"d": 1.266259
+},
+{
+"sid": "d35_le09_v001_0",
+"role": "N",
+"text": "And it came to pass on the eighth day, that Moses called Aaron and his sons, and the elders of Israel;",
+"ref": "Leviticus 9:1",
+"st": 876.1407009999999,
+"d": 7.296961
+},
+{
+"sid": "d35_le09_v002_0",
+"role": "N",
+"text": "And he said unto Aaron, Take thee a young calf for a sin offering, and a ram for a burnt offering, without blemish, and offer them before the LORD.",
+"ref": "Leviticus 9:2",
+"st": 883.887662,
+"d": 10.889478
+},
+{
+"sid": "d35_le09_v003_0",
+"role": "N",
+"text": "And unto the children of Israel thou shalt speak, saying, Take ye a kid of the goats for a sin offering; and a calf and a lamb, both of the first year, without blemish, for a burnt offering;",
+"ref": "Leviticus 9:3",
+"st": 895.22714,
+"d": 14.147007
+},
+{
+"sid": "d35_le09_v004_0",
+"role": "N",
+"text": "Also a bullock and a ram for peace offerings, to sacrifice before the LORD; and a meat offering mingled with oil: for to day the LORD will appear unto you.",
+"ref": "Leviticus 9:4",
+"st": 909.8241469999999,
+"d": 11.210476
+},
+{
+"sid": "d35_le09_v005_0",
+"role": "N",
+"text": "And they brought that which Moses commanded before the tabernacle of the congregation: and all the congregation drew near and stood before the LORD.",
+"ref": "Leviticus 9:5",
+"st": 921.4846229999999,
+"d": 10.847256
+},
+{
+"sid": "d35_le09_v006_0",
+"role": "N",
+"text": "And Moses said,",
+"ref": "Leviticus 9:6",
+"st": 932.7818789999999,
+"d": 0.93873
+},
+{
+"sid": "d35_le09_v006_1",
+"role": "Moses",
+"text": "This is the thing which the LORD commanded that ye should do: and the glory of the LORD shall appear unto you.",
+"ref": "Leviticus 9:6",
+"st": 933.9006089999999,
+"d": 5.741769
+},
+{
+"sid": "d35_le09_v007_0",
+"role": "N",
+"text": "And Moses said unto Aaron,",
+"ref": "Leviticus 9:7",
+"st": 940.0923779999999,
+"d": 1.509728
+},
+{
+"sid": "d35_le09_v007_1",
+"role": "Moses",
+"text": "Go unto the altar, and offer thy sin offering, and thy burnt offering, and make an atonement for thyself, and for the people: and offer the offering of the people, and make an atonement for them; as the LORD commanded.",
+"ref": "Leviticus 9:7",
+"st": 941.7821059999999,
+"d": 11.512925
+},
+{
+"sid": "d35_le09_v008_0",
+"role": "N",
+"text": "Aaron therefore went unto the altar, and slew the calf of the sin offering, which was for himself.",
+"ref": "Leviticus 9:8",
+"st": 953.7450309999999,
+"d": 6.917007
+},
+{
+"sid": "d35_le09_v009_0",
+"role": "N",
+"text": "And the sons of Aaron brought the blood unto him: and he dipped his finger in the blood, and put it upon the horns of the altar, and poured out the blood at the bottom of the altar:",
+"ref": "Leviticus 9:9",
+"st": 961.1120379999999,
+"d": 13.249977
+},
+{
+"sid": "d35_le09_v010_0",
+"role": "N",
+"text": "But the fat, and the kidneys, and the caul above the liver of the sin offering, he burnt upon the altar; as the LORD commanded Moses.",
+"ref": "Leviticus 9:10",
+"st": 974.8120149999999,
+"d": 9.700635
+},
+{
+"sid": "d35_le09_v011_0",
+"role": "N",
+"text": "And the flesh and the hide he burnt with fire without the camp.",
+"ref": "Leviticus 9:11",
+"st": 984.9626499999998,
+"d": 4.226553
+},
+{
+"sid": "d35_le09_v012_0",
+"role": "N",
+"text": "And he slew the burnt offering; and Aaron's sons presented unto him the blood, which he sprinkled round about upon the altar.",
+"ref": "Leviticus 9:12",
+"st": 989.6392029999998,
+"d": 8.944807
+},
+{
+"sid": "d35_le09_v013_0",
+"role": "N",
+"text": "And they presented the burnt offering unto him, with the pieces thereof, and the head: and he burnt them upon the altar.",
+"ref": "Leviticus 9:13",
+"st": 999.0340099999999,
+"d": 8.637098
+},
+{
+"sid": "d35_le09_v014_0",
+"role": "N",
+"text": "And he did wash the inwards and the legs, and burnt them upon the burnt offering on the altar.",
+"ref": "Leviticus 9:14",
+"st": 1008.1211079999998,
+"d": 6.378254
+},
+{
+"sid": "d35_le09_v015_0",
+"role": "N",
+"text": "And he brought the people's offering, and took the goat, which was the sin offering for the people, and slew it, and offered it for sin, as the first.",
+"ref": "Leviticus 9:15",
+"st": 1014.9493619999998,
+"d": 10.791338
+},
+{
+"sid": "d35_le09_v016_0",
+"role": "N",
+"text": "And he brought the burnt offering, and offered it according to the manner.",
+"ref": "Leviticus 9:16",
+"st": 1026.1906999999999,
+"d": 4.880635
+},
+{
+"sid": "d35_le09_v017_0",
+"role": "N",
+"text": "And he brought the meat offering, and took an handful thereof, and burnt it upon the altar, beside the burnt sacrifice of the morning.",
+"ref": "Leviticus 9:17",
+"st": 1031.521335,
+"d": 9.761927
+},
+{
+"sid": "d35_le09_v018_0",
+"role": "N",
+"text": "He slew also the bullock and the ram for a sacrifice of peace offerings, which was for the people: and Aaron's sons presented unto him the blood, which he sprinkled upon the altar round about,",
+"ref": "Leviticus 9:18",
+"st": 1041.733262,
+"d": 14.468481
+},
+{
+"sid": "d35_le09_v019_0",
+"role": "N",
+"text": "And the fat of the bullock and of the ram, the rump, and that which covereth the inwards, and the kidneys, and the caul above the liver:",
+"ref": "Leviticus 9:19",
+"st": 1056.651743,
+"d": 9.932086
+},
+{
+"sid": "d35_le09_v020_0",
+"role": "N",
+"text": "And they put the fat upon the breasts, and he burnt the fat upon the altar:",
+"ref": "Leviticus 9:20",
+"st": 1067.033829,
+"d": 4.961224
+},
+{
+"sid": "d35_le09_v021_0",
+"role": "N",
+"text": "And the breasts and the right shoulder Aaron waved for a wave offering before the LORD; as Moses commanded.",
+"ref": "Leviticus 9:21",
+"st": 1072.445053,
+"d": 7.789184
+},
+{
+"sid": "d35_le09_v022_0",
+"role": "N",
+"text": "And Aaron lifted up his hand toward the people, and blessed them, and came down from offering of the sin offering, and the burnt offering, and peace offerings.",
+"ref": "Leviticus 9:22",
+"st": 1080.684237,
+"d": 11.740726
+},
+{
+"sid": "d35_le09_v023_0",
+"role": "N",
+"text": "And Moses and Aaron went into the tabernacle of the congregation, and came out, and blessed the people: and the glory of the LORD appeared unto all the people.",
+"ref": "Leviticus 9:23",
+"st": 1092.874963,
+"d": 11.784512
+},
+{
+"sid": "d35_le09_v024_0",
+"role": "N",
+"text": "And there came a fire out from before the LORD, and consumed upon the altar the burnt offering and the fat: which when all the people saw, they shouted, and fell on their faces.",
+"ref": "Leviticus 9:24",
+"st": 1105.109475,
+"d": 13.116939
+},
+{
+"sid": "d35_h9",
+"role": "H",
+"text": "So here's my question for you. What has God set you apart for that you have not stepped into yet? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus ten through twelve. Strange fire, and what God calls clean and unclean. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 1119.126414,
+"d": 29.672426
+}
+],
+"missing": [],
+"tot": 1152.19884
+}
