@@ -5,7 +5,7 @@ jobs:
   r:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { d: [31,32,33,35,36,37] } }
+    strategy: { fail-fast: false, matrix: { d: [34,38,39,40,41,43] } }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg fonts-dejavu-core && pip install -q pillow numpy soundfile
