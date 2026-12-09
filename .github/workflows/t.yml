@@ -1,0 +1,9 @@
+name: lang-test
+on: { push: { branches: [live-lang-test] } }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q deep-translator edge-tts && timeout 300 python3 -u t.py
