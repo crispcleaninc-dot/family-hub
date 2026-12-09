@@ -1,0 +1,758 @@
+{
+"tl": [
+{
+"sid": "d33_h0",
+"role": "H",
+"text": "Okay, family. Moses sets up the tabernacle, piece by piece. Then a cloud covers it, and the glory of the Lord fills it so full that Moses cannot even go in. Would you believe that's where the book of Exodus ends?",
+"ref": "",
+"st": 1.0,
+"d": 14.748481
+},
+{
+"sid": "d33_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 33 of three hundred sixty-five. Today is Exodus chapter forty, and Leviticus chapters one, two and three, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Exodus, chapter 40.",
+"ref": "",
+"st": 16.648481,
+"d": 22.736395
+},
+{
+"sid": "d33_ex40_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Exodus 40:1",
+"st": 40.284876,
+"d": 2.420385
+},
+{
+"sid": "d33_ex40_v002_0",
+"role": "N",
+"text": "On the first day of the first month shalt thou set up the tabernacle of the tent of the congregation.",
+"ref": "Exodus 40:2",
+"st": 43.155260999999996,
+"d": 7.030431
+},
+{
+"sid": "d33_ex40_v003_0",
+"role": "N",
+"text": "And thou shalt put therein the ark of the testimony, and cover the ark with the vail.",
+"ref": "Exodus 40:3",
+"st": 50.635692,
+"d": 5.881882
+},
+{
+"sid": "d33_ex40_v004_0",
+"role": "N",
+"text": "And thou shalt bring in the table, and set in order the things that are to be set in order upon it; and thou shalt bring in the candlestick, and light the lamps thereof.",
+"ref": "Exodus 40:4",
+"st": 56.967574,
+"d": 12.45059
+},
+{
+"sid": "d33_ex40_v005_0",
+"role": "N",
+"text": "And thou shalt set the altar of gold for the incense before the ark of the testimony, and put the hanging of the door to the tabernacle.",
+"ref": "Exodus 40:5",
+"st": 69.868164,
+"d": 9.967755
+},
+{
+"sid": "d33_ex40_v006_0",
+"role": "N",
+"text": "And thou shalt set the altar of the burnt offering before the door of the tabernacle of the tent of the congregation.",
+"ref": "Exodus 40:6",
+"st": 80.28591899999999,
+"d": 8.432018
+},
+{
+"sid": "d33_ex40_v007_0",
+"role": "N",
+"text": "And thou shalt set the laver between the tent of the congregation and the altar, and shalt put water therein.",
+"ref": "Exodus 40:7",
+"st": 89.167937,
+"d": 7.764853
+},
+{
+"sid": "d33_ex40_v008_0",
+"role": "N",
+"text": "And thou shalt set up the court round about, and hang up the hanging at the court gate.",
+"ref": "Exodus 40:8",
+"st": 97.38279,
+"d": 5.617755
+},
+{
+"sid": "d33_ex40_v009_0",
+"role": "N",
+"text": "And thou shalt take the anointing oil, and anoint the tabernacle, and all that is therein, and shalt hallow it, and all the vessels thereof: and it shall be holy.",
+"ref": "Exodus 40:9",
+"st": 103.450545,
+"d": 11.965964
+},
+{
+"sid": "d33_ex40_v010_0",
+"role": "N",
+"text": "And thou shalt anoint the altar of the burnt offering, and all his vessels, and sanctify the altar: and it shall be an altar most holy.",
+"ref": "Exodus 40:10",
+"st": 115.86650900000001,
+"d": 9.857959
+},
+{
+"sid": "d33_ex40_v011_0",
+"role": "N",
+"text": "And thou shalt anoint the laver and his foot, and sanctify it.",
+"ref": "Exodus 40:11",
+"st": 126.174468,
+"d": 4.183311
+},
+{
+"sid": "d33_ex40_v012_0",
+"role": "N",
+"text": "And thou shalt bring Aaron and his sons unto the door of the tabernacle of the congregation, and wash them with water.",
+"ref": "Exodus 40:12",
+"st": 130.807779,
+"d": 8.580431
+},
+{
+"sid": "d33_ex40_v013_0",
+"role": "N",
+"text": "And thou shalt put upon Aaron the holy garments, and anoint him, and sanctify him; that he may minister unto me in the priest's office.",
+"ref": "Exodus 40:13",
+"st": 139.83821,
+"d": 9.899478
+},
+{
+"sid": "d33_ex40_v014_0",
+"role": "N",
+"text": "And thou shalt bring his sons, and clothe them with coats:",
+"ref": "Exodus 40:14",
+"st": 150.187688,
+"d": 3.880522
+},
+{
+"sid": "d33_ex40_v015_0",
+"role": "N",
+"text": "And thou shalt anoint them, as thou didst anoint their father, that they may minister unto me in the priest's office: for their anointing shall surely be an everlasting priesthood throughout their generations.",
+"ref": "Exodus 40:15",
+"st": 154.51821,
+"d": 15.623515
+},
+{
+"sid": "d33_ex40_v016_0",
+"role": "N",
+"text": "Thus did Moses: according to all that the LORD commanded him, so did he.",
+"ref": "Exodus 40:16",
+"st": 170.591725,
+"d": 5.223265
+},
+{
+"sid": "d33_ex40_v017_0",
+"role": "N",
+"text": "And it came to pass in the first month in the second year, on the first day of the month, that the tabernacle was reared up.",
+"ref": "Exodus 40:17",
+"st": 176.26498999999998,
+"d": 8.978798
+},
+{
+"sid": "d33_ex40_v018_0",
+"role": "N",
+"text": "And Moses reared up the tabernacle, and fastened his sockets, and set up the boards thereof, and put in the bars thereof, and reared up his pillars.",
+"ref": "Exodus 40:18",
+"st": 185.69378799999998,
+"d": 10.837596
+},
+{
+"sid": "d33_ex40_v019_0",
+"role": "N",
+"text": "And he spread abroad the tent over the tabernacle, and put the covering of the tent above upon it; as the LORD commanded Moses.",
+"ref": "Exodus 40:19",
+"st": 196.981384,
+"d": 9.238299
+},
+{
+"sid": "d33_ex40_v020_0",
+"role": "N",
+"text": "And he took and put the testimony into the ark, and set the staves on the ark, and put the mercy seat above upon the ark:",
+"ref": "Exodus 40:20",
+"st": 206.669683,
+"d": 8.657596
+},
+{
+"sid": "d33_ex40_v021_0",
+"role": "N",
+"text": "And he brought the ark into the tabernacle, and set up the vail of the covering, and covered the ark of the testimony; as the LORD commanded Moses.",
+"ref": "Exodus 40:21",
+"st": 215.777279,
+"d": 10.543469
+},
+{
+"sid": "d33_ex40_v022_0",
+"role": "N",
+"text": "And he put the table in the tent of the congregation, upon the side of the tabernacle northward, without the vail.",
+"ref": "Exodus 40:22",
+"st": 226.770748,
+"d": 7.744422
+},
+{
+"sid": "d33_ex40_v023_0",
+"role": "N",
+"text": "And he set the bread in order upon it before the LORD; as the LORD had commanded Moses.",
+"ref": "Exodus 40:23",
+"st": 234.96517,
+"d": 5.962971
+},
+{
+"sid": "d33_ex40_v024_0",
+"role": "N",
+"text": "And he put the candlestick in the tent of the congregation, over against the table, on the side of the tabernacle southward.",
+"ref": "Exodus 40:24",
+"st": 241.378141,
+"d": 8.996961
+},
+{
+"sid": "d33_ex40_v025_0",
+"role": "N",
+"text": "And he lighted the lamps before the LORD; as the LORD commanded Moses.",
+"ref": "Exodus 40:25",
+"st": 250.825102,
+"d": 4.782086
+},
+{
+"sid": "d33_ex40_v026_0",
+"role": "N",
+"text": "And he put the golden altar in the tent of the congregation before the vail:",
+"ref": "Exodus 40:26",
+"st": 256.057188,
+"d": 5.31127
+},
+{
+"sid": "d33_ex40_v027_0",
+"role": "N",
+"text": "And he burnt sweet incense thereon; as the LORD commanded Moses.",
+"ref": "Exodus 40:27",
+"st": 261.818458,
+"d": 4.449297
+},
+{
+"sid": "d33_ex40_v028_0",
+"role": "N",
+"text": "And he set up the hanging at the door of the tabernacle.",
+"ref": "Exodus 40:28",
+"st": 266.717755,
+"d": 2.898481
+},
+{
+"sid": "d33_ex40_v029_0",
+"role": "N",
+"text": "And he put the altar of burnt offering by the door of the tabernacle of the tent of the congregation, and offered upon it the burnt offering and the meat offering; as the LORD commanded Moses.",
+"ref": "Exodus 40:29",
+"st": 270.066236,
+"d": 14.302721
+},
+{
+"sid": "d33_ex40_v030_0",
+"role": "N",
+"text": "And he set the laver between the tent of the congregation and the altar, and put water there, to wash withal.",
+"ref": "Exodus 40:30",
+"st": 284.818957,
+"d": 7.806757
+},
+{
+"sid": "d33_ex40_v031_0",
+"role": "N",
+"text": "And Moses and Aaron and his sons washed their hands and their feet thereat:",
+"ref": "Exodus 40:31",
+"st": 293.075714,
+"d": 5.235102
+},
+{
+"sid": "d33_ex40_v032_0",
+"role": "N",
+"text": "When they went into the tent of the congregation, and when they came near unto the altar, they washed; as the LORD commanded Moses.",
+"ref": "Exodus 40:32",
+"st": 298.760816,
+"d": 9.471678
+},
+{
+"sid": "d33_ex40_v033_0",
+"role": "N",
+"text": "And he reared up the court round about the tabernacle and the altar, and set up the hanging of the court gate. So Moses finished the work.",
+"ref": "Exodus 40:33",
+"st": 308.68249399999996,
+"d": 10.160227
+},
+{
+"sid": "d33_ex40_v034_0",
+"role": "N",
+"text": "Then a cloud covered the tent of the congregation, and the glory of the LORD filled the tabernacle.",
+"ref": "Exodus 40:34",
+"st": 319.292721,
+"d": 6.165964
+},
+{
+"sid": "d33_ex40_v035_0",
+"role": "N",
+"text": "And Moses was not able to enter into the tent of the congregation, because the cloud abode thereon, and the glory of the LORD filled the tabernacle.",
+"ref": "Exodus 40:35",
+"st": 325.908685,
+"d": 10.855102
+},
+{
+"sid": "d33_ex40_v036_0",
+"role": "N",
+"text": "And when the cloud was taken up from over the tabernacle, the children of Israel went onward in all their journeys:",
+"ref": "Exodus 40:36",
+"st": 337.21378699999997,
+"d": 8.318186
+},
+{
+"sid": "d33_ex40_v037_0",
+"role": "N",
+"text": "But if the cloud were not taken up, then they journeyed not till the day that it was taken up.",
+"ref": "Exodus 40:37",
+"st": 345.981973,
+"d": 5.719887
+},
+{
+"sid": "d33_ex40_v038_0",
+"role": "N",
+"text": "For the cloud of the LORD was upon the tabernacle by day, and fire was on it by night, in the sight of all the house of Israel, throughout all their journeys.",
+"ref": "Exodus 40:38",
+"st": 352.15186,
+"d": 11.688141
+},
+{
+"sid": "d33_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now we open Leviticus. God calls to Moses out of that same tabernacle and teaches how to come near: the burnt offering, the meat offering, the peace offering. Listen for the words, a sweet savour unto the Lord. Leviticus, chapter 1.",
+"ref": "",
+"st": 364.740001,
+"d": 26.417098
+},
+{
+"sid": "d33_le01_v001_0",
+"role": "N",
+"text": "And the LORD called unto Moses, and spake unto him out of the tabernacle of the congregation, saying,",
+"ref": "Leviticus 1:1",
+"st": 392.057099,
+"d": 7.25746
+},
+{
+"sid": "d33_le01_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, and say unto them, If any man of you bring an offering unto the LORD, ye shall bring your offering of the cattle, even of the herd, and of the flock.",
+"ref": "Leviticus 1:2",
+"st": 399.764559,
+"d": 13.233469
+},
+{
+"sid": "d33_le01_v003_0",
+"role": "N",
+"text": "If his offering be a burnt sacrifice of the herd, let him offer a male without blemish: he shall offer it of his own voluntary will at the door of the tabernacle of the congregation before the LORD.",
+"ref": "Leviticus 1:3",
+"st": 413.448028,
+"d": 14.788844
+},
+{
+"sid": "d33_le01_v004_0",
+"role": "N",
+"text": "And he shall put his hand upon the head of the burnt offering; and it shall be accepted for him to make atonement for him.",
+"ref": "Leviticus 1:4",
+"st": 428.686872,
+"d": 8.88322
+},
+{
+"sid": "d33_le01_v005_0",
+"role": "N",
+"text": "And he shall kill the bullock before the LORD: and the priests, Aaron's sons, shall bring the blood, and sprinkle the blood round about upon the altar that is by the door of the tabernacle of the congregation.",
+"ref": "Leviticus 1:5",
+"st": 438.020092,
+"d": 15.608005
+},
+{
+"sid": "d33_le01_v006_0",
+"role": "N",
+"text": "And he shall flay the burnt offering, and cut it into his pieces.",
+"ref": "Leviticus 1:6",
+"st": 454.07809699999996,
+"d": 4.321927
+},
+{
+"sid": "d33_le01_v007_0",
+"role": "N",
+"text": "And the sons of Aaron the priest shall put fire upon the altar, and lay the wood in order upon the fire:",
+"ref": "Leviticus 1:7",
+"st": 458.85002399999996,
+"d": 7.482971
+},
+{
+"sid": "d33_le01_v008_0",
+"role": "N",
+"text": "And the priests, Aaron's sons, shall lay the parts, the head, and the fat, in order upon the wood that is on the fire which is upon the altar:",
+"ref": "Leviticus 1:8",
+"st": 466.78299499999997,
+"d": 10.51517
+},
+{
+"sid": "d33_le01_v009_0",
+"role": "N",
+"text": "But his inwards and his legs shall he wash in water: and the priest shall burn all on the altar, to be a burnt sacrifice, an offering made by fire, of a sweet savour unto the LORD.",
+"ref": "Leviticus 1:9",
+"st": 477.748165,
+"d": 13.134875
+},
+{
+"sid": "d33_le01_v010_0",
+"role": "N",
+"text": "And if his offering be of the flocks, namely, of the sheep, or of the goats, for a burnt sacrifice; he shall bring it a male without blemish.",
+"ref": "Leviticus 1:10",
+"st": 491.33304,
+"d": 10.326961
+},
+{
+"sid": "d33_le01_v011_0",
+"role": "N",
+"text": "And he shall kill it on the side of the altar northward before the LORD: and the priests, Aaron's sons, shall sprinkle his blood round about upon the altar.",
+"ref": "Leviticus 1:11",
+"st": 502.110001,
+"d": 11.530884
+},
+{
+"sid": "d33_le01_v012_0",
+"role": "N",
+"text": "And he shall cut it into his pieces, with his head and his fat: and the priest shall lay them in order on the wood that is on the fire which is upon the altar:",
+"ref": "Leviticus 1:12",
+"st": 514.090885,
+"d": 11.628753
+},
+{
+"sid": "d33_le01_v013_0",
+"role": "N",
+"text": "But he shall wash the inwards and the legs with water: and the priest shall bring it all, and burn it upon the altar: it is a burnt sacrifice, an offering made by fire, of a sweet savour unto the LORD.",
+"ref": "Leviticus 1:13",
+"st": 526.169638,
+"d": 14.82746
+},
+{
+"sid": "d33_le01_v014_0",
+"role": "N",
+"text": "And if the burnt sacrifice for his offering to the LORD be of fowls, then he shall bring his offering of turtledoves, or of young pigeons.",
+"ref": "Leviticus 1:14",
+"st": 541.447098,
+"d": 10.101678
+},
+{
+"sid": "d33_le01_v015_0",
+"role": "N",
+"text": "And the priest shall bring it unto the altar, and wring off his head, and burn it on the altar; and the blood thereof shall be wrung out at the side of the altar:",
+"ref": "Leviticus 1:15",
+"st": 551.998776,
+"d": 11.481293
+},
+{
+"sid": "d33_le01_v016_0",
+"role": "N",
+"text": "And he shall pluck away his crop with his feathers, and cast it beside the altar on the east part, by the place of the ashes:",
+"ref": "Leviticus 1:16",
+"st": 563.930069,
+"d": 9.060544
+},
+{
+"sid": "d33_le01_v017_0",
+"role": "N",
+"text": "And he shall cleave it with the wings thereof, but shall not divide it asunder: and the priest shall burn it upon the altar, upon the wood that is upon the fire: it is a burnt sacrifice, an offering made by fire, of a sweet savour unto the LORD.",
+"ref": "Leviticus 1:17",
+"st": 573.440613,
+"d": 18.411429
+},
+{
+"sid": "d33_cle02",
+"role": "H",
+"text": "Leviticus, chapter 2.",
+"ref": "",
+"st": 592.752042,
+"d": 1.292472
+},
+{
+"sid": "d33_le02_v001_0",
+"role": "N",
+"text": "And when any will offer a meat offering unto the LORD, his offering shall be of fine flour; and he shall pour oil upon it, and put frankincense thereon:",
+"ref": "Leviticus 2:1",
+"st": 594.9445139999999,
+"d": 11.171542
+},
+{
+"sid": "d33_le02_v002_0",
+"role": "N",
+"text": "And he shall bring it to Aaron's sons the priests: and he shall take thereout his handful of the flour thereof, and of the oil thereof, with all the frankincense thereof; and the priest shall burn the memorial of it upon the altar, to be an offering made by fire, of a sweet savour unto the LORD:",
+"ref": "Leviticus 2:2",
+"st": 606.5660559999999,
+"d": 21.993515
+},
+{
+"sid": "d33_le02_v003_0",
+"role": "N",
+"text": "And the remnant of the meat offering shall be Aaron's and his sons': it is a thing most holy of the offerings of the LORD made by fire.",
+"ref": "Leviticus 2:3",
+"st": 629.0095709999999,
+"d": 9.921338
+},
+{
+"sid": "d33_le02_v004_0",
+"role": "N",
+"text": "And if thou bring an oblation of a meat offering baken in the oven, it shall be unleavened cakes of fine flour mingled with oil, or unleavened wafers anointed with oil.",
+"ref": "Leviticus 2:4",
+"st": 639.380909,
+"d": 12.479932
+},
+{
+"sid": "d33_le02_v005_0",
+"role": "N",
+"text": "And if thy oblation be a meat offering baken in a pan, it shall be of fine flour unleavened, mingled with oil.",
+"ref": "Leviticus 2:5",
+"st": 652.310841,
+"d": 8.013764
+},
+{
+"sid": "d33_le02_v006_0",
+"role": "N",
+"text": "Thou shalt part it in pieces, and pour oil thereon: it is a meat offering.",
+"ref": "Leviticus 2:6",
+"st": 660.774605,
+"d": 5.085465
+},
+{
+"sid": "d33_le02_v007_0",
+"role": "N",
+"text": "And if thy oblation be a meat offering baken in the fryingpan, it shall be made of fine flour with oil.",
+"ref": "Leviticus 2:7",
+"st": 666.31007,
+"d": 7.466644
+},
+{
+"sid": "d33_le02_v008_0",
+"role": "N",
+"text": "And thou shalt bring the meat offering that is made of these things unto the LORD: and when it is presented unto the priest, he shall bring it unto the altar.",
+"ref": "Leviticus 2:8",
+"st": 674.226714,
+"d": 11.546054
+},
+{
+"sid": "d33_le02_v009_0",
+"role": "N",
+"text": "And the priest shall take from the meat offering a memorial thereof, and shall burn it upon the altar: it is an offering made by fire, of a sweet savour unto the LORD.",
+"ref": "Leviticus 2:9",
+"st": 686.222768,
+"d": 12.455918
+},
+{
+"sid": "d33_le02_v010_0",
+"role": "N",
+"text": "And that which is left of the meat offering shall be Aaron's and his sons': it is a thing most holy of the offerings of the LORD made by fire.",
+"ref": "Leviticus 2:10",
+"st": 699.128686,
+"d": 10.461837
+},
+{
+"sid": "d33_le02_v011_0",
+"role": "N",
+"text": "No meat offering, which ye shall bring unto the LORD, shall be made with leaven: for ye shall burn no leaven, nor any honey, in any offering of the LORD made by fire.",
+"ref": "Leviticus 2:11",
+"st": 710.040523,
+"d": 12.309002
+},
+{
+"sid": "d33_le02_v012_0",
+"role": "N",
+"text": "As for the oblation of the firstfruits, ye shall offer them unto the LORD: but they shall not be burnt on the altar for a sweet savour.",
+"ref": "Leviticus 2:12",
+"st": 722.799525,
+"d": 9.811882
+},
+{
+"sid": "d33_le02_v013_0",
+"role": "N",
+"text": "And every oblation of thy meat offering shalt thou season with salt; neither shalt thou suffer the salt of the covenant of thy God to be lacking from thy meat offering: with all thine offerings thou shalt offer salt.",
+"ref": "Leviticus 2:13",
+"st": 733.061407,
+"d": 16.196463
+},
+{
+"sid": "d33_le02_v014_0",
+"role": "N",
+"text": "And if thou offer a meat offering of thy firstfruits unto the LORD, thou shalt offer for the meat offering of thy firstfruits green ears of corn dried by the fire, even corn beaten out of full ears.",
+"ref": "Leviticus 2:14",
+"st": 749.7078700000001,
+"d": 14.868639
+},
+{
+"sid": "d33_le02_v015_0",
+"role": "N",
+"text": "And thou shalt put oil upon it, and lay frankincense thereon: it is a meat offering.",
+"ref": "Leviticus 2:15",
+"st": 765.026509,
+"d": 5.901587
+},
+{
+"sid": "d33_le02_v016_0",
+"role": "N",
+"text": "And the priest shall burn the memorial of it, part of the beaten corn thereof, and part of the oil thereof, with all the frankincense thereof: it is an offering made by fire unto the LORD.",
+"ref": "Leviticus 2:16",
+"st": 771.378096,
+"d": 13.509796
+},
+{
+"sid": "d33_cle03",
+"role": "H",
+"text": "Leviticus, chapter 3.",
+"ref": "",
+"st": 785.787892,
+"d": 1.296168
+},
+{
+"sid": "d33_le03_v001_0",
+"role": "N",
+"text": "And if his oblation be a sacrifice of peace offering, if he offer it of the herd; whether it be a male or female, he shall offer it without blemish before the LORD.",
+"ref": "Leviticus 3:1",
+"st": 787.98406,
+"d": 12.138435
+},
+{
+"sid": "d33_le03_v002_0",
+"role": "N",
+"text": "And he shall lay his hand upon the head of his offering, and kill it at the door of the tabernacle of the congregation: and Aaron's sons the priests shall sprinkle the blood upon the altar round about.",
+"ref": "Leviticus 3:2",
+"st": 800.572495,
+"d": 15.006259
+},
+{
+"sid": "d33_le03_v003_0",
+"role": "N",
+"text": "And he shall offer of the sacrifice of the peace offering an offering made by fire unto the LORD; the fat that covereth the inwards, and all the fat that is upon the inwards,",
+"ref": "Leviticus 3:3",
+"st": 816.028754,
+"d": 12.90542
+},
+{
+"sid": "d33_le03_v004_0",
+"role": "N",
+"text": "And the two kidneys, and the fat that is on them, which is by the flanks, and the caul above the liver, with the kidneys, it shall he take away.",
+"ref": "Leviticus 3:4",
+"st": 829.384174,
+"d": 10.585261
+},
+{
+"sid": "d33_le03_v005_0",
+"role": "N",
+"text": "And Aaron's sons shall burn it on the altar upon the burnt sacrifice, which is upon the wood that is on the fire: it is an offering made by fire, of a sweet savour unto the LORD.",
+"ref": "Leviticus 3:5",
+"st": 840.419435,
+"d": 13.164422
+},
+{
+"sid": "d33_le03_v006_0",
+"role": "N",
+"text": "And if his offering for a sacrifice of peace offering unto the LORD be of the flock; male or female, he shall offer it without blemish.",
+"ref": "Leviticus 3:6",
+"st": 854.033857,
+"d": 9.902766
+},
+{
+"sid": "d33_le03_v007_0",
+"role": "N",
+"text": "If he offer a lamb for his offering, then shall he offer it before the LORD.",
+"ref": "Leviticus 3:7",
+"st": 864.386623,
+"d": 5.170839
+},
+{
+"sid": "d33_le03_v008_0",
+"role": "N",
+"text": "And he shall lay his hand upon the head of his offering, and kill it before the tabernacle of the congregation: and Aaron's sons shall sprinkle the blood thereof round about upon the altar.",
+"ref": "Leviticus 3:8",
+"st": 870.007462,
+"d": 14.074059
+},
+{
+"sid": "d33_le03_v009_0",
+"role": "N",
+"text": "And he shall offer of the sacrifice of the peace offering an offering made by fire unto the LORD; the fat thereof, and the whole rump, it shall he take off hard by the backbone; and the fat that covereth the inwards, and all the fat that is upon the inwards,",
+"ref": "Leviticus 3:9",
+"st": 884.531521,
+"d": 19.208345
+},
+{
+"sid": "d33_le03_v010_0",
+"role": "N",
+"text": "And the two kidneys, and the fat that is upon them, which is by the flanks, and the caul above the liver, with the kidneys, it shall he take away.",
+"ref": "Leviticus 3:10",
+"st": 904.189866,
+"d": 10.772313
+},
+{
+"sid": "d33_le03_v011_0",
+"role": "N",
+"text": "And the priest shall burn it upon the altar: it is the food of the offering made by fire unto the LORD.",
+"ref": "Leviticus 3:11",
+"st": 915.412179,
+"d": 7.472086
+},
+{
+"sid": "d33_le03_v012_0",
+"role": "N",
+"text": "And if his offering be a goat, then he shall offer it before the LORD.",
+"ref": "Leviticus 3:12",
+"st": 923.3342650000001,
+"d": 4.590635
+},
+{
+"sid": "d33_le03_v013_0",
+"role": "N",
+"text": "And he shall lay his hand upon the head of it, and kill it before the tabernacle of the congregation: and the sons of Aaron shall sprinkle the blood thereof upon the altar round about.",
+"ref": "Leviticus 3:13",
+"st": 928.3749,
+"d": 13.638503
+},
+{
+"sid": "d33_le03_v014_0",
+"role": "N",
+"text": "And he shall offer thereof his offering, even an offering made by fire unto the LORD; the fat that covereth the inwards, and all the fat that is upon the inwards,",
+"ref": "Leviticus 3:14",
+"st": 942.463403,
+"d": 11.727846
+},
+{
+"sid": "d33_le03_v015_0",
+"role": "N",
+"text": "And the two kidneys, and the fat that is upon them, which is by the flanks, and the caul above the liver, with the kidneys, it shall he take away.",
+"ref": "Leviticus 3:15",
+"st": 954.641249,
+"d": 10.772313
+},
+{
+"sid": "d33_le03_v016_0",
+"role": "N",
+"text": "And the priest shall burn them upon the altar: it is the food of the offering made by fire for a sweet savour: all the fat is the LORD's.",
+"ref": "Leviticus 3:16",
+"st": 965.863562,
+"d": 10.119138
+},
+{
+"sid": "d33_le03_v017_0",
+"role": "N",
+"text": "It shall be a perpetual statute for your generations throughout all your dwellings, that ye eat neither fat nor blood.",
+"ref": "Leviticus 3:17",
+"st": 976.4327,
+"d": 8.666508
+},
+{
+"sid": "d33_h9",
+"role": "H",
+"text": "So here's my question for you. What would you bring if you were coming near to God today? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus four through six. Offerings for sin, and making things right with your neighbor. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 985.999208,
+"d": 29.75805
+}
+],
+"missing": [],
+"tot": 1019.157258
+}
