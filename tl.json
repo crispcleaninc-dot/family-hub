@@ -1,0 +1,966 @@
+{
+"tl": [
+{
+"sid": "d37_h0",
+"role": "H",
+"text": "Okay, family. A man with leprosy has to live outside the camp, crying unclean, unclean. Would you believe God gives a whole ceremony for the day that man is healed and walks back in? Two birds, cedar wood, scarlet and hyssop, and one bird flies away free.",
+"ref": "",
+"st": 1.0,
+"d": 17.833878
+},
+{
+"sid": "d37_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 37 of three hundred sixty-five. Today is Leviticus chapters thirteen and fourteen, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 13.",
+"ref": "",
+"st": 19.733877999999997,
+"d": 21.305102
+},
+{
+"sid": "d37_le13_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses and Aaron, saying,",
+"ref": "Leviticus 13:1",
+"st": 41.93898,
+"d": 2.986644
+},
+{
+"sid": "d37_le13_v002_0",
+"role": "N",
+"text": "When a man shall have in the skin of his flesh a rising, a scab, or bright spot, and it be in the skin of his flesh like the plague of leprosy; then he shall be brought unto Aaron the priest, or unto one of his sons the priests:",
+"ref": "Leviticus 13:2",
+"st": 45.375624,
+"d": 17.001293
+},
+{
+"sid": "d37_le13_v003_0",
+"role": "N",
+"text": "And the priest shall look on the plague in the skin of the flesh: and when the hair in the plague is turned white, and the plague in sight be deeper than the skin of his flesh, it is a plague of leprosy: and the priest shall look on him, and pronounce him unclean.",
+"ref": "Leviticus 13:3",
+"st": 62.826917,
+"d": 19.412426
+},
+{
+"sid": "d37_le13_v004_0",
+"role": "N",
+"text": "If the bright spot be white in the skin of his flesh, and in sight be not deeper than the skin, and the hair thereof be not turned white; then the priest shall shut up him that hath the plague seven days:",
+"ref": "Leviticus 13:4",
+"st": 82.68934300000001,
+"d": 14.740771
+},
+{
+"sid": "d37_le13_v005_0",
+"role": "N",
+"text": "And the priest shall look on him the seventh day: and, behold, if the plague in his sight be at a stay, and the plague spread not in the skin; then the priest shall shut him up seven days more:",
+"ref": "Leviticus 13:5",
+"st": 97.880114,
+"d": 13.887143
+},
+{
+"sid": "d37_le13_v006_0",
+"role": "N",
+"text": "And the priest shall look on him again the seventh day: and, behold, if the plague be somewhat dark, and the plague spread not in the skin, the priest shall pronounce him clean: it is but a scab: and he shall wash his clothes, and be clean.",
+"ref": "Leviticus 13:6",
+"st": 112.217257,
+"d": 17.499388
+},
+{
+"sid": "d37_le13_v007_0",
+"role": "N",
+"text": "But if the scab spread much abroad in the skin, after that he hath been seen of the priest for his cleansing, he shall be seen of the priest again:",
+"ref": "Leviticus 13:7",
+"st": 130.16664500000002,
+"d": 10.661179
+},
+{
+"sid": "d37_le13_v008_0",
+"role": "N",
+"text": "And if the priest see that, behold, the scab spreadeth in the skin, then the priest shall pronounce him unclean: it is a leprosy.",
+"ref": "Leviticus 13:8",
+"st": 141.277824,
+"d": 9.450272
+},
+{
+"sid": "d37_le13_v009_0",
+"role": "N",
+"text": "When the plague of leprosy is in a man, then he shall be brought unto the priest;",
+"ref": "Leviticus 13:9",
+"st": 151.178096,
+"d": 5.185351
+},
+{
+"sid": "d37_le13_v010_0",
+"role": "N",
+"text": "And the priest shall see him: and, behold, if the rising be white in the skin, and it have turned the hair white, and there be quick raw flesh in the rising;",
+"ref": "Leviticus 13:10",
+"st": 156.813447,
+"d": 11.102018
+},
+{
+"sid": "d37_le13_v011_0",
+"role": "N",
+"text": "It is an old leprosy in the skin of his flesh, and the priest shall pronounce him unclean, and shall not shut him up: for he is unclean.",
+"ref": "Leviticus 13:11",
+"st": 168.365465,
+"d": 9.943175
+},
+{
+"sid": "d37_le13_v012_0",
+"role": "N",
+"text": "And if a leprosy break out abroad in the skin, and the leprosy cover all the skin of him that hath the plague from his head even to his foot, wheresoever the priest looketh;",
+"ref": "Leviticus 13:12",
+"st": 178.75864,
+"d": 12.874671
+},
+{
+"sid": "d37_le13_v013_0",
+"role": "N",
+"text": "Then the priest shall consider: and, behold, if the leprosy have covered all his flesh, he shall pronounce him clean that hath the plague: it is all turned white: he is clean.",
+"ref": "Leviticus 13:13",
+"st": 192.083311,
+"d": 12.955465
+},
+{
+"sid": "d37_le13_v014_0",
+"role": "N",
+"text": "But when raw flesh appeareth in him, he shall be unclean.",
+"ref": "Leviticus 13:14",
+"st": 205.488776,
+"d": 3.775465
+},
+{
+"sid": "d37_le13_v015_0",
+"role": "N",
+"text": "And the priest shall see the raw flesh, and pronounce him to be unclean: for the raw flesh is unclean: it is a leprosy.",
+"ref": "Leviticus 13:15",
+"st": 209.71424100000002,
+"d": 8.695601
+},
+{
+"sid": "d37_le13_v016_0",
+"role": "N",
+"text": "Or if the raw flesh turn again, and be changed unto white, he shall come unto the priest;",
+"ref": "Leviticus 13:16",
+"st": 218.85984200000001,
+"d": 6.212381
+},
+{
+"sid": "d37_le13_v017_0",
+"role": "N",
+"text": "And the priest shall see him: and, behold, if the plague be turned into white; then the priest shall pronounce him clean that hath the plague: he is clean.",
+"ref": "Leviticus 13:17",
+"st": 225.52222300000003,
+"d": 11.502086
+},
+{
+"sid": "d37_le13_v018_0",
+"role": "N",
+"text": "The flesh also, in which, even in the skin thereof, was a boil, and is healed,",
+"ref": "Leviticus 13:18",
+"st": 237.47430900000003,
+"d": 5.415306
+},
+{
+"sid": "d37_le13_v019_0",
+"role": "N",
+"text": "And in the place of the boil there be a white rising, or a bright spot, white, and somewhat reddish, and it be shewed to the priest;",
+"ref": "Leviticus 13:19",
+"st": 243.33961500000004,
+"d": 9.639637
+},
+{
+"sid": "d37_le13_v020_0",
+"role": "N",
+"text": "And if, when the priest seeth it, behold, it be in sight lower than the skin, and the hair thereof be turned white; the priest shall pronounce him unclean: it is a plague of leprosy broken out of the boil.",
+"ref": "Leviticus 13:20",
+"st": 253.42925200000005,
+"d": 15.307687
+},
+{
+"sid": "d37_le13_v021_0",
+"role": "N",
+"text": "But if the priest look on it, and, behold, there be no white hairs therein, and if it be not lower than the skin, but be somewhat dark; then the priest shall shut him up seven days:",
+"ref": "Leviticus 13:21",
+"st": 269.18693900000005,
+"d": 13.438844
+},
+{
+"sid": "d37_le13_v022_0",
+"role": "N",
+"text": "And if it spread much abroad in the skin, then the priest shall pronounce him unclean: it is a plague.",
+"ref": "Leviticus 13:22",
+"st": 283.07578300000006,
+"d": 7.295896
+},
+{
+"sid": "d37_le13_v023_0",
+"role": "N",
+"text": "But if the bright spot stay in his place, and spread not, it is a burning boil; and the priest shall pronounce him clean.",
+"ref": "Leviticus 13:23",
+"st": 290.8216790000001,
+"d": 8.563424
+},
+{
+"sid": "d37_le13_v024_0",
+"role": "N",
+"text": "Or if there be any flesh, in the skin whereof there is a hot burning, and the quick flesh that burneth have a white bright spot, somewhat reddish, or white;",
+"ref": "Leviticus 13:24",
+"st": 299.83510300000006,
+"d": 11.576803
+},
+{
+"sid": "d37_le13_v025_0",
+"role": "N",
+"text": "Then the priest shall look upon it: and, behold, if the hair in the bright spot be turned white, and it be in sight deeper than the skin; it is a leprosy broken out of the burning: wherefore the priest shall pronounce him unclean: it is the plague of leprosy.",
+"ref": "Leviticus 13:25",
+"st": 311.86190600000003,
+"d": 19.390091
+},
+{
+"sid": "d37_le13_v026_0",
+"role": "N",
+"text": "But if the priest look on it, and, behold, there be no white hair in the bright spot, and it be no lower than the other skin, but be somewhat dark; then the priest shall shut him up seven days:",
+"ref": "Leviticus 13:26",
+"st": 331.701997,
+"d": 14.356304
+},
+{
+"sid": "d37_le13_v027_0",
+"role": "N",
+"text": "And the priest shall look upon him the seventh day: and if it be spread much abroad in the skin, then the priest shall pronounce him unclean: it is the plague of leprosy.",
+"ref": "Leviticus 13:27",
+"st": 346.508301,
+"d": 12.113878
+},
+{
+"sid": "d37_le13_v028_0",
+"role": "N",
+"text": "And if the bright spot stay in his place, and spread not in the skin, but it be somewhat dark; it is a rising of the burning, and the priest shall pronounce him clean: for it is an inflammation of the burning.",
+"ref": "Leviticus 13:28",
+"st": 359.072179,
+"d": 15.378209
+},
+{
+"sid": "d37_le13_v029_0",
+"role": "N",
+"text": "If a man or woman have a plague upon the head or the beard;",
+"ref": "Leviticus 13:29",
+"st": 374.900388,
+"d": 4.042268
+},
+{
+"sid": "d37_le13_v030_0",
+"role": "N",
+"text": "Then the priest shall see the plague: and, behold, if it be in sight deeper than the skin; and there be in it a yellow thin hair; then the priest shall pronounce him unclean: it is a dry scall, even a leprosy upon the head or beard.",
+"ref": "Leviticus 13:30",
+"st": 379.39265600000004,
+"d": 17.316553
+},
+{
+"sid": "d37_le13_v031_0",
+"role": "N",
+"text": "And if the priest look on the plague of the scall, and, behold, it be not in sight deeper than the skin, and that there is no black hair in it; then the priest shall shut up him that hath the plague of the scall seven days:",
+"ref": "Leviticus 13:31",
+"st": 397.15920900000003,
+"d": 16.704875
+},
+{
+"sid": "d37_le13_v032_0",
+"role": "N",
+"text": "And in the seventh day the priest shall look on the plague: and, behold, if the scall spread not, and there be in it no yellow hair, and the scall be not in sight deeper than the skin;",
+"ref": "Leviticus 13:32",
+"st": 414.31408400000004,
+"d": 13.678254
+},
+{
+"sid": "d37_le13_v033_0",
+"role": "N",
+"text": "He shall be shaven, but the scall shall he not shave; and the priest shall shut up him that hath the scall seven days more:",
+"ref": "Leviticus 13:33",
+"st": 428.44233800000006,
+"d": 9.042472
+},
+{
+"sid": "d37_le13_v034_0",
+"role": "N",
+"text": "And in the seventh day the priest shall look on the scall: and, behold, if the scall be not spread in the skin, nor be in sight deeper than the skin; then the priest shall pronounce him clean: and he shall wash his clothes, and be clean.",
+"ref": "Leviticus 13:34",
+"st": 437.9348100000001,
+"d": 17.82771
+},
+{
+"sid": "d37_le13_v035_0",
+"role": "N",
+"text": "But if the scall spread much in the skin after his cleansing;",
+"ref": "Leviticus 13:35",
+"st": 456.2125200000001,
+"d": 4.102268
+},
+{
+"sid": "d37_le13_v036_0",
+"role": "N",
+"text": "Then the priest shall look on him: and, behold, if the scall be spread in the skin, the priest shall not seek for yellow hair; he is unclean.",
+"ref": "Leviticus 13:36",
+"st": 460.7647880000001,
+"d": 10.239093
+},
+{
+"sid": "d37_le13_v037_0",
+"role": "N",
+"text": "But if the scall be in his sight at a stay, and that there is black hair grown up therein; the scall is healed, he is clean: and the priest shall pronounce him clean.",
+"ref": "Leviticus 13:37",
+"st": 471.45388100000014,
+"d": 12.07093
+},
+{
+"sid": "d37_le13_v038_0",
+"role": "N",
+"text": "If a man also or a woman have in the skin of their flesh bright spots, even white bright spots;",
+"ref": "Leviticus 13:38",
+"st": 483.97481100000016,
+"d": 6.856417
+},
+{
+"sid": "d37_le13_v039_0",
+"role": "N",
+"text": "Then the priest shall look: and, behold, if the bright spots in the skin of their flesh be darkish white; it is a freckled spot that groweth in the skin; he is clean.",
+"ref": "Leviticus 13:39",
+"st": 491.28122800000017,
+"d": 12.276508
+},
+{
+"sid": "d37_le13_v040_0",
+"role": "N",
+"text": "And the man whose hair is fallen off his head, he is bald; yet is he clean.",
+"ref": "Leviticus 13:40",
+"st": 504.0077360000002,
+"d": 5.20322
+},
+{
+"sid": "d37_le13_v041_0",
+"role": "N",
+"text": "And he that hath his hair fallen off from the part of his head toward his face, he is forehead bald: yet is he clean.",
+"ref": "Leviticus 13:41",
+"st": 509.66095600000017,
+"d": 8.555556
+},
+{
+"sid": "d37_le13_v042_0",
+"role": "N",
+"text": "And if there be in the bald head, or bald forehead, a white reddish sore; it is a leprosy sprung up in his bald head, or his bald forehead.",
+"ref": "Leviticus 13:42",
+"st": 518.6665120000001,
+"d": 10.191633
+},
+{
+"sid": "d37_le13_v043_0",
+"role": "N",
+"text": "Then the priest shall look upon it: and, behold, if the rising of the sore be white reddish in his bald head, or in his bald forehead, as the leprosy appeareth in the skin of the flesh;",
+"ref": "Leviticus 13:43",
+"st": 529.3081450000001,
+"d": 13.66839
+},
+{
+"sid": "d37_le13_v044_0",
+"role": "N",
+"text": "He is a leprous man, he is unclean: the priest shall pronounce him utterly unclean; his plague is in his head.",
+"ref": "Leviticus 13:44",
+"st": 543.4265350000001,
+"d": 8.002562
+},
+{
+"sid": "d37_le13_v045_0",
+"role": "N",
+"text": "And the leper in whom the plague is, his clothes shall be rent, and his head bare, and he shall put a covering upon his upper lip, and shall cry, Unclean, unclean.",
+"ref": "Leviticus 13:45",
+"st": 551.879097,
+"d": 12.013515
+},
+{
+"sid": "d37_le13_v046_0",
+"role": "N",
+"text": "All the days wherein the plague shall be in him he shall be defiled; he is unclean: he shall dwell alone; without the camp shall his habitation be.",
+"ref": "Leviticus 13:46",
+"st": 564.342612,
+"d": 10.797211
+},
+{
+"sid": "d37_le13_v047_0",
+"role": "N",
+"text": "The garment also that the plague of leprosy is in, whether it be a woollen garment, or a linen garment;",
+"ref": "Leviticus 13:47",
+"st": 575.589823,
+"d": 7.360726
+},
+{
+"sid": "d37_le13_v048_0",
+"role": "N",
+"text": "Whether it be in the warp, or woof; of linen, or of woollen; whether in a skin, or in any thing made of skin;",
+"ref": "Leviticus 13:48",
+"st": 583.4005490000001,
+"d": 7.879637
+},
+{
+"sid": "d37_le13_v049_0",
+"role": "N",
+"text": "And if the plague be greenish or reddish in the garment, or in the skin, either in the warp, or in the woof, or in any thing of skin; it is a plague of leprosy, and shall be shewed unto the priest:",
+"ref": "Leviticus 13:49",
+"st": 591.7301860000001,
+"d": 14.69898
+},
+{
+"sid": "d37_le13_v050_0",
+"role": "N",
+"text": "And the priest shall look upon the plague, and shut up it that hath the plague seven days:",
+"ref": "Leviticus 13:50",
+"st": 606.8791660000002,
+"d": 5.883311
+},
+{
+"sid": "d37_le13_v051_0",
+"role": "N",
+"text": "And he shall look on the plague on the seventh day: if the plague be spread in the garment, either in the warp, or in the woof, or in a skin, or in any work that is made of skin; the plague is a fretting leprosy; it is unclean.",
+"ref": "Leviticus 13:51",
+"st": 613.2124770000001,
+"d": 16.787143
+},
+{
+"sid": "d37_le13_v052_0",
+"role": "N",
+"text": "He shall therefore burn that garment, whether warp or woof, in woollen or in linen, or any thing of skin, wherein the plague is: for it is a fretting leprosy; it shall be burnt in the fire.",
+"ref": "Leviticus 13:52",
+"st": 630.4496200000001,
+"d": 14.07263
+},
+{
+"sid": "d37_le13_v053_0",
+"role": "N",
+"text": "And if the priest shall look, and, behold, the plague be not spread in the garment, either in the warp, or in the woof, or in any thing of skin;",
+"ref": "Leviticus 13:53",
+"st": 644.9722500000001,
+"d": 10.566508
+},
+{
+"sid": "d37_le13_v054_0",
+"role": "N",
+"text": "Then the priest shall command that they wash the thing wherein the plague is, and he shall shut it up seven days more:",
+"ref": "Leviticus 13:54",
+"st": 655.9887580000002,
+"d": 8.470839
+},
+{
+"sid": "d37_le13_v055_0",
+"role": "N",
+"text": "And the priest shall look on the plague, after that it is washed: and, behold, if the plague have not changed his colour, and the plague be not spread; it is unclean; thou shalt burn it in the fire; it is fret inward, whether it be bare within or without.",
+"ref": "Leviticus 13:55",
+"st": 664.9095970000002,
+"d": 18.702313
+},
+{
+"sid": "d37_le13_v056_0",
+"role": "N",
+"text": "And if the priest look, and, behold, the plague be somewhat dark after the washing of it; then he shall rend it out of the garment, or out of the skin, or out of the warp, or out of the woof:",
+"ref": "Leviticus 13:56",
+"st": 684.0619100000002,
+"d": 14.152925
+},
+{
+"sid": "d37_le13_v057_0",
+"role": "N",
+"text": "And if it appear still in the garment, either in the warp, or in the woof, or in any thing of skin; it is a spreading plague: thou shalt burn that wherein the plague is with fire.",
+"ref": "Leviticus 13:57",
+"st": 698.6648350000003,
+"d": 13.122086
+},
+{
+"sid": "d37_le13_v058_0",
+"role": "N",
+"text": "And the garment, either warp, or woof, or whatsoever thing of skin it be, which thou shalt wash, if the plague be departed from them, then it shall be washed the second time, and shall be clean.",
+"ref": "Leviticus 13:58",
+"st": 712.2369210000003,
+"d": 14.517347
+},
+{
+"sid": "d37_le13_v059_0",
+"role": "N",
+"text": "This is the law of the plague of leprosy in a garment of woollen or linen, either in the warp, or woof, or any thing of skins, to pronounce it clean, or to pronounce it unclean.",
+"ref": "Leviticus 13:59",
+"st": 727.2042680000003,
+"d": 13.016667
+},
+{
+"sid": "d37_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now watch this. The healed man is brought to the door of the tabernacle. The priest puts blood and oil on his ear, his thumb and his toe, the same places as the priests. Listen. Leviticus, chapter 14.",
+"ref": "",
+"st": 741.1209350000003,
+"d": 24.12356
+},
+{
+"sid": "d37_le14_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Leviticus 14:1",
+"st": 766.1444950000002,
+"d": 2.420385
+},
+{
+"sid": "d37_le14_v002_0",
+"role": "N",
+"text": "This shall be the law of the leper in the day of his cleansing: He shall be brought unto the priest:",
+"ref": "Leviticus 14:2",
+"st": 769.0148800000003,
+"d": 7.128753
+},
+{
+"sid": "d37_le14_v003_0",
+"role": "N",
+"text": "And the priest shall go forth out of the camp; and the priest shall look, and, behold, if the plague of leprosy be healed in the leper;",
+"ref": "Leviticus 14:3",
+"st": 776.5936330000003,
+"d": 9.860045
+},
+{
+"sid": "d37_le14_v004_0",
+"role": "N",
+"text": "Then shall the priest command to take for him that is to be cleansed two birds alive and clean, and cedar wood, and scarlet, and hyssop:",
+"ref": "Leviticus 14:4",
+"st": 786.9036780000002,
+"d": 9.993265
+},
+{
+"sid": "d37_le14_v005_0",
+"role": "N",
+"text": "And the priest shall command that one of the birds be killed in an earthen vessel over running water:",
+"ref": "Leviticus 14:5",
+"st": 797.3469430000002,
+"d": 7.222177
+},
+{
+"sid": "d37_le14_v006_0",
+"role": "N",
+"text": "As for the living bird, he shall take it, and the cedar wood, and the scarlet, and the hyssop, and shall dip them and the living bird in the blood of the bird that was killed over the running water:",
+"ref": "Leviticus 14:6",
+"st": 805.0191200000003,
+"d": 14.556145
+},
+{
+"sid": "d37_le14_v007_0",
+"role": "N",
+"text": "And he shall sprinkle upon him that is to be cleansed from the leprosy seven times, and shall pronounce him clean, and shall let the living bird loose into the open field.",
+"ref": "Leviticus 14:7",
+"st": 820.0252650000002,
+"d": 12.671769
+},
+{
+"sid": "d37_le14_v008_0",
+"role": "N",
+"text": "And he that is to be cleansed shall wash his clothes, and shave off all his hair, and wash himself in water, that he may be clean: and after that he shall come into the camp, and shall tarry abroad out of his tent seven days.",
+"ref": "Leviticus 14:8",
+"st": 833.1470340000002,
+"d": 16.86517
+},
+{
+"sid": "d37_le14_v009_0",
+"role": "N",
+"text": "But it shall be on the seventh day, that he shall shave all his hair off his head and his beard and his eyebrows, even all his hair he shall shave off: and he shall wash his clothes, also he shall wash his flesh in water, and he shall be clean.",
+"ref": "Leviticus 14:9",
+"st": 850.4622040000002,
+"d": 18.126848
+},
+{
+"sid": "d37_le14_v010_0",
+"role": "N",
+"text": "And on the eighth day he shall take two he lambs without blemish, and one ewe lamb of the first year without blemish, and three tenth deals of fine flour for a meat offering, mingled with oil, and one log of oil.",
+"ref": "Leviticus 14:10",
+"st": 869.0390520000002,
+"d": 15.858753
+},
+{
+"sid": "d37_le14_v011_0",
+"role": "N",
+"text": "And the priest that maketh him clean shall present the man that is to be made clean, and those things, before the LORD, at the door of the tabernacle of the congregation:",
+"ref": "Leviticus 14:11",
+"st": 885.3478050000002,
+"d": 12.671383
+},
+{
+"sid": "d37_le14_v012_0",
+"role": "N",
+"text": "And the priest shall take one he lamb, and offer him for a trespass offering, and the log of oil, and wave them for a wave offering before the LORD:",
+"ref": "Leviticus 14:12",
+"st": 898.4691880000003,
+"d": 10.675646
+},
+{
+"sid": "d37_le14_v013_0",
+"role": "N",
+"text": "And he shall slay the lamb in the place where he shall kill the sin offering and the burnt offering, in the holy place: for as the sin offering is the priest's, so is the trespass offering: it is most holy:",
+"ref": "Leviticus 14:13",
+"st": 909.5948340000002,
+"d": 15.390839
+},
+{
+"sid": "d37_le14_v014_0",
+"role": "N",
+"text": "And the priest shall take some of the blood of the trespass offering, and the priest shall put it upon the tip of the right ear of him that is to be cleansed, and upon the thumb of his right hand, and upon the great toe of his right foot:",
+"ref": "Leviticus 14:14",
+"st": 925.4356730000002,
+"d": 17.973628
+},
+{
+"sid": "d37_le14_v015_0",
+"role": "N",
+"text": "And the priest shall take some of the log of oil, and pour it into the palm of his own left hand:",
+"ref": "Leviticus 14:15",
+"st": 943.8593010000002,
+"d": 7.000544
+},
+{
+"sid": "d37_le14_v016_0",
+"role": "N",
+"text": "And the priest shall dip his right finger in the oil that is in his left hand, and shall sprinkle of the oil with his finger seven times before the LORD:",
+"ref": "Leviticus 14:16",
+"st": 951.3098450000002,
+"d": 11.287098
+},
+{
+"sid": "d37_le14_v017_0",
+"role": "N",
+"text": "And of the rest of the oil that is in his hand shall the priest put upon the tip of the right ear of him that is to be cleansed, and upon the thumb of his right hand, and upon the great toe of his right foot, upon the blood of the trespass offering:",
+"ref": "Leviticus 14:17",
+"st": 963.0469430000002,
+"d": 18.833923
+},
+{
+"sid": "d37_le14_v018_0",
+"role": "N",
+"text": "And the remnant of the oil that is in the priest's hand he shall pour upon the head of him that is to be cleansed: and the priest shall make an atonement for him before the LORD.",
+"ref": "Leviticus 14:18",
+"st": 982.3308660000001,
+"d": 13.191474
+},
+{
+"sid": "d37_le14_v019_0",
+"role": "N",
+"text": "And the priest shall offer the sin offering, and make an atonement for him that is to be cleansed from his uncleanness; and afterward he shall kill the burnt offering:",
+"ref": "Leviticus 14:19",
+"st": 995.9723400000001,
+"d": 11.871587
+},
+{
+"sid": "d37_le14_v020_0",
+"role": "N",
+"text": "And the priest shall offer the burnt offering and the meat offering upon the altar: and the priest shall make an atonement for him, and he shall be clean.",
+"ref": "Leviticus 14:20",
+"st": 1008.2939270000002,
+"d": 10.854308
+},
+{
+"sid": "d37_le14_v021_0",
+"role": "N",
+"text": "And if he be poor, and cannot get so much; then he shall take one lamb for a trespass offering to be waved, to make an atonement for him, and one tenth deal of fine flour mingled with oil for a meat offering, and a log of oil;",
+"ref": "Leviticus 14:21",
+"st": 1019.5982350000002,
+"d": 16.945556
+},
+{
+"sid": "d37_le14_v022_0",
+"role": "N",
+"text": "And two turtledoves, or two young pigeons, such as he is able to get; and the one shall be a sin offering, and the other a burnt offering.",
+"ref": "Leviticus 14:22",
+"st": 1036.993791,
+"d": 9.822925
+},
+{
+"sid": "d37_le14_v023_0",
+"role": "N",
+"text": "And he shall bring them on the eighth day for his cleansing unto the priest, unto the door of the tabernacle of the congregation, before the LORD.",
+"ref": "Leviticus 14:23",
+"st": 1047.266716,
+"d": 10.721338
+},
+{
+"sid": "d37_le14_v024_0",
+"role": "N",
+"text": "And the priest shall take the lamb of the trespass offering, and the log of oil, and the priest shall wave them for a wave offering before the LORD:",
+"ref": "Leviticus 14:24",
+"st": 1058.4380540000002,
+"d": 10.904626
+},
+{
+"sid": "d37_le14_v025_0",
+"role": "N",
+"text": "And he shall kill the lamb of the trespass offering, and the priest shall take some of the blood of the trespass offering, and put it upon the tip of the right ear of him that is to be cleansed, and upon the thumb of his right hand, and upon the great toe of his right foot:",
+"ref": "Leviticus 14:25",
+"st": 1069.7926800000002,
+"d": 20.404512
+},
+{
+"sid": "d37_le14_v026_0",
+"role": "N",
+"text": "And the priest shall pour of the oil into the palm of his own left hand:",
+"ref": "Leviticus 14:26",
+"st": 1090.6471920000004,
+"d": 5.062812
+},
+{
+"sid": "d37_le14_v027_0",
+"role": "N",
+"text": "And the priest shall sprinkle with his right finger some of the oil that is in his left hand seven times before the LORD:",
+"ref": "Leviticus 14:27",
+"st": 1096.1600040000003,
+"d": 8.881542
+},
+{
+"sid": "d37_le14_v028_0",
+"role": "N",
+"text": "And the priest shall put of the oil that is in his hand upon the tip of the right ear of him that is to be cleansed, and upon the thumb of his right hand, and upon the great toe of his right foot, upon the place of the blood of the trespass offering:",
+"ref": "Leviticus 14:28",
+"st": 1105.4915460000002,
+"d": 18.880227
+},
+{
+"sid": "d37_le14_v029_0",
+"role": "N",
+"text": "And the rest of the oil that is in the priest's hand he shall put upon the head of him that is to be cleansed, to make an atonement for him before the LORD.",
+"ref": "Leviticus 14:29",
+"st": 1124.8217730000001,
+"d": 11.549637
+},
+{
+"sid": "d37_le14_v030_0",
+"role": "N",
+"text": "And he shall offer the one of the turtledoves, or of the young pigeons, such as he can get;",
+"ref": "Leviticus 14:30",
+"st": 1136.82141,
+"d": 6.212086
+},
+{
+"sid": "d37_le14_v031_0",
+"role": "N",
+"text": "Even such as he is able to get, the one for a sin offering, and the other for a burnt offering, with the meat offering: and the priest shall make an atonement for him that is to be cleansed before the LORD.",
+"ref": "Leviticus 14:31",
+"st": 1143.483496,
+"d": 15.371134
+},
+{
+"sid": "d37_le14_v032_0",
+"role": "N",
+"text": "This is the law of him in whom is the plague of leprosy, whose hand is not able to get that which pertaineth to his cleansing.",
+"ref": "Leviticus 14:32",
+"st": 1159.30463,
+"d": 9.170975
+},
+{
+"sid": "d37_le14_v033_0",
+"role": "N",
+"text": "And the LORD spake unto Moses and unto Aaron, saying,",
+"ref": "Leviticus 14:33",
+"st": 1168.9256050000001,
+"d": 3.601814
+},
+{
+"sid": "d37_le14_v034_0",
+"role": "N",
+"text": "When ye be come into the land of Canaan, which I give to you for a possession, and I put the plague of leprosy in a house of the land of your possession;",
+"ref": "Leviticus 14:34",
+"st": 1172.977419,
+"d": 11.06093
+},
+{
+"sid": "d37_le14_v035_0",
+"role": "N",
+"text": "And he that owneth the house shall come and tell the priest, saying, It seemeth to me there is as it were a plague in the house:",
+"ref": "Leviticus 14:35",
+"st": 1184.488349,
+"d": 9.351088
+},
+{
+"sid": "d37_le14_v036_0",
+"role": "N",
+"text": "Then the priest shall command that they empty the house, before the priest go into it to see the plague, that all that is in the house be not made unclean: and afterward the priest shall go in to see the house:",
+"ref": "Leviticus 14:36",
+"st": 1194.289437,
+"d": 15.687506
+},
+{
+"sid": "d37_le14_v037_0",
+"role": "N",
+"text": "And he shall look on the plague, and, behold, if the plague be in the walls of the house with hollow strakes, greenish or reddish, which in sight are lower than the wall;",
+"ref": "Leviticus 14:37",
+"st": 1210.426943,
+"d": 12.588798
+},
+{
+"sid": "d37_le14_v038_0",
+"role": "N",
+"text": "Then the priest shall go out of the house to the door of the house, and shut up the house seven days:",
+"ref": "Leviticus 14:38",
+"st": 1223.465741,
+"d": 7.23
+},
+{
+"sid": "d37_le14_v039_0",
+"role": "N",
+"text": "And the priest shall come again the seventh day, and shall look: and, behold, if the plague be spread in the walls of the house;",
+"ref": "Leviticus 14:39",
+"st": 1231.145741,
+"d": 8.841723
+},
+{
+"sid": "d37_le14_v040_0",
+"role": "N",
+"text": "Then the priest shall command that they take away the stones in which the plague is, and they shall cast them into an unclean place without the city:",
+"ref": "Leviticus 14:40",
+"st": 1240.437464,
+"d": 10.967687
+},
+{
+"sid": "d37_le14_v041_0",
+"role": "N",
+"text": "And he shall cause the house to be scraped within round about, and they shall pour out the dust that they scrape off without the city into an unclean place:",
+"ref": "Leviticus 14:41",
+"st": 1251.855151,
+"d": 11.501293
+},
+{
+"sid": "d37_le14_v042_0",
+"role": "N",
+"text": "And they shall take other stones, and put them in the place of those stones; and he shall take other morter, and shall plaister the house.",
+"ref": "Leviticus 14:42",
+"st": 1263.806444,
+"d": 10.032517
+},
+{
+"sid": "d37_le14_v043_0",
+"role": "N",
+"text": "And if the plague come again, and break out in the house, after that he hath taken away the stones, and after he hath scraped the house, and after it is plaistered;",
+"ref": "Leviticus 14:43",
+"st": 1274.288961,
+"d": 11.818095
+},
+{
+"sid": "d37_le14_v044_0",
+"role": "N",
+"text": "Then the priest shall come and look, and, behold, if the plague be spread in the house, it is a fretting leprosy in the house: it is unclean.",
+"ref": "Leviticus 14:44",
+"st": 1286.5570559999999,
+"d": 10.304875
+},
+{
+"sid": "d37_le14_v045_0",
+"role": "N",
+"text": "And he shall break down the house, the stones of it, and the timber thereof, and all the morter of the house; and he shall carry them forth out of the city into an unclean place.",
+"ref": "Leviticus 14:45",
+"st": 1297.311931,
+"d": 13.063379
+},
+{
+"sid": "d37_le14_v046_0",
+"role": "N",
+"text": "Moreover he that goeth into the house all the while that it is shut up shall be unclean until the even.",
+"ref": "Leviticus 14:46",
+"st": 1310.82531,
+"d": 7.406009
+},
+{
+"sid": "d37_le14_v047_0",
+"role": "N",
+"text": "And he that lieth in the house shall wash his clothes; and he that eateth in the house shall wash his clothes.",
+"ref": "Leviticus 14:47",
+"st": 1318.681319,
+"d": 7.922063
+},
+{
+"sid": "d37_le14_v048_0",
+"role": "N",
+"text": "And if the priest shall come in, and look upon it, and, behold, the plague hath not spread in the house, after the house was plaistered: then the priest shall pronounce the house clean, because the plague is healed.",
+"ref": "Leviticus 14:48",
+"st": 1327.053382,
+"d": 15.86
+},
+{
+"sid": "d37_le14_v049_0",
+"role": "N",
+"text": "And he shall take to cleanse the house two birds, and cedar wood, and scarlet, and hyssop:",
+"ref": "Leviticus 14:49",
+"st": 1343.363382,
+"d": 6.458934
+},
+{
+"sid": "d37_le14_v050_0",
+"role": "N",
+"text": "And he shall kill the one of the birds in an earthen vessel over running water:",
+"ref": "Leviticus 14:50",
+"st": 1350.272316,
+"d": 5.506757
+},
+{
+"sid": "d37_le14_v051_0",
+"role": "N",
+"text": "And he shall take the cedar wood, and the hyssop, and the scarlet, and the living bird, and dip them in the blood of the slain bird, and in the running water, and sprinkle the house seven times:",
+"ref": "Leviticus 14:51",
+"st": 1356.229073,
+"d": 14.4878
+},
+{
+"sid": "d37_le14_v052_0",
+"role": "N",
+"text": "And he shall cleanse the house with the blood of the bird, and with the running water, and with the living bird, and with the cedar wood, and with the hyssop, and with the scarlet:",
+"ref": "Leviticus 14:52",
+"st": 1371.166873,
+"d": 12.561814
+},
+{
+"sid": "d37_le14_v053_0",
+"role": "N",
+"text": "But he shall let go the living bird out of the city into the open fields, and make an atonement for the house: and it shall be clean.",
+"ref": "Leviticus 14:53",
+"st": 1384.1786869999999,
+"d": 9.611519
+},
+{
+"sid": "d37_le14_v054_0",
+"role": "N",
+"text": "This is the law for all manner of plague of leprosy, and scall,",
+"ref": "Leviticus 14:54",
+"st": 1394.240206,
+"d": 4.355918
+},
+{
+"sid": "d37_le14_v055_0",
+"role": "N",
+"text": "And for the leprosy of a garment, and of a house,",
+"ref": "Leviticus 14:55",
+"st": 1399.046124,
+"d": 2.712426
+},
+{
+"sid": "d37_le14_v056_0",
+"role": "N",
+"text": "And for a rising, and for a scab, and for a bright spot:",
+"ref": "Leviticus 14:56",
+"st": 1402.20855,
+"d": 3.834671
+},
+{
+"sid": "d37_le14_v057_0",
+"role": "N",
+"text": "To teach when it is unclean, and when it is clean: this is the law of leprosy.",
+"ref": "Leviticus 14:57",
+"st": 1406.493221,
+"d": 5.412313
+},
+{
+"sid": "d37_h9",
+"role": "H",
+"text": "So here's my question for you. Who do you know that has been outside the camp too long, and needs somebody to welcome them back? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus fifteen and sixteen. The Day of Atonement, and the scapegoat sent into the wilderness. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 1412.8055339999999,
+"d": 32.985306
+}
+],
+"missing": [],
+"tot": 1449.1908399999998
+}
