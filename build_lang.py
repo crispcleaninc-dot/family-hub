@@ -7,43 +7,36 @@ L = json.load(open('lang.json'))[LANG]
 TARGET = 2 * 3600
 BOOKS = ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation']
 BIB = json.load(open(L['bible']))['books'] if L['bible'] else None
-# ---- translation (Google via deep-translator), cached per language
-from deep_translator import GoogleTranslator
-TRF = 'tr_%s.json' % LANG
-TR = json.load(open(TRF)) if os.path.exists(TRF) else {}
-GT = GoogleTranslator(source='en', target=LANG)
-def tr(t):
-    if not t: return t
-    if t in TR: return TR[t]
-    for k in range(5):
-        try:
-            v = GT.translate(t)
-            if v: TR[t] = v; return v
-        except Exception: time.sleep(2 + 3 * k)
-    return t
+# ---- translations: NLLB machine translation (tr_all.json) with hand translations layered on top (hand_<lang>.json)
+TR = {}
+for f in ('tr_all.json', 'hand_%s.json' % LANG):
+    if os.path.exists(f):
+        d = json.load(open(f)); TR.update({k[len(LANG) + 1:]: v for k, v in d.items() if k.startswith(LANG + ':')})
+NAMES = json.load(open('books.json'))[LANG]
+SPOKEN = {'es': '%s, capítulo %d, versículo %d', 'fr': '%s, chapitre %d, verset %d', 'sw': '%s, sura ya %d, mstari wa %d'}[LANG]
 def parse_ref(ref):
     m = re.match(r'^(.+?) (\d+)(?::(\d+)(?:-(\d+))?)?$', ref.strip())
     b = m.group(1); b = 'Psalms' if b == 'Psalm' else b
     return BOOKS.index(b), int(m.group(2)), m.group(3) and int(m.group(3)), m.group(4) and int(m.group(4))
 def verse(r):
-    """Scripture in the language: a public-domain Bible (es RV 1909, fr Synodale 1921) or machine translation (sw)."""
-    try:
+    """Scripture in the language: es Reina-Valera 1909, fr Synodale 1921 (public domain), sw machine translation of the KJV."""
+    if BIB:
         bi, c, v1, v2 = parse_ref(r['ref'])
-        if BIB:
-            vs = BIB[bi]['chapters'][c - 1]['verses']
-            if v1 is None: v1, v2 = 1, min(6, len(vs))
-            txt = ' '.join(x['text'].strip() for x in vs if v1 <= x['verse'] <= (v2 or v1))
-            if txt: return txt, None
-    except Exception:
-        pass
-    return tr(r['verse']), None
-def ref_name(ref):
-    try:
-        bi, c, v1, v2 = parse_ref(ref)
-        nm = tr(BOOKS[bi] + ' ' + ref.split(' ')[-1]) if True else ref
-        return nm
-    except Exception:
-        return ref
+        vs = BIB[bi]['chapters'][c - 1]['verses']
+        if v1 is None: v1, v2 = 1, min(6, len(vs))
+        txt = ' '.join(x['text'].strip() for x in vs if v1 <= x['verse'] <= (v2 or v1))
+        if bi == 18 and v1 == 1:
+            m = re.match(r'^((Salmo|Al Músico|Masquil|Mictam|Cántico|Oración|Psaume|Au chef|Cantique|Prière|Maskil|Hymne|Méditation)[^.;]*[.;])\s+(.+)$', txt)
+            if m: txt = m.group(3)
+        if txt: return txt
+        raise KeyError('verse')
+    return TR['verse:%d' % r['i']]
+def ref_names(ref):
+    bi, c, v1, v2 = parse_ref(ref)
+    shown = NAMES[bi] + ref[len(ref.split(' ')[-1]) * -1 - 1:]
+    shown = NAMES[bi] + ' ' + ref.split(' ')[-1]
+    said = SPOKEN % (NAMES[bi], c, v1) if v1 else NAMES[bi] + ' ' + str(c)
+    return shown, said
 def tts(text, out, rate='-6%'):
     for k in range(4):
         try:
@@ -84,20 +77,23 @@ def reel_card(r, t, path):
     d.line([(x0 + 4, vy0 + 4), (x0 + 4, y - 50)], fill=GOLD2, width=3)
     for x, yy, tx, f, c in items: d.text((x, yy), tx, font=f, fill=c)
     im.convert('RGB').save(path)
-R = json.load(open(CC + '/tools/share_data.json'))['reels']
+R = [r for r in json.load(open(CC + '/tools/share_data.json'))['reels'] if 'hook:%d' % r['i'] in TR and (BIB or 'verse:%d' % r['i'] in TR)]
+print('reels available in', LANG, len(R), flush=True)
 mus = json.load(open(CC + '/assets/streamsafe/streamsafe.json'))['tracks']
-POS = {'reel': ((DAY - dt.date(2026, 12, 9)).days * 230 + {'es': 0, 'fr': 117, 'sw': 61}[LANG]) % len(R), 'mus': 0}
+POS = {'reel': ((DAY - dt.date(2026, 12, 9)).days * 100 + {'es': 0, 'fr': 117, 'sw': 61}[LANG]) % len(R), 'mus': 0}
 def reel_t(r):
-    vt, _ = verse(r)
-    return dict(hook=tr(r['hook']), thought=tr(r.get('thought', '')), think=tr(r.get('think') or ''), topic=tr(r.get('topic') or ''),
-                verse=vt, ref=ref_name(r['ref']))
+    """Every field must exist in the language; a reel without a translation is skipped (never shown in English)."""
+    g = lambda f: TR['%s:%d' % (f, r['i'])] if r.get(f) else ''
+    shown, said = ref_names(r['ref'])
+    return dict(hook=g('hook'), thought=g('thought'), think=g('think'), topic=TR.get('topic:' + (r.get('topic') or ''), ''),
+                verse=verse(r), ref=shown, said=said)
 def reels_block(name, target):
     parts, t = [], 0.0
     while t < target:
         r = R[POS['reel'] % len(R)]; POS['reel'] += 1
         try:
             x = reel_t(r)
-            say = '. '.join(s for s in [x['hook'], x['thought'], x['verse'], x['ref']] if s)
+            say = '. '.join(s for s in [x['hook'], x['thought'], x['verse'], x['said']] if s)
             mp3 = os.path.join(WD, '%s_%d.mp3' % (name, len(parts))); tts(say, mp3)
             png = os.path.join(WD, '%s_%d.png' % (name, len(parts))); reel_card(r, x, png)
         except Exception as e:
@@ -114,7 +110,6 @@ def reels_block(name, target):
     run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-i', bed, '-filter_complex',
          '[1:a]volume=0.14,afade=t=in:d=3,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t - 4),
          '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, out])
-    json.dump(TR, open(TRF, 'w'), ensure_ascii=False)
     return out, t
 # ---- subscribe breaks
 def ad_card(title, path, key):
@@ -155,7 +150,7 @@ def reels_until(t_end, tag):
         A, ta = reels_block('%s%d' % (tag, k), chunk); seg(A, 'Wisdom Reels'); k += 1
 # ---- 1) welcome + reels (~45 min)
 seg(card('intro', L['intro'], 8, L['intro_say']), 'Welcome')
-reels_until(2700, 'rA')
+reels_until(1500, 'rA')
 # ---- 2) recap: dubbed Shorts, then two full readings
 seg(card('rc', L['recap'], 5), 'Recap')
 seg(card('sh', L['shorts'], 4), 'Cover to Cover Shorts')
@@ -165,8 +160,8 @@ for n in range(1, 22):
         nv = os.path.join(WD, 'sh%d.mp4' % n); norm(fetch(ref), nv); segs.append((nv, dur(nv)))
     except Exception as e:
         print('short missing', ref, e)
-k0 = (DAY - dt.date(2026, 12, 9)).days * 2
-for j in range(2):
+k0 = (DAY - dt.date(2026, 12, 9)).days * 4
+for j in range(4):
     n = 15 + (k0 + j) % 7
     seg(card('rd%d' % j, [L['reading'][0] % n, L['reading'][1], L['reading'][2]], 5), 'Cover to Cover Day %d' % n)
     v = fetch('vids-b3:v/CtC_Day%d.mp4' % n); nv = os.path.join(WD, 'rv%d.mp4' % j)
@@ -182,6 +177,6 @@ for j in range(2):
 reels_until(TARGET - 30, 'rB')
 seg(card('end', L['end'], 25), 'Closing')
 concat([s[0] for s in segs], 'program.mp4')
-T = dur('program.mp4'); json.dump(TR, open(TRF, 'w'), ensure_ascii=False)
+T = dur('program.mp4')
 json.dump(dict(lang=LANG, date=str(DAY), seconds=T, chapters=prog), open('program.json', 'w'), indent=1, ensure_ascii=False)
 print('program', LANG, T / 3600, 'h')
