@@ -1,0 +1,35 @@
+name: live-lang
+on:
+  push:
+    branches: [live-lang]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: { job: ["es 2026-12-09", "sw 2026-12-10", "fr 2026-12-10"] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: crispcleaninc-dot/community-covenant, path: cc, sparse-checkout: "tools\nassets/streamsafe" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow edge-tts deep-translator
+      - run: |
+          mkdir -p fonts
+          curl -sfL -o fonts/serif.ttf "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+          curl -sfL -o fonts/serif_i.ttf "https://github.com/google/fonts/raw/main/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
+          curl -sfL -o fonts/sans.ttf "https://github.com/google/fonts/raw/main/ofl/sourcesans3/SourceSans3%5Bwght%5D.ttf"
+      - run: |
+          set +e; mkdir -p photos
+          for id in $(python3 -c "import json;print(' '.join(sorted({p for v in json.load(open('photosets.json')).values() for p in v})))"); do
+            curl -sfL -o photos/$id.jpg "https://images.unsplash.com/$id?auto=format&fit=crop&q=80&w=1600&fm=jpg"
+          done; ls photos | wc -l
+      - run: |
+          set -- ${{ matrix.job }}; L=$1; D=$2
+          python3 build_lang.py $L $D cc
+          mkdir -p out && split -b 90m -d -a 2 program.mp4 out/part && cp program.json tr_$L.json out/
+          mkdir -p out/check && for t in 60 1500 2900 3300 4200 6000; do ffmpeg -v error -ss $t -i program.mp4 -frames:v 1 -vf scale=640:-1 out/check/f$t.jpg || true; done
+          git config --global user.name "Claude"; git config --global user.email "noreply@anthropic.com"
+          cd out && git init -q -b live-out-$L-$D && git add -A && git commit -qm "live program $L $D" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live-out-$L-$D

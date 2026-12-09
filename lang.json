@@ -1,0 +1,68 @@
+{
+ "es": {
+  "voice": "es-MX-DaliaNeural", "bible": "bib/SpaRV.json", "ver": "RV 1909",
+  "reels": "REFLEXIONES DE SABIDURÍA", "think": "PIENSA EN ESTO",
+  "foot": "Community Covenant  ·  covenant.crispusmundo.com", "credit": "Fotos: Unsplash  ·  Voces: hechas con IA",
+  "intro": ["En vivo · Community Covenant", "Bienvenidos", "Reflexiones de sabiduría y un repaso de Cover to Cover: toda la Biblia, de Génesis a Apocalipsis"],
+  "intro_say": "Bienvenidos a Community Covenant en vivo. Hoy tenemos reflexiones de sabiduría y un repaso de Cover to Cover, la lectura de toda la Biblia, de Génesis a Apocalipsis. Dale me gusta, suscríbete y activa la campanita.",
+  "recap": ["Repaso", "Ponte al día con Cover to Cover", "Toda la Biblia, de Génesis a Apocalipsis"],
+  "shorts": ["Cover to Cover", "Lo esencial de cada día", "Días 1 al 21"],
+  "reading": ["Cover to Cover · Día %d", "Lectura completa en español", "Biblia Reina-Valera 1909 · Voces hechas con IA"],
+  "end": ["Gracias por leer con nosotros", "Community Covenant", "covenant.crispusmundo.com  ·  Suscríbete: @CommunityCovenantApp  ·  En vivo otra vez mañana"],
+  "buttons": ["ME GUSTA", "SUSCRÍBETE", "ACTIVA LA CAMPANITA"], "spell": "S · U · S · C · R · Í · B · E · T · E",
+  "adfoot": "youtube.com/@CommunityCovenantApp  ·  covenant.crispusmundo.com",
+  "ads": [
+   ["Me gusta · Suscríbete · La campanita", "Si esta Palabra te está bendiciendo hoy, detente y toca Me gusta. Luego suscríbete. S, U, S, C, R, Í, B, E, T, E. Y activa la campanita para no perderte la Palabra."],
+   ["¿Por qué no te has suscrito?", "Déjame preguntarte algo. ¿Por qué sigues mirando sin suscribirte? Es gratis. Toca Suscribirse, activa la campanita, y la Palabra te estará esperando aquí."],
+   ["Compártelo con una persona", "Alguien que conoces necesita esta palabra hoy. Comparte esta transmisión con una persona ahora mismo. Luego dale me gusta, suscríbete y activa la campanita."],
+   ["Lee con nosotros en la app", "¿Quieres leer con nosotros? Abre la aplicación Community Covenant en covenant punto crispusmundo punto com. Y mientras estás aquí, dale me gusta, suscríbete y activa la campanita."],
+   ["¿Ya lees con Community Covenant?", "¿Ya estás leyendo con Community Covenant? Si no, ¿por qué no? Acompáñanos. Dale me gusta a esta transmisión, suscríbete al canal y activa la campanita."],
+   ["La fe viene por el oír", "La fe es por el oír, y el oír por la palabra de Dios. Sigue escuchándola cada día. Suscríbete en YouTube y activa la campanita."],
+   ["No lo veas solo", "No lo veas solo. Escribe en los comentarios desde dónde nos ves. Luego dale me gusta, suscríbete y activa la campanita para seguir creciendo juntos."]
+  ]
+ },
+ "fr": {
+  "voice": "fr-FR-DeniseNeural", "bible": "bib/FreSynodale1921.json", "ver": "Synodale 1921",
+  "reels": "RÉFLEXIONS DE SAGESSE", "think": "MÉDITEZ CECI",
+  "foot": "Community Covenant  ·  covenant.crispusmundo.com", "credit": "Photos : Unsplash  ·  Voix : créées par IA",
+  "intro": ["En direct · Community Covenant", "Bienvenue", "Réflexions de sagesse et récapitulatif de Cover to Cover : toute la Bible, de la Genèse à l'Apocalypse"],
+  "intro_say": "Bienvenue sur Community Covenant en direct. Aujourd'hui : des réflexions de sagesse et un récapitulatif de Cover to Cover, la lecture de toute la Bible, de la Genèse à l'Apocalypse. Aimez, abonnez-vous et activez la cloche.",
+  "recap": ["Récapitulatif", "Rattrapez Cover to Cover", "Toute la Bible, de la Genèse à l'Apocalypse"],
+  "shorts": ["Cover to Cover", "L'essentiel de chaque jour", "Jours 1 à 21"],
+  "reading": ["Cover to Cover · Jour %d", "Lecture complète en français", "Bible J.N. Darby 1885 · Voix créées par IA"],
+  "end": ["Merci d'avoir lu avec nous", "Community Covenant", "covenant.crispusmundo.com  ·  Abonnez-vous : @CommunityCovenantApp  ·  En direct à nouveau demain"],
+  "buttons": ["J'AIME", "S'ABONNER", "ACTIVEZ LA CLOCHE"], "spell": "A · B · O · N · N · E · Z  -  V · O · U · S",
+  "adfoot": "youtube.com/@CommunityCovenantApp  ·  covenant.crispusmundo.com",
+  "ads": [
+   ["J'aime · Abonnez-vous · La cloche", "Si cette Parole vous bénit aujourd'hui, arrêtez-vous et appuyez sur J'aime. Puis abonnez-vous. Et activez la cloche pour ne jamais manquer la Parole."],
+   ["Pourquoi n'êtes-vous pas abonné ?", "Laissez-moi vous poser une question. Pourquoi regardez-vous encore sans être abonné ? C'est gratuit. Appuyez sur S'abonner, activez la cloche, et la Parole vous attendra ici."],
+   ["Partagez avec une personne", "Quelqu'un que vous connaissez a besoin de cette parole aujourd'hui. Partagez ce direct avec une personne maintenant. Puis aimez, abonnez-vous et activez la cloche."],
+   ["Lisez avec nous dans l'application", "Vous voulez lire avec nous ? Ouvrez l'application Community Covenant sur covenant point crispusmundo point com. Et pendant que vous êtes là, aimez, abonnez-vous et activez la cloche."],
+   ["Lisez-vous avec Community Covenant ?", "Lisez-vous déjà avec Community Covenant ? Sinon, pourquoi pas ? Rejoignez-nous. Aimez ce direct, abonnez-vous à la chaîne et activez la cloche."],
+   ["La foi vient de ce qu'on entend", "La foi vient de ce qu'on entend, et ce qu'on entend vient de la parole de Dieu. Continuez à l'entendre chaque jour. Abonnez-vous sur YouTube et activez la cloche."],
+   ["Ne regardez pas seul", "Ne regardez pas seul. Dites-nous en commentaire d'où vous nous regardez. Puis aimez, abonnez-vous et activez la cloche pour grandir ensemble."]
+  ]
+ },
+ "sw": {
+  "voice": "sw-KE-ZuriNeural", "bible": null, "ver": "tafsiri ya mashine ya KJV",
+  "reels": "HEKIMA YA LEO", "think": "TAFAKARI HILI",
+  "foot": "Community Covenant  ·  covenant.crispusmundo.com", "credit": "Picha: Unsplash  ·  Sauti: zimetengenezwa na AI",
+  "intro": ["Mubashara · Community Covenant", "Karibuni", "Hekima ya leo na marudio ya Cover to Cover: Biblia yote, kutoka Mwanzo hadi Ufunuo"],
+  "intro_say": "Karibuni Community Covenant mubashara. Leo tuna hekima ya leo na marudio ya Cover to Cover, usomaji wa Biblia yote, kutoka Mwanzo hadi Ufunuo. Penda, jisajili, na washa kengele.",
+  "recap": ["Marudio", "Fuatilia Cover to Cover", "Biblia yote, kutoka Mwanzo hadi Ufunuo"],
+  "shorts": ["Cover to Cover", "Muhimu wa kila siku", "Siku ya 1 hadi 21"],
+  "reading": ["Cover to Cover · Siku ya %d", "Usomaji kamili, na manukuu ya Kiswahili", "Manukuu ni tafsiri ya mashine · Sauti zimetengenezwa na AI"],
+  "end": ["Asante kwa kusoma pamoja nasi", "Community Covenant", "covenant.crispusmundo.com  ·  Jisajili: @CommunityCovenantApp  ·  Mubashara tena kesho"],
+  "buttons": ["PENDA", "SUBSCRIBE", "WASHA KENGELE"], "spell": "S · U · B · S · C · R · I · B · E",
+  "adfoot": "youtube.com/@CommunityCovenantApp  ·  covenant.crispusmundo.com",
+  "ads": [
+   ["Penda · Jisajili · Kengele", "Kama Neno hili linakubariki leo, simama sasa na ubonyeze Penda. Kisha jisajili, yaani Subscribe. Na washa kengele ili usikose Neno."],
+   ["Kwa nini bado hujajisajili?", "Nikuulize kitu. Kwa nini bado unatazama bila kujisajili? Ni bure. Bonyeza Subscribe, washa kengele, na Neno litakukuta hapa."],
+   ["Mshirikishe mtu mmoja", "Kuna mtu unayemjua anahitaji neno hili leo. Mshirikishe mtu mmoja matangazo haya sasa hivi. Kisha penda, jisajili, na washa kengele."],
+   ["Soma pamoja nasi kwenye programu", "Ungependa kusoma pamoja nasi? Fungua programu ya Community Covenant kwenye covenant nukta crispusmundo nukta com. Na ukiwa hapa, penda, jisajili, na washa kengele."],
+   ["Je, unasoma na Community Covenant?", "Je, unasoma pamoja na Community Covenant? Kama sivyo, kwa nini? Jiunge nasi. Penda matangazo haya, jisajili kwenye chaneli, na washa kengele."],
+   ["Imani huja kwa kusikia", "Imani chanzo chake ni kusikia, na kusikia huja kwa neno la Mungu. Endelea kulisikia kila siku. Jisajili kwenye YouTube na washa kengele."],
+   ["Usitazame peke yako", "Usitazame peke yako. Tuandikie kwenye maoni unatazama ukiwa wapi. Kisha penda, jisajili, na washa kengele ili tukue pamoja."]
+  ]
+ }
+}
