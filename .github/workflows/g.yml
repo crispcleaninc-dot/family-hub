@@ -1,11 +1,11 @@
 name: fnfd5-img
-on: { push: { branches: ["fnfd5-img"] } }
+on: { push: { branches: ["d34_n4,d34_n5,d34_n6","d38_n1,d38_n2,d38_n3","d38_n4,d38_n5,d38_n6","d39_n1,d39_n2,d39_n3","d39_n4,d39_n5,d39_n6","d40_n1,d40_n2,d40_n3","d40_n4,d40_n5,d40_n6","d41_n1,d41_n2,d41_n3","d41_n4,d41_n5,d41_n6","d42_n1,d42_n2,d42_n3","d42_n4,d42_n5,d42_n6","d43_n1,d43_n2,d43_n3","d43_n4,d43_n5,d43_n6","d44_n1,d44_n2,d44_n3","d44_n4,d44_n5,d44_n6"] } }
 permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, max-parallel: 18, matrix: { s: ["d31_n1,d31_n2,d31_n3","d31_n4,d31_n5,d31_n6","d32_n1,d32_n2,d32_n3","d32_n4,d32_n5,d32_n6","d33_n1,d33_n2,d33_n3","d33_n4,d33_n5,d33_n6","d34_n1,d34_n2,d34_n3","d34_n4,d34_n5,d34_n6","d35_n1,d35_n2,d35_n3","d35_n4,d35_n5,d35_n6","d36_n1,d36_n2,d36_n3","d36_n4,d36_n5,d36_n6","d37_n1,d37_n2,d37_n3","d37_n4,d37_n5,d37_n6"] } }
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { s: ["d34_n4,d34_n5,d34_n6","d38_n1,d38_n2,d38_n3","d38_n4,d38_n5,d38_n6","d39_n1,d39_n2,d39_n3","d39_n4,d39_n5,d39_n6","d40_n1,d40_n2,d40_n3","d40_n4,d40_n5,d40_n6","d41_n1,d41_n2,d41_n3","d41_n4,d41_n5,d41_n6","d42_n1,d42_n2,d42_n3","d42_n4,d42_n5,d42_n6","d43_n1,d43_n2,d43_n3","d43_n4,d43_n5,d43_n6","d44_n1,d44_n2,d44_n3","d44_n4,d44_n5,d44_n6"] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client && mkdir -p out && SHOTS=${{ matrix.s }} python3 gen/img.py || true
