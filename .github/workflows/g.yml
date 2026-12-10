@@ -5,7 +5,7 @@ jobs:
   img:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, max-parallel: 18, matrix: { s: ["d42_n2,d42_n3,d42_n4"] } }
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { s: ["d44_n5"] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client && mkdir -p out && SHOTS=${{ matrix.s }} python3 gen/img.py || true
