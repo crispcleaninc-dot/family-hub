@@ -1,0 +1,13 @@
+name: reels-i18n
+on: { push: { branches: ["reels-i18n"] } }
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { l: [es, fr, sw] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q edge-tts && python3 -u make_i18n.py ${{ matrix.l }}
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout --orphan reels-i18n-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin reels-i18n-${{ matrix.l }}
