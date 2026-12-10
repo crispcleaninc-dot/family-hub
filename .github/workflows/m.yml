@@ -1,0 +1,19 @@
+name: region-music
+on: { push: { branches: ["region-music"] } }
+permissions: { contents: write }
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { k: ['es1', 'es2', 'es3', 'es4', 'es5', 'es6', 'fr1', 'fr2', 'fr3', 'fr4', 'fr5', 'fr6', 'sw1', 'sw2', 'sw3', 'sw4', 'sw5', 'sw6'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get install -y -q ffmpeg && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==4.44.2 scipy soundfile demucs
+      - run: K=${{ matrix.k }} python3 music_region.py
+      - run: python3 -m demucs --two-stems=vocals -n htdemucs -o sep out/${{ matrix.k }}.wav && K=${{ matrix.k }} python3 vchk.py
+      - if: always()
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout --orphan region-music-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin region-music-${{ matrix.k }}
