@@ -1,0 +1,726 @@
+{
+"tl": [
+{
+"sid": "d44_h0",
+"role": "H",
+"text": "Family, God gives every tribe a place around the tabernacle, three on each side, each under its own banner. Would you believe the whole camp was arranged with God's dwelling right in the center?",
+"ref": "",
+"st": 1.0,
+"d": 13.225215
+},
+{
+"sid": "d44_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 44 of three hundred sixty-five. Today is Numbers chapters two and three, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Numbers, chapter 2.",
+"ref": "",
+"st": 15.125215,
+"d": 20.376712
+},
+{
+"sid": "d44_nu02_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses and unto Aaron, saying,",
+"ref": "Numbers 2:1",
+"st": 36.401927,
+"d": 3.601814
+},
+{
+"sid": "d44_nu02_v002_0",
+"role": "N",
+"text": "Every man of the children of Israel shall pitch by his own standard, with the ensign of their father's house: far off about the tabernacle of the congregation shall they pitch.",
+"ref": "Numbers 2:2",
+"st": 40.453741,
+"d": 13.103061
+},
+{
+"sid": "d44_nu02_v003_0",
+"role": "N",
+"text": "And on the east side toward the rising of the sun shall they of the standard of the camp of Judah pitch throughout their armies: and Nahshon the son of Amminadab shall be captain of the children of Judah.",
+"ref": "Numbers 2:3",
+"st": 54.006802,
+"d": 15.268254
+},
+{
+"sid": "d44_nu02_v004_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were threescore and fourteen thousand and six hundred.",
+"ref": "Numbers 2:4",
+"st": 69.725056,
+"d": 7.613515
+},
+{
+"sid": "d44_nu02_v005_0",
+"role": "N",
+"text": "And those that do pitch next unto him shall be the tribe of Issachar: and Nethaneel the son of Zuar shall be captain of the children of Issachar.",
+"ref": "Numbers 2:5",
+"st": 77.78857099999999,
+"d": 10.554512
+},
+{
+"sid": "d44_nu02_v006_0",
+"role": "N",
+"text": "And his host, and those that were numbered thereof, were fifty and four thousand and four hundred.",
+"ref": "Numbers 2:6",
+"st": 88.793083,
+"d": 7.023016
+},
+{
+"sid": "d44_nu02_v007_0",
+"role": "N",
+"text": "Then the tribe of Zebulun: and Eliab the son of Helon shall be captain of the children of Zebulun.",
+"ref": "Numbers 2:7",
+"st": 96.266099,
+"d": 6.997007
+},
+{
+"sid": "d44_nu02_v008_0",
+"role": "N",
+"text": "And his host, and those that were numbered thereof, were fifty and seven thousand and four hundred.",
+"ref": "Numbers 2:8",
+"st": 103.713106,
+"d": 7.097506
+},
+{
+"sid": "d44_nu02_v009_0",
+"role": "N",
+"text": "All that were numbered in the camp of Judah were an hundred thousand and fourscore thousand and six thousand and four hundred, throughout their armies. These shall first set forth.",
+"ref": "Numbers 2:9",
+"st": 111.260612,
+"d": 13.208503
+},
+{
+"sid": "d44_nu02_v010_0",
+"role": "N",
+"text": "On the south side shall be the standard of the camp of Reuben according to their armies: and the captain of the children of Reuben shall be Elizur the son of Shedeur.",
+"ref": "Numbers 2:10",
+"st": 124.91911499999999,
+"d": 12.099592
+},
+{
+"sid": "d44_nu02_v011_0",
+"role": "N",
+"text": "And his host, and those that were numbered thereof, were forty and six thousand and five hundred.",
+"ref": "Numbers 2:11",
+"st": 137.468707,
+"d": 6.965215
+},
+{
+"sid": "d44_nu02_v012_0",
+"role": "N",
+"text": "And those which pitch by him shall be the tribe of Simeon: and the captain of the children of Simeon shall be Shelumiel the son of Zurishaddai.",
+"ref": "Numbers 2:12",
+"st": 144.88392199999998,
+"d": 10.495057
+},
+{
+"sid": "d44_nu02_v013_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were fifty and nine thousand and three hundred.",
+"ref": "Numbers 2:13",
+"st": 155.82897899999998,
+"d": 7.059977
+},
+{
+"sid": "d44_nu02_v014_0",
+"role": "N",
+"text": "Then the tribe of Gad: and the captain of the sons of Gad shall be Eliasaph the son of Reuel.",
+"ref": "Numbers 2:14",
+"st": 163.33895599999997,
+"d": 6.5878
+},
+{
+"sid": "d44_nu02_v015_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were forty and five thousand and six hundred and fifty.",
+"ref": "Numbers 2:15",
+"st": 170.37675599999997,
+"d": 7.716417
+},
+{
+"sid": "d44_nu02_v016_0",
+"role": "N",
+"text": "All that were numbered in the camp of Reuben were an hundred thousand and fifty and one thousand and four hundred and fifty, throughout their armies. And they shall set forth in the second rank.",
+"ref": "Numbers 2:16",
+"st": 178.54317299999997,
+"d": 14.37381
+},
+{
+"sid": "d44_nu02_v017_0",
+"role": "N",
+"text": "Then the tabernacle of the congregation shall set forward with the camp of the Levites in the midst of the camp: as they encamp, so shall they set forward, every man in his place by their standards.",
+"ref": "Numbers 2:17",
+"st": 193.36698299999998,
+"d": 14.746168
+},
+{
+"sid": "d44_nu02_v018_0",
+"role": "N",
+"text": "On the west side shall be the standard of the camp of Ephraim according to their armies: and the captain of the sons of Ephraim shall be Elishama the son of Ammihud.",
+"ref": "Numbers 2:18",
+"st": 208.56315099999998,
+"d": 12.198685
+},
+{
+"sid": "d44_nu02_v019_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were forty thousand and five hundred.",
+"ref": "Numbers 2:19",
+"st": 221.21183599999998,
+"d": 6.025147
+},
+{
+"sid": "d44_nu02_v020_0",
+"role": "N",
+"text": "And by him shall be the tribe of Manasseh: and the captain of the children of Manasseh shall be Gamaliel the son of Pedahzur.",
+"ref": "Numbers 2:20",
+"st": 227.68698299999997,
+"d": 9.066599
+},
+{
+"sid": "d44_nu02_v021_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were thirty and two thousand and two hundred.",
+"ref": "Numbers 2:21",
+"st": 237.20358199999998,
+"d": 6.784376
+},
+{
+"sid": "d44_nu02_v022_0",
+"role": "N",
+"text": "Then the tribe of Benjamin: and the captain of the sons of Benjamin shall be Abidan the son of Gideoni.",
+"ref": "Numbers 2:22",
+"st": 244.43795799999998,
+"d": 7.3778
+},
+{
+"sid": "d44_nu02_v023_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were thirty and five thousand and four hundred.",
+"ref": "Numbers 2:23",
+"st": 252.26575799999998,
+"d": 6.995964
+},
+{
+"sid": "d44_nu02_v024_0",
+"role": "N",
+"text": "All that were numbered of the camp of Ephraim were an hundred thousand and eight thousand and an hundred, throughout their armies. And they shall go forward in the third rank.",
+"ref": "Numbers 2:24",
+"st": 259.71172199999995,
+"d": 12.740771
+},
+{
+"sid": "d44_nu02_v025_0",
+"role": "N",
+"text": "The standard of the camp of Dan shall be on the north side by their armies: and the captain of the children of Dan shall be Ahiezer the son of Ammishaddai.",
+"ref": "Numbers 2:25",
+"st": 272.90249299999994,
+"d": 11.46805
+},
+{
+"sid": "d44_nu02_v026_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were threescore and two thousand and seven hundred.",
+"ref": "Numbers 2:26",
+"st": 284.82054299999993,
+"d": 7.201519
+},
+{
+"sid": "d44_nu02_v027_0",
+"role": "N",
+"text": "And those that encamp by him shall be the tribe of Asher: and the captain of the children of Asher shall be Pagiel the son of Ocran.",
+"ref": "Numbers 2:27",
+"st": 292.47206199999994,
+"d": 9.597596
+},
+{
+"sid": "d44_nu02_v028_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were forty and one thousand and five hundred.",
+"ref": "Numbers 2:28",
+"st": 302.51965799999994,
+"d": 6.913764
+},
+{
+"sid": "d44_nu02_v029_0",
+"role": "N",
+"text": "Then the tribe of Naphtali: and the captain of the children of Naphtali shall be Ahira the son of Enan.",
+"ref": "Numbers 2:29",
+"st": 309.88342199999994,
+"d": 7.360635
+},
+{
+"sid": "d44_nu02_v030_0",
+"role": "N",
+"text": "And his host, and those that were numbered of them, were fifty and three thousand and four hundred.",
+"ref": "Numbers 2:30",
+"st": 317.69405699999993,
+"d": 7.061723
+},
+{
+"sid": "d44_nu02_v031_0",
+"role": "N",
+"text": "All they that were numbered in the camp of Dan were an hundred thousand and fifty and seven thousand and six hundred. They shall go hindmost with their standards.",
+"ref": "Numbers 2:31",
+"st": 325.20577999999995,
+"d": 11.891293
+},
+{
+"sid": "d44_nu02_v032_0",
+"role": "N",
+"text": "These are those which were numbered of the children of Israel by the house of their fathers: all those that were numbered of the camps throughout their hosts were six hundred thousand and three thousand and five hundred and fifty.",
+"ref": "Numbers 2:32",
+"st": 337.54707299999995,
+"d": 17.275011
+},
+{
+"sid": "d44_nu02_v033_0",
+"role": "N",
+"text": "But the Levites were not numbered among the children of Israel; as the LORD commanded Moses.",
+"ref": "Numbers 2:33",
+"st": 355.27208399999995,
+"d": 6.517642
+},
+{
+"sid": "d44_nu02_v034_0",
+"role": "N",
+"text": "And the children of Israel did according to all that the LORD commanded Moses: so they pitched by their standards, and so they set forward, every one after their families, according to the house of their fathers.",
+"ref": "Numbers 2:34",
+"st": 362.23972599999996,
+"d": 15.639297
+},
+{
+"sid": "d44_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Pause here. God says the Levites are His, in place of every firstborn son of Israel. Then they count them, and there's a difference of two hundred seventy-three. Listen to how that was paid. Numbers, chapter 3.",
+"ref": "",
+"st": 378.77902299999994,
+"d": 24.842063
+},
+{
+"sid": "d44_nu03_v001_0",
+"role": "N",
+"text": "These also are the generations of Aaron and Moses in the day that the LORD spake with Moses in mount Sinai.",
+"ref": "Numbers 3:1",
+"st": 404.5210859999999,
+"d": 7.709138
+},
+{
+"sid": "d44_nu03_v002_0",
+"role": "N",
+"text": "And these are the names of the sons of Aaron; Nadab the firstborn, and Abihu, Eleazar, and Ithamar.",
+"ref": "Numbers 3:2",
+"st": 412.6802239999999,
+"d": 7.063469
+},
+{
+"sid": "d44_nu03_v003_0",
+"role": "N",
+"text": "These are the names of the sons of Aaron, the priests which were anointed, whom he consecrated to minister in the priest's office.",
+"ref": "Numbers 3:3",
+"st": 420.1936929999999,
+"d": 9.245215
+},
+{
+"sid": "d44_nu03_v004_0",
+"role": "N",
+"text": "And Nadab and Abihu died before the LORD, when they offered strange fire before the LORD, in the wilderness of Sinai, and they had no children: and Eleazar and Ithamar ministered in the priest's office in the sight of Aaron their father.",
+"ref": "Numbers 3:4",
+"st": 429.8889079999999,
+"d": 17.594422
+},
+{
+"sid": "d44_nu03_v005_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Numbers 3:5",
+"st": 447.9333299999999,
+"d": 2.420385
+},
+{
+"sid": "d44_nu03_v006_0",
+"role": "N",
+"text": "Bring the tribe of Levi near, and present them before Aaron the priest, that they may minister unto him.",
+"ref": "Numbers 3:6",
+"st": 450.8037149999999,
+"d": 7.363628
+},
+{
+"sid": "d44_nu03_v007_0",
+"role": "N",
+"text": "And they shall keep his charge, and the charge of the whole congregation before the tabernacle of the congregation, to do the service of the tabernacle.",
+"ref": "Numbers 3:7",
+"st": 458.6173429999999,
+"d": 11.037642
+},
+{
+"sid": "d44_nu03_v008_0",
+"role": "N",
+"text": "And they shall keep all the instruments of the tabernacle of the congregation, and the charge of the children of Israel, to do the service of the tabernacle.",
+"ref": "Numbers 3:8",
+"st": 470.1049849999999,
+"d": 11.543333
+},
+{
+"sid": "d44_nu03_v009_0",
+"role": "N",
+"text": "And thou shalt give the Levites unto Aaron and to his sons: they are wholly given unto him out of the children of Israel.",
+"ref": "Numbers 3:9",
+"st": 482.0983179999999,
+"d": 8.812517
+},
+{
+"sid": "d44_nu03_v010_0",
+"role": "N",
+"text": "And thou shalt appoint Aaron and his sons, and they shall wait on their priest's office: and the stranger that cometh nigh shall be put to death.",
+"ref": "Numbers 3:10",
+"st": 491.3608349999999,
+"d": 10.540385
+},
+{
+"sid": "d44_nu03_v011_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Numbers 3:11",
+"st": 502.3512199999999,
+"d": 2.420385
+},
+{
+"sid": "d44_nu03_v012_0",
+"role": "N",
+"text": "And I, behold, I have taken the Levites from among the children of Israel instead of all the firstborn that openeth the matrix among the children of Israel: therefore the Levites shall be mine;",
+"ref": "Numbers 3:12",
+"st": 505.2216049999999,
+"d": 14.419796
+},
+{
+"sid": "d44_nu03_v013_0",
+"role": "N",
+"text": "Because all the firstborn are mine; for on the day that I smote all the firstborn in the land of Egypt I hallowed unto me all the firstborn in Israel, both man and beast: mine shall they be: I am the LORD.",
+"ref": "Numbers 3:13",
+"st": 520.0914009999999,
+"d": 15.50068
+},
+{
+"sid": "d44_nu03_v014_0",
+"role": "N",
+"text": "And the LORD spake unto Moses in the wilderness of Sinai, saying,",
+"ref": "Numbers 3:14",
+"st": 536.0420809999999,
+"d": 4.532018
+},
+{
+"sid": "d44_nu03_v015_0",
+"role": "N",
+"text": "Number the children of Levi after the house of their fathers, by their families: every male from a month old and upward shalt thou number them.",
+"ref": "Numbers 3:15",
+"st": 541.024099,
+"d": 10.450771
+},
+{
+"sid": "d44_nu03_v016_0",
+"role": "N",
+"text": "And Moses numbered them according to the word of the LORD, as he was commanded.",
+"ref": "Numbers 3:16",
+"st": 551.9248699999999,
+"d": 5.506304
+},
+{
+"sid": "d44_nu03_v017_0",
+"role": "N",
+"text": "And these were the sons of Levi by their names; Gershon, and Kohath, and Merari.",
+"ref": "Numbers 3:17",
+"st": 557.881174,
+"d": 5.578685
+},
+{
+"sid": "d44_nu03_v018_0",
+"role": "N",
+"text": "And these are the names of the sons of Gershon by their families; Libni, and Shimei.",
+"ref": "Numbers 3:18",
+"st": 563.909859,
+"d": 5.906145
+},
+{
+"sid": "d44_nu03_v019_0",
+"role": "N",
+"text": "And the sons of Kohath by their families; Amram, and Izehar, Hebron, and Uzziel.",
+"ref": "Numbers 3:19",
+"st": 570.266004,
+"d": 5.596644
+},
+{
+"sid": "d44_nu03_v020_0",
+"role": "N",
+"text": "And the sons of Merari by their families; Mahli, and Mushi. These are the families of the Levites according to the house of their fathers.",
+"ref": "Numbers 3:20",
+"st": 576.312648,
+"d": 10.129388
+},
+{
+"sid": "d44_nu03_v021_0",
+"role": "N",
+"text": "Of Gershon was the family of the Libnites, and the family of the Shimites: these are the families of the Gershonites.",
+"ref": "Numbers 3:21",
+"st": 586.892036,
+"d": 8.231882
+},
+{
+"sid": "d44_nu03_v022_0",
+"role": "N",
+"text": "Those that were numbered of them, according to the number of all the males, from a month old and upward, even those that were numbered of them were seven thousand and five hundred.",
+"ref": "Numbers 3:22",
+"st": 595.5739179999999,
+"d": 13.363968
+},
+{
+"sid": "d44_nu03_v023_0",
+"role": "N",
+"text": "The families of the Gershonites shall pitch behind the tabernacle westward.",
+"ref": "Numbers 3:23",
+"st": 609.387886,
+"d": 5.166259
+},
+{
+"sid": "d44_nu03_v024_0",
+"role": "N",
+"text": "And the chief of the house of the father of the Gershonites shall be Eliasaph the son of Lael.",
+"ref": "Numbers 3:24",
+"st": 615.004145,
+"d": 6.679977
+},
+{
+"sid": "d44_nu03_v025_0",
+"role": "N",
+"text": "And the charge of the sons of Gershon in the tabernacle of the congregation shall be the tabernacle, and the tent, the covering thereof, and the hanging for the door of the tabernacle of the congregation,",
+"ref": "Numbers 3:25",
+"st": 622.134122,
+"d": 15.20093
+},
+{
+"sid": "d44_nu03_v026_0",
+"role": "N",
+"text": "And the hangings of the court, and the curtain for the door of the court, which is by the tabernacle, and by the altar round about, and the cords of it for all the service thereof.",
+"ref": "Numbers 3:26",
+"st": 637.7850520000001,
+"d": 13.095805
+},
+{
+"sid": "d44_nu03_v027_0",
+"role": "N",
+"text": "And of Kohath was the family of the Amramites, and the family of the Izeharites, and the family of the Hebronites, and the family of the Uzzielites: these are the families of the Kohathites.",
+"ref": "Numbers 3:27",
+"st": 651.330857,
+"d": 13.715805
+},
+{
+"sid": "d44_nu03_v028_0",
+"role": "N",
+"text": "In the number of all the males, from a month old and upward, were eight thousand and six hundred, keeping the charge of the sanctuary.",
+"ref": "Numbers 3:28",
+"st": 665.496662,
+"d": 9.791769
+},
+{
+"sid": "d44_nu03_v029_0",
+"role": "N",
+"text": "The families of the sons of Kohath shall pitch on the side of the tabernacle southward.",
+"ref": "Numbers 3:29",
+"st": 675.738431,
+"d": 6.100045
+},
+{
+"sid": "d44_nu03_v030_0",
+"role": "N",
+"text": "And the chief of the house of the father of the families of the Kohathites shall be Elizaphan the son of Uzziel.",
+"ref": "Numbers 3:30",
+"st": 682.288476,
+"d": 8.082426
+},
+{
+"sid": "d44_nu03_v031_0",
+"role": "N",
+"text": "And their charge shall be the ark, and the table, and the candlestick, and the altars, and the vessels of the sanctuary wherewith they minister, and the hanging, and all the service thereof.",
+"ref": "Numbers 3:31",
+"st": 690.8209019999999,
+"d": 14.091633
+},
+{
+"sid": "d44_nu03_v032_0",
+"role": "N",
+"text": "And Eleazar the son of Aaron the priest shall be chief over the chief of the Levites, and have the oversight of them that keep the charge of the sanctuary.",
+"ref": "Numbers 3:32",
+"st": 705.362535,
+"d": 11.394104
+},
+{
+"sid": "d44_nu03_v033_0",
+"role": "N",
+"text": "Of Merari was the family of the Mahlites, and the family of the Mushites: these are the families of Merari.",
+"ref": "Numbers 3:33",
+"st": 717.206639,
+"d": 7.47356
+},
+{
+"sid": "d44_nu03_v034_0",
+"role": "N",
+"text": "And those that were numbered of them, according to the number of all the males, from a month old and upward, were six thousand and two hundred.",
+"ref": "Numbers 3:34",
+"st": 725.130199,
+"d": 10.486757
+},
+{
+"sid": "d44_nu03_v035_0",
+"role": "N",
+"text": "And the chief of the house of the father of the families of Merari was Zuriel the son of Abihail: these shall pitch on the side of the tabernacle northward.",
+"ref": "Numbers 3:35",
+"st": 736.0669559999999,
+"d": 11.480522
+},
+{
+"sid": "d44_nu03_v036_0",
+"role": "N",
+"text": "And under the custody and charge of the sons of Merari shall be the boards of the tabernacle, and the bars thereof, and the pillars thereof, and the sockets thereof, and all the vessels thereof, and all that serveth thereto,",
+"ref": "Numbers 3:36",
+"st": 747.9974779999999,
+"d": 16.862971
+},
+{
+"sid": "d44_nu03_v037_0",
+"role": "N",
+"text": "And the pillars of the court round about, and their sockets, and their pins, and their cords.",
+"ref": "Numbers 3:37",
+"st": 765.3104489999998,
+"d": 6.539637
+},
+{
+"sid": "d44_nu03_v038_0",
+"role": "N",
+"text": "But those that encamp before the tabernacle toward the east, even before the tabernacle of the congregation eastward, shall be Moses, and Aaron and his sons, keeping the charge of the sanctuary for the charge of the children of Israel; and the stranger that cometh nigh shall be put to death.",
+"ref": "Numbers 3:38",
+"st": 772.3000859999999,
+"d": 21.831723
+},
+{
+"sid": "d44_nu03_v039_0",
+"role": "N",
+"text": "All that were numbered of the Levites, which Moses and Aaron numbered at the commandment of the LORD, throughout their families, all the males from a month old and upward, were twenty and two thousand.",
+"ref": "Numbers 3:39",
+"st": 794.5818089999998,
+"d": 14.758934
+},
+{
+"sid": "d44_nu03_v040_0",
+"role": "N",
+"text": "And the LORD said unto Moses,",
+"ref": "Numbers 3:40",
+"st": 809.7907429999998,
+"d": 1.736213
+},
+{
+"sid": "d44_nu03_v040_1",
+"role": "god",
+"text": "Number all the firstborn of the males of the children of Israel from a month old and upward, and take the number of their names.",
+"ref": "Numbers 3:40",
+"st": 811.7069559999998,
+"d": 7.852676
+},
+{
+"sid": "d44_nu03_v041_0",
+"role": "god",
+"text": "And thou shalt take the Levites for me (I am the LORD ) instead of all the firstborn among the children of Israel; and the cattle of the Levites instead of all the firstlings among the cattle of the children of Israel.",
+"ref": "Numbers 3:41",
+"st": 820.0096319999998,
+"d": 14.348503
+},
+{
+"sid": "d44_nu03_v042_0",
+"role": "N",
+"text": "And Moses numbered, as the LORD commanded him, all the firstborn among the children of Israel.",
+"ref": "Numbers 3:42",
+"st": 834.8081349999998,
+"d": 6.67873
+},
+{
+"sid": "d44_nu03_v043_0",
+"role": "N",
+"text": "And all the firstborn males by the number of names, from a month old and upward, of those that were numbered of them, were twenty and two thousand two hundred and threescore and thirteen.",
+"ref": "Numbers 3:43",
+"st": 841.9368649999998,
+"d": 13.945397
+},
+{
+"sid": "d44_nu03_v044_0",
+"role": "N",
+"text": "And the LORD spake unto Moses, saying,",
+"ref": "Numbers 3:44",
+"st": 856.3322619999998,
+"d": 2.420385
+},
+{
+"sid": "d44_nu03_v045_0",
+"role": "N",
+"text": "Take the Levites instead of all the firstborn among the children of Israel, and the cattle of the Levites instead of their cattle; and the Levites shall be mine: I am the LORD.",
+"ref": "Numbers 3:45",
+"st": 859.2026469999998,
+"d": 12.553968
+},
+{
+"sid": "d44_nu03_v046_0",
+"role": "N",
+"text": "And for those that are to be redeemed of the two hundred and threescore and thirteen of the firstborn of the children of Israel, which are more than the Levites;",
+"ref": "Numbers 3:46",
+"st": 872.2066149999998,
+"d": 11.898435
+},
+{
+"sid": "d44_nu03_v047_0",
+"role": "N",
+"text": "Thou shalt even take five shekels apiece by the poll, after the shekel of the sanctuary shalt thou take them: (the shekel is twenty gerahs:)",
+"ref": "Numbers 3:47",
+"st": 884.5550499999998,
+"d": 10.191587
+},
+{
+"sid": "d44_nu03_v048_0",
+"role": "N",
+"text": "And thou shalt give the money, wherewith the odd number of them is to be redeemed, unto Aaron and to his sons.",
+"ref": "Numbers 3:48",
+"st": 895.1966369999998,
+"d": 7.95093
+},
+{
+"sid": "d44_nu03_v049_0",
+"role": "N",
+"text": "And Moses took the redemption money of them that were over and above them that were redeemed by the Levites:",
+"ref": "Numbers 3:49",
+"st": 903.5975669999998,
+"d": 7.780476
+},
+{
+"sid": "d44_nu03_v050_0",
+"role": "N",
+"text": "Of the firstborn of the children of Israel took he the money; a thousand three hundred and threescore and five shekels, after the shekel of the sanctuary:",
+"ref": "Numbers 3:50",
+"st": 911.8280429999998,
+"d": 11.266553
+},
+{
+"sid": "d44_nu03_v051_0",
+"role": "N",
+"text": "And Moses gave the money of them that were redeemed unto Aaron and to his sons, according to the word of the LORD, as the LORD commanded Moses.",
+"ref": "Numbers 3:51",
+"st": 923.5445959999997,
+"d": 10.480385
+},
+{
+"sid": "d44_h9",
+"role": "H",
+"text": "So here's my question for you. If your life had God in the center, what would have to move? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Numbers four and five. The work of the Levites, and keeping the camp clean. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 934.9249809999998,
+"d": 28.832834
+}
+],
+"missing": [],
+"tot": 967.1578149999998
+}
