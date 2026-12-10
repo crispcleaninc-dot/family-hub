@@ -1,0 +1,846 @@
+{
+"tl": [
+{
+"sid": "d42_h0",
+"role": "H",
+"text": "Family, every fiftieth year a trumpet sounds through the whole land. Debts released, land returned, every man goes home to his family. Would you believe God built a reset button into the economy?",
+"ref": "",
+"st": 1.0,
+"d": 13.298685
+},
+{
+"sid": "d42_h1",
+"role": "H",
+"text": "Welcome to Cover to Cover. Day 42 of three hundred sixty-five. Today is Leviticus chapters twenty-five and twenty-six, read from the King James Version, with not one word changed. This reading comes to you from Community Covenant, the free daily Bible and prayer app. The link is in the post. Leviticus, chapter 25.",
+"ref": "",
+"st": 15.198685000000001,
+"d": 21.665714
+},
+{
+"sid": "d42_le25_v001_0",
+"role": "N",
+"text": "And the LORD spake unto Moses in mount Sinai, saying,",
+"ref": "Leviticus 25:1",
+"st": 37.764399,
+"d": 3.59805
+},
+{
+"sid": "d42_le25_v002_0",
+"role": "N",
+"text": "Speak unto the children of Israel, and say unto them, When ye come into the land which I give you, then shall the land keep a sabbath unto the LORD.",
+"ref": "Leviticus 25:2",
+"st": 41.812449,
+"d": 10.441678
+},
+{
+"sid": "d42_le25_v003_0",
+"role": "N",
+"text": "Six years thou shalt sow thy field, and six years thou shalt prune thy vineyard, and gather in the fruit thereof;",
+"ref": "Leviticus 25:3",
+"st": 52.704127,
+"d": 8.009932
+},
+{
+"sid": "d42_le25_v004_0",
+"role": "N",
+"text": "But in the seventh year shall be a sabbath of rest unto the land, a sabbath for the LORD: thou shalt neither sow thy field, nor prune thy vineyard.",
+"ref": "Leviticus 25:4",
+"st": 61.164058999999995,
+"d": 10.79873
+},
+{
+"sid": "d42_le25_v005_0",
+"role": "N",
+"text": "That which groweth of its own accord of thy harvest thou shalt not reap, neither gather the grapes of thy vine undressed: for it is a year of rest unto the land.",
+"ref": "Leviticus 25:5",
+"st": 72.41278899999999,
+"d": 11.890385
+},
+{
+"sid": "d42_le25_v006_0",
+"role": "N",
+"text": "And the sabbath of the land shall be meat for you; for thee, and for thy servant, and for thy maid, and for thy hired servant, and for thy stranger that sojourneth with thee,",
+"ref": "Leviticus 25:6",
+"st": 84.75317399999999,
+"d": 12.661633
+},
+{
+"sid": "d42_le25_v007_0",
+"role": "N",
+"text": "And for thy cattle, and for the beast that are in thy land, shall all the increase thereof be meat.",
+"ref": "Leviticus 25:7",
+"st": 97.86480699999998,
+"d": 7.067891
+},
+{
+"sid": "d42_le25_v008_0",
+"role": "N",
+"text": "And thou shalt number seven sabbaths of years unto thee, seven times seven years; and the space of the seven sabbaths of years shall be unto thee forty and nine years.",
+"ref": "Leviticus 25:8",
+"st": 105.38269799999999,
+"d": 12.363084
+},
+{
+"sid": "d42_le25_v009_0",
+"role": "N",
+"text": "Then shalt thou cause the trumpet of the jubile to sound on the tenth day of the seventh month, in the day of atonement shall ye make the trumpet sound throughout all your land.",
+"ref": "Leviticus 25:9",
+"st": 118.195782,
+"d": 13.109048
+},
+{
+"sid": "d42_le25_v010_0",
+"role": "N",
+"text": "And ye shall hallow the fiftieth year, and proclaim liberty throughout all the land unto all the inhabitants thereof: it shall be a jubile unto you; and ye shall return every man unto his possession, and ye shall return every man unto his family.",
+"ref": "Leviticus 25:10",
+"st": 131.75483,
+"d": 18.495669
+},
+{
+"sid": "d42_le25_v011_0",
+"role": "N",
+"text": "A jubile shall that fiftieth year be unto you: ye shall not sow, neither reap that which groweth of itself in it, nor gather the grapes in it of thy vine undressed.",
+"ref": "Leviticus 25:11",
+"st": 150.700499,
+"d": 12.105805
+},
+{
+"sid": "d42_le25_v012_0",
+"role": "N",
+"text": "For it is the jubile; it shall be holy unto you: ye shall eat the increase thereof out of the field.",
+"ref": "Leviticus 25:12",
+"st": 163.256304,
+"d": 7.071429
+},
+{
+"sid": "d42_le25_v013_0",
+"role": "N",
+"text": "In the year of this jubile ye shall return every man unto his possession.",
+"ref": "Leviticus 25:13",
+"st": 170.777733,
+"d": 5.021134
+},
+{
+"sid": "d42_le25_v014_0",
+"role": "N",
+"text": "And if thou sell ought unto thy neighbour, or buyest ought of thy neighbour's hand, ye shall not oppress one another:",
+"ref": "Leviticus 25:14",
+"st": 176.24886700000002,
+"d": 7.977506
+},
+{
+"sid": "d42_le25_v015_0",
+"role": "N",
+"text": "According to the number of years after the jubile thou shalt buy of thy neighbour, and according unto the number of years of the fruits he shall sell unto thee:",
+"ref": "Leviticus 25:15",
+"st": 184.676373,
+"d": 11.766961
+},
+{
+"sid": "d42_le25_v016_0",
+"role": "N",
+"text": "According to the multitude of years thou shalt increase the price thereof, and according to the fewness of years thou shalt diminish the price of it: for according to the number of the years of the fruits doth he sell unto thee.",
+"ref": "Leviticus 25:16",
+"st": 196.893334,
+"d": 17.056644
+},
+{
+"sid": "d42_le25_v017_0",
+"role": "N",
+"text": "Ye shall not therefore oppress one another; but thou shalt fear thy God: for I am the LORD your God.",
+"ref": "Leviticus 25:17",
+"st": 214.399978,
+"d": 7.14034
+},
+{
+"sid": "d42_le25_v018_0",
+"role": "N",
+"text": "Wherefore ye shall do my statutes, and keep my judgments, and do them; and ye shall dwell in the land in safety.",
+"ref": "Leviticus 25:18",
+"st": 221.990318,
+"d": 7.953311
+},
+{
+"sid": "d42_le25_v019_0",
+"role": "N",
+"text": "And the land shall yield her fruit, and ye shall eat your fill, and dwell therein in safety.",
+"ref": "Leviticus 25:19",
+"st": 230.393629,
+"d": 6.479683
+},
+{
+"sid": "d42_le25_v020_0",
+"role": "N",
+"text": "And if ye shall say, What shall we eat the seventh year? behold, we shall not sow, nor gather in our increase:",
+"ref": "Leviticus 25:20",
+"st": 237.32331200000002,
+"d": 7.976304
+},
+{
+"sid": "d42_le25_v021_0",
+"role": "N",
+"text": "Then I will command my blessing upon you in the sixth year, and it shall bring forth fruit for three years.",
+"ref": "Leviticus 25:21",
+"st": 245.749616,
+"d": 7.682676
+},
+{
+"sid": "d42_le25_v022_0",
+"role": "N",
+"text": "And ye shall sow the eighth year, and eat yet of old fruit until the ninth year; until her fruits come in ye shall eat of the old store.",
+"ref": "Leviticus 25:22",
+"st": 253.882292,
+"d": 9.944104
+},
+{
+"sid": "d42_le25_v023_0",
+"role": "N",
+"text": "The land shall not be sold for ever: for the land is mine; for ye are strangers and sojourners with me.",
+"ref": "Leviticus 25:23",
+"st": 264.276396,
+"d": 7.355964
+},
+{
+"sid": "d42_le25_v024_0",
+"role": "N",
+"text": "And in all the land of your possession ye shall grant a redemption for the land.",
+"ref": "Leviticus 25:24",
+"st": 272.08236,
+"d": 5.386961
+},
+{
+"sid": "d42_le25_v025_0",
+"role": "N",
+"text": "If thy brother be waxen poor, and hath sold away some of his possession, and if any of his kin come to redeem it, then shall he redeem that which his brother sold.",
+"ref": "Leviticus 25:25",
+"st": 277.91932099999997,
+"d": 11.779796
+},
+{
+"sid": "d42_le25_v026_0",
+"role": "N",
+"text": "And if the man have none to redeem it, and himself be able to redeem it;",
+"ref": "Leviticus 25:26",
+"st": 290.149117,
+"d": 4.725964
+},
+{
+"sid": "d42_le25_v027_0",
+"role": "N",
+"text": "Then let him count the years of the sale thereof, and restore the overplus unto the man to whom he sold it; that he may return unto his possession.",
+"ref": "Leviticus 25:27",
+"st": 295.325081,
+"d": 10.673175
+},
+{
+"sid": "d42_le25_v028_0",
+"role": "N",
+"text": "But if he be not able to restore it to him, then that which is sold shall remain in the hand of him that hath bought it until the year of jubile: and in the jubile it shall go out, and he shall return unto his possession.",
+"ref": "Leviticus 25:28",
+"st": 306.448256,
+"d": 16.258844
+},
+{
+"sid": "d42_le25_v029_0",
+"role": "N",
+"text": "And if a man sell a dwelling house in a walled city, then he may redeem it within a whole year after it is sold; within a full year may he redeem it.",
+"ref": "Leviticus 25:29",
+"st": 323.1571,
+"d": 11.014671
+},
+{
+"sid": "d42_le25_v030_0",
+"role": "N",
+"text": "And if it be not redeemed within the space of a full year, then the house that is in the walled city shall be established for ever to him that bought it throughout his generations: it shall not go out in the jubile.",
+"ref": "Leviticus 25:30",
+"st": 334.621771,
+"d": 16.087642
+},
+{
+"sid": "d42_le25_v031_0",
+"role": "N",
+"text": "But the houses of the villages which have no wall round about them shall be counted as the fields of the country: they may be redeemed, and they shall go out in the jubile.",
+"ref": "Leviticus 25:31",
+"st": 351.15941300000003,
+"d": 12.733605
+},
+{
+"sid": "d42_le25_v032_0",
+"role": "N",
+"text": "Notwithstanding the cities of the Levites, and the houses of the cities of their possession, may the Levites redeem at any time.",
+"ref": "Leviticus 25:32",
+"st": 364.34301800000003,
+"d": 8.974172
+},
+{
+"sid": "d42_le25_v033_0",
+"role": "N",
+"text": "And if a man purchase of the Levites, then the house that was sold, and the city of his possession, shall go out in the year of jubile: for the houses of the cities of the Levites are their possession among the children of Israel.",
+"ref": "Leviticus 25:33",
+"st": 373.76719,
+"d": 17.014127
+},
+{
+"sid": "d42_le25_v034_0",
+"role": "N",
+"text": "But the field of the suburbs of their cities may not be sold; for it is their perpetual possession.",
+"ref": "Leviticus 25:34",
+"st": 391.23131700000005,
+"d": 6.566712
+},
+{
+"sid": "d42_le25_v035_0",
+"role": "N",
+"text": "And if thy brother be waxen poor, and fallen in decay with thee; then thou shalt relieve him: yea, though he be a stranger, or a sojourner; that he may live with thee.",
+"ref": "Leviticus 25:35",
+"st": 398.24802900000003,
+"d": 12.335215
+},
+{
+"sid": "d42_le25_v036_0",
+"role": "N",
+"text": "Take thou no usury of him, or increase: but fear thy God; that thy brother may live with thee.",
+"ref": "Leviticus 25:36",
+"st": 411.033244,
+"d": 6.557438
+},
+{
+"sid": "d42_le25_v037_0",
+"role": "N",
+"text": "Thou shalt not give him thy money upon usury, nor lend him thy victuals for increase.",
+"ref": "Leviticus 25:37",
+"st": 418.040682,
+"d": 5.776009
+},
+{
+"sid": "d42_le25_v038_0",
+"role": "N",
+"text": "I am the LORD your God, which brought you forth out of the land of Egypt, to give you the land of Canaan, and to be your God.",
+"ref": "Leviticus 25:38",
+"st": 424.266691,
+"d": 9.011814
+},
+{
+"sid": "d42_le25_v039_0",
+"role": "N",
+"text": "And if thy brother that dwelleth by thee be waxen poor, and be sold unto thee; thou shalt not compel him to serve as a bondservant:",
+"ref": "Leviticus 25:39",
+"st": 433.728505,
+"d": 9.59898
+},
+{
+"sid": "d42_le25_v040_0",
+"role": "N",
+"text": "But as an hired servant, and as a sojourner, he shall be with thee, and shall serve thee unto the year of jubile:",
+"ref": "Leviticus 25:40",
+"st": 443.77748499999996,
+"d": 8.233129
+},
+{
+"sid": "d42_le25_v041_0",
+"role": "N",
+"text": "And then shall he depart from thee, both he and his children with him, and shall return unto his own family, and unto the possession of his fathers shall he return.",
+"ref": "Leviticus 25:41",
+"st": 452.46061399999996,
+"d": 12.057188
+},
+{
+"sid": "d42_le25_v042_0",
+"role": "N",
+"text": "For they are my servants, which I brought forth out of the land of Egypt: they shall not be sold as bondmen.",
+"ref": "Leviticus 25:42",
+"st": 464.96780199999995,
+"d": 7.536803
+},
+{
+"sid": "d42_le25_v043_0",
+"role": "N",
+"text": "Thou shalt not rule over him with rigour; but shalt fear thy God.",
+"ref": "Leviticus 25:43",
+"st": 472.95460499999996,
+"d": 4.269138
+},
+{
+"sid": "d42_le25_v044_0",
+"role": "N",
+"text": "Both thy bondmen, and thy bondmaids, which thou shalt have, shall be of the heathen that are round about you; of them shall ye buy bondmen and bondmaids.",
+"ref": "Leviticus 25:44",
+"st": 477.67374299999994,
+"d": 10.977007
+},
+{
+"sid": "d42_le25_v045_0",
+"role": "N",
+"text": "Moreover of the children of the strangers that do sojourn among you, of them shall ye buy, and of their families that are with you, which they begat in your land: and they shall be your possession.",
+"ref": "Leviticus 25:45",
+"st": 489.10074999999995,
+"d": 14.592562
+},
+{
+"sid": "d42_le25_v046_0",
+"role": "N",
+"text": "And ye shall take them as an inheritance for your children after you, to inherit them for a possession; they shall be your bondmen for ever: but over your brethren the children of Israel, ye shall not rule one over another with rigour.",
+"ref": "Leviticus 25:46",
+"st": 504.1433119999999,
+"d": 17.621723
+},
+{
+"sid": "d42_le25_v047_0",
+"role": "N",
+"text": "And if a sojourner or stranger wax rich by thee, and thy brother that dwelleth by him wax poor, and sell himself unto the stranger or sojourner by thee, or to the stock of the stranger's family:",
+"ref": "Leviticus 25:47",
+"st": 522.215035,
+"d": 14.460476
+},
+{
+"sid": "d42_le25_v048_0",
+"role": "N",
+"text": "After that he is sold he may be redeemed again; one of his brethren may redeem him:",
+"ref": "Leviticus 25:48",
+"st": 537.125511,
+"d": 5.588345
+},
+{
+"sid": "d42_le25_v049_0",
+"role": "N",
+"text": "Either his uncle, or his uncle's son, may redeem him, or any that is nigh of kin unto him of his family may redeem him; or if he be able, he may redeem himself.",
+"ref": "Leviticus 25:49",
+"st": 543.163856,
+"d": 11.838095
+},
+{
+"sid": "d42_le25_v050_0",
+"role": "N",
+"text": "And he shall reckon with him that bought him from the year that he was sold to him unto the year of jubile: and the price of his sale shall be according unto the number of years, according to the time of an hired servant shall it be with him.",
+"ref": "Leviticus 25:50",
+"st": 555.451951,
+"d": 17.973265
+},
+{
+"sid": "d42_le25_v051_0",
+"role": "N",
+"text": "If there be yet many years behind, according unto them he shall give again the price of his redemption out of the money that he was bought for.",
+"ref": "Leviticus 25:51",
+"st": 573.875216,
+"d": 10.414717
+},
+{
+"sid": "d42_le25_v052_0",
+"role": "N",
+"text": "And if there remain but few years unto the year of jubile, then he shall count with him, and according unto his years shall he give him again the price of his redemption.",
+"ref": "Leviticus 25:52",
+"st": 584.7399330000001,
+"d": 12.590794
+},
+{
+"sid": "d42_le25_v053_0",
+"role": "N",
+"text": "And as a yearly hired servant shall he be with him: and the other shall not rule with rigour over him in thy sight.",
+"ref": "Leviticus 25:53",
+"st": 597.7807270000001,
+"d": 8.33576
+},
+{
+"sid": "d42_le25_v054_0",
+"role": "N",
+"text": "And if he be not redeemed in these years, then he shall go out in the year of jubile, both he, and his children with him.",
+"ref": "Leviticus 25:54",
+"st": 606.566487,
+"d": 8.469887
+},
+{
+"sid": "d42_le25_v055_0",
+"role": "N",
+"text": "For unto me the children of Israel are servants; they are my servants whom I brought forth out of the land of Egypt: I am the LORD your God.",
+"ref": "Leviticus 25:55",
+"st": 615.4863740000001,
+"d": 10.188345
+},
+{
+"sid": "d42_hm",
+"role": "H",
+"text": "Quick word: if you want to keep today's verses and read along every day, it's all free in Community Covenant, at covenant dot crispus mundo dot com. Now stop. God lays out the blessings if they walk in His statutes, and the warnings if they don't. But listen to the end. Even then, He says, I will remember my covenant. Leviticus, chapter 26.",
+"ref": "",
+"st": 626.5747190000001,
+"d": 23.578299
+},
+{
+"sid": "d42_le26_v001_0",
+"role": "N",
+"text": "Ye shall make you no idols nor graven image, neither rear you up a standing image, neither shall ye set up any image of stone in your land, to bow down unto it: for I am the LORD your God.",
+"ref": "Leviticus 26:1",
+"st": 651.0530180000001,
+"d": 13.85288
+},
+{
+"sid": "d42_le26_v002_0",
+"role": "N",
+"text": "Ye shall keep my sabbaths, and reverence my sanctuary: I am the LORD.",
+"ref": "Leviticus 26:2",
+"st": 665.355898,
+"d": 4.863764
+},
+{
+"sid": "d42_le26_v003_0",
+"role": "N",
+"text": "If ye walk in my statutes, and keep my commandments, and do them;",
+"ref": "Leviticus 26:3",
+"st": 670.669662,
+"d": 4.61127
+},
+{
+"sid": "d42_le26_v004_0",
+"role": "N",
+"text": "Then I will give you rain in due season, and the land shall yield her increase, and the trees of the field shall yield their fruit.",
+"ref": "Leviticus 26:4",
+"st": 675.730932,
+"d": 9.345714
+},
+{
+"sid": "d42_le26_v005_0",
+"role": "N",
+"text": "And your threshing shall reach unto the vintage, and the vintage shall reach unto the sowing time: and ye shall eat your bread to the full, and dwell in your land safely.",
+"ref": "Leviticus 26:5",
+"st": 685.526646,
+"d": 12.530385
+},
+{
+"sid": "d42_le26_v006_0",
+"role": "N",
+"text": "And I will give peace in the land, and ye shall lie down, and none shall make you afraid: and I will rid evil beasts out of the land, neither shall the sword go through your land.",
+"ref": "Leviticus 26:6",
+"st": 698.507031,
+"d": 13.268345
+},
+{
+"sid": "d42_le26_v007_0",
+"role": "N",
+"text": "And ye shall chase your enemies, and they shall fall before you by the sword.",
+"ref": "Leviticus 26:7",
+"st": 712.225376,
+"d": 4.961383
+},
+{
+"sid": "d42_le26_v008_0",
+"role": "N",
+"text": "And five of you shall chase an hundred, and an hundred of you shall put ten thousand to flight: and your enemies shall fall before you by the sword.",
+"ref": "Leviticus 26:8",
+"st": 717.636759,
+"d": 10.879388
+},
+{
+"sid": "d42_le26_v009_0",
+"role": "N",
+"text": "For I will have respect unto you, and make you fruitful, and multiply you, and establish my covenant with you.",
+"ref": "Leviticus 26:9",
+"st": 728.966147,
+"d": 7.836395
+},
+{
+"sid": "d42_le26_v010_0",
+"role": "N",
+"text": "And ye shall eat old store, and bring forth the old because of the new.",
+"ref": "Leviticus 26:10",
+"st": 737.252542,
+"d": 4.886009
+},
+{
+"sid": "d42_le26_v011_0",
+"role": "N",
+"text": "And I will set my tabernacle among you: and my soul shall not abhor you.",
+"ref": "Leviticus 26:11",
+"st": 742.5885509999999,
+"d": 4.962063
+},
+{
+"sid": "d42_le26_v012_0",
+"role": "N",
+"text": "And I will walk among you, and will be your God, and ye shall be my people.",
+"ref": "Leviticus 26:12",
+"st": 748.0006139999999,
+"d": 4.971633
+},
+{
+"sid": "d42_le26_v013_0",
+"role": "N",
+"text": "I am the LORD your God, which brought you forth out of the land of Egypt, that ye should not be their bondmen; and I have broken the bands of your yoke, and made you go upright.",
+"ref": "Leviticus 26:13",
+"st": 753.422247,
+"d": 12.925102
+},
+{
+"sid": "d42_le26_v014_0",
+"role": "N",
+"text": "But if ye will not hearken unto me, and will not do all these commandments;",
+"ref": "Leviticus 26:14",
+"st": 766.7973489999999,
+"d": 4.95898
+},
+{
+"sid": "d42_le26_v015_0",
+"role": "N",
+"text": "And if ye shall despise my statutes, or if your soul abhor my judgments, so that ye will not do all my commandments, but that ye break my covenant:",
+"ref": "Leviticus 26:15",
+"st": 772.206329,
+"d": 10.733764
+},
+{
+"sid": "d42_le26_v016_0",
+"role": "N",
+"text": "I also will do this unto you; I will even appoint over you terror, consumption, and the burning ague, that shall consume the eyes, and cause sorrow of heart: and ye shall sow your seed in vain, for your enemies shall eat it.",
+"ref": "Leviticus 26:16",
+"st": 783.390093,
+"d": 16.722063
+},
+{
+"sid": "d42_le26_v017_0",
+"role": "N",
+"text": "And I will set my face against you, and ye shall be slain before your enemies: they that hate you shall reign over you; and ye shall flee when none pursueth you.",
+"ref": "Leviticus 26:17",
+"st": 800.562156,
+"d": 11.882585
+},
+{
+"sid": "d42_le26_v018_0",
+"role": "N",
+"text": "And if ye will not yet for all this hearken unto me, then I will punish you seven times more for your sins.",
+"ref": "Leviticus 26:18",
+"st": 812.894741,
+"d": 7.705918
+},
+{
+"sid": "d42_le26_v019_0",
+"role": "N",
+"text": "And I will break the pride of your power; and I will make your heaven as iron, and your earth as brass:",
+"ref": "Leviticus 26:19",
+"st": 821.050659,
+"d": 7.251587
+},
+{
+"sid": "d42_le26_v020_0",
+"role": "N",
+"text": "And your strength shall be spent in vain: for your land shall not yield her increase, neither shall the trees of the land yield their fruits.",
+"ref": "Leviticus 26:20",
+"st": 828.752246,
+"d": 10.332766
+},
+{
+"sid": "d42_le26_v021_0",
+"role": "N",
+"text": "And if ye walk contrary unto me, and will not hearken unto me; I will bring seven times more plagues upon you according to your sins.",
+"ref": "Leviticus 26:21",
+"st": 839.535012,
+"d": 9.758141
+},
+{
+"sid": "d42_le26_v022_0",
+"role": "N",
+"text": "I will also send wild beasts among you, which shall rob you of your children, and destroy your cattle, and make you few in number; and your high ways shall be desolate.",
+"ref": "Leviticus 26:22",
+"st": 849.743153,
+"d": 12.456145
+},
+{
+"sid": "d42_le26_v023_0",
+"role": "N",
+"text": "And if ye will not be reformed by me by these things, but will walk contrary unto me;",
+"ref": "Leviticus 26:23",
+"st": 862.649298,
+"d": 5.981587
+},
+{
+"sid": "d42_le26_v024_0",
+"role": "N",
+"text": "Then will I also walk contrary unto you, and will punish you yet seven times for your sins.",
+"ref": "Leviticus 26:24",
+"st": 869.0808850000001,
+"d": 6.446961
+},
+{
+"sid": "d42_le26_v025_0",
+"role": "N",
+"text": "And I will bring a sword upon you, that shall avenge the quarrel of my covenant: and when ye are gathered together within your cities, I will send the pestilence among you; and ye shall be delivered into the hand of the enemy.",
+"ref": "Leviticus 26:25",
+"st": 875.9778460000001,
+"d": 16.709841
+},
+{
+"sid": "d42_le26_v026_0",
+"role": "N",
+"text": "And when I have broken the staff of your bread, ten women shall bake your bread in one oven, and they shall deliver you your bread again by weight: and ye shall eat, and not be satisfied.",
+"ref": "Leviticus 26:26",
+"st": 893.1376870000001,
+"d": 13.909751
+},
+{
+"sid": "d42_le26_v027_0",
+"role": "N",
+"text": "And if ye will not for all this hearken unto me, but walk contrary unto me;",
+"ref": "Leviticus 26:27",
+"st": 907.4974380000001,
+"d": 4.980794
+},
+{
+"sid": "d42_le26_v028_0",
+"role": "N",
+"text": "Then I will walk contrary unto you also in fury; and I, even I, will chastise you seven times for your sins.",
+"ref": "Leviticus 26:28",
+"st": 912.9282320000001,
+"d": 7.788435
+},
+{
+"sid": "d42_le26_v029_0",
+"role": "N",
+"text": "And ye shall eat the flesh of your sons, and the flesh of your daughters shall ye eat.",
+"ref": "Leviticus 26:29",
+"st": 921.1666670000001,
+"d": 5.54059
+},
+{
+"sid": "d42_le26_v030_0",
+"role": "N",
+"text": "And I will destroy your high places, and cut down your images, and cast your carcases upon the carcases of your idols, and my soul shall abhor you.",
+"ref": "Leviticus 26:30",
+"st": 927.1572570000001,
+"d": 10.830771
+},
+{
+"sid": "d42_le26_v031_0",
+"role": "N",
+"text": "And I will make your cities waste, and bring your sanctuaries unto desolation, and I will not smell the savour of your sweet odours.",
+"ref": "Leviticus 26:31",
+"st": 938.438028,
+"d": 9.638435
+},
+{
+"sid": "d42_le26_v032_0",
+"role": "N",
+"text": "And I will bring the land into desolation: and your enemies which dwell therein shall be astonished at it.",
+"ref": "Leviticus 26:32",
+"st": 948.526463,
+"d": 7.61263
+},
+{
+"sid": "d42_le26_v033_0",
+"role": "N",
+"text": "And I will scatter you among the heathen, and will draw out a sword after you: and your land shall be desolate, and your cities waste.",
+"ref": "Leviticus 26:33",
+"st": 956.589093,
+"d": 9.787143
+},
+{
+"sid": "d42_le26_v034_0",
+"role": "N",
+"text": "Then shall the land enjoy her sabbaths, as long as it lieth desolate, and ye be in your enemies' land; even then shall the land rest, and enjoy her sabbaths.",
+"ref": "Leviticus 26:34",
+"st": 966.826236,
+"d": 11.484172
+},
+{
+"sid": "d42_le26_v035_0",
+"role": "N",
+"text": "As long as it lieth desolate it shall rest; because it did not rest in your sabbaths, when ye dwelt upon it.",
+"ref": "Leviticus 26:35",
+"st": 978.760408,
+"d": 7.749048
+},
+{
+"sid": "d42_le26_v036_0",
+"role": "N",
+"text": "And upon them that are left alive of you I will send a faintness into their hearts in the lands of their enemies; and the sound of a shaken leaf shall chase them; and they shall flee, as fleeing from a sword; and they shall fall when none pursueth.",
+"ref": "Leviticus 26:36",
+"st": 986.9594559999999,
+"d": 18.59585
+},
+{
+"sid": "d42_le26_v037_0",
+"role": "N",
+"text": "And they shall fall one upon another, as it were before a sword, when none pursueth: and ye shall have no power to stand before your enemies.",
+"ref": "Leviticus 26:37",
+"st": 1006.0053059999999,
+"d": 10.326757
+},
+{
+"sid": "d42_le26_v038_0",
+"role": "N",
+"text": "And ye shall perish among the heathen, and the land of your enemies shall eat you up.",
+"ref": "Leviticus 26:38",
+"st": 1016.7820629999999,
+"d": 5.492018
+},
+{
+"sid": "d42_le26_v039_0",
+"role": "N",
+"text": "And they that are left of you shall pine away in their iniquity in your enemies' lands; and also in the iniquities of their fathers shall they pine away with them.",
+"ref": "Leviticus 26:39",
+"st": 1022.7240809999998,
+"d": 12.057052
+},
+{
+"sid": "d42_le26_v040_0",
+"role": "N",
+"text": "If they shall confess their iniquity, and the iniquity of their fathers, with their trespass which they trespassed against me, and that also they have walked contrary unto me;",
+"ref": "Leviticus 26:40",
+"st": 1035.2311329999998,
+"d": 12.463968
+},
+{
+"sid": "d42_le26_v041_0",
+"role": "N",
+"text": "And that I also have walked contrary unto them, and have brought them into the land of their enemies; if then their uncircumcised hearts be humbled, and they then accept of the punishment of their iniquity:",
+"ref": "Leviticus 26:41",
+"st": 1048.1451009999998,
+"d": 15.306259
+},
+{
+"sid": "d42_le26_v042_0",
+"role": "N",
+"text": "Then will I remember my covenant with Jacob, and also my covenant with Isaac, and also my covenant with Abraham will I remember; and I will remember the land.",
+"ref": "Leviticus 26:42",
+"st": 1063.9013599999998,
+"d": 11.427438
+},
+{
+"sid": "d42_le26_v043_0",
+"role": "N",
+"text": "The land also shall be left of them, and shall enjoy her sabbaths, while she lieth desolate without them: and they shall accept of the punishment of their iniquity: because, even because they despised my judgments, and because their soul abhorred my statutes.",
+"ref": "Leviticus 26:43",
+"st": 1075.7787979999998,
+"d": 19.436009
+},
+{
+"sid": "d42_le26_v044_0",
+"role": "N",
+"text": "And yet for all that, when they be in the land of their enemies, I will not cast them away, neither will I abhor them, to destroy them utterly, and to break my covenant with them: for I am the LORD their God.",
+"ref": "Leviticus 26:44",
+"st": 1095.6648069999999,
+"d": 15.543016
+},
+{
+"sid": "d42_le26_v045_0",
+"role": "N",
+"text": "But I will for their sakes remember the covenant of their ancestors, whom I brought forth out of the land of Egypt in the sight of the heathen, that I might be their God: I am the LORD.",
+"ref": "Leviticus 26:45",
+"st": 1111.6578229999998,
+"d": 13.745261
+},
+{
+"sid": "d42_le26_v046_0",
+"role": "N",
+"text": "These are the statutes and judgments and laws, which the LORD made between him and the children of Israel in mount Sinai by the hand of Moses.",
+"ref": "Leviticus 26:46",
+"st": 1125.8530839999999,
+"d": 10.459093
+},
+{
+"sid": "d42_h9",
+"role": "H",
+"text": "So here's my question for you. What in your life needs a jubilee, a release and a return home? Tell me in the comments. To join Community Covenant, go to covenant dot crispus mundo dot com, tap Create Account, choose your daily focus, and add it to your home screen. Tomorrow is Leviticus twenty-seven, and Numbers chapter one. Vows, and the counting of the men of war. Invite two people to read with us. See you tomorrow in the Word.",
+"ref": "",
+"st": 1137.2121769999999,
+"d": 29.861837
+}
+],
+"missing": [],
+"tot": 1170.474014
+}
