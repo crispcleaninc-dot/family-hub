@@ -1,0 +1,13 @@
+a fail No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - http
+a ok
+b fail No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - http
+b fail No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - http
+b fail No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - http
+c ok
+d ok
+e fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.c
+e fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.c
+e fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.c
+f fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.c
+f fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.c
+f fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.c
