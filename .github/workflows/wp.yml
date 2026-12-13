@@ -1,16 +1,7 @@
 name: wp-gen
-on: { push: { branches: [wp-gen] } }
+on: { push: { branches: [wp-gen2] } }
 permissions: { contents: write }
 jobs:
-  img:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q gradio_client && python3 gen/img.py || true
-      - if: always()
-        run: |
-          git config user.name fnf; git config user.email noreply@anthropic.com
-          git checkout --orphan wp-out-img && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin wp-out-img
   her:
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -24,4 +15,4 @@ jobs:
       - if: always()
         run: |
           git config user.name fnf; git config user.email noreply@anthropic.com
-          git checkout --orphan wp-out-her && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin wp-out-her
+          git checkout --orphan wp-out-her2 && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin wp-out-her2
