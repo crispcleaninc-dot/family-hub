@@ -1,0 +1,6 @@
+wp12 0 et a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [21:15<21:15, 1275.32s/it]
+100%|██████████| 2/2 [21:15<00:00, 637.66s/it] 
+
