@@ -1,0 +1,40 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Selected model is a bag of 1 models. You will see that many progress bars per track.
+Separated tracks will be stored in /home/runner/work/family-hub/family-hub/sep/htdemucs
+Separating track w_A.wav
+  0%|                                                                                   | 0.0/11.7 [00:00<?, ?seconds/s] 50%|█████████████████████████████████████                                     | 5.85/11.7 [00:08<00:08,  1.40s/seconds]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.19seconds/s]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.08seconds/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Selected model is a bag of 1 models. You will see that many progress bars per track.
+Separated tracks will be stored in /home/runner/work/family-hub/family-hub/sep/htdemucs
+Separating track w_B.wav
+  0%|                                                                                   | 0.0/11.7 [00:00<?, ?seconds/s] 50%|█████████████████████████████████████                                     | 5.85/11.7 [00:07<00:07,  1.32s/seconds]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.24seconds/s]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.13seconds/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Selected model is a bag of 1 models. You will see that many progress bars per track.
+Separated tracks will be stored in /home/runner/work/family-hub/family-hub/sep/htdemucs
+Separating track w_C.wav
+  0%|                                                                                   | 0.0/11.7 [00:00<?, ?seconds/s] 50%|█████████████████████████████████████                                     | 5.85/11.7 [00:07<00:07,  1.33s/seconds]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.23seconds/s]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.12seconds/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Selected model is a bag of 1 models. You will see that many progress bars per track.
+Separated tracks will be stored in /home/runner/work/family-hub/family-hub/sep/htdemucs
+Separating track w_D.wav
+  0%|                                                                                   | 0.0/11.7 [00:00<?, ?seconds/s] 50%|█████████████████████████████████████                                     | 5.85/11.7 [00:07<00:07,  1.31s/seconds]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.25seconds/s]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.14seconds/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Selected model is a bag of 1 models. You will see that many progress bars per track.
+Separated tracks will be stored in /home/runner/work/family-hub/family-hub/sep/htdemucs
+Separating track w_E.wav
+  0%|                                                                     | 0.0/17.549999999999997 [00:00<?, ?seconds/s] 33%|████████████████████                                        | 5.85/17.549999999999997 [00:07<00:15,  1.36s/seconds] 67%|████████████████████████████████████████                    | 11.7/17.549999999999997 [00:10<00:04,  1.22seconds/s]100%|██████████████████████████████████████████████| 17.549999999999997/17.549999999999997 [00:13<00:00,  1.54seconds/s]100%|██████████████████████████████████████████████| 17.549999999999997/17.549999999999997 [00:13<00:00,  1.34seconds/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Selected model is a bag of 1 models. You will see that many progress bars per track.
+Separated tracks will be stored in /home/runner/work/family-hub/family-hub/sep/htdemucs
+Separating track w_P1.wav
+  0%|                                                                                   | 0.0/11.7 [00:00<?, ?seconds/s] 50%|█████████████████████████████████████                                     | 5.85/11.7 [00:07<00:07,  1.34s/seconds]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.22seconds/s]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.11seconds/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Selected model is a bag of 1 models. You will see that many progress bars per track.
+Separated tracks will be stored in /home/runner/work/family-hub/family-hub/sep/htdemucs
+Separating track w_P2.wav
+  0%|                                                                                   | 0.0/11.7 [00:00<?, ?seconds/s] 50%|█████████████████████████████████████                                     | 5.85/11.7 [00:07<00:07,  1.35s/seconds]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.21seconds/s]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.11seconds/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Selected model is a bag of 1 models. You will see that many progress bars per track.
+Separated tracks will be stored in /home/runner/work/family-hub/family-hub/sep/htdemucs
+Separating track w_P3.wav
+  0%|                                                                                   | 0.0/11.7 [00:00<?, ?seconds/s] 50%|█████████████████████████████████████                                     | 5.85/11.7 [00:07<00:07,  1.33s/seconds]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.24seconds/s]100%|██████████████████████████████████████████████████████████████████████████| 11.7/11.7 [00:10<00:00,  1.13seconds/s]

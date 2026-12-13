@@ -1,0 +1,133 @@
+{
+ "A": [
+  [
+   0.0,
+   10.0,
+   "Rent or tithes? Save or give? Where is God in my money?"
+  ]
+ ],
+ "B": [
+  [
+   0.0,
+   10.0,
+   "The Lord is my light and my salvation. Whom shall I fear?"
+  ]
+ ],
+ "C": [
+  [
+   0.0,
+   10.0,
+   "It is more blessed to give than to receive, faith and finance, coming soon to Community Covenant."
+  ]
+ ],
+ "D": [
+  [
+   0.0,
+   5.0,
+   "When is the last time the word reached you before the world did?"
+  ],
+  [
+   5.0,
+   10.0,
+   "30 days, scripture, prayer, a walk, and people who answer you back."
+  ]
+ ],
+ "E": [
+  [
+   0.0,
+   3.6,
+   "I'm not a reader."
+  ],
+  [
+   3.6,
+   4.84,
+   "Then press play."
+  ],
+  [
+   4.84,
+   6.28,
+   "It reads to you."
+  ],
+  [
+   6.28,
+   7.78,
+   "I don't have time."
+  ],
+  [
+   7.78,
+   9.6,
+   "Listen on the way to work."
+  ],
+  [
+   9.6,
+   10.84,
+   "I'm never on my phone."
+  ],
+  [
+   10.84,
+   13.12,
+   "Let it play while you cook."
+  ],
+  [
+   13.12,
+   14.34,
+   "No more excuses."
+  ]
+ ],
+ "P1": [
+  [
+   0.0,
+   4.0,
+   "Are you reading Community Covenant?"
+  ],
+  [
+   4.0,
+   7.0,
+   "Every morning."
+  ],
+  [
+   7.0,
+   10.0,
+   "Day 41, baby."
+  ]
+ ],
+ "P2": [
+  [
+   0.0,
+   5.0,
+   "I press play and let it read to me."
+  ],
+  [
+   5.0,
+   7.0,
+   "What's that?"
+  ],
+  [
+   7.0,
+   10.0,
+   "Why are you not reading Community Covenant?"
+  ]
+ ],
+ "P3": [
+  [
+   0.0,
+   1.78,
+   "the word every day."
+  ],
+  [
+   1.78,
+   4.0,
+   "Read it or press play and hear it"
+  ],
+  [
+   4.0,
+   6.64,
+   "with people walking it out next to you."
+  ],
+  [
+   6.64,
+   9.28,
+   "Community Covenant, start today."
+  ]
+ ]
+}
