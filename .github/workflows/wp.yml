@@ -1,5 +1,5 @@
 name: wp-gen
-on: { push: { branches: [wp-gen2] } }
+on: { push: { branches: [wp-gen3] } }
 permissions: { contents: write }
 jobs:
   her:
@@ -15,4 +15,4 @@ jobs:
       - if: always()
         run: |
           git config user.name fnf; git config user.email noreply@anthropic.com
-          git checkout --orphan wp-out-her2 && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin wp-out-her2
+          git checkout --orphan wp-out-her3 && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin wp-out-her3
