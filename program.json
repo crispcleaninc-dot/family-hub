@@ -1,0 +1,131 @@
+{
+ "date": "2026-12-13",
+ "seconds": 10800.759417,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2722.3,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2735.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2818.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3643.0,
+   "what": "Recap"
+  },
+  {
+   "at": 3648.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 21"
+  },
+  {
+   "at": 4469.5,
+   "what": "Recap: Cover to Cover \u00b7 Day 11"
+  },
+  {
+   "at": 5466.2,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5476.9,
+   "what": "Recap: Hebrew Word Study \u00b7 Adam"
+  },
+  {
+   "at": 5534.7,
+   "what": "Recap: The Family Line \u00b7 Part 2 \u00b7 Japheth's Children"
+  },
+  {
+   "at": 5700.6,
+   "what": "Recap: Cover to Cover \u00b7 Day 12"
+  },
+  {
+   "at": 6560.9,
+   "what": "Recap: Hebrew Word Study \u00b7 Ot"
+  },
+  {
+   "at": 6617.8,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 3"
+  },
+  {
+   "at": 6802.3,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 6814.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8112.1,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8123.3,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8188.0,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10770.7,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-12",
+   "series": "Cover to Cover",
+   "title": "Day 21",
+   "ref": "vids-b3:v/CtC_Day21.mp4"
+  },
+  {
+   "air": "2026-12-02",
+   "series": "Cover to Cover",
+   "title": "Day 11",
+   "ref": "cc-redo:Day11_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-02",
+   "series": "Hebrew Word Study",
+   "title": "Adam",
+   "ref": "v2-videos:v/HW4_Adam.mp4"
+  },
+  {
+   "air": "2026-12-02",
+   "series": "The Family Line",
+   "title": "Part 2 \u00b7 Japheth's Children",
+   "ref": "v2-videos:v/FamilyLine_P2.mp4"
+  },
+  {
+   "air": "2026-12-03",
+   "series": "Cover to Cover",
+   "title": "Day 12",
+   "ref": "cc-redo:Day12_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-03",
+   "series": "Hebrew Word Study",
+   "title": "Ot",
+   "ref": "v2-videos:v/HW5_Ot.mp4"
+  },
+  {
+   "air": "2026-12-03",
+   "series": "Sharp Tongues",
+   "title": "Episode 3",
+   "ref": "v2-videos:v/Sharp_Ep3.mp4"
+  }
+ ],
+ "snippets": []
+}
