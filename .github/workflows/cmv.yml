@@ -1,0 +1,32 @@
+name: cm-voice
+on: { push: { branches: [cm-voice] } }
+permissions: { contents: write }
+jobs:
+  tr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get install -y -q ffmpeg && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q faster-whisper demucs soundfile
+      - run: mkdir -p out && python3 gen/tr.py > out/tr_log.txt 2>&1 || true
+      - run: |
+          for f in clips/*.mp4; do k=$(basename $f .mp4); ffmpeg -v error -y -i $f -ar 44100 -ac 2 w_$k.wav; python3 -m demucs --two-stems=vocals -n htdemucs -o sep w_$k.wav >> out/demucs_log.txt 2>&1 || true; cp sep/htdemucs/w_$k/no_vocals.wav out/${k}_music.wav || true; cp sep/htdemucs/w_$k/vocals.wav out/${k}_vox.wav || true; done
+      - if: always()
+        run: |
+          git config user.name "fnf"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan cm-voice-out-tr && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin cm-voice-out-tr
+  her:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: git fetch -q --depth 1 origin voice-cine2 && git show FETCH_HEAD:gen/her.wav > gen/her.wav
+      - run: sudo apt-get install -y -q ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; python3 gen/her.py > out/her_log.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "fnf"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan cm-voice-out-her && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin cm-voice-out-her
