@@ -1,0 +1,17 @@
+name: p4am-music
+on: { push: { branches: [p4am-music] } }
+permissions: { contents: write }
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { k: [a1, a2, a3, a4] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==4.44.2 scipy
+      - run: K=${{ matrix.k }} python3 music.py
+      - run: |
+          git config user.name fnf; git config user.email noreply@anthropic.com
+          for i in 1 2 3 4 5; do git fetch -q origin p4am-music-out 2>/dev/null && git checkout -q -B o FETCH_HEAD || git checkout -q --orphan o; git rm -rq --cached . 2>/dev/null; cp out/*.wav . ; git add -f ${{ matrix.k }}.wav && git commit -qm ${{ matrix.k }} && git push -q origin o:p4am-music-out && break; sleep $((RANDOM%20+5)); done
