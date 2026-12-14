@@ -1,0 +1,18 @@
+name: it-v1
+on: { push: { branches: [it-v1] } }
+permissions: { contents: write }
+jobs:
+  her:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: git fetch -q --depth 1 origin voice-cine2 && git show FETCH_HEAD:gen/her.wav > gen/her.wav
+      - run: sudo apt-get install -y -q ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; python3 gen/her.py > out/her_log.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name fnf; git config user.email noreply@anthropic.com
+          git checkout --orphan it-vout1 && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin it-vout1
