@@ -1,10 +1,10 @@
-name: prod3
-on: { push: { branches: [prod3] } }
+name: prod4
+on: { push: { branches: [prod4] } }
 permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "comforter", "s": "c01"}, {"ep": "loaves", "s": "c04"}, {"ep": "loaves", "s": "c09"}, {"ep": "loaves", "s": "c10"}, {"ep": "magdalene", "s": "c01"}, {"ep": "magdalene", "s": "c08"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "sa", "s": "sg4_b"}, {"ep": "sa", "s": "sg5_a"}, {"ep": "sa", "s": "sg5_c"}, {"ep": "sa", "s": "sg6_b"}, {"ep": "sa", "s": "st3_a"}] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client; SEED=8853 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
@@ -17,7 +17,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "comforter", "s": "c01"}, {"ep": "loaves", "s": "c04"}, {"ep": "loaves", "s": "c09"}, {"ep": "loaves", "s": "c10"}, {"ep": "magdalene", "s": "c01"}, {"ep": "magdalene", "s": "c08"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "sa", "s": "sg4_a"}, {"ep": "sa", "s": "sg4_b"}, {"ep": "sa", "s": "sg4_c"}, {"ep": "sa", "s": "sg5_a"}, {"ep": "sa", "s": "sg5_b"}, {"ep": "sa", "s": "sg5_c"}, {"ep": "sa", "s": "sg6_a"}, {"ep": "sa", "s": "sg6_b"}, {"ep": "sa", "s": "sg6_c"}, {"ep": "sa", "s": "st2_a"}, {"ep": "sa", "s": "st2_b"}, {"ep": "sa", "s": "st2_c"}, {"ep": "sa", "s": "st3_a"}, {"ep": "sa", "s": "st3_b"}, {"ep": "sa", "s": "st3_c"}, {"ep": "sa", "s": "st4_a"}, {"ep": "sa", "s": "st4_b"}, {"ep": "sa", "s": "st4_c"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
