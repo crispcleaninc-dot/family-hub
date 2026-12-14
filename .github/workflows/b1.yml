@@ -1,13 +1,39 @@
-name: prod1
-on: { push: { branches: [prod1] } }
+name: v2-batch7
+on: { push: { branches: [v2-batch7] } }
 permissions: { contents: write }
 jobs:
-  img:
+  f5:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "jesusdeliverer", "s": "c01"}, {"ep": "fe4", "s": "fe4_e"}, {"ep": "fe5", "s": "fe5_b"}] } }
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { include: [{"ep": "comforter", "k": "en0"}, {"ep": "loaves", "k": "en0"}, {"ep": "magdalene", "k": "en0"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=7731 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
+  tts:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, matrix: { ep: ["comforter","loaves","magdalene"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: mkdir -p out; pip install -q edge-tts faster-whisper && EP=${{ matrix.ep }} python3 ep/tts.py > out/tts_log.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-tts && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-tts
+  img:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "comforter", "s": "c01"}, {"ep": "comforter", "s": "c02"}, {"ep": "comforter", "s": "c03"}, {"ep": "comforter", "s": "c04"}, {"ep": "comforter", "s": "c05"}, {"ep": "comforter", "s": "c06"}, {"ep": "comforter", "s": "c07"}, {"ep": "comforter", "s": "c08"}, {"ep": "comforter", "s": "c09"}, {"ep": "comforter", "s": "c10"}, {"ep": "loaves", "s": "c01"}, {"ep": "loaves", "s": "c02"}, {"ep": "loaves", "s": "c03"}, {"ep": "loaves", "s": "c04"}, {"ep": "loaves", "s": "c05"}, {"ep": "loaves", "s": "c06"}, {"ep": "loaves", "s": "c07"}, {"ep": "loaves", "s": "c08"}, {"ep": "loaves", "s": "c09"}, {"ep": "loaves", "s": "c10"}, {"ep": "loaves", "s": "c11"}, {"ep": "magdalene", "s": "c01"}, {"ep": "magdalene", "s": "c02"}, {"ep": "magdalene", "s": "c03"}, {"ep": "magdalene", "s": "c04"}, {"ep": "magdalene", "s": "c05"}, {"ep": "magdalene", "s": "c06"}, {"ep": "magdalene", "s": "c07"}, {"ep": "magdalene", "s": "c08"}, {"ep": "magdalene", "s": "c09"}, {"ep": "magdalene", "s": "c10"}, {"ep": "jesusdeliverer", "s": "c01"}] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client; SEED=4417 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -17,7 +43,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "jesusdeliverer", "s": "c01"}, {"ep": "fe4", "s": "fe4_e"}, {"ep": "fe5", "s": "fe5_b"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "comforter", "s": "c01"}, {"ep": "comforter", "s": "c02"}, {"ep": "comforter", "s": "c03"}, {"ep": "comforter", "s": "c04"}, {"ep": "comforter", "s": "c05"}, {"ep": "comforter", "s": "c06"}, {"ep": "comforter", "s": "c07"}, {"ep": "comforter", "s": "c08"}, {"ep": "comforter", "s": "c09"}, {"ep": "comforter", "s": "c10"}, {"ep": "loaves", "s": "c01"}, {"ep": "loaves", "s": "c02"}, {"ep": "loaves", "s": "c03"}, {"ep": "loaves", "s": "c04"}, {"ep": "loaves", "s": "c05"}, {"ep": "loaves", "s": "c06"}, {"ep": "loaves", "s": "c07"}, {"ep": "loaves", "s": "c08"}, {"ep": "loaves", "s": "c09"}, {"ep": "loaves", "s": "c10"}, {"ep": "loaves", "s": "c11"}, {"ep": "magdalene", "s": "c01"}, {"ep": "magdalene", "s": "c02"}, {"ep": "magdalene", "s": "c03"}, {"ep": "magdalene", "s": "c04"}, {"ep": "magdalene", "s": "c05"}, {"ep": "magdalene", "s": "c06"}, {"ep": "magdalene", "s": "c07"}, {"ep": "magdalene", "s": "c08"}, {"ep": "magdalene", "s": "c09"}, {"ep": "magdalene", "s": "c10"}, {"ep": "jesusdeliverer", "s": "c01"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
