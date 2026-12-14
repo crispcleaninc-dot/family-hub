@@ -1,0 +1,10 @@
+zerogpu-aoti/wan2-2-fp8da-aoti-faster fail You have exceeded your ZeroGPU quota (68s requested vs. 24s left). Try again in 13:19:04. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+r3gm/wan2-2-fp8da-aoti-preview2 fail No value provided for required argument: last_image
+zerogpu-aoti/wan2-2-fp8da-aoti fail The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+linoyts/wan2-2-i2v-rCM fail You have exceeded your ZeroGPU quota (68s requested vs. 24s left). Try again in 13:18:02. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+KingNish/wan2-2-fast fail You have exceeded your ZeroGPU quota (75s requested vs. 24s left). Try again in 13:17:40. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+zerogpu-aoti/wan2-2-fp8da-aoti-faster fail You have exceeded your ZeroGPU quota (68s requested vs. 24s left). Try again in 13:13:19. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+r3gm/wan2-2-fp8da-aoti-preview2 fail No value provided for required argument: last_image
+zerogpu-aoti/wan2-2-fp8da-aoti fail The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+linoyts/wan2-2-i2v-rCM fail You have exceeded your ZeroGPU quota (68s requested vs. 24s left). Try again in 13:12:16. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+KingNish/wan2-2-fast fail You have exceeded your ZeroGPU quota (75s requested vs. 24s left). Try again in 13:11:55. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
