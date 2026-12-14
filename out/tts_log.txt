@@ -1,0 +1,9 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+j01__en-GB-RyanNeural ok
+j01__en-US-AndrewMultilingualNeural ok
+m01__en-GB-SoniaNeural ok
+m01__en-US-AvaMultilingualNeural ok
+j01__en-GB-RyanNeural.mp3 => Mary
+j01__en-US-AndrewMultilingualNeural.mp3 => Mary.
+m01__en-GB-SoniaNeural.mp3 => Rabboni
+m01__en-US-AvaMultilingualNeural.mp3 => Rabboni
