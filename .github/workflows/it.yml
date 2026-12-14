@@ -1,5 +1,5 @@
 name: it-img
-on: { push: { branches: [it-img2] } }
+on: { push: { branches: [it-img3] } }
 permissions: { contents: write }
 jobs:
   img:
@@ -10,8 +10,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: pip install -q gradio_client
-      - run: KEYS=it1b,it1c,it1d,it1e,it1f,it1v,it1w python3 gen/img.py
+      - run: KEYS=it1b,it1e,it1f,it1v,it1w,it1a,it1m,wp_b,wp_e,wp_f,it2a,it3a,it4a,it5a,it6a,it2m,it3m,it4m,it5m,it6m python3 gen/img.py
       - if: always()
         run: |
           git config user.name fnf; git config user.email noreply@anthropic.com
-          git checkout --orphan it-img-out2 && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin it-img-out2
+          git checkout --orphan it-img-out3 && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin it-img-out3
