@@ -1,5 +1,5 @@
-name: v2-batch7
-on: { push: { branches: [v2-batch7] } }
+name: prod2
+on: { push: { branches: [prod2] } }
 permissions: { contents: write }
 jobs:
   f5:
