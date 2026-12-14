@@ -91,7 +91,7 @@ def reel_card(r, path):
         for ln in wrap(d, 'THINK ON THIS  \u00b7  ' + th, F('sans.ttf', 20), wd)[:2]: items.append((x0, y, ln, F('sans.ttf', 20), GOLD2)); y += 28
     if r.get('founder'): items.append((x0, H - 92, 'Read by the founder', F('sans.ttf', 18), GOLD2))
     items.append((x0, H - 62, 'Community Covenant  \u00b7  covenant.crispusmundo.com', F('sans.ttf', 18), (215, 205, 232)))
-    items.append((W - 370, H - 34, 'Photos: Unsplash  \u00b7  Voices: AI-made', F('sans.ttf', 14), (200, 190, 220)))
+    items.append((W - 370, H - 34, 'Photos: Unsplash', F('sans.ttf', 14), (200, 190, 220)))
     sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
     for x, yy, t, f, c in items: sd.text((x, yy), t, font=f, fill=(0, 0, 0, 210))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(4))); d = ImageDraw.Draw(im)
@@ -181,7 +181,9 @@ def ad_check():
 def seg(path, label):
     ad_check()
     prog.append(dict(at=round(sum(s[1] for s in segs), 1), what=label)); segs.append((path, dur(path)))
-intro = os.path.join(WD, "intro.mp4"); norm(fetch("stream-intro:Community_Covenant_Intro.mp4"), intro)
+_ir = fetch("stream-intro:Community_Covenant_Intro.mp4"); _ic = os.path.join(WD, "intro_clean.mp4")
+run(["ffmpeg", "-y", "-v", "error", "-i", _ir, "-vf", "delogo=x=1150:y=1018:w=340:h=44", "-c:a", "copy", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", _ic])  # no on-screen AI text (her Dec 13 rule)
+intro = os.path.join(WD, "intro.mp4"); norm(_ic, intro)
 ID = dur(intro)
 seg(intro, 'Welcome · Community Covenant')
 tgt = 3600 - ID - 6; k = 0
