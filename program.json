@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-15",
+ "seconds": 10842.657,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2706.0,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2725.0,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2806.0,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3616.0,
+   "what": "Recap"
+  },
+  {
+   "at": 3621.0,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 4"
+  },
+  {
+   "at": 3798.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 16"
+  },
+  {
+   "at": 4549.2,
+   "what": "Recap: Hebrew Word Study \u00b7 Tselem"
+  },
+  {
+   "at": 4599.8,
+   "what": "Recap: Cover to Cover \u00b7 Day 17"
+  },
+  {
+   "at": 5631.2,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5644.7,
+   "what": "Recap: Hebrew Word Study \u00b7 Nephesh"
+  },
+  {
+   "at": 5693.2,
+   "what": "Recap: The Feasts of the Lord \u00b7 Part 2"
+  },
+  {
+   "at": 5866.7,
+   "what": "Recap: Cover to Cover \u00b7 Day 18"
+  },
+  {
+   "at": 6778.1,
+   "what": "Recap: Hebrew Word Study \u00b7 Ezer"
+  },
+  {
+   "at": 6829.5,
+   "what": "Recap: The Family Line \u00b7 Part 3"
+  },
+  {
+   "at": 7013.2,
+   "what": "Recap: God Sends a Deliverer \u00b7 Moses"
+  },
+  {
+   "at": 7146.2,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 7158.3,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8102.9,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8113.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8199.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10801.3,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 10812.6,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-06",
+   "series": "Sharp Tongues",
+   "title": "Episode 4",
+   "ref": "v2-videos:v/Sharp_Ep4.mp4"
+  },
+  {
+   "air": "2026-12-07",
+   "series": "Cover to Cover",
+   "title": "Day 16",
+   "ref": "vids-b3:v/CtC_Day16.mp4"
+  },
+  {
+   "air": "2026-12-07",
+   "series": "Hebrew Word Study",
+   "title": "Tselem",
+   "ref": "v2-videos:v/HW9_Tselem.mp4"
+  },
+  {
+   "air": "2026-12-08",
+   "series": "Cover to Cover",
+   "title": "Day 17",
+   "ref": "vids-b3:v/CtC_Day17.mp4"
+  },
+  {
+   "air": "2026-12-08",
+   "series": "Hebrew Word Study",
+   "title": "Nephesh",
+   "ref": "v2-videos:v/HW10_Nephesh.mp4"
+  },
+  {
+   "air": "2026-12-08",
+   "series": "The Feasts of the Lord",
+   "title": "Part 2",
+   "ref": "v2-videos:v/Feasts_P2.mp4"
+  },
+  {
+   "air": "2026-12-09",
+   "series": "Cover to Cover",
+   "title": "Day 18",
+   "ref": "vids-b3:v/CtC_Day18.mp4"
+  },
+  {
+   "air": "2026-12-09",
+   "series": "Hebrew Word Study",
+   "title": "Ezer",
+   "ref": "v2-videos:v/HW11_Ezer.mp4"
+  },
+  {
+   "air": "2026-12-09",
+   "series": "The Family Line",
+   "title": "Part 3",
+   "ref": "v2-videos:v/FamilyLine_P3.mp4"
+  },
+  {
+   "air": "2026-12-09",
+   "series": "God Sends a Deliverer",
+   "title": "Moses",
+   "ref": "vids-b3:v/Moses_Deliverer_Ep3.mp4"
+  }
+ ],
+ "snippets": []
+}
