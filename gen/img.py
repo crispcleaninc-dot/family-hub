@@ -20,6 +20,13 @@ P = {
  'it3m':('a Black woman walking out of an office building carrying a small box of her desk things, looking up at the sky, morning light, '+V, 1344,768),
  'it4m':('a Black family driving at dusk on a long empty highway, seen from behind, a packed car, road stretching toward the sunset, '+V, 1344,768),
  'it5m':('two Black women, a younger and an older, hugging tightly beside a car at a gas station on a long road trip, emotional, golden hour, '+V, 1344,768),
+ 'it1b':('ravens bringing bread and meat in their beaks to the prophet Elijah, a bearded man in a rough mantle sitting by a flowing brook in a rocky ravine at morning, '+V+ANC, 1344,768),
+ 'it1c':('close-up of a dry cracked streambed with a few last puddles drying in the sun, smooth stones, a single worn leather sandal print, harsh light, '+V+', no people', 1344,768),
+ 'it1d':('Elijah, a bearded prophet in a rough mantle with a walking staff, walking away from a dry ravine along a road toward a distant coastal town at sunrise, seen from behind, '+V+ANC, 1344,768),
+ 'it1e':('a poor widow at the gate of an ancient stone town gathering two sticks, holding a small clay jar of meal, her young son beside her, evening light, '+V+ANC, 1344,768),
+ 'it1f':('inside a simple stone house, a widow pouring oil from a small clay cruse into a bowl of flour, the jar still full, lamp light, a bearded prophet seated nearby, '+V+ANC, 1344,768),
+ 'it1v':('the prophet Elijah, a weathered bearded man in a rough mantle, sitting beside a dried-up brook bed of cracked stones in a rocky ravine, looking up to the sky, '+V+ANC, 768,1344),
+ 'it1w':('a tired Black woman sitting on the floor of an emptying apartment surrounded by moving boxes at dawn, holding a coffee mug, quiet and thoughtful, '+V, 768,1344),
  'it6m':('a Black woman unlocking the door of a new small apartment, sunlight pouring in, a few boxes on the floor, a hopeful smile, '+V, 1344,768),
 }
 NEG = ', no text, no letters, no watermark, natural hands'
