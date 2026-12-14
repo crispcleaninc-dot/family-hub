@@ -1,5 +1,5 @@
 name: p4am-gen
-on: { push: { branches: [p4am-gen] } }
+on: { push: { branches: [p4am-gen2] } }
 permissions: { contents: write }
 jobs:
   her:
@@ -15,4 +15,4 @@ jobs:
       - if: always()
         run: |
           git config user.name fnf; git config user.email noreply@anthropic.com
-          git checkout --orphan p4am-out-her && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin p4am-out-her
+          git checkout --orphan p4am-out-her2 && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin p4am-out-her2
