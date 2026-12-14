@@ -1,0 +1,24 @@
+s7 0 et a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [17:37<17:37, 1057.84s/it]
+100%|██████████| 2/2 [17:37<00:00, 528.92s/it] 
+
+k1 0  set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [07:55<00:00, 475.08s/it]
+100%|██████████| 1/1 [07:55<00:00, 475.08s/it]
+
+k2 0  set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [09:01<00:00, 541.20s/it]
+100%|██████████| 1/1 [09:01<00:00, 541.20s/it]
+
+k3 0  set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+100%|██████████| 1/1 [13:17<00:00, 797.46s/it]
+100%|██████████| 1/1 [13:17<00:00, 797.46s/it]
+
