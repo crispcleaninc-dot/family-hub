@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-14",
+ "seconds": 10800.731479,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2707.2,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2719.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2784.3,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3628.0,
+   "what": "Recap"
+  },
+  {
+   "at": 3633.0,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 6"
+  },
+  {
+   "at": 3821.4,
+   "what": "Recap: God Sends a Deliverer \u00b7 Esther"
+  },
+  {
+   "at": 3968.4,
+   "what": "Recap: Cover to Cover \u00b7 Day 13"
+  },
+  {
+   "at": 5013.7,
+   "what": "Recap: Hebrew Word Study \u00b7 Tav"
+  },
+  {
+   "at": 5082.0,
+   "what": "Recap: Apocrypha Friday \u00b7 Great Is Truth"
+  },
+  {
+   "at": 5239.5,
+   "what": "Recap: Cover to Cover \u00b7 Day 14"
+  },
+  {
+   "at": 6094.7,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 6108.7,
+   "what": "Recap: Hebrew Word Study \u00b7 Or"
+  },
+  {
+   "at": 6162.2,
+   "what": "Recap: Power of the Tongue \u00b7 Part 1"
+  },
+  {
+   "at": 6194.6,
+   "what": "Recap: Cover to Cover \u00b7 Day 15"
+  },
+  {
+   "at": 7192.8,
+   "what": "Recap: Hebrew Word Study \u00b7 Tov"
+  },
+  {
+   "at": 7245.5,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 7257.6,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8106.8,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8117.8,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8196.0,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10770.7,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-13",
+   "series": "Sharp Tongues",
+   "title": "Episode 6",
+   "ref": "v2-videos:v/Sharp_Ep6.mp4"
+  },
+  {
+   "air": "2026-12-13",
+   "series": "God Sends a Deliverer",
+   "title": "Esther",
+   "ref": "esther-out:Esther_Deliverer_Ep4.mp4"
+  },
+  {
+   "air": "2026-12-04",
+   "series": "Cover to Cover",
+   "title": "Day 13",
+   "ref": "cc-redo:Day13_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-04",
+   "series": "Hebrew Word Study",
+   "title": "Tav",
+   "ref": "v2-videos:v/HW6_Tav_v2.mp4"
+  },
+  {
+   "air": "2026-12-04",
+   "series": "Apocrypha Friday",
+   "title": "Great Is Truth",
+   "ref": "v2-videos:v/Esdras_GreatIsTruth.mp4"
+  },
+  {
+   "air": "2026-12-05",
+   "series": "Cover to Cover",
+   "title": "Day 14",
+   "ref": "fnfd2-vid-14:out/Day14_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-05",
+   "series": "Hebrew Word Study",
+   "title": "Or",
+   "ref": "v2-videos:v/HW7_Or.mp4"
+  },
+  {
+   "air": "2026-12-05",
+   "series": "Power of the Tongue",
+   "title": "Part 1",
+   "ref": "v2-videos:v/PoT_Part1_fixed.mp4"
+  },
+  {
+   "air": "2026-12-06",
+   "series": "Cover to Cover",
+   "title": "Day 15",
+   "ref": "vids-b3:v/CtC_Day15.mp4"
+  },
+  {
+   "air": "2026-12-06",
+   "series": "Hebrew Word Study",
+   "title": "Tov",
+   "ref": "v2-videos:v/HW8_Tov.mp4"
+  }
+ ],
+ "snippets": []
+}
