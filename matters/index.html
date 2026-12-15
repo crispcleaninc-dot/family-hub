@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_blank">
+  <meta charset="UTF-8">
+  <title>MatterMind</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101828">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    :root{
+      --navy:#101828; --navy2:#172554; --indigo:#3538cd; --indigo2:#6172f3;
+      --blue50:#eef4ff; --bg:#f3f6fb; --card:#ffffff; --text:#101828;
+      --muted:#667085; --line:#e4e7ec; --green:#067647; --greenbg:#ecfdf3;
+      --amber:#b54708; --amberbg:#fffaeb; --red:#b42318; --redbg:#fef3f2;
+      --shadow:0 8px 30px rgba(16,24,40,.08);
+      --purple:#6d28d9; --purplebg:#f5f3ff;
+      --teal:#0891b2; --tealbg:#ecfeff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+
+    .app{display:grid;grid-template-columns:285px 1fr;min-height:100vh}
+    .sidebar{background:var(--navy);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+    .brand{padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .brand-mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(145deg,#8098f9,#3538cd);display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:11px}
+    .brand h1{font-size:18px;margin:0 0 3px}.brand p{font-size:11px;color:#98a2b3}
+    .side-actions{padding:14px 12px}
+    .btn-new{width:100%;border:0;border-radius:10px;padding:11px 14px;background:#fff;color:var(--navy);font-weight:750;text-align:left;font-size:13px}
+    .matter-list{flex:1;overflow:auto;padding:4px 8px 20px}
+    .side-label{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#667085;padding:10px 9px}
+    .matter-side{padding:10px 11px;margin:2px 0;border-radius:9px;color:#d0d5dd;cursor:pointer;border:1px solid transparent}
+    .matter-side:hover{background:rgba(255,255,255,.05)}
+    .matter-side.active{background:rgba(97,114,243,.18);border-color:rgba(128,152,249,.3);color:#fff}
+    .matter-side .t{font-weight:650;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .matter-side .s{font-size:10px;color:#98a2b3;margin-top:4px;display:flex;justify-content:space-between}
+    .side-footer{padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+    .side-footer button{background:transparent;color:#d0d5dd;border:0;padding:9px;width:100%;text-align:left;border-radius:7px;font-size:12px}
+    .side-footer button:hover{background:rgba(255,255,255,.06)}
+
+    .main{min-width:0}
+    .topbar{height:62px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:20}
+    .top-title{font-weight:750;font-size:14px}
+    .top-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .badge{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#f2f4f7;color:#475467}
+    .badge.green{background:var(--greenbg);color:var(--green)}
+    .badge.red{background:var(--redbg);color:var(--red)}
+    .content{padding:24px 26px 55px;max-width:1500px;margin:0 auto}
+
+    /* STATS */
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin:20px 0 24px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(16,24,40,.025)}
+    .stat .label{font-size:11px;color:var(--muted);font-weight:600}.stat .num{font-size:26px;font-weight:800;margin-top:7px}
+    .stat.overdue .num{color:var(--red)}
+    .welcome{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;gap:20px}
+    .welcome h2{font-size:26px;line-height:1.2;margin-bottom:6px}.welcome p{color:var(--muted);font-size:13px}
+    .empty-hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:50px;text-align:center;box-shadow:var(--shadow)}
+    .hero-icon{width:60px;height:60px;border-radius:16px;background:var(--blue50);color:var(--indigo);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px}
+    .empty-hero h3{margin-bottom:9px;font-size:21px}.empty-hero p{max-width:540px;margin:0 auto 20px;color:var(--muted);line-height:1.6;font-size:13px}
+
+    /* MATTER HEADER */
+    .matter-header{background:linear-gradient(120deg,#101828 0%,#172554 62%,#312e81 100%);color:#fff;border-radius:18px;padding:22px 26px;box-shadow:var(--shadow);margin-bottom:16px}
+    .matter-head-row{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+    .matter-kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#c7d7fe;font-weight:750}
+    .matter-header h2{font-size:24px;margin:6px 0 7px}.matter-meta{color:#cbd5e1;font-size:12px;display:flex;gap:14px;flex-wrap:wrap}
+    .header-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+
+    /* BUTTONS */
+    .btn{border:1px solid var(--line);background:#fff;color:#344054;padding:8px 12px;border-radius:8px;font-weight:700;font-size:11px;transition:.15s}
+    .btn:hover{filter:brightness(.97)}
+    .btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+    .btn.dark{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+    .btn.danger{color:var(--red);border-color:#fecdca;background:#fff}
+    .btn.success{background:var(--green);border-color:var(--green);color:#fff}
+    .btn.amber{background:var(--amber);border-color:var(--amber);color:#fff}
+    .btn.ghost{background:transparent;border-color:transparent}
+    .btn.small{padding:5px 8px;font-size:10px}
+    .btn.icon-btn{width:28px;height:28px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+
+    .tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);padding:4px;border-radius:11px;overflow:auto;margin-bottom:16px}
+    .tab{border:0;background:transparent;color:#667085;padding:8px 11px;border-radius:7px;font-size:11px;font-weight:700;white-space:nowrap}
+    .tab.active{background:var(--blue50);color:var(--indigo)}
+
+    /* GRID & CARDS */
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 2px 8px rgba(16,24,40,.025)}
+    .card h3{font-size:13px;margin-bottom:12px;font-weight:750}
+    .value{font-size:13px;line-height:1.55;color:#344054;white-space:pre-wrap}
+    .muted{color:var(--muted)}
+    .small-note{font-size:11px;color:var(--muted);line-height:1.45}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:2px 0 13px}
+    .section-title h3{margin:0;font-size:17px;font-weight:750}
+    .progress{height:7px;background:#eaecf0;border-radius:99px;overflow:hidden}
+    .progress>div{height:100%;background:var(--indigo);border-radius:99px;transition:width .4s}
+    .actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+
+    /* ─── ISSUES TAB ─── */
+    .issue-filter-strip{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+    .filter-btn{border:1px solid var(--line);background:#fff;color:#475467;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer}
+    .filter-btn.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+    .filter-btn.resolved-btn.active{background:var(--green);border-color:var(--green);color:#fff}
+    .filter-btn.nonissue-btn.active{background:var(--muted);border-color:var(--muted);color:#fff}
+    .issue-count-badges{display:flex;gap:8px;margin-left:auto}
+    .count-badge{font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px}
+    .count-badge.active-c{background:#e0e7ff;color:var(--indigo)}
+    .count-badge.resolved-c{background:var(--greenbg);color:var(--green)}
+    .count-badge.ni-c{background:#f1f5f9;color:var(--muted)}
+
+    .tree-item{border:1px solid var(--line);border-radius:11px;background:#fff;margin:7px 0;overflow:hidden;transition:.2s}
+    .tree-item.resolved-issue{border-color:#bbf7d0;background:#f0fdf4}
+    .tree-item.nonissue-issue{border-color:#e2e8f0;background:#f8fafc;opacity:.7}
+    .tree-header{padding:12px 13px;display:flex;align-items:flex-start;gap:10px}
+    .tree-status-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0}
+    .tree-status-dot.active-dot{background:var(--indigo)}
+    .tree-status-dot.resolved-dot{background:var(--green)}
+    .tree-status-dot.ni-dot{background:#94a3b8}
+    .tree-body{flex:1;min-width:0}
+    .tree-title{font-weight:750;font-size:13px;display:flex;align-items:center;gap:8px}
+    .issue-status-pill{font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+    .issue-status-pill.active-pill{background:#e0e7ff;color:var(--indigo)}
+    .issue-status-pill.resolved-pill{background:var(--greenbg);color:var(--green)}
+    .issue-status-pill.ni-pill{background:#f1f5f9;color:#64748b}
+    .tree-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+    .tree-actions{display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;align-items:flex-start}
+    .logic-panel{padding:12px 13px 13px 32px;border-top:1px solid var(--line);background:#fafbff;display:none}
+    .logic-panel.show{display:block}
+    .logic-text{font-size:12px;line-height:1.6;color:#344054;white-space:pre-wrap}
+    .tree-children{margin-left:20px;border-left:2px solid #e0e7ff;padding-left:10px;margin-bottom:6px}
+
+    /* ─── TASKS TAB ─── */
+    .task{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:flex-start;transition:.2s}
+    .task.completing{opacity:.6;filter:blur(.5px)}
+    .check{width:20px;height:20px;border-radius:6px;border:2px solid #cfd4dc;background:#fff;margin-top:1px;flex-shrink:0;position:relative;transition:.2s}
+    .check.done{background:var(--green);border-color:var(--green)}
+    .check.done:after{content:"✓";color:#fff;position:absolute;font-size:12px;left:3px;top:0}
+    .task-title{font-size:12px;font-weight:750}
+    .task-details{font-size:11px;color:var(--muted);line-height:1.45;margin-top:4px}
+    .due{font-size:10px;font-weight:750;padding:5px 7px;border-radius:6px;background:#f2f4f7;color:#475467;white-space:nowrap}
+    .due.overdue{background:var(--redbg);color:var(--red)}
+    .due.soon{background:var(--amberbg);color:var(--amber)}
+
+    /* Tasks — status messages */
+    .task-status-bar{background:#eef4ff;border:1px solid #c7d7fe;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-size:12px;color:#3538cd}
+    .task-status-bar.success{background:var(--greenbg);border-color:#bbf7d0;color:var(--green)}
+    .task-status-bar.warning{background:var(--amberbg);border-color:#fde68a;color:var(--amber)}
+    .task-status-bar .status-icon{font-size:18px}
+
+    /* ─── REQUIREMENTS TAB ─── */
+    .req-header-bar{background:linear-gradient(120deg,#f8faff,#eef4ff);border:1px solid #c7d7fe;border-radius:12px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .req-score{display:flex;align-items:center;gap:14px}
+    .req-score-num{font-size:28px;font-weight:800;color:var(--indigo)}
+    .req-score-label{font-size:11px;color:#475467;line-height:1.4}
+    .req-score-bar{width:120px}
+    .req-filter{display:flex;gap:6px;flex-wrap:wrap}
+    .req-group{margin-bottom:12px}
+    .req-group-label{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:8px 0 5px;border-bottom:1px solid var(--line);margin-bottom:6px}
+    .req-row{display:grid;grid-template-columns:auto 1.4fr .6fr .5fr 1.6fr auto;gap:8px;padding:9px 10px;border-bottom:1px solid #f9fafb;align-items:center;font-size:11px;border-radius:7px;transition:.15s}
+    .req-row:hover{background:#fafbff}
+    .req-row.head{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:750;background:#f9fafb;border-radius:8px;padding:6px 10px}
+    .req-checkbox{width:16px;height:16px;border-radius:4px;border:2px solid #d0d5dd;background:#fff;cursor:pointer;position:relative;flex-shrink:0;transition:.15s}
+    .req-checkbox.req-done{background:var(--green);border-color:var(--green)}
+    .req-checkbox.req-done:after{content:"✓";color:#fff;position:absolute;font-size:9px;left:2px;top:-1px}
+    .pill{display:inline-block;padding:3px 7px;border-radius:999px;font-size:9px;font-weight:800;background:#f2f4f7;color:#475467}
+    .pill.high{background:var(--redbg);color:var(--red)}
+    .pill.complete{background:var(--greenbg);color:var(--green)}
+    .pill.missing{background:var(--amberbg);color:var(--amber)}
+    .pill.recommended{background:var(--tealbg);color:var(--teal)}
+    .pill.possibly{background:var(--purplebg);color:var(--purple)}
+
+    /* ─── TIMELINE ─── */
+    .timeline-filter{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+    .tl-filter-btn{font-size:10px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#475467;cursor:pointer}
+    .tl-filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .timeline{position:relative;margin-left:7px}
+    .event{position:relative;padding:0 0 16px 24px;border-left:2px solid #e4e7ec}
+    .event:last-child{border-left-color:transparent}
+    .event:before{content:"";position:absolute;left:-5px;top:2px;width:8px;height:8px;border-radius:99px;border:2px solid #fff;box-shadow:0 0 0 1px #c7d7fe}
+    .event.type-Task:before{background:#3538cd}
+    .event.type-Document:before{background:#0891b2}
+    .event.type-Requirement:before{background:#059669}
+    .event.type-AI:before{background:#9333ea}
+    .event.type-Issue:before{background:#d97706}
+    .event.type-Appointment:before{background:#e11d48}
+    .event.type-Matter:before{background:#101828}
+    .event.type-Deadline:before{background:#dc2626}
+    .event:before{background:#6172f3}
+    .event-date{font-size:10px;color:var(--muted);font-weight:750;text-transform:uppercase}
+    .event-title{font-size:12px;font-weight:750;margin-top:3px}
+    .event-details{font-size:11px;color:var(--muted);line-height:1.45;margin-top:3px}
+    .event-type-tag{font-size:9px;font-weight:800;padding:2px 6px;border-radius:999px;background:#f2f4f7;color:#475467;margin-left:6px;vertical-align:middle}
+
+    /* ─── AI TAB ─── */
+    .track-banner{background:linear-gradient(135deg,#eef4ff,#f9f5ff);border:1px solid #c7d7fe;border-radius:14px;padding:16px;margin-bottom:14px}
+    .track-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .track-status{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.6px;background:#eef4ff;color:var(--indigo)}
+    .track-status.urgent{background:var(--redbg);color:var(--red)}
+    .track-status.attention{background:var(--amberbg);color:var(--amber)}
+    .track-status.ontrack{background:var(--greenbg);color:var(--green)}
+    .track-status.action{background:var(--purplebg);color:var(--purple)}
+    .next-step{border-left:3px solid #6172f3;padding:6px 0 6px 11px;margin:6px 0}
+    .next-step strong{font-size:11px}.next-step div{font-size:11px;color:#667085;line-height:1.45;margin-top:3px}
+    .ai-hero{background:linear-gradient(125deg,#eef4ff,#f5f3ff);border:1px solid #c7d7fe;border-radius:14px;padding:18px}
+    .ai-hero h3{margin-bottom:5px;color:#312e81;font-size:14px}.ai-hero p{color:#475467;font-size:12px;line-height:1.5}
+    .ai-output{margin-top:13px}
+    .ai-group{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:9px}
+    .ai-group h4{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:#475467;margin-bottom:8px;font-weight:750}
+    .ai-group ul{padding-left:16px;color:#344054;font-size:12px;line-height:1.6}
+    .ai-answer{white-space:pre-wrap;line-height:1.6;font-size:12px}
+    .askbar{display:flex;gap:7px;margin-top:11px}.askbar input{flex:1}
+
+    /* AI Step progress */
+    .ai-steps-progress{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+    .ai-step-row{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px}
+    .step-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+    .step-icon.done-step{background:var(--greenbg);color:var(--green)}
+    .step-icon.running-step{background:#eef4ff;color:var(--indigo)}
+    .step-icon.wait-step{background:#f9fafb;color:var(--muted)}
+    .mini-spinner{width:14px;height:14px;border:2px solid #e0e7ff;border-top-color:var(--indigo);border-radius:50%;animation:spin .7s linear infinite;display:inline-block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* FORMS */
+    input,textarea,select{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:9px 10px;background:#fff;color:#101828;outline:none;font-size:13px}
+    input:focus,textarea:focus,select:focus{border-color:#8098f9;box-shadow:0 0 0 3px #eef4ff}
+    textarea{min-height:80px;resize:vertical}
+    .field{margin-bottom:11px}.field label{display:block;font-size:10px;font-weight:750;color:#475467;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+    .field small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .danger-zone{border:1px solid #fecdca;background:#fffafa;border-radius:11px;padding:13px;margin-top:10px}
+
+    /* MODAL */
+    .modal-wrap{position:fixed;inset:0;background:rgba(16,24,40,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+    .modal-wrap.show{display:flex}.modal{background:#fff;border-radius:16px;width:min(680px,100%);max-height:90vh;overflow:auto;box-shadow:0 25px 70px rgba(16,24,40,.3)}
+    .modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:1}
+    .modal-head h3{margin:0;font-size:16px}.modal-close{border:0;background:#f2f4f7;border-radius:7px;width:30px;height:30px;font-weight:800;font-size:16px}
+    .modal-body{padding:18px 20px}.modal-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:7px;position:sticky;bottom:0;background:#fff}
+
+    /* TOAST & LOADING */
+    .toast{position:fixed;right:20px;bottom:20px;background:#101828;color:#fff;padding:11px 14px;border-radius:9px;box-shadow:var(--shadow);font-size:11px;z-index:200;max-width:340px;display:none;line-height:1.5}
+    .toast.show{display:block}.toast.error{background:#7a271a}.toast.success{background:#065f46}
+    .loading{position:fixed;inset:0;background:rgba(255,255,255,.6);z-index:150;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px)}
+    .loading.show{display:flex}.spinner{width:40px;height:40px;border:4px solid #e0e7ff;border-top-color:var(--indigo);border-radius:50%;animation:spin .8s linear infinite}
+
+    /* DOCS */
+    .dropzone{border:2px dashed #c7d7fe;background:#f8faff;border-radius:13px;padding:22px;text-align:center;transition:.15s;cursor:pointer}
+    .dropzone.drag{border-color:var(--indigo);background:#eef4ff}
+    .dropzone strong{display:block;margin-bottom:5px;font-size:13px}.dropzone small{color:var(--muted);font-size:11px}
+    .doc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+    .doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px}
+    .doc-icon{min-width:38px;height:38px;border-radius:9px;background:#f2f4f7;display:flex;align-items:center;justify-content:center;font-weight:800;color:#475467;font-size:10px}
+    .doc-body{min-width:0;flex:1}.doc-name{font-size:12px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .doc-meta{font-size:10px;color:var(--muted);margin:3px 0}.doc-summary{font-size:11px;color:#475467;line-height:1.45;margin-top:6px}
+    .linkrow{display:flex;gap:7px;margin-top:10px}.linkrow input{flex:1;font-size:12px}
+
+    /* OVERVIEW */
+    .all-set-banner{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1px solid #6ee7b7;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+    .all-set-icon{font-size:32px;flex-shrink:0}
+    .all-set-title{font-size:16px;font-weight:750;color:#065f46}
+    .all-set-sub{font-size:12px;color:#047857;margin-top:4px;line-height:1.5}
+    .refresh-hint{background:#fff;border:1px solid #fde68a;border-radius:9px;padding:10px 13px;font-size:11px;color:#92400e;display:flex;align-items:center;gap:8px;margin-top:8px}
+
+
+    /* ─── MIND CLEAR ─── */
+    .mc-shell{display:grid;grid-template-columns:340px 1fr;gap:0;height:calc(100vh - 62px);overflow:hidden}
+    .mc-task-panel{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+    .mc-head{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+    .mc-head h2{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+    .mc-head p{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+    .mc-score-bar{display:flex;align-items:center;gap:9px;padding:8px 18px;background:#f8fafc;border-bottom:1px solid var(--line)}
+    .mc-track{flex:1;height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+    .mc-fill{height:100%;background:linear-gradient(90deg,var(--indigo),var(--green));border-radius:99px;transition:width .5s cubic-bezier(.34,1.56,.64,1);width:0%}
+    .mc-score-lbl{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap}
+    .mc-add-row{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+    .mc-input{flex:1;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12px;color:var(--navy);background:var(--bg);outline:none;transition:.15s}
+    .mc-input:focus{border-color:var(--indigo2);box-shadow:0 0 0 3px #eef4ff;background:#fff}
+    .mc-matter-sel{border:1px solid var(--line);border-radius:9px;padding:8px 6px;font-size:10px;color:var(--muted);background:var(--bg);outline:none;max-width:95px}
+    .mc-add-btn{border:0;background:var(--indigo);color:#fff;border-radius:9px;width:34px;height:34px;font-size:20px;font-weight:300;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
+    .mc-add-btn:hover{background:#4f46e5;transform:scale(1.06)}
+    .mc-filter-row{display:flex;gap:4px;padding:7px 14px;border-bottom:1px solid var(--line)}
+    .mc-f-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:4px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:.12s}
+    .mc-f-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .mc-task-list{flex:1;overflow-y:auto;padding:6px 10px 20px}
+    .mc-task-list::-webkit-scrollbar{width:3px}
+    .mc-task-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+    .mc-task{display:flex;align-items:flex-start;gap:9px;padding:10px 9px;border-radius:10px;margin-bottom:3px;border:1px solid transparent;transition:.12s}
+    .mc-task:hover{background:#f8fafc;border-color:var(--line)}
+    .mc-task.mc-done{opacity:.42}
+    .mc-check{width:19px;height:19px;border-radius:5px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;position:relative;transition:.15s;flex-shrink:0;margin-top:1px}
+    .mc-check:hover{border-color:var(--green);transform:scale(1.1)}
+    .mc-check.mc-checked{background:var(--green);border-color:var(--green)}
+    .mc-check.mc-checked::after{content:'';position:absolute;left:4px;top:1px;width:5px;height:9px;border:2px solid #fff;border-left:0;border-top:0;transform:rotate(45deg)}
+    .mc-check.mc-pop{animation:mcPop .35s cubic-bezier(.34,1.56,.64,1)}
+    @keyframes mcPop{0%{transform:scale(1)}50%{transform:scale(1.4)}100%{transform:scale(1)}}
+    .mc-task-body{flex:1;min-width:0}
+    .mc-task-text{font-size:12px;line-height:1.4;color:var(--navy);word-break:break-word}
+    .mc-task-meta{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap;align-items:center}
+    .mc-matter-tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:999px;background:#ede9fe;color:#5b21b6;cursor:pointer;white-space:nowrap;max-width:110px;overflow:hidden;text-overflow:ellipsis}
+    .mc-matter-tag:hover{background:#ddd6fe}
+    .mc-del{border:0;background:transparent;color:#cbd5e1;font-size:15px;cursor:pointer;padding:0 2px;border-radius:4px;transition:.12s;flex-shrink:0}
+    .mc-del:hover{color:#f87171}
+    .mc-empty{text-align:center;padding:36px 20px;color:var(--muted)}
+    .mc-empty .mc-ei{font-size:34px;margin-bottom:10px}
+    .mc-empty p{font-size:11px;line-height:1.6}
+    /* Mosaic side */
+    .mc-mosaic-panel{display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+    .mc-mosaic-head{display:flex;align-items:flex-start;justify-content:space-between;padding:16px 20px 12px;background:#fff;border-bottom:1px solid var(--line);gap:12px}
+    .mc-mosaic-head h3{font-size:14px;font-weight:800;color:var(--navy)}
+    .mc-mosaic-head p{font-size:10px;color:var(--muted);margin-top:2px;max-width:260px;line-height:1.5}
+    .mc-mosaic-actions{display:flex;gap:6px;flex-shrink:0}
+    .mc-sm-btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:7px;padding:6px 10px;font-size:10px;font-weight:700;cursor:pointer;transition:.12s}
+    .mc-sm-btn:hover{color:var(--navy);background:#f8fafc}
+    .mc-canvas{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start}
+    .mc-canvas::-webkit-scrollbar{width:4px}
+    .mc-canvas::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+    .mc-mosaic-empty{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 30px;text-align:center;color:var(--muted)}
+    .mc-mosaic-empty .mc-ghost{width:70px;height:70px;background:var(--line);border-radius:14px;margin:0 auto 16px;opacity:.35}
+    .mc-mosaic-empty h4{font-size:14px;color:#94a3b8;margin-bottom:7px}
+    .mc-mosaic-empty p{font-size:11px;line-height:1.6;max-width:280px}
+    .mc-shape{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:filter .2s,transform .2s;animation:mcDrop .55s cubic-bezier(.34,1.45,.64,1) both}
+    .mc-shape:hover{filter:brightness(1.09) drop-shadow(0 4px 14px rgba(0,0,0,.2));transform:scale(1.08) !important;z-index:10}
+    @keyframes mcDrop{0%{opacity:0;transform:translateY(-50px) scale(.5) rotate(-15deg)}70%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
+    .mc-shape-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:rgba(255,255,255,.92);text-align:center;line-height:1.3;padding:5px;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+    .mc-shape-tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:10px;padding:5px 9px;border-radius:7px;white-space:normal;max-width:200px;text-align:center;line-height:1.4;z-index:20;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+    .mc-shape:hover .mc-shape-tip{opacity:1}
+    .mc-stats-row{display:flex;gap:16px;padding:10px 18px;background:#fff;border-top:1px solid var(--line);flex-wrap:wrap}
+    .mc-stat{display:flex;flex-direction:column;gap:1px}
+    .mc-stat .mc-num{font-size:19px;font-weight:800;color:var(--navy)}
+    .mc-stat .mc-lbl{font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+    .mc-confetti{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:999;overflow:hidden}
+    .mc-cp{position:absolute;width:7px;height:7px;border-radius:2px;animation:mcCF 1.2s ease-in forwards}
+    @keyframes mcCF{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+    @media(max-width:900px){.mc-shell{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}}
+
+    .mobile-toggle{display:none}
+    @media(max-width:1050px){
+      .app{grid-template-columns:220px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.doc-grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}
+    }
+    @media(max-width:760px){
+      .app{display:block}.sidebar{position:fixed;left:-295px;z-index:80;width:280px;transition:.2s}.sidebar.open{left:0}
+      .mobile-toggle{display:inline-flex}.topbar{padding:0 14px}.content{padding:16px 12px 45px}
+      .matter-head-row,.welcome{display:block}.header-actions{justify-content:flex-start;margin-top:14px}
+      .grid2,.form-row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}
+      .req-row{grid-template-columns:auto 1fr}.req-row.head{display:none}
+    }
+  </style>
+  <link rel="stylesheet" href="app2.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <h1>MatterMind AI</h1>
+        <p>Organize. Understand. Act.</p>
+      </div>
+      <div class="side-actions"><button class="btn-new" onclick="openMatterForm()">＋ New Matter</button></div>
+      <div class="matter-list" id="matterList"><div class="side-label">Your matters</div></div>
+      <div class="side-footer">
+        <button onclick="showMindClear()" style="color:#a78bfa;font-weight:750">◈ Mind Clear</button>
+        <button onclick="openSettings()">⚙ Settings & AI</button>
+        <button onclick="showDashboard()">⌂ Dashboard</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:9px">
+          <button class="btn mobile-toggle" onclick="toggleSidebar()">☰</button>
+          <div class="top-title" id="topTitle">Dashboard</div>
+        </div>
+        <div class="top-right">
+          <span class="badge" id="versionBadge">Checking…</span>
+          <span class="badge" id="aiBadge">AI checking…</span>
+          <span class="badge" id="reminderBadge">Reminders…</span>
+        </div>
+      </header>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div class="modal-wrap" id="modalWrap" onclick="backdropClose(event)">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle">Edit</h3><button class="modal-close" onclick="closeModal()">×</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="loading" id="loading"><div class="spinner"></div></div>
+  <div class="toast" id="toast"></div>
+
+<script>
+var UI_VERSION = '2.0.0';
+var state = { boot:null, matterId:null, bundle:null, tab:'overview', lastAI:null, issueFilter:'all', tlFilter:'all' };
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+// DOMContentLoaded and window.onload NEVER fire reliably inside the Google Apps
+// Script iframe sandbox. Always call init() directly at the bottom of the page
+// (after all HTML is parsed) with a window.onload safety net.
+// ──────────────────────────────────────────────────────────────────────────────
+function init(){
+  // Show a loading indicator immediately so the screen isn't blank
+  var loadEl = document.getElementById('loading');
+  if(loadEl) loadEl.classList.add('show');
+
+  // Show a visible "booting" message in the content area in case the server
+  // call hangs — the user sees something instead of a white void
+  var contentEl = document.getElementById('content');
+  if(contentEl) contentEl.innerHTML =
+    '<div style="padding:40px;text-align:center;color:#667085">' +
+    '<div style="font-size:28px;margin-bottom:14px">⟳</div>' +
+    '<div style="font-size:14px;font-weight:600">Loading your matters…</div>' +
+    '<div style="font-size:12px;margin-top:8px">If this takes more than 10 seconds, refresh the page.</div>' +
+    '</div>';
+
+  google.script.run
+    .withSuccessHandler(function(data){
+      if(loadEl) loadEl.classList.remove('show');
+      state.boot = data;
+      renderSidebar();
+      refreshBadges();
+      showDashboard();
+      if(String((data.app||{}).version||'') !== UI_VERSION){
+        toast('Version mismatch: UI '+UI_VERSION+' vs server '+(data.app||{}).version+'. Deploy a new version.', true);
+      }
+    })
+    .withFailureHandler(function(e){
+      if(loadEl) loadEl.classList.remove('show');
+      var msg = (e&&e.message) ? e.message : String(e);
+      // Show the error visibly on the page, not just a toast (toast may not be
+      // visible if CSS hasn't finished loading yet)
+      if(contentEl) contentEl.innerHTML =
+        '<div style="padding:32px;max-width:600px;margin:0 auto">' +
+        '<div style="background:#fef3f2;border:1px solid #fecdca;border-radius:14px;padding:22px">' +
+        '<div style="font-size:16px;font-weight:750;color:#b42318;margin-bottom:8px">⚠ Could not load MatterMind</div>' +
+        '<div style="font-size:13px;color:#7f1d1d;line-height:1.6">' + esc(msg) + '</div>' +
+        '<div style="margin-top:16px;font-size:12px;color:#9f1239">' +
+        'Try: <strong>1)</strong> Refresh the page. ' +
+        '<strong>2)</strong> Open Apps Script → Deploy → Manage → ensure "Execute as: Me" and "Who has access: Only myself" or "Anyone". ' +
+        '<strong>3)</strong> Run <code>setupApp()</code> once from the Apps Script editor if this is a fresh install.' +
+        '</div></div></div>';
+    })
+    .getBootstrap();
+}
+
+// Safety net: if init() somehow hasn't fired after DOM is ready, window.onload
+// will catch it. The direct call at the bottom of the page is the primary path.
+window.onload = function(){ if(!state.boot) init(); };
+
+function server(name, args, cb){
+  var runner = google.script.run
+    .withSuccessHandler(function(r){ if(cb) cb(r); })
+    .withFailureHandler(function(e){
+      var msg = (e&&e.message) ? e.message : String(e);
+      toast(msg, true);
+      setLoading(false);
+    });
+  runner[name].apply(runner, args||[]);
+}
+
+function setLoading(v){ document.getElementById('loading').classList[v?'add':'remove']('show'); }
+function toast(msg, error, success){
+  var el=document.getElementById('toast');
+  el.textContent=msg;
+  el.className='toast show'+(error?' error':success?' success':'');
+  clearTimeout(window.__toast);
+  window.__toast=setTimeout(function(){el.className='toast';},4000);
+}
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
+function js(v){return String(v==null?'':v).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n').replace(/\r/g,'');}
+function val(id){var el=document.getElementById(id);return el?el.value:'';}
+function dateOnly(s){var m=String(s||'').match(/^\d{4}-\d{2}-\d{2}/);return m?m[0]:String(s||'');}
+function dateInput(s){var d=dateOnly(s);return /^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';}
+function fmtDate(s){if(!s)return 'No date';var raw=dateOnly(s);var d=/^\d{4}-\d{2}-\d{2}$/.test(raw)?new Date(raw+'T12:00:00'):new Date(s);return isNaN(d)?raw:d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
+function daysUntil(s){if(!s)return null;var raw=dateOnly(s);var a=new Date();a.setHours(0,0,0,0);var b=/^\d{4}-\d{2}-\d{2}$/.test(raw)?new Date(raw+'T12:00:00'):new Date(s);if(isNaN(b))return null;b.setHours(0,0,0,0);return Math.round((b-a)/86400000);}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+function backdropClose(e){if(e.target.id==='modalWrap')closeModal();}
+
+function renderSidebar(){
+  var list=document.getElementById('matterList');
+  var ms=(state.boot&&state.boot.matters)||[];
+  var archived=ms.filter(function(m){return m.status==='Archived';});
+  var current=ms.filter(function(m){return m.status!=='Archived';});
+  function item(m){
+    return '<div class="matter-side '+(m.id===state.matterId?'active':'')+'" onclick="openMatter(\''+js(m.id)+'\')">'+
+      '<div class="t">'+esc(m.title)+'</div>'+
+      '<div class="s"><span>'+esc(m.status||'Active')+'</span><span>'+(m.dueDate?esc(fmtDate(m.dueDate)):'')+'</span></div>'+
+      '</div>';
+  }
+  list.innerHTML='<div class="side-label">Your matters</div>'+
+    (current.length?current.map(item).join(''):'<div style="color:#667085;font-size:11px;padding:10px">No current matters.</div>')+
+    (archived.length?'<div class="side-label" style="margin-top:8px">Archived</div>'+archived.map(item).join(''):'');
+}
+
+function refreshBadges(){
+  var s=(state.boot&&state.boot.settings)||{};
+  var vb=document.getElementById('versionBadge');
+  var sv=String((state.boot&&state.boot.app&&state.boot.app.version)||'unknown');
+  var same=sv===UI_VERSION;
+  vb.textContent=(same?'● ':'⚠ ')+'UI '+UI_VERSION+' · Server '+sv;
+  vb.className='badge '+(same?'green':'red');
+  var ai=document.getElementById('aiBadge');
+  ai.textContent=s.apiKeySet?'● Claude ready':'○ Claude key needed';
+  ai.className='badge '+(s.apiKeySet?'green':'red');
+  var rem=document.getElementById('reminderBadge');
+  rem.textContent=s.reminderTriggerInstalled?'● Reminders active':'○ Reminders off';
+  rem.className='badge '+(s.reminderTriggerInstalled?'green':'');
+}
+
+function reloadBootstrap(cb){
+  server('getBootstrap',[],function(data){state.boot=data;renderSidebar();refreshBadges();if(cb)cb();});
+}
+
+function showDashboard(){
+  state.matterId=null;state.bundle=null;
+  document.getElementById('topTitle').textContent='Dashboard';
+  renderSidebar();
+  var st=(state.boot&&state.boot.stats)||{};
+  document.getElementById('content').innerHTML=
+    '<div class="welcome"><div><h2>Your matters, under control.</h2><p>Turn documents, deadlines, emails and messy requirements into a clear next step.</p></div>'+
+    '<button class="btn primary" onclick="openMatterForm()">＋ Create a Matter</button></div>'+
+    '<div class="stats">'+
+      '<div class="stat"><div class="label">Active matters</div><div class="num">'+(st.activeMatters||0)+'</div></div>'+
+      '<div class="stat"><div class="label">Open tasks</div><div class="num">'+(st.openTasks||0)+'</div></div>'+
+      '<div class="stat overdue"><div class="label">Overdue tasks</div><div class="num">'+(st.overdueTasks||0)+'</div></div>'+
+      '<div class="stat"><div class="label">Documents organized</div><div class="num">'+(st.documents||0)+'</div></div>'+
+    '</div>'+
+    '<div class="empty-hero"><div class="hero-icon">✦</div><h3>Start with the problem — not the paperwork.</h3>'+
+    '<p>Create a matter, state the result you want, then upload your documents. MatterMind analyzes everything, identifies missing requirements, builds your issue structure, creates tasks, and tracks progress until the matter is resolved.</p>'+
+    '<button class="btn primary" onclick="openMatterForm()">Create Your First Matter</button></div>';
+}
+
+function openMatter(id, tab){
+  setLoading(true);
+  state.matterId=id;
+  state.tab=tab||state.tab||'overview';
+  server('getMatterBundle',[id],function(data){
+    state.bundle=data;
+    document.getElementById('topTitle').textContent=data.matter.title;
+    renderSidebar();
+    renderMatter();
+    document.getElementById('sidebar').classList.remove('open');
+    setLoading(false);
+  });
+}
+
+function renderMatter(){
+  var b=state.bundle, m=b.matter;
+  document.getElementById('content').innerHTML=
+    '<div class="matter-header">'+
+      '<div class="matter-head-row">'+
+        '<div><div class="matter-kicker">'+esc(m.category||'Personal Matter')+'</div>'+
+          '<h2>'+esc(m.title)+'</h2>'+
+          '<div class="matter-meta">'+
+            '<span>'+esc(m.status||'Active')+'</span>'+
+            (m.agency?'<span>Organization: '+esc(m.agency)+'</span>':'')+
+            (m.referenceNo?'<span>Ref: '+esc(m.referenceNo)+'</span>':'')+
+            (m.dueDate?'<span>Target: '+esc(fmtDate(m.dueDate))+'</span>':'')+
+          '</div></div>'+
+        '<div class="header-actions">'+
+          '<button class="btn dark" onclick="runMatterAI()">✦ Get My Next Steps</button>'+
+          '<button class="btn dark" onclick="openEmailDraft()">✉ Draft Email</button>'+
+          '<button class="btn dark" onclick="openTaskForm()">＋ Task</button>'+
+          '<button class="btn dark" onclick="openMatterForm(\''+js(m.id)+'\')">Edit</button>'+
+          '<button class="btn dark" onclick="openMatterActions()">Manage</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="tabs">'+
+      tabBtn('overview','Overview')+tabBtn('issues','Issues')+tabBtn('documents','Documents')+
+      tabBtn('requirements','Requirements')+tabBtn('tasks','Tasks')+tabBtn('timeline','Timeline')+tabBtn('email','Email')+tabBtn('ai','AI Agent')+
+    '</div>'+
+    '<div id="tabContent"></div>';
+  renderTab();
+}
+
+function tabBtn(id, label){return '<button class="tab '+(state.tab===id?'active':'')+'" onclick="switchTab(\''+id+'\')">'+label+'</button>';}
+function switchTab(tab){state.tab=tab;renderMatter();}
+
+function renderTab(){
+  var el=document.getElementById('tabContent');
+  var map={overview:renderOverview,issues:renderIssues,documents:renderDocuments,requirements:renderRequirements,tasks:renderTasks,timeline:renderTimeline,email:renderEmail,ai:renderAI};
+  el.innerHTML=(map[state.tab]||renderOverview)();
+  if(state.tab==='documents') setupDropzone();
+}
+
+// ══════════════════════════════════════════════
+// OVERVIEW
+// ══════════════════════════════════════════════
+function latestAI(){
+  var rows=(state.bundle.ai||[]).filter(function(x){return x.type==='Matter Analysis';});
+  if(!rows.length)return null;
+  try{return JSON.parse(rows[0].responseJson);}catch(e){return null;}
+}
+
+function renderOverview(){
+  var b=state.bundle, m=b.matter;
+  var open=b.tasks.filter(function(t){return t.status!=='Completed';}).length;
+  var done=b.tasks.filter(function(t){return t.status==='Completed';}).length;
+  var pct=(open+done)?Math.round(done/(open+done)*100):0;
+  var next=b.tasks.filter(function(t){return t.status!=='Completed';})
+    .sort(function(a,z){return dateOnly(a.dueDate||'9999').localeCompare(dateOnly(z.dueDate||'9999'));})[0];
+  var missing=b.requirements.filter(function(r){return /missing|required|possibly/i.test(r.status||'')&&!/complete/i.test(r.status||'');}).slice(0,5);
+  var ai=latestAI();
+  var hasNoDocuments=b.documents.length===0;
+  var allComplete=pct===100&&open===0&&done>0;
+  var statusClass=ai&&ai.trackStatus?(/urgent/i.test(ai.trackStatus)?'urgent':/attention/i.test(ai.trackStatus)?'attention':/on.track/i.test(ai.trackStatus)?'ontrack':/action/i.test(ai.trackStatus)?'action':''):'';
+
+  var html='';
+
+  // All-set banner (100% tasks + no docs = surface warning)
+  if(allComplete && hasNoDocuments){
+    html+='<div class="all-set-banner">'+
+      '<div class="all-set-icon">✅</div>'+
+      '<div><div class="all-set-title">Tasks marked complete!</div>'+
+      '<div class="all-set-sub">All '+done+' tasks are checked off. However, no documents have been uploaded or analyzed yet — upload your documents so the AI can verify real progress and find anything you may have missed.</div>'+
+      '<div class="refresh-hint">💡 <span>Run <strong>Get My Next Steps</strong> after uploading documents to get a full picture of where things stand.</span></div></div>'+
+    '</div>';
+  } else if(allComplete){
+    html+='<div class="all-set-banner">'+
+      '<div class="all-set-icon">🎉</div>'+
+      '<div><div class="all-set-title">All set — tasks complete!</div>'+
+      '<div class="all-set-sub">All '+done+' tasks are done. Run <strong>Get My Next Steps</strong> to confirm the desired result was achieved and see if anything remains.</div>'+
+      '<div class="refresh-hint"><button class="btn success" style="font-size:11px" onclick="runMatterAI()">✦ Confirm & Refresh Assessment</button></div></div>'+
+    '</div>';
+  }
+
+  // AI track banner
+  if(ai){
+    html+='<div class="track-banner">'+
+      '<div class="track-top"><div>'+
+        '<div class="track-status '+statusClass+'">'+esc(ai.trackStatus||'Assessed')+'</div>'+
+        (ai.objective?'<div style="font-weight:750;font-size:14px;margin-top:8px">'+esc(ai.objective)+'</div>':'')+
+        (ai.currentSituation?'<div class="small-note" style="margin-top:5px">'+esc(ai.currentSituation)+'</div>':'')+
+      '</div><button class="btn primary" onclick="switchTab(\'ai\')">Open AI Plan</button></div>'+
+      (ai.rightNow&&ai.rightNow.title?
+        '<div style="margin-top:12px;background:#fff;border:1px solid #dbe4ff;border-radius:10px;padding:12px">'+
+        '<div class="small-note" style="text-transform:uppercase;font-weight:800;letter-spacing:.7px;color:#3538cd">Do this now</div>'+
+        '<div style="font-weight:750;margin-top:4px;font-size:13px">'+esc(ai.rightNow.title)+'</div>'+
+        '<div class="small-note" style="margin-top:4px">'+esc(ai.rightNow.details||ai.rightNow.why||'')+'</div>'+
+        (ai.rightNow.dueDate?'<div class="small-note" style="margin-top:5px"><strong>Due:</strong> '+esc(fmtDate(ai.rightNow.dueDate))+'</div>':'')+
+        '</div>':'')+
+    '</div>';
+  }
+
+  html+='<div class="grid2">'+
+    '<div class="card"><h3>Goal</h3><div class="value">'+esc(m.goal||'Not entered yet.')+'</div></div>'+
+    '<div class="card"><h3>Desired result</h3><div class="value">'+esc(m.desiredResult||'Not entered yet.')+'</div></div>'+
+  '</div>'+
+  '<div class="grid3" style="margin-top:14px">'+
+    '<div class="card"><h3>Progress</h3><div style="font-size:22px;font-weight:800">'+pct+'%</div>'+
+      '<div class="progress" style="margin-top:8px"><div style="width:'+pct+'%"></div></div>'+
+      '<div class="small-note" style="margin-top:6px">'+done+' completed · '+open+' open</div></div>'+
+    '<div class="card"><h3>Next action</h3>'+(next?
+      '<div class="value"><strong>'+esc(next.title)+'</strong><br><span class="muted">'+esc(next.dueDate?fmtDate(next.dueDate):'No deadline')+'</span></div>':
+      '<div class="muted small-note">No open tasks. Run Get My Next Steps so the AI can create a plan.</div>')+
+    '</div>'+
+    '<div class="card"><h3>Record</h3><div class="value"><strong>'+b.documents.length+'</strong> documents<br><strong>'+b.sections.filter(function(s){return !s.parentId&&(!s.issueStatus||s.issueStatus==='active');}).length+'</strong> active issues<br><strong>'+b.timeline.length+'</strong> timeline events</div></div>'+
+  '</div>'+
+  '<div class="grid2" style="margin-top:14px">'+
+    '<div class="card"><h3>Requirements needing attention</h3>'+
+      (missing.length?missing.map(function(r){
+        return '<div style="padding:6px 0;border-bottom:1px solid #f2f4f7">'+
+          '<strong style="font-size:11px">'+esc(r.name)+'</strong>'+
+          '<div class="small-note">'+esc(r.reason||r.status)+'</div></div>';
+      }).join(''):'<div class="muted small-note">No unresolved requirements recorded yet.</div>')+
+    '</div>'+
+    '<div class="card"><h3>Notes</h3><div class="value">'+esc(m.notes||'No notes yet.')+'</div></div>'+
+  '</div>';
+
+  return html;
+}
+
+// ══════════════════════════════════════════════
+// ISSUES TAB — with resolve/dismiss/? logic
+// ══════════════════════════════════════════════
+function renderIssues(){
+  var b=state.bundle;
+  var filter=state.issueFilter||'all';
+  var all=b.sections.filter(function(s){return !s.parentId;});
+  var active=all.filter(function(s){return !s.issueStatus||s.issueStatus==='active';});
+  var resolved=all.filter(function(s){return s.issueStatus==='resolved';});
+  var ni=all.filter(function(s){return s.issueStatus==='non_issue';});
+
+  var shown=filter==='all'?all:filter==='active'?active:filter==='resolved'?resolved:ni;
+  shown=shown.slice().sort(function(a,z){return Number(a.sortOrder||0)-Number(z.sortOrder||0)||a.title.localeCompare(z.title);});
+
+  return '<div class="section-title"><h3>Issues &amp; compartments</h3>'+
+    '<button class="btn primary" onclick="openSectionForm()">＋ Section</button></div>'+
+
+    '<div class="issue-filter-strip">'+
+      filterBtn('all','All issues',filter)+
+      filterBtn('active','Active',filter,'active')+
+      filterBtn('resolved','Resolved',filter,'resolved')+
+      filterBtn('non_issue','Non-issue',filter,'non_issue')+
+      '<div class="issue-count-badges">'+
+        '<span class="count-badge active-c">'+active.length+' active</span>'+
+        '<span class="count-badge resolved-c">'+resolved.length+' resolved</span>'+
+        '<span class="count-badge ni-c">'+ni.length+' dismissed</span>'+
+      '</div>'+
+    '</div>'+
+
+    (shown.length?shown.map(function(s){return treeHtml(s,0);}).join(''):
+      '<div class="empty-hero" style="padding:32px"><div class="hero-icon">⌘</div>'+
+      '<h3>No '+(filter==='all'?'':filter+' ')+'issues</h3>'+
+      (filter==='all'?'<p>Add sections yourself or use <strong>Get My Next Steps</strong> to let the AI build a compartmentalized structure.</p><button class="btn primary" onclick="runMatterAI()">✦ Get My Next Steps</button>':
+      '<p>No issues in this category.</p><button class="btn" onclick="setIssueFilter(\'all\')">Show all issues</button>')+
+      '</div>');
+}
+
+function filterBtn(id, label, current, extraClass){
+  var cls='filter-btn'+(extraClass?' '+(extraClass.replace('_','-')+'-btn'):'')+(current===id?' active':'');
+  return '<button class="'+cls+'" onclick="setIssueFilter(\''+id+'\')">'+label+'</button>';
+}
+function setIssueFilter(f){state.issueFilter=f;renderTab();}
+
+function treeHtml(s, depth){
+  var kids=state.bundle.sections.filter(function(x){return x.parentId===s.id;})
+    .sort(function(a,z){return Number(a.sortOrder||0)-Number(z.sortOrder||0);});
+  var status=s.issueStatus||'active';
+  var itemClass='tree-item'+(status==='resolved'?' resolved-issue':status==='non_issue'?' nonissue-issue':'');
+  var dotClass='tree-status-dot '+(status==='resolved'?'resolved-dot':status==='non_issue'?'ni-dot':'active-dot');
+  var pillClass='issue-status-pill '+(status==='resolved'?'resolved-pill':status==='non_issue'?'ni-pill':'active-pill');
+  var pillLabel=status==='resolved'?'Resolved':status==='non_issue'?'Non-issue':'Active';
+
+  return '<div class="'+itemClass+'" id="issue-'+esc(s.id)+'">'+
+    '<div class="tree-header">'+
+      '<div class="'+dotClass+'"></div>'+
+      '<div class="tree-body">'+
+        '<div class="tree-title">'+esc(s.title)+
+          ' <span class="'+pillClass+'">'+pillLabel+'</span>'+
+        '</div>'+
+        (s.description?'<div class="tree-desc">'+esc(s.description.replace(/\n\n\[RESOLVED\].*|\n\n\[NON-ISSUE\].*$/,'').trim())+'</div>':'')+
+      '</div>'+
+      '<div class="tree-actions">'+
+        // ? logic button
+        '<button class="btn small icon-btn" title="Why is this an issue?" onclick="toggleIssueLogic(\''+js(s.id)+'\')" style="background:#f5f3ff;border-color:#c4b5fd;color:#6d28d9">?</button>'+
+        // subsection
+        (status==='active'?'<button class="btn small" onclick="openSectionForm(\'\', \''+js(s.id)+'\')">＋ Sub</button>':'')+
+        // edit
+        '<button class="btn small" onclick="openSectionForm(\''+js(s.id)+'\')">Edit</button>'+
+        // resolve / reactivate
+        (status==='active'?
+          '<button class="btn small success" onclick="promptResolveIssue(\''+js(s.id)+'\')">Resolve</button>':
+          '<button class="btn small" onclick="reactivateIssueUI(\''+js(s.id)+'\')">Reopen</button>')+
+        // dismiss / reactivate
+        (status==='active'?
+          '<button class="btn small amber" onclick="promptDismissIssue(\''+js(s.id)+'\')">Non-issue</button>':'')+
+        // delete
+        '<button class="btn small danger" onclick="removeSection(\''+js(s.id)+'\')">Delete</button>'+
+      '</div>'+
+    '</div>'+
+    // Logic panel (hidden until ? pressed)
+    '<div class="logic-panel" id="logic-'+esc(s.id)+'">'+
+      '<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#6d28d9;margin-bottom:6px">Why this is an issue</div>'+
+      '<div class="logic-text" id="logic-text-'+esc(s.id)+'">'+
+        (s.issueLogic?esc(s.issueLogic):'<em>Click the ? button to load the AI explanation for this issue.</em>')+
+      '</div>'+
+    '</div>'+
+    // Children
+    (kids.length?'<div class="tree-children">'+kids.map(function(k){return treeHtml(k,depth+1);}).join('')+'</div>':'')+
+  '</div>';
+}
+
+function toggleIssueLogic(id){
+  var panel=document.getElementById('logic-'+id);
+  if(!panel) return;
+  var showing=panel.classList.contains('show');
+  if(showing){ panel.classList.remove('show'); return; }
+  panel.classList.add('show');
+  // If no logic yet, fetch it
+  var textEl=document.getElementById('logic-text-'+id);
+  if(textEl && textEl.querySelector('em')){
+    textEl.innerHTML='<div class="mini-spinner"></div> Loading explanation…';
+    server('getIssueDetail',[id],function(r){
+      textEl.textContent=r.logic||'No explanation available.';
+      // Update cached value in section
+      var sec=state.bundle.sections.find(function(s){return s.id===id;});
+      if(sec) sec.issueLogic=r.logic;
+    });
+  }
+}
+
+function promptResolveIssue(id){
+  var s=state.bundle.sections.find(function(x){return x.id===id;})||{};
+  modal('Resolve Issue',
+    '<div class="field"><label>Resolution note (optional)</label>'+
+    '<textarea id="resolve_note" placeholder="How was this issue resolved? What confirmed it is no longer a concern?"></textarea></div>'+
+    '<div class="small-note">Resolved issues are hidden from the active view but kept for your record. You can reopen them any time.</div>',
+    '<button class="btn" onclick="closeModal()">Cancel</button>'+
+    '<button class="btn success" onclick="submitResolveIssue(\''+js(id)+'\')">Mark Resolved</button>');
+}
+function submitResolveIssue(id){
+  var note=val('resolve_note');
+  setLoading(true);
+  server('resolveIssue',[id,note],function(){
+    closeModal();
+    openMatter(state.matterId,'issues');
+    toast('Issue marked resolved.', false, true);
+    setLoading(false);
+  });
+}
+
+function promptDismissIssue(id){
+  var s=state.bundle.sections.find(function(x){return x.id===id;})||{};
+  modal('Mark as Non-Issue',
+    '<div class="field"><label>Reason *</label>'+
+    '<textarea id="dismiss_reason" placeholder="Why is this not actually an issue? (e.g. Does not apply to this matter, already handled, false positive)"></textarea></div>'+
+    '<div class="small-note">Non-issues are logged and hidden from the active view. This helps the AI avoid flagging the same thing again.</div>',
+    '<button class="btn" onclick="closeModal()">Cancel</button>'+
+    '<button class="btn amber" onclick="submitDismissIssue(\''+js(id)+'\')">Mark Non-Issue</button>');
+}
+function submitDismissIssue(id){
+  var reason=val('dismiss_reason');
+  if(!reason) return toast('Enter a reason.',true);
+  setLoading(true);
+  server('dismissIssue',[id,reason],function(){
+    closeModal();
+    openMatter(state.matterId,'issues');
+    toast('Issue dismissed.', false, false);
+    setLoading(false);
+  });
+}
+
+function reactivateIssueUI(id){
+  if(!confirm('Reopen this issue and move it back to Active?')) return;
+  setLoading(true);
+  server('reactivateIssue',[id],function(){
+    openMatter(state.matterId,'issues');
+    toast('Issue reopened.', false, true);
+    setLoading(false);
+  });
+}
+
+// ══════════════════════════════════════════════
+// DOCUMENTS
+// ══════════════════════════════════════════════
+function renderDocuments(){
+  var docs=state.bundle.documents;
+  return '<div class="section-title"><h3>Documents</h3><button class="btn" onclick="openLinkForm()">＋ Add Drive / OneDrive Link</button></div>'+
+    '<div class="dropzone" id="dropzone" onclick="document.getElementById(\'fileInput\').click()">'+
+      '<strong>Drop files here or click to upload</strong>'+
+      '<small>PDF, DOCX, XLSX, CSV, HTML, TXT, images — up to '+((state.boot&&state.boot.app&&state.boot.app.maxUploadMb)||8)+' MB each.</small>'+
+      '<input id="fileInput" type="file" multiple style="display:none" onchange="uploadSelected(this.files)">'+
+    '</div>'+
+    '<div class="linkrow"><input id="quickLink" placeholder="Paste a Google Drive, OneDrive, or direct public file link"><button class="btn" onclick="quickAddLink()">Add Link</button></div>'+
+    '<div class="small-note" style="margin:8px 0 4px">After uploading, click <strong>Analyze</strong> on each document — the AI will extract appointments, providers, diagnoses, requirements, and dates automatically.</div>'+
+    '<div class="doc-grid">'+(docs.length?docs.map(docHtml).join(''):'<div class="card muted small-note">No documents added yet.</div>')+'</div>';
+}
+
+function docHtml(d){
+  var ext=(d.name.split('.').pop()||'FILE').slice(0,5).toUpperCase();
+  var status=d.analysisStatus||'Not analyzed';
+  var analyzing=status==='Analyzing';
+  return '<div class="doc">'+
+    '<div class="doc-icon">'+esc(ext)+'</div>'+
+    '<div class="doc-body">'+
+      '<div class="doc-name" title="'+esc(d.name)+'">'+esc(d.name)+'</div>'+
+      '<div class="doc-meta">'+esc(d.sourceType)+' · '+(analyzing?'<span style="color:var(--indigo)">⟳ Analyzing…</span>':esc(status))+'</div>'+
+      (d.summary?'<div class="doc-summary">'+esc(d.summary.slice(0,280))+(d.summary.length>280?'…':'')+'</div>':'')+
+      '<div class="actions">'+
+        (d.driveFileId?'<button class="btn small primary" onclick="analyzeDoc(\''+js(d.id)+'\')">'+(analyzing?'⟳ Re-analyze':'✦ Analyze')+'</button>':'')+
+        (d.driveUrl?'<a class="btn small" href="'+esc(d.driveUrl)+'" target="_blank" style="text-decoration:none">Open</a>':'')+
+        (d.sourceUrl?'<a class="btn small" href="'+esc(d.sourceUrl)+'" target="_blank" style="text-decoration:none">Source</a>':'')+
+        '<button class="btn small" onclick="moveDoc(\''+js(d.id)+'\')">Move</button>'+
+        '<button class="btn small danger" onclick="removeDoc(\''+js(d.id)+'\')">Delete</button>'+
+      '</div>'+
+    '</div>'+
+  '</div>';
+}
+
+// ══════════════════════════════════════════════
+// REQUIREMENTS — enhanced with completeness score, grouping, quick-complete
+// ══════════════════════════════════════════════
+function renderRequirements(){
+  var rs=state.bundle.requirements;
+  var stats=state.bundle.requirementStats||{total:rs.length,complete:0,score:0};
+  var scoreColor=stats.score>=80?'var(--green)':stats.score>=50?'var(--amber)':'var(--red)';
+
+  // Group by status
+  var groups=['Required','Missing','Possibly Required','Recommended','Complete'];
+  var grouped={};
+  groups.forEach(function(g){grouped[g]=[];});
+  rs.forEach(function(r){
+    var g=r.status||'Other';
+    if(!grouped[g]) grouped[g]=[];
+    grouped[g].push(r);
+  });
+
+  var html=
+    // Score header
+    '<div class="req-header-bar">'+
+      '<div class="req-score">'+
+        '<div class="req-score-num" style="color:'+scoreColor+'">'+stats.score+'%</div>'+
+        '<div>'+
+          '<div class="req-score-label"><strong>'+(stats.complete||0)+'</strong> of <strong>'+(stats.total||0)+'</strong> requirements complete</div>'+
+          '<div class="progress req-score-bar" style="margin-top:5px"><div style="width:'+stats.score+'%;background:'+scoreColor+'"></div></div>'+
+        '</div>'+
+      '</div>'+
+      '<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">'+
+        '<button class="btn small primary" onclick="exportChecklist()">⬇ Checklist</button>'+
+        '<span class="small-note">AI adds requirements during document or matter analysis.</span>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="card" style="padding:6px">'+
+      '<div class="req-row head"><div></div><div>Requirement</div><div>Status</div><div>Priority</div><div>Why / Source</div><div>Action</div></div>';
+
+  groups.forEach(function(grp){
+    var items=grouped[grp];
+    if(!items||!items.length) return;
+    html+='<div class="req-group"><div class="req-group-label">'+grp+' ('+items.length+')</div>';
+    items.forEach(function(r){
+      var isComplete=/complete/i.test(r.status||'');
+      var isMissing=/missing/i.test(r.status||'');
+      var pillCls=isComplete?'complete':isMissing?'missing':/recommend/i.test(r.status||'')?'recommended':/possibly/i.test(r.status||'')?'possibly':'';
+      var priCls=/high/i.test(r.priority||'')?'high':'';
+      html+='<div class="req-row">'+
+        '<div class="req-checkbox'+(isComplete?' req-done':'')+'" title="Mark complete" onclick="quickCompleteReq(\''+js(r.id)+'\',\''+js(r.name)+'\')"></div>'+
+        '<div><strong style="font-size:11px">'+esc(r.name)+'</strong></div>'+
+        '<div><span class="pill '+pillCls+'">'+esc(r.status||'')+'</span></div>'+
+        '<div><span class="pill '+priCls+'">'+esc(r.priority||'Normal')+'</span></div>'+
+        '<div class="muted" style="font-size:10px">'+esc(r.reason||'')+'</div>'+
+        '<div>'+(!isComplete?'<button class="btn small success" onclick="quickCompleteReq(\''+js(r.id)+'\',\''+js(r.name)+'\')">Done</button>':'')+'</div>'+
+      '</div>';
+    });
+    html+='</div>';
+  });
+  html+='</div>';
+  return html;
+}
+
+function quickCompleteReq(id, name){
+  setLoading(true);
+  server('markRequirementComplete',[id,''],function(){
+    openMatter(state.matterId,'requirements');
+    toast(name+' marked complete.', false, true);
+    setLoading(false);
+  });
+}
+
+function exportChecklist(){
+  setLoading(true);
+  server('exportRequirementsChecklist',[state.matterId],function(r){
+    setLoading(false);
+    var blob=new Blob([r.text],{type:'text/plain'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=r.filename;
+    a.click();
+    toast('Checklist downloaded.');
+  });
+}
+
+// ══════════════════════════════════════════════
+// TASKS — with status bar messaging, non-blocking per-task actions
+// ══════════════════════════════════════════════
+function renderTasks(){
+  var ts=state.bundle.tasks;
+  var open=ts.filter(function(t){return t.status!=='Completed';});
+  var done=ts.filter(function(t){return t.status==='Completed';});
+  var pct=ts.length?Math.round(done.length/ts.length*100):0;
+  var hasNoDocs=state.bundle.documents.length===0;
+
+  var statusBar='';
+  if(ts.length===0){
+    statusBar='<div class="task-status-bar">'+
+      '<div class="status-icon">💡</div>'+
+      '<div><strong>No tasks yet.</strong> Add one manually or run <strong>Get My Next Steps</strong> — the AI will read your matter and create an ordered action plan.</div>'+
+      '<button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="runMatterAI()">✦ Get Plan</button>'+
+    '</div>';
+  } else if(pct===100&&hasNoDocs){
+    statusBar='<div class="task-status-bar warning">'+
+      '<div class="status-icon">⚠️</div>'+
+      '<div><strong>All tasks checked — but no documents uploaded yet.</strong> Upload and analyze documents so the AI can verify actual progress. Then run <strong>Refresh Assessment</strong>.</div>'+
+      '<button class="btn primary" style="margin-left:auto;white-space:nowrap" onclick="runMatterAI()">Refresh Assessment</button>'+
+    '</div>';
+  } else if(pct===100){
+    statusBar='<div class="task-status-bar success">'+
+      '<div class="status-icon">🎉</div>'+
+      '<div><strong>All '+done.length+' tasks complete!</strong> Run the assessment to confirm your desired result was achieved and check for anything remaining.</div>'+
+      '<button class="btn success" style="margin-left:auto;white-space:nowrap" onclick="runMatterAI()">✦ Confirm & Refresh</button>'+
+    '</div>';
+  } else if(open.filter(function(t){var d=daysUntil(t.dueDate);return d!==null&&d<0;}).length>0){
+    statusBar='<div class="task-status-bar" style="background:var(--redbg);border-color:#fca5a5;color:var(--red)">'+
+      '<div class="status-icon">🔴</div>'+
+      '<div><strong>Overdue tasks.</strong> Some tasks are past their due date. Address them or adjust deadlines.</div>'+
+    '</div>';
+  }
+
+  return '<div class="section-title"><h3>Tasks &amp; reminders</h3><button class="btn primary" onclick="openTaskForm()">＋ Task</button></div>'+
+    statusBar+
+    (ts.length?
+      // Progress bar
+      '<div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;display:flex;align-items:center;gap:12px">'+
+        '<div style="flex:1"><div class="progress"><div style="width:'+pct+'%"></div></div></div>'+
+        '<div style="font-size:12px;font-weight:750;white-space:nowrap">'+pct+'% · '+done.length+'/'+ts.length+'</div>'+
+      '</div>':'')+
+    ts.map(taskHtml).join('')+
+    (ts.length&&done.length>0?'<div class="small-note" style="text-align:center;margin-top:10px">'+done.length+' completed task'+(done.length===1?'':'s')+' · <button class="btn ghost" style="color:var(--muted);font-size:10px" onclick="switchTab(\'timeline\')">View in timeline →</button></div>':'');
+}
+
+function taskHtml(t){
+  var d=daysUntil(t.dueDate);
+  var cls=d!==null&&d<0?'overdue':d!==null&&d<=3?'soon':'';
+  return '<div class="task" id="task-'+esc(t.id)+'">'+
+    '<button class="check '+(t.status==='Completed'?'done':'')+'" title="Toggle complete" onclick="toggleTask(\''+js(t.id)+'\',\''+(t.status==='Completed'?'Open':'Completed')+'\')"></button>'+
+    '<div>'+
+      '<div class="task-title">'+esc(t.title)+'</div>'+
+      '<div class="task-details">'+esc(t.details||'')+'</div>'+
+      '<div class="actions"><button class="btn small" onclick="openTaskForm(\''+js(t.id)+'\')">Edit</button><button class="btn small danger" onclick="removeTask(\''+js(t.id)+'\')">Delete</button></div>'+
+    '</div>'+
+    '<div class="due '+cls+'">'+esc(t.dueDate?fmtDate(t.dueDate):t.priority||'No date')+'</div>'+
+  '</div>';
+}
+
+// Non-blocking task toggle — updates DOM optimistically
+function toggleTask(id, status){
+  var taskEl=document.getElementById('task-'+id);
+  if(taskEl) taskEl.classList.add('completing');
+  server('setTaskStatus',[id,status],function(){
+    // Update local bundle
+    var t=state.bundle.tasks.find(function(x){return x.id===id;});
+    if(t) t.status=status;
+    renderTab(); // re-render tasks tab
+    toast(status==='Completed'?'Task completed ✓':'Task reopened.', false, status==='Completed');
+  });
+}
+
+// ══════════════════════════════════════════════
+// TIMELINE — with type filtering + auto events
+// ══════════════════════════════════════════════
+function renderTimeline(){
+  var es=state.bundle.timeline;
+  var filter=state.tlFilter||'all';
+  var types=['Task','Document','Requirement','AI','Issue','Appointment','Deadline','Matter'];
+
+  var shown=filter==='all'?es:es.filter(function(e){return (e.type||'').toLowerCase()===filter.toLowerCase();});
+
+  return '<div class="section-title"><h3>Timeline</h3><span class="small-note">All events — documents added, tasks completed, AI runs, appointments detected.</span></div>'+
+    '<div class="timeline-filter">'+
+      tlFilterBtn('all','All',filter)+
+      types.map(function(t){return tlFilterBtn(t.toLowerCase(),t,filter);}).join('')+
+    '</div>'+
+    '<div class="card"><div class="timeline">'+
+      (shown.length?shown.map(function(e){
+        var typeTag=e.type||'Event';
+        return '<div class="event type-'+esc(typeTag)+'">'+
+          '<div class="event-date">'+esc(e.date?fmtDate(e.date):'Undated')+' <span class="event-type-tag">'+esc(typeTag)+'</span></div>'+
+          '<div class="event-title">'+esc(e.title)+'</div>'+
+          (e.details?'<div class="event-details">'+esc(e.details)+'</div>':'')+
+        '</div>';
+      }).join(''):'<div class="muted small-note">No timeline events yet. They appear automatically as you work: upload documents, complete tasks, run AI analysis.</div>')+
+    '</div></div>';
+}
+
+function tlFilterBtn(id, label, current){
+  return '<button class="tl-filter-btn'+(current===id?' active':'')+'" onclick="setTlFilter(\''+id+'\')">'+label+'</button>';
+}
+function setTlFilter(f){state.tlFilter=f;renderTab();}
+
+// ══════════════════════════════════════════════
+// AI AGENT TAB — with step progress, non-blocking
+// ══════════════════════════════════════════════
+function renderAI(){
+  var a=state.lastAI;
+  return '<div class="ai-hero">'+
+    '<h3>✦ MatterMind Agent — Keep Me on Track</h3>'+
+    '<p>The agent reads your matter, documents, and tasks — then tells you what to do <strong>right now</strong>, what is missing, what is blocking progress, and when to follow up. It also organizes issues and creates tasks from the plan.</p>'+
+    '<div class="actions" style="margin-top:12px">'+
+      '<button class="btn primary" onclick="runMatterAI()">✦ Get My Next Steps + Organize</button>'+
+      '<button class="btn" onclick="reviewGmail()">Review Related Gmail</button>'+
+    '</div>'+
+    '<div class="askbar"><input id="aiQuestion" placeholder="Ask: What should I do today? What am I missing? What is blocking me? Who am I waiting on?"><button class="btn primary" onclick="askAI()">Ask</button></div>'+
+  '</div>'+
+  '<div id="aiStepsProgress"></div>'+
+  '<div class="ai-output" id="aiOutput">'+(a?aiResultHtml(a):previousAiHtml())+'</div>';
+}
+
+function previousAiHtml(){
+  var latest=(state.bundle.ai||[])[0];
+  if(!latest)return '<div class="card muted small-note">Run the AI analysis to create your first matter assessment.</div>';
+  var data=latest.responseJson;
+  try{data=JSON.parse(data);}catch(e){}
+  if(typeof data==='string')return '<div class="ai-group"><h4>Previous AI response</h4><div class="ai-answer">'+esc(data)+'</div></div>';
+  return aiResultHtml(data);
+}
+
+function aiResultHtml(a){
+  if(!a) return '';
+  if(a.answer) return '<div class="ai-group"><h4>Answer</h4><div class="ai-answer">'+esc(a.answer)+'</div></div>';
+
+  function arr(key,render){
+    if(!Array.isArray(a[key])||!a[key].length) return '';
+    return '<div class="ai-group"><h4>'+esc(labelize(key))+'</h4><ul>'+a[key].map(render).join('')+'</ul></div>';
+  }
+
+  var statusClass=a.trackStatus?(/urgent/i.test(a.trackStatus)?'urgent':/attention/i.test(a.trackStatus)?'attention':/on.track/i.test(a.trackStatus)?'ontrack':/action/i.test(a.trackStatus)?'action':''):'';
+
+  return (a.trackStatus?'<div class="track-banner">'+
+    '<div class="track-status '+statusClass+'">'+esc(a.trackStatus)+'</div>'+
+    (a.objective?'<div style="font-weight:750;font-size:15px;margin-top:8px">'+esc(a.objective)+'</div>':'')+
+    (a.currentSituation?'<div class="small-note" style="margin-top:5px">'+esc(a.currentSituation)+'</div>':'')+
+    '</div>':'')+
+
+  (a.rightNow&&a.rightNow.title?'<div class="ai-group" style="border:2px solid #6172f3">'+
+    '<h4>Do this now</h4>'+
+    '<div class="ai-answer"><strong>'+esc(a.rightNow.title)+'</strong>'+(a.rightNow.dueDate?' — '+esc(fmtDate(a.rightNow.dueDate)):'')+
+    '\n'+esc(a.rightNow.details||'')+(a.rightNow.why?'\n\nWhy: '+esc(a.rightNow.why):'')+
+    (a.rightNow.basis?'\nBasis: '+esc(a.rightNow.basis):'')+
+    '</div></div>':'')+
+
+  (Array.isArray(a.nextSteps)&&a.nextSteps.length?'<div class="ai-group"><h4>Your next steps</h4>'+
+    a.nextSteps.map(function(x,i){
+      return '<div class="next-step"><strong>'+esc(x.order||i+1)+'. '+esc(x.title||'Next step')+'</strong>'+
+        (x.dueDate?' <span class="pill">'+esc(fmtDate(x.dueDate))+'</span>':'')+
+        '<div>'+esc(x.details||x.why||'')+(x.dependsOn?'<br><strong>Depends on:</strong> '+esc(x.dependsOn):'')+
+        '</div></div>';
+    }).join('')+'</div>':'')+
+
+  arr('missingItems',function(x){
+    return '<li><strong>'+esc(x.name||'Item')+'</strong> ['+esc(x.status||'Missing')+']'+(x.blocking?' — BLOCKING':'')+
+      '<br>'+esc(x.whyNeeded||'')+(x.howToGet?'<br><strong>How to get it:</strong> '+esc(x.howToGet):'')+
+      '</li>';
+  })+
+  arr('blockers',function(x){
+    return '<li><strong>'+esc(x.title||'Blocker')+'</strong> — '+esc(x.whyBlocking||'')+(x.resolution?'<br><strong>Resolution:</strong> '+esc(x.resolution):'')+
+      '</li>';
+  })+
+
+  (a.progress?'<div class="ai-group"><h4>Progress</h4><div class="ai-answer">'+
+    esc(String(a.progress.percent!=null?a.progress.percent:(a.completionEstimate||'')))+
+    (typeof a.progress.percent==='number'?'%':'')+
+    (Array.isArray(a.progress.completed)&&a.progress.completed.filter(Boolean).length?'\nCompleted: '+esc(a.progress.completed.filter(Boolean).join(' • ')):'')+
+    (Array.isArray(a.progress.open)&&a.progress.open.filter(Boolean).length?'\nOpen: '+esc(a.progress.open.filter(Boolean).join(' • ')):'')+
+    '</div></div>':'')+
+
+  (a.summary?'<div class="ai-group"><h4>Summary</h4><div class="ai-answer">'+esc(a.summary)+'</div></div>':'')+
+  arr('requirements',function(x){return '<li><strong>'+esc(x.name)+'</strong> ['+esc(x.status||'')+'] — '+esc(x.reason||'')+'</li>';})+
+  arr('deadlines',function(x){return '<li><strong>'+esc(x.date?fmtDate(x.date):'')+'</strong> — '+esc(x.title||'')+' '+(x.basis?'('+esc(x.basis)+')':'')+' <span class="pill">'+esc(x.confidence||'')+' confidence</span></li>';})+
+  arr('contradictions',function(x){return '<li><strong>'+esc(x.issue||x.statement||'Conflict')+'</strong> — '+esc(x.explanation||'')+'</li>';})+
+  arr('questions',function(x){return '<li><strong>'+esc(typeof x==='string'?x:(x.question||'Question'))+'</strong>'+(typeof x==='object'&&x.whyItMatters?' — '+esc(x.whyItMatters):'')+
+    '</li>';})+
+  arr('recommendations',function(x){return '<li><strong>'+esc(x.title||'Recommendation')+'</strong> — '+esc(x.reason||'')+'</li>';})+
+  arr('bestPractices',function(x){return '<li><strong>'+esc(x.title||'Best practice')+'</strong> — '+esc(x.reason||'')+'</li>';})+
+  ((a.followUpPlan&&(a.followUpPlan.waitingOn||a.followUpPlan.followUpDate||a.followUpPlan.action))?
+    '<div class="ai-group"><h4>Follow-up plan</h4><div class="ai-answer">'+
+    (a.followUpPlan.waitingOn?'Waiting on: '+esc(a.followUpPlan.waitingOn)+'\n':'')+
+    (a.followUpPlan.followUpDate?'Follow up: '+esc(fmtDate(a.followUpPlan.followUpDate))+'\n':'')+
+    (a.followUpPlan.action?'Action: '+esc(a.followUpPlan.action):'')+
+    '</div></div>':'')+
+  (a.desiredResultAssessment?'<div class="ai-group"><h4>Desired result assessment</h4><div class="ai-answer">'+esc(a.desiredResultAssessment)+'</div></div>':'');
+}
+
+function labelize(s){return s.replace(/([A-Z])/g,' $1').replace(/^./,function(x){return x.toUpperCase();});}
+
+// ══════════════════════════════════════════════
+// AI RUNNER — with step progress UI (non-blocking display)
+// ══════════════════════════════════════════════
+function runMatterAI(){
+  if(!(state.boot&&state.boot.settings&&state.boot.settings.apiKeySet)){openSettings();return toast('Add your Anthropic API key first.',true);}
+  if(state.tab!=='ai') switchTab('ai');
+
+  var steps=['Reading your matter record','Analyzing documents and tasks','Identifying issues and requirements','Creating your action plan'];
+  var stepEl=document.getElementById('aiStepsProgress');
+  var outEl=document.getElementById('aiOutput');
+  if(!stepEl||!outEl) return setLoading(true);
+
+  // Show step progress
+  stepEl.innerHTML='<div class="ai-steps-progress">'+
+    '<div style="font-size:11px;font-weight:750;color:var(--indigo);margin-bottom:8px">✦ AI Analysis Running…</div>'+
+    steps.map(function(s,i){
+      return '<div class="ai-step-row"><div class="step-icon '+(i===0?'running-step':'wait-step')+'" id="step-icon-'+i+'">'+(i===0?'<div class="mini-spinner"></div>':'○')+'</div><span id="step-label-'+i+'">'+esc(s)+'</span></div>';
+    }).join('')+
+  '</div>';
+  outEl.innerHTML='';
+
+  // Animate steps then fire server call
+  var stepIdx=0;
+  var stepTimer=setInterval(function(){
+    stepIdx++;
+    if(stepIdx>=steps.length){clearInterval(stepTimer);return;}
+    for(var i=0;i<stepIdx;i++){
+      var ic=document.getElementById('step-icon-'+i);
+      if(ic){ic.className='step-icon done-step';ic.innerHTML='✓';}
+    }
+    var running=document.getElementById('step-icon-'+stepIdx);
+    if(running){running.className='step-icon running-step';running.innerHTML='<div class="mini-spinner"></div>';}
+  }, 900);
+
+  server('analyzeMatter',[state.matterId,true],function(a){
+    clearInterval(stepTimer);
+    state.lastAI=a;
+    if(stepEl){
+      stepEl.innerHTML='<div class="ai-steps-progress" style="background:var(--greenbg);border-color:#bbf7d0">'+
+        '<div style="font-size:11px;font-weight:750;color:var(--green);display:flex;align-items:center;gap:7px">'+
+          '<span>✓</span> Analysis complete — issues organized, tasks created, plan ready.'+
+          '<button class="btn small" style="margin-left:auto" onclick="openMatter(\''+js(state.matterId)+'\',\'overview\')">View Overview</button>'+
+        '</div></div>';
+    }
+    if(outEl) outEl.innerHTML=aiResultHtml(a);
+    // Reload bundle to get updated tasks/sections
+    server('getMatterBundle',[state.matterId],function(data){state.bundle=data;renderSidebar();});
+    toast('AI plan updated — issues organized, tasks created, plan ready.');
+  });
+}
+
+function askAI(){
+  var q=val('aiQuestion');
+  if(!q) return toast('Type a question first.',true);
+  setLoading(true);
+  server('askMatterAI',[state.matterId,q],function(a){
+    setLoading(false);
+    state.lastAI=a;
+    var el=document.getElementById('aiOutput');
+    if(el) el.innerHTML=aiResultHtml(a);
+    document.getElementById('aiQuestion').value='';
+  });
+}
+
+function reviewGmail(){
+  setLoading(true);
+  server('analyzeGmailForMatter',[state.matterId],function(a){
+    setLoading(false);
+    state.lastAI=a;
+    var el=document.getElementById('aiOutput');
+    if(el) el.innerHTML=aiResultHtml(a);
+    toast('Related Gmail reviewed.');
+  });
+}
+
+// ══════════════════════════════════════════════
+// MATTER FORM
+// ══════════════════════════════════════════════
+function openMatterForm(id){
+  var m=id?((state.boot.matters||[]).find(function(x){return x.id===id;})||state.bundle&&state.bundle.matter):{};
+  modal(id?'Edit Matter':'New Matter',
+    '<div class="form-row">'+
+      '<div class="field"><label>Matter name *</label><input id="f_title" value="'+esc(m&&m.title||'')+'" placeholder="Example: Insurance appeal"></div>'+
+      '<div class="field"><label>Category</label><input id="f_category" value="'+esc(m&&m.category||'')+'" placeholder="School, taxes, court, benefits…"></div>'+
+    '</div>'+
+    '<div class="field"><label>What are you trying to accomplish?</label><textarea id="f_goal" placeholder="Describe the problem and what needs to happen.">'+esc(m&&m.goal||'')+'</textarea></div>'+
+    '<div class="field"><label>Desired result</label><textarea id="f_result" placeholder="The exact result you want at the end.">'+esc(m&&m.desiredResult||'')+'</textarea></div>'+
+    '<div class="form-row">'+
+      '<div class="field"><label>Agency / company / organization</label><input id="f_agency" value="'+esc(m&&m.agency||'')+'"></div>'+
+      '<div class="field"><label>Case / reference number</label><input id="f_ref" value="'+esc(m&&m.referenceNo||'')+'"></div>'+
+    '</div>'+
+    '<div class="form-row">'+
+      '<div class="field"><label>Status</label><select id="f_status">'+opts(['Active','Waiting','Action Required','Completed','Archived'],m&&m.status||'Active')+'</select></div>'+
+      '<div class="field"><label>Priority</label><select id="f_priority">'+opts(['High','Normal','Low'],m&&m.priority||'Normal')+'</select></div>'+
+    '</div>'+
+    '<div class="field"><label>Target / major deadline</label><input id="f_due" type="date" value="'+esc(dateInput(m&&m.dueDate||''))+'"></div>'+
+    '<div class="field"><label>Notes</label><textarea id="f_notes">'+esc(m&&m.notes||'')+'</textarea></div>'+
+    (id?'<div class="danger-zone"><strong>Matter management</strong>'+
+      '<div class="small-note" style="margin:4px 0 8px">Archive keeps the full record and pauses reminders. Delete removes all records and moves the Drive folder to trash.</div>'+
+      '<div class="actions">'+
+        ((m&&m.status)==='Archived'?'<button class="btn" onclick="restoreMatterUI(\''+js(id)+'\')">Restore Matter</button>':'<button class="btn" onclick="archiveMatterUI(\''+js(id)+'\')">Archive Matter</button>')+
+        '<button class="btn danger" onclick="removeMatter(\''+js(id)+'\')">Delete Matter</button>'+
+      '</div></div>':''),
+    '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitMatter(\''+js(id||'')+'\')">Save Matter</button>');
+}
+
+function submitMatter(id){
+  var data={id:id,title:val('f_title'),category:val('f_category'),goal:val('f_goal'),desiredResult:val('f_result'),agency:val('f_agency'),referenceNo:val('f_ref'),status:val('f_status'),priority:val('f_priority'),dueDate:val('f_due'),notes:val('f_notes')};
+  if(!data.title)return toast('Enter a matter name.',true);
+  setLoading(true);
+  server('saveMatter',[data],function(saved){
+    closeModal();
+    reloadBootstrap(function(){openMatter(saved.id,'overview');});
+    toast('Matter saved.');
+    setLoading(false);
+  });
+}
+
+function openMatterActions(){
+  var m=state.bundle&&state.bundle.matter;if(!m)return;
+  modal('Manage Matter',
+    '<div class="grid2">'+
+      '<div class="card"><h3>'+(m.status==='Archived'?'Restore matter':'Archive matter')+'</h3>'+
+        '<div class="small-note">'+(m.status==='Archived'?'Return to Active and resume task reminders.':'Keep all records but remove from active list and pause reminders.')+'</div>'+
+        '<div class="actions">'+(m.status==='Archived'?'<button class="btn primary" onclick="restoreMatterUI(\''+js(m.id)+'\')">Restore Matter</button>':'<button class="btn" onclick="archiveMatterUI(\''+js(m.id)+'\')">Archive Matter</button>')+'</div>'+
+      '</div>'+
+      '<div class="card" style="border-color:#fecdca"><h3 style="color:var(--red)">Delete matter</h3>'+
+        '<div class="small-note">Permanently removes all MatterMind records and moves the Drive folder to trash.</div>'+
+        '<div class="actions"><button class="btn danger" onclick="removeMatter(\''+js(m.id)+'\')">Delete Matter</button></div>'+
+      '</div>'+
+    '</div>',
+    '<button class="btn" onclick="closeModal()">Close</button>');
+}
+
+function archiveMatterUI(id){
+  if(!confirm('Archive this matter? Its records will be preserved and automatic reminders will pause.'))return;
+  setLoading(true);
+  server('archiveMatter',[id],function(){
+    closeModal();
+    reloadBootstrap(function(){openMatter(id,'overview');});
+    toast('Matter archived.');setLoading(false);
+  });
+}
+function restoreMatterUI(id){
+  setLoading(true);
+  server('restoreMatter',[id],function(){
+    closeModal();
+    reloadBootstrap(function(){openMatter(id,'overview');});
+    toast('Matter restored and active again.',false,true);setLoading(false);
+  });
+}
+function removeMatter(id){
+  var m=(state.boot&&state.boot.matters||[]).find(function(x){return x.id===id;})||state.bundle&&state.bundle.matter;
+  if(!confirm('Delete "'+(m&&m.title||'this matter')+'"? This permanently removes all records and moves the Drive folder to trash.'))return;
+  if(!confirm('Final confirmation: delete now?'))return;
+  setLoading(true);
+  server('deleteMatter',[id],function(){
+    closeModal();
+    reloadBootstrap(function(){showDashboard();});
+    toast('Matter deleted.');setLoading(false);
+  });
+}
+
+// ══════════════════════════════════════════════
+// SECTIONS
+// ══════════════════════════════════════════════
+function openSectionForm(id,parentId){
+  var s=id?state.bundle.sections.find(function(x){return x.id===id;}):{};
+  modal(id?'Edit Section':'New Section',
+    '<div class="field"><label>Section name *</label><input id="s_title" value="'+esc(s&&s.title||'')+'" placeholder="Example: Prior Authorization"></div>'+
+    '<div class="field"><label>Parent section</label><select id="s_parent"><option value="">Top level</option>'+
+      state.bundle.sections.filter(function(x){return x.id!==id;}).map(function(x){return '<option value="'+esc(x.id)+'" '+(((s&&s.parentId||'')||parentId||'')=== x.id?'selected':'')+'>'+esc(x.title)+'</option>';}).join('')+
+    '</select></div>'+
+    '<div class="field"><label>Description</label><textarea id="s_desc">'+esc(s&&s.description||'')+'</textarea></div>',
+    '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitSection(\''+js(id||'')+'\')">Save</button>');
+}
+function submitSection(id){
+  setLoading(true);
+  server('saveSection',[{id:id,matterId:state.matterId,title:val('s_title'),parentId:val('s_parent'),description:val('s_desc')}],function(){
+    closeModal();openMatter(state.matterId,'issues');toast('Section saved.');setLoading(false);
+  });
+}
+function removeSection(id){
+  if(!confirm('Delete this section and its nested subsections? Documents and tasks will remain but become unassigned.'))return;
+  setLoading(true);
+  server('deleteSection',[id],function(){openMatter(state.matterId,'issues');toast('Section deleted.');setLoading(false);});
+}
+
+// ══════════════════════════════════════════════
+// TASKS
+// ══════════════════════════════════════════════
+function openTaskForm(id){
+  var t=id?state.bundle.tasks.find(function(x){return x.id===id;}):{};
+  var email=(t&&t.reminderEmail)||(state.boot&&state.boot.settings&&state.boot.settings.reminderEmail)||'';
+  modal(id?'Edit Task':'New Task',
+    '<div class="field"><label>Task *</label><input id="t_title" value="'+esc(t&&t.title||'')+'" placeholder="Example: Submit appeal packet"></div>'+
+    '<div class="field"><label>Details / next step</label><textarea id="t_details">'+esc(t&&t.details||'')+'</textarea></div>'+
+    '<div class="form-row">'+
+      '<div class="field"><label>Issue section</label><select id="t_section"><option value="">Unassigned</option>'+sectionOptions(t&&t.sectionId)+'</select></div>'+
+      '<div class="field"><label>Status</label><select id="t_status">'+opts(['Open','Waiting','Completed'],t&&t.status||'Open')+'</select></div>'+
+    '</div>'+
+    '<div class="form-row">'+
+      '<div class="field"><label>Priority</label><select id="t_priority">'+opts(['High','Normal','Low'],t&&t.priority||'Normal')+'</select></div>'+
+      '<div class="field"><label>Due date</label><input id="t_due" type="date" value="'+esc(t&&t.dueDate||'')+'"></div>'+
+    '</div>'+
+    '<div class="form-row">'+
+      '<div class="field"><label>Reminder email</label><input id="t_email" type="email" value="'+esc(email)+'"><small>Blank = use default reminder email.</small></div>'+
+      '<div class="field"><label>Custom reminder date</label><input id="t_reminder" type="date" value="'+esc(t&&t.reminderDate||'')+'"></div>'+
+    '</div>',
+    '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitTask(\''+js(id||'')+'\')">Save Task</button>');
+}
+function submitTask(id){
+  setLoading(true);
+  var data={id:id,matterId:state.matterId,title:val('t_title'),details:val('t_details'),sectionId:val('t_section'),status:val('t_status'),priority:val('t_priority'),dueDate:val('t_due'),reminderEmail:val('t_email'),reminderDate:val('t_reminder')};
+  server('saveTask',[data],function(){
+    closeModal();openMatter(state.matterId,'tasks');toast('Task saved.',false,true);setLoading(false);
+  });
+}
+function removeTask(id){
+  if(!confirm('Delete this task?'))return;
+  setLoading(true);
+  server('deleteTask',[id],function(){openMatter(state.matterId,'tasks');toast('Task deleted.');setLoading(false);});
+}
+
+// ══════════════════════════════════════════════
+// DOCUMENTS
+// ══════════════════════════════════════════════
+function setupDropzone(){
+  var dz=document.getElementById('dropzone');if(!dz)return;
+  ['dragenter','dragover'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add('drag');});});
+  ['dragleave','drop'].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove('drag');});});
+  dz.addEventListener('drop',function(e){uploadSelected(e.dataTransfer.files);});
+}
+function uploadSelected(files){
+  files=Array.prototype.slice.call(files);
+  if(!files.length)return;
+  var maxMb=(state.boot&&state.boot.app&&state.boot.app.maxUploadMb)||8;
+  (function next(i){
+    if(i>=files.length){openMatter(state.matterId,'documents');return;}
+    var file=files[i];
+    if(file.size>maxMb*1024*1024){toast(file.name+' is too large for direct upload. Add a Drive link instead.',true);next(i+1);return;}
+    setLoading(true);
+    fileToBase64(file,function(b64){
+      server('uploadFile',[{matterId:state.matterId,sectionId:'',name:file.name,mimeType:file.type||'application/octet-stream',base64:b64}],function(){
+        toast('Uploaded '+file.name,false,true);setLoading(false);next(i+1);
+      });
+    });
+  })(0);
+}
+function fileToBase64(file,cb){
+  var r=new FileReader();
+  r.onload=function(){cb(String(r.result).split(',')[1]);};
+  r.readAsDataURL(file);
+}
+function openLinkForm(){
+  modal('Add Linked Document',
+    '<div class="field"><label>Link *</label><input id="l_url" placeholder="https://drive.google.com/… or OneDrive or public URL">'+
+    '<small>Google Workspace files are copied/exported. Public direct-download files are imported. Private OneDrive links are saved for reference.</small></div>'+
+    '<div class="field"><label>Display name (optional)</label><input id="l_name" placeholder="Example: Denial Letter"></div>'+
+    '<div class="field"><label>Issue section</label><select id="l_section"><option value="">Unassigned</option>'+sectionOptions()+'</select></div>',
+    '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitLink()">Add Document</button>');
+}
+function submitLink(){
+  setLoading(true);
+  server('addLinkedDocument',[{matterId:state.matterId,url:val('l_url'),name:val('l_name'),sectionId:val('l_section')}],function(){
+    closeModal();openMatter(state.matterId,'documents');toast('Link added.',false,true);setLoading(false);
+  });
+}
+function quickAddLink(){
+  var url=val('quickLink');if(!url)return;
+  setLoading(true);
+  server('addLinkedDocument',[{matterId:state.matterId,url:url,sectionId:''}],function(){
+    openMatter(state.matterId,'documents');toast('Link added.',false,true);setLoading(false);
+  });
+}
+function analyzeDoc(id){
+  setLoading(true);
+  server('analyzeDocument',[id],function(a){
+    state.lastAI=a;
+    openMatter(state.matterId,'documents');
+    toast('Document analyzed — appointments, providers, and requirements extracted automatically.',false,true);
+    setLoading(false);
+  });
+}
+function removeDoc(id){
+  if(!confirm('Delete this document record and move its MatterMind Drive copy to trash?'))return;
+  setLoading(true);
+  server('deleteDocument',[id],function(){openMatter(state.matterId,'documents');toast('Document deleted.');setLoading(false);});
+}
+function moveDoc(id){
+  var d=state.bundle.documents.find(function(x){return x.id===id;});
+  modal('Move Document',
+    '<div class="field"><label>Issue section</label><select id="mv_section"><option value="">Unassigned</option>'+sectionOptions(d&&d.sectionId)+'</select></div>',
+    '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitMoveDoc(\''+js(id)+'\')">Move</button>');
+}
+function submitMoveDoc(id){
+  setLoading(true);
+  server('moveDocument',[id,val('mv_section')],function(){closeModal();openMatter(state.matterId,'documents');setLoading(false);});
+}
+
+// ══════════════════════════════════════════════
+// EMAIL DRAFT
+// ══════════════════════════════════════════════
+function openEmailDraft(){
+  var docs=state.bundle.documents.filter(function(d){return d.driveFileId;});
+  modal('Create Gmail Draft',
+    '<div class="field"><label>Recipient email *</label><input id="e_to" type="email" placeholder="recipient@example.com"></div>'+
+    '<div class="field"><label>What should this email accomplish?</label><textarea id="e_purpose" placeholder="Example: Submit all requested documents, ask for written confirmation of receipt, and request the next-step timeline."></textarea></div>'+
+    '<div class="field"><label>Attachments (select from stored documents)</label>'+
+      '<div style="border:1px solid var(--line);border-radius:9px;padding:9px;max-height:190px;overflow:auto">'+
+        (docs.length?docs.map(function(d){return '<label style="display:flex;align-items:center;gap:7px;padding:5px;font-size:11px;cursor:pointer"><input class="email-doc" type="checkbox" value="'+esc(d.id)+'" style="width:auto"> '+esc(d.name)+'</label>';}).join(''):'<div class="muted small-note">No stored documents available for attachment.</div>')+
+      '</div>'+
+    '</div>'+
+    '<div class="small-note">MatterMind creates a Gmail <strong>draft</strong> — you review and send it yourself.</div>',
+    '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="submitEmailDraft()">✦ Create Gmail Draft</button>');
+}
+function submitEmailDraft(){
+  var ids=Array.prototype.slice.call(document.querySelectorAll('.email-doc:checked')).map(function(x){return x.value;});
+  setLoading(true);
+  server('createAiGmailDraft',[{matterId:state.matterId,to:val('e_to'),purpose:val('e_purpose'),documentIds:ids}],function(r){
+    closeModal();toast('Gmail draft created: '+r.subject,false,true);setLoading(false);
+  });
+}
+
+// ══════════════════════════════════════════════
+// SETTINGS
+// ══════════════════════════════════════════════
+function openSettings(){
+  var s=(state.boot&&state.boot.settings)||{};
+  modal('Settings & Connections',
+    '<div class="ai-hero" style="margin-bottom:14px"><h3>Claude AI</h3>'+
+    '<p>Your API key is stored in Apps Script Script Properties on the server — never in the browser.</p></div>'+
+    '<div class="field"><label>Anthropic API key</label><input id="set_key" type="password" placeholder="'+esc(s.apiKeySet?'Key already saved — paste only to replace it':'sk-ant-…')+'">'+
+    '<small>'+esc(s.apiKeySet?'A key is currently saved.':'')+'</small></div>'+
+    '<div class="card" style="margin-bottom:12px">'+
+      '<h3>Claude model</h3>'+
+      '<div class="small-note" style="margin-bottom:8px">Current model: <strong>'+esc(s.lastResolvedModel||s.model||'auto')+'</strong></div>'+
+      '<div class="actions"><button class="btn primary" onclick="repairClaude()">↻ Repair Claude Connection</button><button class="btn" onclick="showDiagnostics()">Diagnostics</button><button class="btn" onclick="testClaude()">Test Claude</button></div>'+
+    '</div>'+
+    '<div class="form-row">'+
+      '<div class="field"><label>Default reminder email</label><input id="set_email" type="email" value="'+esc(s.reminderEmail||'')+'"></div>'+
+      '<div class="field"><label>Reminder sender name</label><input id="set_sender" value="'+esc(s.senderName||'MatterMind AI')+'"></div>'+
+    '</div>'+
+    '<div class="card" style="margin-bottom:12px">'+
+      '<h3>Automatic reminder engine</h3>'+
+      '<div class="small-note">Checks tasks every 6 hours. Reminder stages: 7 days, 3 days, 1 day, due date, overdue.</div>'+
+      '<div class="actions"><button class="btn" onclick="installReminders()">Install / Repair Trigger</button><button class="btn" onclick="testReminder()">Send Test Reminder</button></div>'+
+    '</div>'+
+    '<div class="card" style="margin-bottom:12px;border-color:#c7d7fe">'+
+      '<h3>Recover my data</h3>'+
+      '<div class="small-note">If your matters disappeared after a project change, your data is still in Drive. Find your old database and reconnect it \u2014 everything comes back.</div>'+
+      '<div class="actions"><button class="btn primary" onclick="findDatabases()">\u26C1 Find My Databases</button></div>'+
+      '<div id="dbList"></div>'+
+    '</div>'+
+    '<div class="grid2">'+
+      '<a class="card" href="'+esc(s.databaseUrl||'')+'" target="_blank" style="text-decoration:none"><h3>Database</h3><div class="small-note">Open MatterMind Google Sheet ↗</div></a>'+
+      '<a class="card" href="'+esc(s.rootFolderUrl||'')+'" target="_blank" style="text-decoration:none"><h3>File Storage</h3><div class="small-note">Open MatterMind Drive folder ↗</div></a>'+
+    '</div>',
+    '<button class="btn" onclick="closeModal()">Close</button><button class="btn primary" onclick="submitSettings()">Save Settings</button>');
+}
+function submitSettings(){
+  setLoading(true);
+  server('saveSettings',[{apiKey:val('set_key'),model:val('set_model')||'AUTO',reminderEmail:val('set_email'),senderName:val('set_sender')}],function(s){
+    state.boot.settings=s;refreshBadges();closeModal();toast('Settings saved.',false,true);setLoading(false);
+  });
+}
+function testClaude(){
+  setLoading(true);
+  server('testClaudeConnection',[],function(r){
+    setLoading(false);
+    reloadBootstrap();
+    toast((r.response||'Claude connected.')+' · '+(r.model||'')+(r.version?' · v'+r.version:''),false,true);
+  });
+}
+function repairClaude(){
+  setLoading(true);
+  server('repairClaudeConnection',[],function(r){
+    setLoading(false);
+    reloadBootstrap();
+    toast('Claude repaired · '+r.model+' · v'+r.version,false,true);
+  });
+}
+function showDiagnostics(){
+  setLoading(true);
+  server('getBackendDiagnostics',[],function(d){
+    setLoading(false);
+    alert('MatterMind v'+d.appVersion+' diagnostics\nAPI key: '+(d.apiKeySet?'saved':'MISSING')+'\nConfigured model: '+d.configuredModel+'\nResolved model: '+(d.resolvedModel||'(none)')+(d.modelError?'\n⚠ '+d.modelError:''));
+  });
+}
+function installReminders(){
+  setLoading(true);
+  server('installReminderEngine',[],function(){reloadBootstrap();toast('Reminder engine installed.',false,true);openSettings();setLoading(false);});
+}
+function testReminder(){
+  var email=val('set_email')||(state.boot&&state.boot.settings&&state.boot.settings.reminderEmail)||'';
+  if(!email)return toast('Enter a reminder email first.',true);
+  setLoading(true);
+  server('sendTestReminder',[email],function(){toast('Test reminder sent to '+email,false,true);setLoading(false);});
+}
+
+
+// ══════════════════════════════════════════════════════════════════════════════
+// MIND CLEAR — surface to-do list with cognitive-offload shape mosaic
+// ══════════════════════════════════════════════════════════════════════════════
+var MC = {
+  tasks:   [],
+  shapes:  [],
+  counter: 0,
+  filter:  'open',
+  SHAPE_TYPES: ['tower','spiral_tower','cantilevered','dome_ring','crystal','arch_bridge','stepped_pyramid','floating_slab','organic_blob','vertical_stack','helix','branching'],
+  COLORS: [
+    '#c9c5be','#b8956a','#7ececa','#7faf8e','#e8dcc8',
+    '#4a5568','#c9a84c','#e8e4df','#8b7355','#6baed6',
+    '#c07c5c','#d4cfc9'
+  ]
+};
+
+function showMindClear(){
+  state.matterId=null; state.bundle=null;
+  document.getElementById('topTitle').textContent='Mind Clear';
+  renderSidebar();
+
+  document.getElementById('content').innerHTML=
+    '<div class="mc-shell">'+
+      '<div class="mc-task-panel">'+
+        '<div class="mc-head"><h2>◈ Mind Clear</h2><p>Every task you finish becomes a shape. Watch your mental load become art.</p></div>'+
+        '<div class="mc-score-bar"><div class="mc-track"><div class="mc-fill" id="mcFill"></div></div><div class="mc-score-lbl" id="mcScoreLbl">0 done</div></div>'+
+        '<div class="mc-add-row">'+
+          '<input class="mc-input" id="mcInput" placeholder="What\'s on your mind? Add it…" autocomplete="off" onkeydown="if(event.key===\'Enter\')mcAddTask()">'+
+          '<select class="mc-matter-sel" id="mcMatterSel"><option value="">No matter</option></select>'+
+          '<button class="mc-add-btn" onclick="mcAddTask()">+</button>'+
+        '</div>'+
+        '<div class="mc-filter-row">'+
+          '<button class="mc-f-btn on" onclick="mcSetFilter(\'open\',this)">Open</button>'+
+          '<button class="mc-f-btn" onclick="mcSetFilter(\'all\',this)">All</button>'+
+          '<button class="mc-f-btn" onclick="mcSetFilter(\'done\',this)">Done</button>'+
+        '</div>'+
+        '<div class="mc-task-list" id="mcTaskList"></div>'+
+      '</div>'+
+      '<div class="mc-mosaic-panel">'+
+        '<div class="mc-mosaic-head">'+
+          '<div><h3>Your Mosaic</h3><p>Each shape is a task you let go of — proof you moved forward.</p></div>'+
+          '<div class="mc-mosaic-actions">'+
+            '<button class="mc-sm-btn" onclick="mcDownload()">⬇ Save</button>'+
+            '<button class="mc-sm-btn" onclick="mcClearDone()">Clear done</button>'+
+          '</div>'+
+        '</div>'+
+        '<div class="mc-canvas" id="mcCanvas"></div>'+
+        '<div class="mc-stats-row" id="mcStatsRow" style="display:none">'+
+          '<div class="mc-stat"><div class="mc-num" id="mcStDone">0</div><div class="mc-lbl">Released</div></div>'+
+          '<div class="mc-stat"><div class="mc-num" id="mcStOpen">0</div><div class="mc-lbl">Still open</div></div>'+
+          '<div class="mc-stat"><div class="mc-num" id="mcStShapes">0</div><div class="mc-lbl">Shapes built</div></div>'+
+          '<div class="mc-stat"><div class="mc-num" id="mcStMatters">0</div><div class="mc-lbl">Matters linked</div></div>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="mc-confetti" id="mcConfetti"></div>';
+
+  // Populate matter selector from live boot data
+  mcBuildMatterSel();
+  // Load persisted data then render
+  mcLoad(function(){ mcRender(); mcRebuildMosaic(); mcUpdateStats(); });
+}
+
+function mcBuildMatterSel(){
+  var sel=document.getElementById('mcMatterSel');
+  if(!sel) return;
+  sel.innerHTML='<option value="">No matter</option>';
+  var ms=(state.boot&&state.boot.matters)||[];
+  ms.filter(function(m){return m.status!=='Archived';}).forEach(function(m){
+    var opt=document.createElement('option');
+    opt.value=m.id;
+    opt.textContent=m.title.length>18?m.title.slice(0,16)+'…':m.title;
+    sel.appendChild(opt);
+  });
+}
+
+// ── STORAGE ──
+function mcSave(){
+  try{
+    window.storage.set('mc-tasks',   JSON.stringify(MC.tasks));
+    window.storage.set('mc-shapes',  JSON.stringify(MC.shapes));
+    window.storage.set('mc-counter', String(MC.counter));
+  }catch(e){}
+}
+function mcLoad(cb){
+  try{
+    Promise.all([
+      window.storage.get('mc-tasks').catch(function(){return null;}),
+      window.storage.get('mc-shapes').catch(function(){return null;}),
+      window.storage.get('mc-counter').catch(function(){return null;})
+    ]).then(function(results){
+      if(results[0]&&results[0].value) try{MC.tasks=JSON.parse(results[0].value);}catch(e){}
+      if(results[1]&&results[1].value) try{MC.shapes=JSON.parse(results[1].value);}catch(e){}
+      if(results[2]&&results[2].value) MC.counter=parseInt(results[2].value)||0;
+      // Seed demo tasks if empty
+      if(!MC.tasks.length){
+        var ms=(state.boot&&state.boot.matters)||[];
+        var demos=['Follow up on open tasks for my matters','Upload documents to review','Check insurance authorization status','Review AI next steps for active matters'];
+        demos.forEach(function(txt,i){
+          var m=ms[i%ms.length];
+          MC.tasks.push({id:'mc-seed-'+i,text:txt,matter:m?m.title:'',matterId:m?m.id:'',done:false,doneAt:null,createdAt:Date.now()-i*3600000});
+        });
+        mcSave();
+      }
+      if(cb) cb();
+    });
+  }catch(e){ if(cb) cb(); }
+}
+
+// ── ADD ──
+function mcAddTask(){
+  var inp=document.getElementById('mcInput');
+  var sel=document.getElementById('mcMatterSel');
+  if(!inp) return;
+  var text=inp.value.trim(); if(!text) return;
+  var matterId=sel?sel.value:'';
+  var ms=(state.boot&&state.boot.matters)||[];
+  var matterObj=ms.find(function(m){return m.id===matterId;});
+  MC.tasks.unshift({id:'mc-'+Date.now()+'-'+Math.random().toString(36).slice(2,5),text:text,matter:matterObj?matterObj.title:'',matterId:matterId,done:false,doneAt:null,createdAt:Date.now()});
+  inp.value=''; inp.focus();
+  mcSave(); mcRender();
+}
+
+// ── COMPLETE ──
+function mcComplete(id){
+  var t=MC.tasks.find(function(x){return x.id===id;}); if(!t||t.done) return;
+  t.done=true; t.doneAt=Date.now();
+  var shapeType=MC.SHAPE_TYPES[MC.counter%MC.SHAPE_TYPES.length];
+  var color=MC.COLORS[MC.counter%MC.COLORS.length];
+  var rotation=parseFloat((Math.random()*24-12).toFixed(1));
+  var size=82+Math.floor(Math.random()*46);
+  MC.shapes.push({taskId:id,text:mcShortLabel(t.text),fullText:t.text,matter:t.matter,shapeType:shapeType,color:color,rotation:rotation,size:size,createdAt:Date.now()});
+  MC.counter++;
+  // Animate check
+  var ck=document.getElementById('mcck-'+id);
+  if(ck) ck.classList.add('mc-pop');
+  mcSave();
+  setTimeout(function(){
+    mcRender();
+    mcSpawnShape(MC.shapes[MC.shapes.length-1]);
+    if(MC.shapes.length%5===0) mcBurst();
+    mcUpdateStats();
+  },220);
+}
+
+function mcUncomplete(id){
+  var t=MC.tasks.find(function(x){return x.id===id;}); if(!t||!t.done) return;
+  t.done=false; t.doneAt=null;
+  MC.shapes=MC.shapes.filter(function(s){return s.taskId!==id;});
+  mcSave(); mcRender(); mcRebuildMosaic(); mcUpdateStats();
+}
+
+function mcDelete(id){
+  MC.tasks=MC.tasks.filter(function(t){return t.id!==id;});
+  MC.shapes=MC.shapes.filter(function(s){return s.taskId!==id;});
+  mcSave(); mcRender(); mcRebuildMosaic(); mcUpdateStats();
+}
+
+function mcClearDone(){
+  MC.tasks=MC.tasks.filter(function(t){return !t.done;});
+  mcSave(); mcRender();
+  toast('Done tasks cleared. Your shapes remain forever.');
+}
+
+function mcShortLabel(text){ return text.split(/\s+/).slice(0,3).join(' '); }
+
+// ── FILTER ──
+function mcSetFilter(f,btn){
+  MC.filter=f;
+  document.querySelectorAll('.mc-f-btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  mcRender();
+}
+
+// ── RENDER TASKS ──
+function mcRender(){
+  var list=document.getElementById('mcTaskList'); if(!list) return;
+  var visible=MC.filter==='open'?MC.tasks.filter(function(t){return !t.done;}):
+               MC.filter==='done'?MC.tasks.filter(function(t){return t.done;}):
+               MC.tasks.slice();
+  if(!visible.length){
+    list.innerHTML='<div class="mc-empty"><div class="mc-ei">'+(MC.filter==='open'?'🧘':'✨')+'</div><p>'+(MC.filter==='open'?'Nothing open. Add something above.':'Nothing here yet.')+'</p></div>';
+    mcUpdateScore(); return;
+  }
+  list.innerHTML=visible.map(function(t){
+    return '<div class="mc-task'+(t.done?' mc-done':'')+'">'+
+      '<div class="mc-check'+(t.done?' mc-checked':'')+'" id="mcck-'+esc(t.id)+'" onclick="'+(t.done?'mcUncomplete':'mcComplete')+'(\''+js(t.id)+'\')" title="'+(t.done?'Mark open':'Complete — earn a shape!')+'">'+'</div>'+
+      '<div class="mc-task-body">'+
+        '<div class="mc-task-text">'+esc(t.text)+'</div>'+
+        '<div class="mc-task-meta">'+
+          (t.matter?'<span class="mc-matter-tag" onclick="mcOpenMatter(\''+js(t.matterId)+'\')" title="Open in MatterMind">'+esc(t.matter)+'</span>':'')+
+          (t.done&&t.doneAt?'<span style="font-size:9px;color:var(--muted)">Done '+mcRelTime(t.doneAt)+'</span>':'')+
+        '</div>'+
+      '</div>'+
+      '<button class="mc-del" onclick="mcDelete(\''+js(t.id)+'\')" title="Remove">×</button>'+
+    '</div>';
+  }).join('');
+  mcUpdateScore();
+}
+
+function mcUpdateScore(){
+  var done=MC.tasks.filter(function(t){return t.done;}).length;
+  var total=MC.tasks.length;
+  var pct=total?Math.round(done/total*100):0;
+  var fill=document.getElementById('mcFill'); if(fill) fill.style.width=pct+'%';
+  var lbl=document.getElementById('mcScoreLbl'); if(lbl) lbl.textContent=done+' of '+total+' done';
+}
+
+function mcRelTime(ts){
+  var m=Math.round((Date.now()-ts)/60000);
+  if(m<1) return 'just now'; if(m<60) return m+'m ago';
+  var h=Math.round(m/60); if(h<24) return h+'h ago';
+  return Math.round(h/24)+'d ago';
+}
+
+function mcOpenMatter(matterId){
+  if(!matterId) return;
+  var ms=(state.boot&&state.boot.matters)||[];
+  var m=ms.find(function(x){return x.id===matterId;});
+  if(m){ openMatter(matterId,'overview'); }
+}
+
+// ── MOSAIC ──
+function mcRebuildMosaic(){
+  var canvas=document.getElementById('mcCanvas'); if(!canvas) return;
+  canvas.innerHTML='';
+  var statsRow=document.getElementById('mcStatsRow');
+  if(!MC.shapes.length){
+    canvas.innerHTML='<div class="mc-mosaic-empty"><div class="mc-ghost"></div><h4>Your mosaic grows here</h4><p>Complete a task on the left. Every finished thought becomes part of something.</p></div>';
+    if(statsRow) statsRow.style.display='none';
+    return;
+  }
+  if(statsRow) statsRow.style.display='flex';
+  MC.shapes.forEach(function(s){ mcAppendShape(s,false); });
+}
+
+function mcSpawnShape(s){
+  var emEl=document.querySelector('.mc-mosaic-empty');
+  if(emEl) emEl.remove();
+  var statsRow=document.getElementById('mcStatsRow');
+  if(statsRow) statsRow.style.display='flex';
+  mcAppendShape(s,true);
+}
+
+function mcAppendShape(s,animate){
+  var canvas=document.getElementById('mcCanvas'); if(!canvas) return;
+  var el=document.createElement('div');
+  el.className='mc-shape';
+  el.style.transform='rotate('+s.rotation+'deg)';
+  el.style.width=s.size+'px';
+  el.style.height=s.size+'px';
+  if(!animate){el.style.animation='none';el.style.opacity='1';}
+  el.innerHTML=mcShapeSVG(s.shapeType,s.color,s.size)+
+    '<div class="mc-shape-label">'+esc(s.text)+'</div>'+
+    '<div class="mc-shape-tip">'+esc(s.fullText)+(s.matter?'<br><span style="opacity:.7">'+esc(s.matter)+'</span>':'')+'</div>';
+  canvas.appendChild(el);
+}
+
+// ── SVG SHAPES — ARCHITECTURAL ──
+// 12 building-inspired forms that stack into a growing city/skyline mosaic.
+// Each has depth: a base color + darker shadow face + lighter highlight face.
+function shadeColor(hex, pct) {
+  hex = hex.replace('#','');
+  var r=parseInt(hex.substr(0,2),16), g=parseInt(hex.substr(2,2),16), b=parseInt(hex.substr(4,2),16);
+  r=Math.min(255,Math.max(0,r+Math.round(r*pct/100)));
+  g=Math.min(255,Math.max(0,g+Math.round(g*pct/100)));
+  b=Math.min(255,Math.max(0,b+Math.round(b*pct/100)));
+  return '#'+[r,g,b].map(function(x){return x.toString(16).padStart(2,'0');}).join('');
+}
+function mcSVG(s,sh,inner){return '<svg width="'+s+'" height="'+s+'" style="'+sh+'">'+inner+'</svg>';}
+function mcRect(x,y,w,h,r,fill){return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="'+r+'" fill="'+fill+'"/>'; }
+function mcVline(x,y,h,w,fill){return '<rect x="'+( x-w/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+fill+'"/>'; }
+
+function mcShapeSVG(type, color, sz) {
+  var s  = sz;
+  var c2 = shadeColor(color, -28);
+  var c3 = shadeColor(color,  22);
+  var sh = 'filter:drop-shadow(0 6px 18px rgba(0,0,0,.3))';
+
+  // ─── TOWER: stepped skyscraper ───
+  if (type === 'tower') {
+    var w=s*.36, cx=s/2;
+    return mcSVG(s,sh,
+      mcRect(cx-w/2,   s*.08, w,       s*.84, 3, c2)+
+      mcRect(cx-w*.36, s*.08, w*.72,   s*.55, 2, color)+
+      mcRect(cx-w*.22, s*.08, w*.44,   s*.3,  2, c3)+
+      mcRect(cx-w*.06, s*.04, w*.12,   s*.14, 1, c3)
+    );
+  }
+
+  // ─── SPIRAL TOWER: flowing twisted form ───
+  if (type === 'spiral_tower') {
+    var cx=s/2;
+    return mcSVG(s,sh,
+      '<path d="M'+(cx-s*.18)+','+(s*.9)+' Q'+(cx-s*.3)+','+(s*.62)+' '+(cx+s*.12)+','+(s*.42)+' Q'+(cx+s*.32)+','+(s*.2)+' '+cx+','+(s*.05)+' Q'+(cx-s*.32)+','+(s*.2)+' '+(cx+s*.18)+','+(s*.42)+' Q'+(cx+s*.3)+','+(s*.62)+' '+(cx+s*.18)+','+(s*.9)+' Z" fill="'+color+'"/>'  +
+      '<path d="M'+cx+','+(s*.05)+' Q'+(cx-s*.18)+','+(s*.22)+' '+(cx+s*.12)+','+(s*.38)+'" stroke="'+c3+'" stroke-width="'+( s*.035).toFixed(1)+'" fill="none" stroke-linecap="round"/>'
+    );
+  }
+
+  // ─── CANTILEVERED: platform on stilts with overhang ───
+  if (type === 'cantilevered') {
+    var cx=s/2, pw=s*.82, ph=s*.11, py=s*.24;
+    return mcSVG(s,sh,
+      mcVline(cx-s*.28, py+ph, s*.62, s*.055, c2)+
+      mcVline(cx-s*.06, py+ph, s*.62, s*.055, c2)+
+      mcVline(cx+s*.2,  py+ph, s*.62, s*.055, c2)+
+      mcRect(cx-pw/2, py, pw, ph, 4, color)+
+      mcRect(cx-s*.2,  py-s*.2,  s*.4,  s*.2,  3, c3)+
+      '<path d="M'+(cx-s*.2)+','+(py-s*.2)+' Q'+cx+','+(py-s*.3)+' '+(cx+s*.2)+','+(py-s*.2)+'" stroke="'+c3+'" stroke-width="'+( s*.028).toFixed(1)+'" fill="none"/>'
+    );
+  }
+
+  // ─── DOME RING: layered circular cloud-top building ───
+  if (type === 'dome_ring') {
+    var cx=s/2;
+    return mcSVG(s,sh,
+      '<ellipse cx="'+cx+'" cy="'+( s*.74)+'" rx="'+( s*.43)+'" ry="'+( s*.1)+'" fill="'+c2+'"/>'  +
+      '<ellipse cx="'+cx+'" cy="'+( s*.62)+'" rx="'+( s*.38)+'" ry="'+( s*.09)+'" fill="'+color+'"/>'  +
+      '<ellipse cx="'+cx+'" cy="'+( s*.5)+'"  rx="'+( s*.3)+'"  ry="'+( s*.08)+'" fill="'+c3+'"/>'  +
+      '<path d="M'+(cx-s*.38)+','+(s*.74)+' Q'+(cx-s*.46)+','+(s*.42)+' '+cx+','+(s*.32)+' Q'+(cx+s*.46)+','+(s*.42)+' '+(cx+s*.38)+','+(s*.74)+'" fill="'+color+'" opacity=".55"/>'  +
+      '<ellipse cx="'+cx+'" cy="'+( s*.32)+'" rx="'+( s*.2)+'"  ry="'+( s*.055)+'" fill="'+c3+'"/>'
+    );
+  }
+
+  // ─── CRYSTAL: faceted gem-like angular building ───
+  if (type === 'crystal') {
+    var cx=s/2;
+    return mcSVG(s,sh,
+      '<polygon points="'+cx+','+(s*.04)+' '+(cx+s*.4)+','+(s*.44)+' '+cx+','+(s*.62)+' '+(cx-s*.4)+','+(s*.44)+'" fill="'+color+'"/>'  +
+      '<polygon points="'+cx+','+(s*.62)+' '+(cx+s*.4)+','+(s*.44)+' '+(cx+s*.28)+','+(s*.92)+'" fill="'+c2+'"/>'  +
+      '<polygon points="'+cx+','+(s*.62)+' '+(cx-s*.4)+','+(s*.44)+' '+(cx-s*.28)+','+(s*.92)+'" fill="'+shadeColor(color,-14)+'"/>'  +
+      '<polygon points="'+cx+','+(s*.62)+' '+(cx+s*.28)+','+(s*.92)+' '+(cx-s*.28)+','+(s*.92)+'" fill="'+c2+'"/>'
+    );
+  }
+
+  // ─── ARCH BRIDGE: dramatic structural arch ───
+  if (type === 'arch_bridge') {
+    var cx=s/2;
+    return mcSVG(s,sh,
+      mcRect(s*.06, s*.72, s*.88, s*.08, 2, c2)+
+      '<path d="M'+(s*.08)+','+(s*.8)+' Q'+cx+','+(s*.08)+' '+(s*.92)+','+(s*.8)+'" stroke="'+color+'" stroke-width="'+( s*.075).toFixed(1)+'" fill="none" stroke-linecap="round"/>'  +
+      mcVline(s*.28, s*.34, s*.38, s*.022, c3)+
+      mcVline(s*.42, s*.19, s*.53, s*.022, c3)+
+      mcVline(s*.58, s*.19, s*.53, s*.022, c3)+
+      mcVline(s*.72, s*.34, s*.38, s*.022, c3)+
+      mcRect(s*.06, s*.54, s*.08, s*.26, 2, color)+
+      mcRect(s*.86, s*.54, s*.08, s*.26, 2, color)
+    );
+  }
+
+  // ─── STEPPED PYRAMID: stacked receding slabs ───
+  if (type === 'stepped_pyramid') {
+    var cx=s/2, out='';
+    for(var i=0;i<5;i++){
+      var frac=(5-i)/5, sw=s*.84*frac, sh2=s*.12, sy=s*.88-i*(sh2+s*.012);
+      out+=mcRect(cx-sw/2, sy, sw, sh2, 2, i%2===0?color:c3);
+    }
+    return mcSVG(s,sh,out);
+  }
+
+  // ─── FLOATING SLAB: hovering UFO-like platform ───
+  if (type === 'floating_slab') {
+    var cx=s/2, cy=s*.44;
+    return mcSVG(s,sh,
+      mcRect(cx-s*.04, cy+s*.1,  s*.08, s*.42, 2, c2)+
+      '<ellipse cx="'+cx+'" cy="'+( cy+s*.12)+'" rx="'+( s*.08)+'" ry="'+( s*.04)+'" fill="'+c2+'"/>'  +
+      '<ellipse cx="'+cx+'" cy="'+cy+'"          rx="'+( s*.44)+'" ry="'+( s*.1)+'"  fill="'+color+'"/>'  +
+      '<ellipse cx="'+cx+'" cy="'+( cy-s*.04)+'"  rx="'+( s*.38)+'" ry="'+( s*.07)+'" fill="'+c3+'"/>'  +
+      mcRect(cx-s*.1,  cy-s*.22, s*.2,  s*.18, 3, c3)+
+      '<path d="M'+(cx-s*.1)+','+(cy-s*.22)+' Q'+cx+','+(cy-s*.32)+' '+(cx+s*.1)+','+(cy-s*.22)+'" fill="'+c3+'"/>'
+    );
+  }
+
+  // ─── ORGANIC BLOB: flowing island/wave structure ───
+  if (type === 'organic_blob') {
+    var cx=s/2;
+    return mcSVG(s,sh,
+      '<path d="M'+(cx-s*.38)+','+(s*.72)+' Q'+(cx-s*.5)+','+(s*.44)+' '+(cx-s*.1)+','+(s*.34)+' Q'+cx+','+(s*.18)+' '+(cx+s*.14)+','+(s*.34)+' Q'+(cx+s*.5)+','+(s*.44)+' '+(cx+s*.38)+','+(s*.72)+' Q'+cx+','+(s*.84)+' '+(cx-s*.38)+','+(s*.72)+' Z" fill="'+color+'"/>'  +
+      '<path d="M'+(cx-s*.22)+','+(s*.52)+' Q'+(cx-s*.28)+','+(s*.34)+' '+cx+','+(s*.26)+' Q'+(cx+s*.28)+','+(s*.34)+' '+(cx+s*.22)+','+(s*.52)+' Q'+cx+','+(s*.62)+' '+(cx-s*.22)+','+(s*.52)+' Z" fill="'+c3+'" opacity=".82"/>'  +
+      '<path d="M'+(cx-s*.1)+','+(s*.42)+' Q'+cx+','+(s*.3)+' '+(cx+s*.1)+','+(s*.42)+'" stroke="'+c3+'" stroke-width="'+( s*.024).toFixed(1)+'" fill="none"/>'
+    );
+  }
+
+  // ─── VERTICAL STACK: interlocking cubes at offsets ───
+  if (type === 'vertical_stack') {
+    var cx=s/2;
+    return mcSVG(s,sh,
+      mcRect(cx-s*.3,   s*.7,  s*.6,  s*.2,  2, c2)+
+      mcRect(cx-s*.22,  s*.52, s*.44, s*.2,  2, color)+
+      mcRect(cx-s*.15,  s*.35, s*.34, s*.19, 2, c3)+
+      mcRect(cx-s*.09,  s*.19, s*.24, s*.18, 2, color)+
+      mcRect(cx-s*.04,  s*.06, s*.14, s*.15, 1, c3)+
+      mcRect(cx+s*.07,  s*.44, s*.2,  s*.28, 2, shadeColor(color,-10))
+    );
+  }
+
+  // ─── HELIX: spiral wrapping a central core ───
+  if (type === 'helix') {
+    var cx=s/2;
+    return mcSVG(s,sh,
+      mcRect(cx-s*.055, s*.05, s*.11, s*.88, 3, c2)+
+      '<path d="M'+(cx-s*.32)+','+(s*.86)+' Q'+(cx+s*.32)+','+(s*.7)+' '+(cx-s*.32)+','+(s*.54)+' Q'+(cx+s*.32)+','+(s*.38)+' '+(cx-s*.32)+','+(s*.22)+' Q'+(cx+s*.32)+','+(s*.08)+' '+cx+','+(s*.05)+'" stroke="'+color+'" stroke-width="'+( s*.1).toFixed(1)+'" fill="none" stroke-linecap="round" opacity=".9"/>'  +
+      '<path d="M'+(cx+s*.32)+','+(s*.86)+' Q'+(cx-s*.32)+','+(s*.7)+' '+(cx+s*.32)+','+(s*.54)+' Q'+(cx-s*.32)+','+(s*.38)+' '+(cx+s*.32)+','+(s*.22)+' Q'+(cx-s*.32)+','+(s*.08)+' '+cx+','+(s*.05)+'" stroke="'+c3+'" stroke-width="'+( s*.07).toFixed(1)+'" fill="none" stroke-linecap="round" opacity=".65"/>'
+    );
+  }
+
+  // ─── BRANCHING: hyper tower with branching arms ───
+  if (type === 'branching') {
+    var cx=s/2;
+    return mcSVG(s,sh,
+      '<path d="'+cx+','+(s*.9)+' L'+cx+','+(s*.46)+'" stroke="'+c2+'" stroke-width="'+( s*.1).toFixed(1)+'" stroke-linecap="round"/>'  +
+      '<path d="M'+cx+','+(s*.46)+' L'+(cx-s*.3)+','+(s*.16)+'" stroke="'+color+'" stroke-width="'+( s*.07).toFixed(1)+'" stroke-linecap="round"/>'  +
+      '<path d="M'+cx+','+(s*.46)+' L'+(cx+s*.3)+','+(s*.16)+'" stroke="'+color+'" stroke-width="'+( s*.07).toFixed(1)+'" stroke-linecap="round"/>'  +
+      '<path d="M'+cx+','+(s*.46)+' L'+cx+','+(s*.1)+'"         stroke="'+color+'" stroke-width="'+( s*.06).toFixed(1)+'" stroke-linecap="round"/>'  +
+      '<path d="M'+(cx-s*.3)+','+(s*.16)+' L'+(cx-s*.45)+','+(s*.04)+'" stroke="'+c3+'" stroke-width="'+( s*.04).toFixed(1)+'" stroke-linecap="round"/>'  +
+      '<path d="M'+(cx-s*.3)+','+(s*.16)+' L'+(cx-s*.16)+','+(s*.04)+'" stroke="'+c3+'" stroke-width="'+( s*.04).toFixed(1)+'" stroke-linecap="round"/>'  +
+      '<path d="M'+(cx+s*.3)+','+(s*.16)+' L'+(cx+s*.45)+','+(s*.04)+'" stroke="'+c3+'" stroke-width="'+( s*.04).toFixed(1)+'" stroke-linecap="round"/>'  +
+      '<path d="M'+(cx+s*.3)+','+(s*.16)+' L'+(cx+s*.16)+','+(s*.04)+'" stroke="'+c3+'" stroke-width="'+( s*.04).toFixed(1)+'" stroke-linecap="round"/>'  +
+      '<circle cx="'+( cx-s*.45)+'" cy="'+( s*.04)+'" r="'+( s*.06)+'" fill="'+c3+'"/>'  +
+      '<circle cx="'+( cx-s*.16)+'" cy="'+( s*.04)+'" r="'+( s*.06)+'" fill="'+c3+'"/>'  +
+      '<circle cx="'+cx+'"           cy="'+( s*.1)+'"  r="'+( s*.07)+'" fill="'+color+'"/>'  +
+      '<circle cx="'+( cx+s*.16)+'" cy="'+( s*.04)+'" r="'+( s*.06)+'" fill="'+c3+'"/>'  +
+      '<circle cx="'+( cx+s*.45)+'" cy="'+( s*.04)+'" r="'+( s*.06)+'" fill="'+c3+'"/>'
+    );
+  }
+
+  return mcSVG(s, sh, mcRect(s*.1, s*.1, s*.8, s*.8, 4, color));
+}
+
+
+// ── STATS ──
+function mcUpdateStats(){
+  var done=MC.tasks.filter(function(t){return t.done;}).length;
+  var open=MC.tasks.filter(function(t){return !t.done;}).length;
+  var mSet={};MC.tasks.filter(function(t){return t.matter;}).forEach(function(t){mSet[t.matterId]=1;});
+  var sd=document.getElementById('mcStDone');   if(sd) sd.textContent=done;
+  var so=document.getElementById('mcStOpen');   if(so) so.textContent=open;
+  var ss=document.getElementById('mcStShapes'); if(ss) ss.textContent=MC.shapes.length;
+  var sm=document.getElementById('mcStMatters');if(sm) sm.textContent=Object.keys(mSet).length;
+}
+
+// ── CONFETTI ──
+function mcBurst(){
+  var con=document.getElementById('mcConfetti'); if(!con) return;
+  var colors=['#f87171','#fbbf24','#86efac','#7dd3fc','#a78bfa','#f9a8d4'];
+  for(var i=0;i<24;i++){
+    (function(idx){
+      setTimeout(function(){
+        var el=document.createElement('div');
+        el.className='mc-cp';
+        el.style.left=Math.random()*100+'vw';
+        el.style.background=colors[idx%colors.length];
+        el.style.animationDuration=(0.9+Math.random()*0.7)+'s';
+        el.style.animationDelay=(Math.random()*0.25)+'s';
+        con.appendChild(el);
+        setTimeout(function(){el.remove();},2000);
+      },idx*28);
+    })(i);
+  }
+}
+
+// ── DOWNLOAD MOSAIC ──
+function mcDownload(){
+  if(!MC.shapes.length){toast('Complete some tasks first!',true);return;}
+  var cols=5,pad=12,cellW=130,cellH=140;
+  var rows=Math.ceil(MC.shapes.length/cols);
+  var W=cols*(cellW+pad)+pad, H=rows*(cellH+pad)+pad+60;
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'">';
+  svg+='<rect width="100%" height="100%" fill="#f8fafc"/>';
+  svg+='<text x="16" y="38" font-family="system-ui" font-size="20" font-weight="800" fill="#0f172a">Mind Clear — My Mosaic</text>';
+  MC.shapes.forEach(function(s,i){
+    var col=i%cols, row=Math.floor(i/cols);
+    var x=pad+col*(cellW+pad), y=56+pad+row*(cellH+pad);
+    svg+='<g transform="translate('+x+','+y+') rotate('+s.rotation+','+(cellW/2)+','+(cellW/2)+')">';
+    svg+=mcShapeSVG(s.shapeType,s.color,cellW).replace(/width="[^"]*"/,'width="'+cellW+'"').replace(/height="[^"]*"/,'height="'+cellW+'"');
+    svg+='<text x="'+(cellW/2)+'" y="'+(cellW/2)+'" font-family="system-ui" font-size="9" font-weight="700" fill="rgba(255,255,255,.9)" text-anchor="middle" dominant-baseline="middle">'+esc(s.text)+'</text>';
+    svg+='</g>';
+  });
+  svg+='</svg>';
+  var blob=new Blob([svg],{type:'image/svg+xml'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mindclear-mosaic.svg';a.click();
+  toast('Mosaic saved ✓',false,true);
+}
+// ══════════════════════════════════════════════════════════════════════════════
+// END MIND CLEAR
+// ══════════════════════════════════════════════════════════════════════════════
+
+
+// ══════════════════════════════════════════════
+// EMAIL WATCH TAB (v1.4.0)
+// ══════════════════════════════════════════════
+function renderEmail(){
+  var watches=(state.bundle&&state.bundle.emailWatches)||[];
+  return '<div class="section-title"><h3>Email watch</h3>'+
+    '<span class="small-note">Watch specific senders or keywords, then pull matching emails straight into this matter.</span></div>'+
+
+    '<div class="card" style="margin-bottom:12px"><h3>Watch rules</h3>'+
+      (watches.length?watches.map(function(w){
+        return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f2f4f7">'+
+          '<div style="flex:1;min-width:0"><strong style="font-size:12px">'+esc(w.label||w.sender||w.keywords)+'</strong>'+
+          '<div class="small-note">'+(w.sender?'From: '+esc(w.sender)+'  ':'')+(w.keywords?'Keywords: '+esc(w.keywords):'')+
+          (w.lastScanAt?'  ·  Last scan: '+esc(fmtDate(w.lastScanAt)):'')+'</div></div>'+
+          '<button class="btn small danger" onclick="ewDelete(\''+js(w.id)+'\')">Remove</button>'+
+        '</div>';
+      }).join(''):'<div class="muted small-note">No watch rules yet. Add a sender (like your adjuster or agency) or keywords (like a claim number) below.</div>')+
+      '<div class="form-row" style="margin-top:12px">'+
+        '<div class="field"><label>From (email or name)</label><input id="ew_sender" placeholder="adjuster@progressive.com"></div>'+
+        '<div class="field"><label>Keywords (subject/body)</label><input id="ew_keywords" placeholder="claim 12345, authorization"></div>'+
+      '</div>'+
+      '<div class="field"><label>Label (optional)</label><input id="ew_label" placeholder="Progressive adjuster"></div>'+
+      '<div class="actions">'+
+        '<button class="btn primary" onclick="ewAdd()">\uFF0B Add Watch</button>'+
+        '<button class="btn success" onclick="ewScan()">\u27F3 Scan Email Now</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="small-note" style="margin-bottom:8px">When you import an email: the message and every attachment are saved as documents, and the AI checks it against your open tasks and requirements \u2014 anything it satisfies is completed automatically.</div>'+
+    '<div id="ewResults"></div>';
+}
+
+function ewAdd(){
+  var sender=val('ew_sender'), keywords=val('ew_keywords'), label=val('ew_label');
+  if(!sender&&!keywords) return toast('Enter a sender or keywords.',true);
+  setLoading(true);
+  server('saveEmailWatch',[{matterId:state.matterId,sender:sender,keywords:keywords,label:label}],function(){
+    openMatter(state.matterId,'email');
+    toast('Watch added.',false,true);
+    setLoading(false);
+  });
+}
+
+function ewDelete(id){
+  setLoading(true);
+  server('deleteEmailWatch',[id],function(){
+    openMatter(state.matterId,'email');
+    toast('Watch removed.');
+    setLoading(false);
+  });
+}
+
+function ewScan(){
+  var out=document.getElementById('ewResults');
+  if(out) out.innerHTML='<div class="card" style="text-align:center;padding:24px"><div class="mini-spinner" style="margin:0 auto 10px"></div><div class="small-note">Scanning your email for matches\u2026</div></div>';
+  server('scanWatchedEmails',[state.matterId],function(results){
+    if(!out) return;
+    if(!results||!results.length){
+      out.innerHTML='<div class="card muted small-note">No matching emails found in the last year. Check your watch rules or add broader keywords.</div>';
+      return;
+    }
+    out.innerHTML='<div class="card"><h3>'+results.length+' matching email'+(results.length===1?'':'s')+'</h3>'+
+      results.map(function(m){
+        return '<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f2f4f7">'+
+          '<div style="flex:1;min-width:0">'+
+            '<div style="font-size:12px;font-weight:750">'+esc(m.subject)+'</div>'+
+            '<div class="small-note">'+esc(m.from)+' \u00B7 '+esc(fmtDate(m.date))+' \u00B7 Matched: '+esc(m.watchLabel)+'</div>'+
+            '<div class="small-note" style="margin-top:4px">'+esc(m.snippet)+'</div>'+
+            (m.attachments&&m.attachments.length?'<div class="small-note" style="margin-top:4px">\uD83D\uDCCE '+esc(m.attachments.join(', '))+'</div>':'')+
+          '</div>'+
+          '<button class="btn small primary" id="ewimp-'+esc(m.id)+'" onclick="ewImport(\''+js(m.id)+'\')" style="white-space:nowrap">\u2726 Import</button>'+
+        '</div>';
+      }).join('')+'</div>';
+  });
+}
+
+function ewImport(messageId){
+  var btn=document.getElementById('ewimp-'+messageId);
+  if(btn){btn.disabled=true;btn.textContent='Importing\u2026';}
+  server('importEmailToMatter',[state.matterId,messageId],function(r){
+    var parts=[r.imported.length+' file(s) saved'];
+    if(r.applied&&r.applied.tasksCompleted.length) parts.push(r.applied.tasksCompleted.length+' task(s) auto-completed');
+    if(r.applied&&r.applied.requirementsMet.length) parts.push(r.applied.requirementsMet.length+' requirement(s) met');
+    toast('\u2713 Imported: '+parts.join(' \u00B7 '),false,true);
+    if(btn){btn.textContent='\u2713 Imported';btn.className='btn small success';}
+    // Refresh bundle silently so tasks/reqs/docs reflect the changes
+    server('getMatterBundle',[state.matterId],function(data){state.bundle=data;});
+  });
+}
+
+
+// ═══ DATABASE RECOVERY (v1.4.0) ═══
+function findDatabases(){
+  var el=document.getElementById('dbList');
+  if(el) el.innerHTML='<div class="small-note" style="margin-top:8px"><div class="mini-spinner"></div> Searching your Drive\u2026</div>';
+  server('findExistingDatabases',[],function(dbs){
+    if(!el) return;
+    if(!dbs||!dbs.length){el.innerHTML='<div class="small-note" style="margin-top:8px">No MatterMind databases found in your Drive.</div>';return;}
+    el.innerHTML=dbs.map(function(d){
+      return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #f2f4f7">'+
+        '<div style="flex:1"><strong style="font-size:12px">'+d.matters+' matter'+(d.matters===1?'':'s')+'</strong>'+(d.current?' <span class="pill complete">CONNECTED</span>':'')+
+        '<div class="small-note">Updated '+esc(fmtDate(d.updated))+' \u00B7 <a href="'+esc(d.url)+'" target="_blank">open sheet</a></div></div>'+
+        (d.current?'':'<button class="btn small primary" onclick="switchDatabase(\''+js(d.id)+'\')">Use This</button>')+
+      '</div>';
+    }).join('');
+  });
+}
+function switchDatabase(id){
+  if(!confirm('Connect to this database? Your matters, tasks, and documents from it will load immediately.'))return;
+  setLoading(true);
+  server('useDatabase',[id],function(data){
+    state.boot=data;
+    closeModal();
+    renderSidebar();refreshBadges();showDashboard();
+    toast('\u2713 Database reconnected \u2014 your data is back.',false,true);
+    setLoading(false);
+  });
+}
+
+// ══════════════════════════════════════════════
+// SHARED UI HELPERS
+// ══════════════════════════════════════════════
+function sectionOptions(selected){
+  var ss=(state.bundle&&state.bundle.sections)||[];
+  return ss.map(function(s){return '<option value="'+esc(s.id)+'" '+(selected===s.id?'selected':'')+'>'+esc(sectionPath(s))+'</option>';}).join('');
+}
+function sectionPath(s){
+  var byId={};
+  ((state.bundle&&state.bundle.sections)||[]).forEach(function(x){byId[x.id]=x;});
+  var out=[s.title],p=s.parentId,guard=0;
+  while(p&&byId[p]&&guard++<10){out.unshift(byId[p].title);p=byId[p].parentId;}
+  return out.join(' › ');
+}
+function opts(items,selected){return items.map(function(x){return '<option '+(x===selected?'selected':'')+'>'+esc(x)+'</option>';}).join('');}
+function modal(title,body,foot){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=body;
+  document.getElementById('modalFoot').innerHTML=foot||'<button class="btn" onclick="closeModal()">Close</button>';
+  document.getElementById('modalWrap').classList.add('show');
+}
+function closeModal(){document.getElementById('modalWrap').classList.remove('show');}
+</script>
+
+<!--
+  CRITICAL GAS BOOT: DOMContentLoaded and window.onload do NOT fire reliably
+  inside the Google Apps Script iframe. Calling init() here — after all HTML
+  is parsed and all script functions are defined — is the correct pattern.
+  The window.onload in the script block above is a backup only.
+-->
+<script src="config.js"></script>
+<script src="app2.js"></script>
+<script>init();</script>
+<script src="../samsung-guard.js" defer></script>
+
+</body>
+</html>
