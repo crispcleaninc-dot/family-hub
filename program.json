@@ -1,0 +1,151 @@
+{
+ "date": "2026-12-20",
+ "seconds": 10822.652708,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2725.7,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2738.8,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2824.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3619.0,
+   "what": "Recap"
+  },
+  {
+   "at": 3624.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 11"
+  },
+  {
+   "at": 4620.7,
+   "what": "Recap: Hebrew Word Study \u00b7 Adam"
+  },
+  {
+   "at": 4678.5,
+   "what": "Recap: The Family Line \u00b7 Part 2 \u00b7 Japheth's Children"
+  },
+  {
+   "at": 4844.4,
+   "what": "Recap: Cover to Cover \u00b7 Day 12"
+  },
+  {
+   "at": 5704.7,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5715.3,
+   "what": "Recap: Hebrew Word Study \u00b7 Ot"
+  },
+  {
+   "at": 5772.2,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 3"
+  },
+  {
+   "at": 5956.7,
+   "what": "Recap: Cover to Cover \u00b7 Day 13"
+  },
+  {
+   "at": 7002.0,
+   "what": "Recap: Hebrew Word Study \u00b7 Tav"
+  },
+  {
+   "at": 7070.3,
+   "what": "Recap: Apocrypha Friday \u00b7 Great Is Truth"
+  },
+  {
+   "at": 7227.8,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 7239.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8105.2,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8116.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8198.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10792.6,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-02",
+   "series": "Cover to Cover",
+   "title": "Day 11",
+   "ref": "cc-redo:Day11_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-02",
+   "series": "Hebrew Word Study",
+   "title": "Adam",
+   "ref": "v2-videos:v/HW4_Adam.mp4"
+  },
+  {
+   "air": "2026-12-02",
+   "series": "The Family Line",
+   "title": "Part 2 \u00b7 Japheth's Children",
+   "ref": "v2-videos:v/FamilyLine_P2.mp4"
+  },
+  {
+   "air": "2026-12-03",
+   "series": "Cover to Cover",
+   "title": "Day 12",
+   "ref": "cc-redo:Day12_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-03",
+   "series": "Hebrew Word Study",
+   "title": "Ot",
+   "ref": "v2-videos:v/HW5_Ot.mp4"
+  },
+  {
+   "air": "2026-12-03",
+   "series": "Sharp Tongues",
+   "title": "Episode 3",
+   "ref": "v2-videos:v/Sharp_Ep3.mp4"
+  },
+  {
+   "air": "2026-12-04",
+   "series": "Cover to Cover",
+   "title": "Day 13",
+   "ref": "cc-redo:Day13_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-04",
+   "series": "Hebrew Word Study",
+   "title": "Tav",
+   "ref": "v2-videos:v/HW6_Tav_v2.mp4"
+  },
+  {
+   "air": "2026-12-04",
+   "series": "Apocrypha Friday",
+   "title": "Great Is Truth",
+   "ref": "v2-videos:v/Esdras_GreatIsTruth.mp4"
+  }
+ ],
+ "snippets": []
+}
