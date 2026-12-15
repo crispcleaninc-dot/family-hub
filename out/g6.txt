@@ -1,0 +1,50 @@
+254 0 mers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [19:47<19:47, 1187.78s/it]
+100%|██████████| 2/2 [19:47<00:00, 593.89s/it] 
+
+249 0 mers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [18:41<18:41, 1121.32s/it]
+100%|██████████| 2/2 [18:41<00:00, 560.66s/it] 
+
+333 0 ailable and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [17:20<17:20, 1040.88s/it]
+100%|██████████| 2/2 [17:48<00:00, 444.56s/it] 
+100%|██████████| 2/2 [17:48<00:00, 534.01s/it]
+
+252 0 mers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [17:16<17:16, 1036.82s/it]
+100%|██████████| 2/2 [17:16<00:00, 518.41s/it] 
+
+241 0 ormers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [16:36<16:36, 996.99s/it]
+100%|██████████| 2/2 [16:36<00:00, 498.49s/it]
+
+358 0 mers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [16:43<16:43, 1003.70s/it]
+100%|██████████| 2/2 [16:43<00:00, 501.85s/it] 
+
+374 0 ormers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+  0%|          | 0/2 [00:00<?, ?it/s]
+ 50%|█████     | 1/2 [14:20<14:20, 860.79s/it]
+100%|██████████| 2/2 [14:20<00:00, 430.40s/it]
+
