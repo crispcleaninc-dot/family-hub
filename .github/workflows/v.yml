@@ -5,7 +5,7 @@ jobs:
   v:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 6, matrix: { k: [g0, g1, g2, g3, g4, g5] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { k: [g0, g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
