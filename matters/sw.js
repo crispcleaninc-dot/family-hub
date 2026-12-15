@@ -1,5 +1,5 @@
 /* MatterMind service worker: opens offline and shows alerts, even when the app is closed. */
-var SHELL = 'mm-shell-v2';
+var SHELL = 'mm-shell-v3';
 var FILES = ['./', './index.html', './app2.js', './app2.css', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', '../samsung-guard.js'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(SHELL).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n.indexOf('mm-') === 0 && n !== SHELL; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); })); });

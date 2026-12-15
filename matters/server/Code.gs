@@ -1,5 +1,5 @@
 /**
- * MATTERMIND AI — Code.gs  v2.0.1
+ * MATTERMIND AI — Code.gs  v2.0.2
  * Personal AI Case & Bureaucracy Manager
  *
  * SETUP
@@ -51,7 +51,7 @@
 // ---------- APP CONFIG ----------
 const APP = Object.freeze({
   NAME:               'MatterMind AI',
-  VERSION:            '2.0.0',
+  VERSION:            '2.0.2',
   DB_NAME:            'MatterMind AI Database',
   ROOT_FOLDER_NAME:   'MatterMind AI Files',
   DEFAULT_MODEL:      'claude-sonnet-4-5',   // ← FIXED: retired model replaced
@@ -1628,7 +1628,7 @@ function findExistingDatabases() {
 function useDatabase(spreadsheetId) {
   var ss = SpreadsheetApp.openById(spreadsheetId); // throws if invalid/no access
   PropertiesService.getScriptProperties().setProperty('DB_SHEET_ID', ss.getId());
-  DB_MEMO_ = null;
+  DB_MEMO_ = null; SHEET_MEMO_ = {};
   ensureDatabase_(); // adds any new schema columns (issueStatus, EmailWatches, etc.)
   logActivity_('', 'RECOVER_DB', 'App', ss.getId(), 'Switched to existing database');
   return getBootstrap();
@@ -1901,7 +1901,7 @@ function ensureDatabase_() {
   let id = p.getProperty('DB_SHEET_ID');
   let ss;
 
-  if (id) { try { ss = SpreadsheetApp.openById(id); } catch(e) { ss = null; } }
+  if (id) ss = openDb_(id);
   if (!ss) { ss = SpreadsheetApp.create(APP.DB_NAME); p.setProperty('DB_SHEET_ID', ss.getId()); }
 
   Object.keys(SCHEMA).forEach(name => ensureSheet_(ss, name, SCHEMA[name]));
@@ -1923,19 +1923,37 @@ function ensureSheet_(ss, name, headers) {
 }
 
 var DB_MEMO_ = null; // one open per run, instead of re-checking every sheet on every read
-function getDb_() { return DB_MEMO_ || (DB_MEMO_ = ensureDatabase_()); }
+var SHEET_MEMO_ = {};
+function getDb_() {
+  if (DB_MEMO_) return DB_MEMO_;
+  // The column check is slow, so it runs once per database and version, not on every tap.
+  const p = PropertiesService.getScriptProperties(), id = p.getProperty('DB_SHEET_ID');
+  const mark = id + '|' + APP.VERSION;
+  if (id && p.getProperty('DB_CHECKED') === mark) return (DB_MEMO_ = openDb_(id));
+  DB_MEMO_ = ensureDatabase_();
+  p.setProperty('DB_CHECKED', DB_MEMO_.getId() + '|' + APP.VERSION);
+  return DB_MEMO_;
+}
+// A known database that will not open is a Google hiccup: try again, then say so. Never start a blank one over it.
+function openDb_(id) {
+  try { return SpreadsheetApp.openById(id); } catch (e) { Utilities.sleep(1200); }
+  try { return SpreadsheetApp.openById(id); } catch (e) { throw new Error('Google Sheets is not answering right now. Nothing was lost. Try again in a minute.'); }
+}
 
 function sheet_(name) {
-  const sh = getDb_().getSheetByName(name);
+  if (SHEET_MEMO_[name]) return SHEET_MEMO_[name];
+  let sh = getDb_().getSheetByName(name);
+  if (!sh && SCHEMA[name]) sh = ensureSheet_(getDb_(), name, SCHEMA[name]);
   if (!sh) throw new Error('Missing database sheet: ' + name);
-  return sh;
+  return (SHEET_MEMO_[name] = sh);
 }
 
 function getRows_(name) {
   const sh      = sheet_(name);
   const headers = SCHEMA[name];
-  if (sh.getLastRow() < 2) return [];
-  const values = sh.getRange(2,1,sh.getLastRow()-1,headers.length).getValues();
+  const last = sh.getLastRow();
+  if (last < 2) return [];
+  const values = sh.getRange(2,1,last-1,headers.length).getValues();
   return values.map((row,idx) => {
     const o = { _row:idx+2 };
     headers.forEach((h,i) => o[h] = DATE_ONLY_[h] ? dateCell_(row[i]) : normalizeCellValue_(row[i]));
