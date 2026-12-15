@@ -1,0 +1,467 @@
+{
+ "days": {
+  "22": {
+   "rd": {
+    "en": "Exodus 10-12",
+    "fr": "Exode 10-12",
+    "es": "Éxodo 10-12",
+    "sw": "Kutoka 10-12"
+   },
+   "top": {
+    "en": "BLOOD ON|THE DOORPOSTS",
+    "fr": "LE SANG SUR|LES POTEAUX",
+    "es": "SANGRE EN|LOS POSTES",
+    "sw": "DAMU KWENYE|MIIMO YA MLANGO"
+   },
+   "hook": {
+    "fr": "Les sauterelles couvrent tout le pays. Puis des ténèbres si épaisses qu'on peut les toucher. Croiriez-vous que les Hébreux avaient de la lumière dans leurs maisons pendant tout ce temps ? Et puis une nuit, le sang sur les poteaux des portes change tout.",
+    "es": "Las langostas cubren toda la tierra. Luego, unas tinieblas tan densas que se pueden palpar. ¿Puedes creer que los hebreos tenían luz en sus casas todo ese tiempo? Y una noche, la sangre en los postes de las puertas lo cambia todo.",
+    "sw": "Nzige wanaifunika nchi yote. Kisha giza zito kiasi kwamba linaweza kuguswa. Je, unaweza kuamini kwamba Waebrania walikuwa na mwanga majumbani mwao muda wote huo? Na kisha usiku mmoja, damu kwenye miimo ya milango inabadilisha kila kitu."
+   }
+  },
+  "23": {
+   "rd": {
+    "en": "Exodus 13-15",
+    "fr": "Exode 13-15",
+    "es": "Éxodo 13-15",
+    "sw": "Kutoka 13-15"
+   },
+   "top": {
+    "en": "THE SEA IN|FRONT OF THEM",
+    "fr": "LA MER|DEVANT EUX",
+    "es": "EL MAR|DELANTE DE ELLOS",
+    "sw": "BAHARI|MBELE YAO"
+   },
+   "hook": {
+    "fr": "Israël est enfin libre. Puis ils regardent derrière eux, et l'armée de Pharaon arrive. La mer est devant eux. Croiriez-vous que Dieu dit à Moïse : pourquoi cries-tu vers moi ? Dis-leur d'avancer.",
+    "es": "Israel por fin es libre. Entonces miran atrás, y el ejército de Faraón viene. El mar está delante de ellos. ¿Puedes creer que Dios le dice a Moisés: ¿por qué me das voces? Diles que marchen.",
+    "sw": "Hatimaye Israeli wako huru. Kisha wanatazama nyuma, na jeshi la Farao linakuja. Bahari iko mbele yao. Je, unaweza kuamini kwamba Mungu anamwambia Musa, mbona unanililia? Waambie waende mbele."
+   }
+  },
+  "24": {
+   "rd": {
+    "en": "Exodus 16-18",
+    "fr": "Exode 16-18",
+    "es": "Éxodo 16-18",
+    "sw": "Kutoka 16-18"
+   },
+   "top": {
+    "en": "BREAD FROM|HEAVEN",
+    "fr": "LE PAIN|DU CIEL",
+    "es": "PAN|DEL CIELO",
+    "sw": "MKATE|KUTOKA MBINGUNI"
+   },
+   "hook": {
+    "fr": "Un mois seulement après l'Égypte, et le peuple dit déjà qu'il aurait préféré mourir le ventre plein. Croiriez-vous que Dieu répond avec du pain qui tombe du ciel ? Chaque matin. Sauf un.",
+    "es": "Apenas un mes fuera de Egipto, y el pueblo ya dice que hubiera preferido morir con el estómago lleno. ¿Puedes creer que Dios responde con pan que cae del cielo? Cada mañana. Excepto una.",
+    "sw": "Mwezi mmoja tu baada ya kutoka Misri, na watu tayari wanasema afadhali wangekufa wakiwa wameshiba. Je, unaweza kuamini kwamba Mungu anajibu kwa mkate unaoshuka kutoka mbinguni? Kila asubuhi. Isipokuwa moja."
+   }
+  },
+  "25": {
+   "rd": {
+    "en": "Exodus 19-21",
+    "fr": "Exode 19-21",
+    "es": "Éxodo 19-21",
+    "sw": "Kutoka 19-21"
+   },
+   "top": {
+    "en": "THE MOUNTAIN|IS ON FIRE",
+    "fr": "LA MONTAGNE|EN FEU",
+    "es": "EL MONTE|EN LLAMAS",
+    "sw": "MLIMA|UNAWAKA MOTO"
+   },
+   "hook": {
+    "fr": "Toute la montagne est en feu et tremble. Le tonnerre, les éclairs, et une trompette qui sonne de plus en plus fort. Croiriez-vous que le peuple supplie Moïse : parle-nous, toi, de la part de Dieu, car nous avons peur de mourir ?",
+    "es": "Todo el monte está en llamas y tiembla. Truenos, relámpagos y una trompeta que suena cada vez más fuerte. ¿Puedes creer que el pueblo le ruega a Moisés: habla tú con Dios por nosotros, porque tenemos miedo de morir?",
+    "sw": "Mlima wote unawaka moto na kutetemeka. Ngurumo, umeme, na tarumbeta inayolia kwa nguvu zaidi na zaidi. Je, unaweza kuamini kwamba watu wanamsihi Musa, sema wewe na Mungu kwa ajili yetu, kwa sababu tunaogopa tutakufa?"
+   }
+  },
+  "26": {
+   "rd": {
+    "en": "Exodus 22-24",
+    "fr": "Exode 22-24",
+    "es": "Éxodo 22-24",
+    "sw": "Kutoka 22-24"
+   },
+   "top": {
+    "en": "FOR I AM|GRACIOUS",
+    "fr": "CAR JE SUIS|MISÉRICORDIEUX",
+    "es": "PORQUE SOY|MISERICORDIOSO",
+    "sw": "KWA KUWA MIMI|NI MWENYE NEEMA"
+   },
+   "hook": {
+    "fr": "Dieu ne donne pas seulement de grands commandements. Il entre dans la vie de tous les jours. Le bœuf de ton voisin, l'étranger, la veuve, le manteau du pauvre. Croiriez-vous que Dieu dit : s'il crie vers moi, je l'entendrai, car je suis miséricordieux ?",
+    "es": "Dios no solo da grandes mandamientos. Entra en la vida de todos los días. El buey de tu vecino, el extranjero, la viuda, el manto del pobre. ¿Puedes creer que Dios dice: si él clama a mí, yo lo oiré, porque soy misericordioso?",
+    "sw": "Mungu hatoi tu amri kubwa. Anaingia katika maisha ya kila siku. Ng'ombe wa jirani yako, mgeni, mjane, joho la maskini. Je, unaweza kuamini kwamba Mungu anasema, akinililia nitasikia, kwa kuwa mimi ni mwenye neema?"
+   }
+  },
+  "27": {
+   "rd": {
+    "en": "Exodus 25-27",
+    "fr": "Exode 25-27",
+    "es": "Éxodo 25-27",
+    "sw": "Kutoka 25-27"
+   },
+   "top": {
+    "en": "MAKE ME A|SANCTUARY",
+    "fr": "FAIS-MOI UN|SANCTUAIRE",
+    "es": "HAZME UN|SANTUARIO",
+    "sw": "NIFANYIE|PATAKATIFU"
+   },
+   "hook": {
+    "fr": "Dieu dit à Moïse : qu'ils me fassent un sanctuaire, afin que j'habite au milieu d'eux. Croiriez-vous que le Dieu qui a fait les cieux voulait une tente au milieu du camp de son peuple ? Chaque planche, chaque rideau, chaque anneau, c'est lui qui l'a dessiné.",
+    "es": "Dios le dice a Moisés: que me hagan un santuario, y habitaré en medio de ellos. ¿Puedes creer que el Dios que hizo los cielos quería una tienda en medio del campamento de su pueblo? Cada tabla, cada cortina, cada anillo, Él lo diseñó.",
+    "sw": "Mungu anamwambia Musa, na wanifanyie patakatifu, ili nikae kati yao. Je, unaweza kuamini kwamba Mungu aliyeziumba mbingu alitaka hema katikati ya kambi ya watu wake? Kila ubao, kila pazia, kila pete, alilibuni yeye."
+   }
+  },
+  "28": {
+   "rd": {
+    "en": "Exodus 28-29",
+    "fr": "Exode 28-29",
+    "es": "Éxodo 28-29",
+    "sw": "Kutoka 28-29"
+   },
+   "top": {
+    "en": "NAMES OVER|HIS HEART",
+    "fr": "DES NOMS|SUR SON CŒUR",
+    "es": "NOMBRES SOBRE|SU CORAZÓN",
+    "sw": "MAJINA|JUU YA MOYO WAKE"
+   },
+   "hook": {
+    "fr": "Chaque pierre sur le pectoral du grand-prêtre porte le nom d'une tribu. Croiriez-vous qu'il portait leurs noms sur son cœur chaque fois qu'il entrait devant le Seigneur ?",
+    "es": "Cada piedra del pectoral del sumo sacerdote lleva el nombre de una tribu. ¿Puedes creer que llevaba sus nombres sobre su corazón cada vez que entraba delante del Señor?",
+    "sw": "Kila jiwe kwenye kifuko cha kifuani cha kuhani mkuu lina jina la kabila. Je, unaweza kuamini kwamba alibeba majina yao juu ya moyo wake kila alipoingia mbele za Bwana?"
+   }
+  },
+  "29": {
+   "rd": {
+    "en": "Exodus 30-32",
+    "fr": "Exode 30-32",
+    "es": "Éxodo 30-32",
+    "sw": "Kutoka 30-32"
+   },
+   "top": {
+    "en": "THE GOLDEN|CALF",
+    "fr": "LE VEAU|D'OR",
+    "es": "EL BECERRO|DE ORO",
+    "sw": "NDAMA|WA DHAHABU"
+   },
+   "hook": {
+    "fr": "Moïse est sur la montagne pendant quarante jours. Le peuple se lasse d'attendre. Croiriez-vous qu'Aaron prend leurs boucles d'oreilles, fait un veau d'or et dit : voici tes dieux ? Et puis Moïse descend de la montagne.",
+    "es": "Moisés está en el monte cuarenta días. El pueblo se cansa de esperar. ¿Puedes creer que Aarón toma sus zarcillos, hace un becerro de oro y dice: estos son tus dioses? Y entonces Moisés baja del monte.",
+    "sw": "Musa yuko mlimani siku arobaini. Watu wanachoka kusubiri. Je, unaweza kuamini kwamba Haruni anachukua pete zao za masikio, anafanya ndama wa dhahabu, na kusema, hawa ndio miungu yako? Na kisha Musa anashuka mlimani."
+   }
+  },
+  "30": {
+   "rd": {
+    "en": "Exodus 33-34",
+    "fr": "Exode 33-34",
+    "es": "Éxodo 33-34",
+    "sw": "Kutoka 33-34"
+   },
+   "top": {
+    "en": "SHEW ME|THY GLORY",
+    "fr": "FAIS-MOI VOIR|TA GLOIRE",
+    "es": "MUÉSTRAME|TU GLORIA",
+    "sw": "UNIONYESHE|UTUKUFU WAKO"
+   },
+   "hook": {
+    "fr": "Après le veau d'or, Moïse dit à Dieu : si ta présence ne vient pas avec moi, ne nous fais pas monter d'ici. Croiriez-vous que Moïse demande ensuite : fais-moi voir ta gloire ? Et Dieu le place dans le creux d'un rocher.",
+    "es": "Después del becerro de oro, Moisés le dice a Dios: si tu presencia no va conmigo, no nos saques de aquí. ¿Puedes creer que luego Moisés pide: muéstrame tu gloria? Y Dios lo pone en la hendidura de una peña.",
+    "sw": "Baada ya ndama wa dhahabu, Musa anamwambia Mungu, uwepo wako usipokwenda pamoja nami, usituondoe hapa. Je, unaweza kuamini kwamba kisha Musa anaomba, unionyeshe utukufu wako? Na Mungu anamweka katika ufa wa mwamba."
+   }
+  },
+  "31": {
+   "rd": {
+    "en": "Exodus 35-37",
+    "fr": "Exode 35-37",
+    "es": "Éxodo 35-37",
+    "sw": "Kutoka 35-37"
+   },
+   "top": {
+    "en": "MORE THAN|ENOUGH",
+    "fr": "PLUS QU'IL|N'EN FAUT",
+    "es": "MÁS QUE|SUFICIENTE",
+    "sw": "ZAIDI YA|KUTOSHA"
+   },
+   "hook": {
+    "fr": "Le peuple apporte de l'or, de l'argent, du lin, des peaux, et le savoir-faire de ses mains. Croiriez-vous qu'ils ont tant donné que Moïse a dû faire passer le mot dans le camp : arrêtez d'apporter, nous en avons plus qu'assez ?",
+    "es": "El pueblo trae oro, plata, lino, pieles y la habilidad de sus propias manos. ¿Puedes creer que dieron tanto que Moisés tuvo que mandar decir por todo el campamento: dejen de traer, tenemos más que suficiente?",
+    "sw": "Watu wanaleta dhahabu, fedha, kitani, ngozi, na ustadi wa mikono yao. Je, unaweza kuamini kwamba walitoa kiasi kwamba Musa alilazimika kupeleka habari kambini kote: acheni kuleta, tuna zaidi ya kutosha?"
+   }
+  },
+  "32": {
+   "rd": {
+    "en": "Exodus 38-39",
+    "fr": "Exode 38-39",
+    "es": "Éxodo 38-39",
+    "sw": "Kutoka 38-39"
+   },
+   "top": {
+    "en": "MIRRORS|OF BRASS",
+    "fr": "DES MIROIRS|D'AIRAIN",
+    "es": "ESPEJOS|DE BRONCE",
+    "sw": "VIOO|VYA SHABA"
+   },
+   "hook": {
+    "fr": "Les femmes ont donné leurs miroirs d'airain, et ils sont devenus la cuve pour se laver. Croiriez-vous que les dons de toute une nation ont été pesés et comptés jusqu'au dernier talent et au dernier sicle ?",
+    "es": "Las mujeres dieron sus espejos de bronce, y se convirtieron en la fuente para lavarse. ¿Puedes creer que las ofrendas de toda una nación fueron pesadas y contadas hasta el último talento y el último siclo?",
+    "sw": "Wanawake walitoa vioo vyao vya shaba, navyo vikawa birika la kunawia. Je, unaweza kuamini kwamba matoleo ya taifa zima yalipimwa na kuhesabiwa hadi talanta na shekeli ya mwisho?"
+   }
+  },
+  "33": {
+   "rd": {
+    "en": "Exodus 40 & Leviticus 1-3",
+    "fr": "Exode 40 et Lévitique 1-3",
+    "es": "Éxodo 40 y Levítico 1-3",
+    "sw": "Kutoka 40 na Mambo ya Walawi 1-3"
+   },
+   "top": {
+    "en": "THE GLORY|FILLS IT",
+    "fr": "LA GLOIRE|LE REMPLIT",
+    "es": "LA GLORIA|LO LLENA",
+    "sw": "UTUKUFU|UNAIJAZA"
+   },
+   "hook": {
+    "fr": "Moïse dresse le tabernacle, pièce par pièce. Puis une nuée le couvre, et la gloire du Seigneur le remplit si fort que Moïse ne peut même pas entrer. Croiriez-vous que c'est là que se termine le livre de l'Exode ?",
+    "es": "Moisés levanta el tabernáculo, pieza por pieza. Luego una nube lo cubre, y la gloria del Señor lo llena tanto que Moisés ni siquiera puede entrar. ¿Puedes creer que ahí termina el libro de Éxodo?",
+    "sw": "Musa anaisimamisha maskani, kipande kwa kipande. Kisha wingu linaifunika, na utukufu wa Bwana unaijaza kiasi kwamba Musa hawezi hata kuingia. Je, unaweza kuamini kwamba hapo ndipo kitabu cha Kutoka kinapoishia?"
+   }
+  },
+  "34": {
+   "rd": {
+    "en": "Leviticus 4-6",
+    "fr": "Lévitique 4-6",
+    "es": "Levítico 4-6",
+    "sw": "Mambo ya Walawi 4-6"
+   },
+   "top": {
+    "en": "NOBODY TOO|POOR TO COME",
+    "fr": "PERSONNE N'EST|TROP PAUVRE",
+    "es": "NADIE ES|DEMASIADO POBRE",
+    "sw": "HAKUNA ALIYE|MASKINI SANA"
+   },
+   "hook": {
+    "fr": "Dieu ouvre un chemin de retour même quand quelqu'un pèche sans le savoir. Croiriez-vous que le pauvre qui ne pouvait pas offrir un agneau pouvait apporter deux oiseaux, et s'il ne pouvait pas offrir d'oiseaux, un peu de farine ? Personne n'était trop pauvre pour revenir à Dieu.",
+    "es": "Dios abre un camino de regreso incluso cuando alguien peca sin saberlo. ¿Puedes creer que el pobre que no podía ofrecer un cordero podía traer dos aves, y si no podía con las aves, un poco de harina? Nadie era demasiado pobre para volver a Dios.",
+    "sw": "Mungu anafungua njia ya kurudi hata mtu anapotenda dhambi bila kujua. Je, unaweza kuamini kwamba maskini asiyeweza kumudu mwana-kondoo angeweza kuleta ndege wawili, na kama hakuweza ndege, unga kidogo? Hakuna aliyekuwa maskini kiasi cha kushindwa kumrudia Mungu."
+   }
+  },
+  "35": {
+   "rd": {
+    "en": "Leviticus 7-9",
+    "fr": "Lévitique 7-9",
+    "es": "Levítico 7-9",
+    "sw": "Mambo ya Walawi 7-9"
+   },
+   "top": {
+    "en": "FIRE FROM|BEFORE THE LORD",
+    "fr": "LE FEU|DEVANT LE SEIGNEUR",
+    "es": "FUEGO DELANTE|DEL SEÑOR",
+    "sw": "MOTO KUTOKA|MBELE ZA BWANA"
+   },
+   "hook": {
+    "fr": "Pendant sept jours, Aaron et ses fils ne peuvent pas quitter l'entrée du tabernacle. Puis le huitième jour, Aaron lève les mains et bénit le peuple. Croiriez-vous qu'un feu sort de devant le Seigneur et consume l'offrande, et que toute la nation pousse des cris et tombe face contre terre ?",
+    "es": "Durante siete días Aarón y sus hijos no pueden salir de la puerta del tabernáculo. Luego, al octavo día, Aarón alza las manos y bendice al pueblo. ¿Puedes creer que sale fuego de delante del Señor y consume la ofrenda, y toda la nación grita y cae sobre su rostro?",
+    "sw": "Kwa siku saba Haruni na wanawe hawawezi kuuacha mlango wa maskani. Kisha siku ya nane, Haruni anainua mikono yake na kuwabariki watu. Je, unaweza kuamini kwamba moto unatoka mbele za Bwana na kuiteketeza sadaka, na taifa zima linapiga kelele na kuanguka kifudifudi?"
+   }
+  },
+  "36": {
+   "rd": {
+    "en": "Leviticus 10-12",
+    "fr": "Lévitique 10-12",
+    "es": "Levítico 10-12",
+    "sw": "Mambo ya Walawi 10-12"
+   },
+   "top": {
+    "en": "STRANGE|FIRE",
+    "fr": "UN FEU|ÉTRANGER",
+    "es": "FUEGO|EXTRAÑO",
+    "sw": "MOTO|WA KIGENI"
+   },
+   "hook": {
+    "fr": "Juste après que le feu est descendu : Nadab et Abihu, deux des fils d'Aaron, offrent un feu étranger que Dieu n'avait pas commandé. Croiriez-vous qu'un feu sort de devant le Seigneur et qu'ils meurent sur place ? Et Aaron garda le silence.",
+    "es": "Justo después de que cae el fuego: Nadab y Abiú, dos de los hijos de Aarón, ofrecen fuego extraño que Dios no había mandado. ¿Puedes creer que sale fuego de delante del Señor y mueren allí mismo? Y Aarón calló.",
+    "sw": "Mara tu baada ya moto kushuka: Nadabu na Abihu, wana wawili wa Haruni, wanatoa moto wa kigeni ambao Mungu hakuuamuru. Je, unaweza kuamini kwamba moto unatoka mbele za Bwana na wanakufa papo hapo? Naye Haruni akanyamaza."
+   }
+  },
+  "37": {
+   "rd": {
+    "en": "Leviticus 13-14",
+    "fr": "Lévitique 13-14",
+    "es": "Levítico 13-14",
+    "sw": "Mambo ya Walawi 13-14"
+   },
+   "top": {
+    "en": "ONE BIRD|FLIES FREE",
+    "fr": "UN OISEAU|S'ENVOLE",
+    "es": "UN AVE|VUELA LIBRE",
+    "sw": "NDEGE MMOJA|ANARUKA HURU"
+   },
+   "hook": {
+    "fr": "Un homme atteint de lèpre doit vivre hors du camp, en criant : impur, impur. Croiriez-vous que Dieu donne toute une cérémonie pour le jour où cet homme est guéri et revient ? Deux oiseaux, du bois de cèdre, du cramoisi et de l'hysope, et un oiseau s'envole, libre.",
+    "es": "Un hombre con lepra tiene que vivir fuera del campamento, gritando: ¡inmundo, inmundo! ¿Puedes creer que Dios da toda una ceremonia para el día en que ese hombre es sanado y vuelve a entrar? Dos aves, madera de cedro, escarlata e hisopo, y un ave vuela libre.",
+    "sw": "Mtu mwenye ukoma inabidi aishi nje ya kambi, akilia, najisi, najisi. Je, unaweza kuamini kwamba Mungu anatoa sherehe nzima kwa ajili ya siku ambayo mtu huyo anaponywa na kurudi ndani? Ndege wawili, mti wa mwerezi, sufu nyekundu na hisopo, na ndege mmoja anaruka huru."
+   }
+  },
+  "38": {
+   "rd": {
+    "en": "Leviticus 15-16",
+    "fr": "Lévitique 15-16",
+    "es": "Levítico 15-16",
+    "sw": "Mambo ya Walawi 15-16"
+   },
+   "top": {
+    "en": "THE DAY OF|ATONEMENT",
+    "fr": "LE JOUR DES|EXPIATIONS",
+    "es": "EL DÍA DE|LA EXPIACIÓN",
+    "sw": "SIKU YA|UPATANISHO"
+   },
+   "hook": {
+    "fr": "Une fois par an, le grand-prêtre passe derrière le voile, dans le lieu très saint, avec une nuée d'encens pour ne pas mourir. Croiriez-vous qu'un bouc emporte les péchés de toute la nation dans le désert, pour ne jamais revenir ?",
+    "es": "Una vez al año el sumo sacerdote entra detrás del velo, al lugar santísimo, con una nube de incienso para no morir. ¿Puedes creer que un macho cabrío lleva los pecados de toda la nación al desierto, para nunca volver?",
+    "sw": "Mara moja kwa mwaka kuhani mkuu anaingia nyuma ya pazia, katika patakatifu pa patakatifu, akiwa na wingu la uvumba ili asife. Je, unaweza kuamini kwamba mbuzi mmoja anachukua dhambi za taifa zima kwenda nyikani, asirudi tena?"
+   }
+  },
+  "39": {
+   "rd": {
+    "en": "Leviticus 17-19",
+    "fr": "Lévitique 17-19",
+    "es": "Levítico 17-19",
+    "sw": "Mambo ya Walawi 17-19"
+   },
+   "top": {
+    "en": "LOVE THY|NEIGHBOUR",
+    "fr": "AIME TON|PROCHAIN",
+    "es": "AMA A TU|PRÓJIMO",
+    "sw": "MPENDE|JIRANI YAKO"
+   },
+   "hook": {
+    "fr": "La plupart des gens pensent que « tu aimeras ton prochain comme toi-même » se trouve dans le Nouveau Testament. Croiriez-vous que c'est ici même, dans Lévitique dix-neuf ? Juste à côté de : laisse les coins de ton champ pour le pauvre et l'étranger.",
+    "es": "La mayoría piensa que «amarás a tu prójimo como a ti mismo» está en el Nuevo Testamento. ¿Puedes creer que está aquí mismo, en Levítico diecinueve? Justo al lado de: deja las esquinas de tu campo para el pobre y el extranjero.",
+    "sw": "Watu wengi hudhani kwamba mpende jirani yako kama nafsi yako iko katika Agano Jipya. Je, unaweza kuamini kwamba iko hapa hapa, katika Mambo ya Walawi kumi na tisa? Karibu kabisa na, acha pembe za shamba lako kwa ajili ya maskini na mgeni."
+   }
+  },
+  "40": {
+   "rd": {
+    "en": "Leviticus 20-22",
+    "fr": "Lévitique 20-22",
+    "es": "Levítico 20-22",
+    "sw": "Mambo ya Walawi 20-22"
+   },
+   "top": {
+    "en": "BE YE|HOLY",
+    "fr": "SOYEZ|SAINTS",
+    "es": "SED|SANTOS",
+    "sw": "MWE|WATAKATIFU"
+   },
+   "hook": {
+    "fr": "Dieu le dit clairement : je vous ai séparés des autres peuples, afin que vous soyez à moi. Croiriez-vous que Dieu voulait qu'Israël soit différent de toutes les nations autour, exprès ?",
+    "es": "Dios lo dice claro: os he apartado de los pueblos, para que seáis míos. ¿Puedes creer que Dios quería que Israel se viera distinto de todas las naciones a su alrededor, a propósito?",
+    "sw": "Mungu anasema waziwazi, nimewatenga na watu wengine, ili mwe wangu. Je, unaweza kuamini kwamba Mungu alitaka Israeli waonekane tofauti na kila taifa lililowazunguka, kwa makusudi?"
+   }
+  },
+  "41": {
+   "rd": {
+    "en": "Leviticus 23-24",
+    "fr": "Lévitique 23-24",
+    "es": "Levítico 23-24",
+    "sw": "Mambo ya Walawi 23-24"
+   },
+   "top": {
+    "en": "THE FEASTS|OF THE LORD",
+    "fr": "LES FÊTES|DU SEIGNEUR",
+    "es": "LAS FIESTAS|DEL SEÑOR",
+    "sw": "SIKUKUU|ZA BWANA"
+   },
+   "hook": {
+    "fr": "Dieu met des rendez-vous dans le calendrier : le sabbat, la Pâque, les prémices, la Pentecôte, les trompettes, le jour des expiations et la fête des tabernacles. Croiriez-vous que Dieu a demandé à son peuple de vivre sous des tentes de branches sept jours chaque année, juste pour se souvenir ?",
+    "es": "Dios pone citas en el calendario: el sábado, la Pascua, las primicias, Pentecostés, las trompetas, el día de la expiación y la fiesta de los tabernáculos. ¿Puedes creer que Dios le dijo a su pueblo que viviera en enramadas siete días cada año, solo para recordar?",
+    "sw": "Mungu anaweka miadi kwenye kalenda: Sabato, Pasaka, malimbuko, Pentekoste, tarumbeta, Siku ya Upatanisho na Sikukuu ya Vibanda. Je, unaweza kuamini kwamba Mungu aliwaambia watu wake waishi katika vibanda siku saba kila mwaka, ili tu wakumbuke?"
+   }
+  },
+  "42": {
+   "rd": {
+    "en": "Leviticus 25-26",
+    "fr": "Lévitique 25-26",
+    "es": "Levítico 25-26",
+    "sw": "Mambo ya Walawi 25-26"
+   },
+   "top": {
+    "en": "THE YEAR OF|JUBILEE",
+    "fr": "L'ANNÉE DU|JUBILÉ",
+    "es": "EL AÑO DEL|JUBILEO",
+    "sw": "MWAKA WA|YUBILE"
+   },
+   "hook": {
+    "fr": "Chaque cinquantième année, une trompette sonne dans tout le pays. Les dettes sont remises, la terre est rendue, chacun rentre chez sa famille. Croiriez-vous que Dieu a mis un bouton de remise à zéro dans l'économie ?",
+    "es": "Cada cincuenta años suena una trompeta por toda la tierra. Las deudas se perdonan, la tierra se devuelve, cada uno vuelve a su familia. ¿Puedes creer que Dios puso un botón de reinicio en la economía?",
+    "sw": "Kila mwaka wa hamsini tarumbeta inalia katika nchi yote. Madeni yanaachiliwa, ardhi inarudishwa, kila mtu anarudi kwa jamaa yake. Je, unaweza kuamini kwamba Mungu aliweka kitufe cha kuanza upya ndani ya uchumi?"
+   }
+  },
+  "43": {
+   "rd": {
+    "en": "Leviticus 27 & Numbers 1",
+    "fr": "Lévitique 27 et Nombres 1",
+    "es": "Levítico 27 y Números 1",
+    "sw": "Mambo ya Walawi 27 na Hesabu 1"
+   },
+   "top": {
+    "en": "EVERY ONE|NUMBERED",
+    "fr": "CHACUN|EST COMPTÉ",
+    "es": "CADA UNO|CONTADO",
+    "sw": "KILA MMOJA|AMEHESABIWA"
+   },
+   "hook": {
+    "fr": "Le Lévitique se termine par les vœux, ce que vaut une promesse faite à Dieu, et la dîme qui est sainte pour le Seigneur. Croiriez-vous que le livre des Nombres commence avec Dieu qui compte chaque homme capable d'aller à la guerre, tribu par tribu ?",
+    "es": "Levítico termina con los votos, lo que vale una promesa hecha a Dios, y el diezmo que es santo para el Señor. ¿Puedes creer que Números empieza con Dios contando a cada hombre apto para la guerra, tribu por tribu?",
+    "sw": "Mambo ya Walawi inaishia na nadhiri, thamani ya ahadi kwa Mungu, na zaka iliyo takatifu kwa Bwana. Je, unaweza kuamini kwamba Hesabu inaanza na Mungu akihesabu kila mwanaume anayeweza kwenda vitani, kabila kwa kabila?"
+   }
+  },
+  "44": {
+   "rd": {
+    "en": "Numbers 2-3",
+    "fr": "Nombres 2-3",
+    "es": "Números 2-3",
+    "sw": "Hesabu 2-3"
+   },
+   "top": {
+    "en": "GOD IN THE|CENTER",
+    "fr": "DIEU|AU CENTRE",
+    "es": "DIOS EN|EL CENTRO",
+    "sw": "MUNGU|KATIKATI"
+   },
+   "hook": {
+    "fr": "Dieu donne à chaque tribu une place autour du tabernacle, trois de chaque côté, chacune sous sa propre bannière. Croiriez-vous que tout le camp était organisé avec la demeure de Dieu en plein centre ?",
+    "es": "Dios le da a cada tribu un lugar alrededor del tabernáculo, tres a cada lado, cada una bajo su propia bandera. ¿Puedes creer que todo el campamento estaba ordenado con la morada de Dios justo en el centro?",
+    "sw": "Mungu anaipa kila kabila mahali kuzunguka maskani, matatu kila upande, kila moja chini ya bendera yake. Je, unaweza kuamini kwamba kambi yote ilipangwa huku makao ya Mungu yakiwa katikati kabisa?"
+   }
+  }
+ },
+ "meta": {
+  "en": {
+   "voice": null,
+   "sub": "COVER TO COVER - DAY %d",
+   "low": "King James Bible, word for word",
+   "end": "FULL READING ON THE CHANNEL"
+  },
+  "fr": {
+   "voice": "fr-FR-DeniseNeural",
+   "sub": "COVER TO COVER - JOUR %d",
+   "low": "Bible, mot pour mot",
+   "end": "LECTURE COMPLÈTE SUR LA CHAÎNE"
+  },
+  "es": {
+   "voice": "es-MX-DaliaNeural",
+   "sub": "COVER TO COVER - DÍA %d",
+   "low": "La Biblia, palabra por palabra",
+   "end": "LECTURA COMPLETA EN EL CANAL"
+  },
+  "sw": {
+   "voice": "sw-KE-ZuriNeural",
+   "sub": "COVER TO COVER - SIKU %d",
+   "low": "Biblia, neno kwa neno",
+   "end": "USOMAJI KAMILI KWENYE CHANELI"
+  }
+ }
+}
