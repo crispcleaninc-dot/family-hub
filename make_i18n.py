@@ -19,7 +19,7 @@ def verse(r):
     bi, c, v1, v2 = parse(r['ref']); src, ver = BIB, VER
     if DARBY and 18 != bi < 39:
         src, ver = DARBY, 'Darby 1885'
-        if len(DARBY[bi]['chapters'][c-1]['verses']) != len(RVC[bi]['chapters'][c-1]['verses']): raise KeyError('numbering')
+        if len(DARBY[bi]['chapters'][c-1]['verses']) != len(RVC[bi]['chapters'][c-1]['verses']): src, ver = BIB, VER  # Dec 15 2026: verse numbering differs in Darby here, use Synodale instead of skipping
     vs = src[bi]['chapters'][c-1]['verses']
     if v1 is None: v1, v2 = 1, min(6, len(vs))
     t = ' '.join(x['text'].strip() for x in vs if v1 <= x['verse'] <= (v2 or v1))
