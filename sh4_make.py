@@ -66,7 +66,7 @@ Style: E,DejaVu Sans,50,&H0080D8F5,&H0080D8F5,&H00401040,&H26401040,1,0,0,0,100,
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + '\n'.join(fixed + ev) + '\n')
-    vf = (f"[0:v]trim={TL['st']:.2f}:{TL['st']+cut:.2f},setpts=PTS-STARTPTS,crop=iw:ih*0.778:0:0,split[a][b];"
+    vf = (f"[0:v]trim={TL['st']:.2f}:{TL['st']+cut:.2f},setpts=PTS-STARTPTS,crop=iw:ih*0.72:0:ih*0.06,split[a][b];"
           f"[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=30:2,eq=brightness=-0.25[bg];"
           f"[b]scale=1080:-2[fg];[bg][fg]overlay=0:700,tpad=stop_mode=clone:stop_duration=3.5,ass={W}/cap.ass,fps=30,format=yuv420p[v]")
     run(f'ffmpeg -nostdin -v error -y -i "{VID}" -i {W}/mix.wav -filter_complex "{vf}" -map "[v]" -map 1:a -c:v libx264 -preset veryfast -crf 21 -c:a aac -b:a 160k -t {tot:.2f} -movflags +faststart {OUT}/Short_{L}_Day{n:02d}.mp4')
