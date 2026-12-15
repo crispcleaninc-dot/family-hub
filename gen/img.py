@@ -24,7 +24,7 @@ P = {
  'it1c':('close-up of a dry cracked streambed with a few last puddles drying in the sun, smooth stones, a single worn leather sandal print, harsh light, '+V+', no people', 1344,768),
  'it1d':('Elijah, a bearded prophet in a rough mantle with a walking staff, walking away from a dry ravine along a road toward a distant coastal town at sunrise, seen from behind, '+V+ANC, 1344,768),
  'it1e':('a poor widow at the gate of an ancient stone town gathering two sticks, holding a small clay jar of meal, her young son beside her, evening light, '+V+ANC, 1344,768),
- 'it1f':('inside a simple stone house, a widow pouring oil from a small clay cruse into a bowl of flour, the jar still full, lamp light, a bearded prophet seated nearby, '+V+ANC, 1344,768),
+ 'it1f':('inside a simple stone house, a widow pouring oil from a small clay cruse into a bowl of flour, the jar still full, lamp light, a bearded prophet seated nearby with his hands hidden inside his wide mantle sleeves, bare wrists, no wristwatch, no bracelet, '+V+ANC, 1344,768),
  'it1v':('the prophet Elijah, a weathered bearded man in a rough mantle, sitting beside a dried-up brook bed of cracked stones in a rocky ravine, looking up to the sky, '+V+ANC, 768,1344),
  'it1w':('a tired Black woman sitting on the floor of an emptying apartment surrounded by moving boxes at dawn, holding a coffee mug, quiet and thoughtful, '+V, 768,1344),
  'it6m':('a Black woman unlocking the door of a new small apartment, sunlight pouring in, a few boxes on the floor, a hopeful smile, '+V, 1344,768),
@@ -40,7 +40,7 @@ for k in keys:
     p,w,h = P[k]
     for a in range(3):
         try:
-            r=c.predict(prompt=p+NEG, seed=5100+a, randomize_seed=False, width=w, height=h, num_inference_steps=4, api_name="/infer")
+            r=c.predict(prompt=p+NEG, seed=int(os.environ.get('SEED','5100'))+a, randomize_seed=False, width=w, height=h, num_inference_steps=4, api_name="/infer")
             shutil.copy(r[0] if isinstance(r,(list,tuple)) else r, f'out/{k}.webp'); log.append(k+' ok'); break
         except Exception as e: log.append(f'{k} fail {str(e)[:120]}'); time.sleep(30)
 open('out/log.txt','w').write('\n'.join(log)); print('\n'.join(log))
