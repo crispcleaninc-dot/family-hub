@@ -27,6 +27,11 @@ def verse(r):
         m = re.match(r'^((Salmo|Al Músico|Masquil|Mictam|Cántico|Oración|Psaume|Au chef|Cantique|Prière|Maskil|Hymne|Méditation)[^.;]*[.;])\s+(.+)$', t)
         if m: t = m.group(3)
     if LANG == 'fr': t = re.sub(r"([’'])\s+", r'\1', t)
+    t = t.strip()
+    if not t and LANG == 'fr' and src is BIB and 18 != bi < 39:  # Dec 15 2026: Synodale OT has gaps; fall back to Darby, with its verse numbering where it differs from the KJV
+        c2, w1 = {(28, 3, 10): (4, 10), (26, 6, 10): (6, 11), (26, 6, 4): (6, 5)}.get((bi, c, v1), (c, v1)); w2 = v2 and v2 + (w1 - v1)
+        t = ' '.join(x['text'].strip() for x in DARBY[bi]['chapters'][c2-1]['verses'] if w1 <= x['verse'] <= (w2 or w1)); ver = 'Darby 1885'
+        t = re.sub(r"([’'])\s+", r'\1', t)
     if not t: raise KeyError('empty')
     return t, ver
 R = json.load(open('share_data.json'))['reels']; out = {}
