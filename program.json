@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-21",
+ "seconds": 10818.600792,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2708.4,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2720.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2802.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3612.8,
+   "what": "Recap"
+  },
+  {
+   "at": 3617.8,
+   "what": "Recap: Cover to Cover \u00b7 Day 14"
+  },
+  {
+   "at": 4473.0,
+   "what": "Recap: Hebrew Word Study \u00b7 Or"
+  },
+  {
+   "at": 4526.5,
+   "what": "Recap: Power of the Tongue \u00b7 Part 1"
+  },
+  {
+   "at": 4558.9,
+   "what": "Recap: Cover to Cover \u00b7 Day 15"
+  },
+  {
+   "at": 5557.1,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5570.9,
+   "what": "Recap: Hebrew Word Study \u00b7 Tov"
+  },
+  {
+   "at": 5623.6,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 4"
+  },
+  {
+   "at": 5800.6,
+   "what": "Recap: Cover to Cover \u00b7 Day 16"
+  },
+  {
+   "at": 6551.8,
+   "what": "Recap: Hebrew Word Study \u00b7 Tselem"
+  },
+  {
+   "at": 6602.4,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 6614.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8106.1,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8117.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8196.0,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10788.6,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-05",
+   "series": "Cover to Cover",
+   "title": "Day 14",
+   "ref": "fnfd2-vid-14:out/Day14_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-12-05",
+   "series": "Hebrew Word Study",
+   "title": "Or",
+   "ref": "v2-videos:v/HW7_Or.mp4"
+  },
+  {
+   "air": "2026-12-05",
+   "series": "Power of the Tongue",
+   "title": "Part 1",
+   "ref": "v2-videos:v/PoT_Part1_fixed.mp4"
+  },
+  {
+   "air": "2026-12-06",
+   "series": "Cover to Cover",
+   "title": "Day 15",
+   "ref": "vids-b3:v/CtC_Day15.mp4"
+  },
+  {
+   "air": "2026-12-06",
+   "series": "Hebrew Word Study",
+   "title": "Tov",
+   "ref": "v2-videos:v/HW8_Tov.mp4"
+  },
+  {
+   "air": "2026-12-06",
+   "series": "Sharp Tongues",
+   "title": "Episode 4",
+   "ref": "v2-videos:v/Sharp_Ep4.mp4"
+  },
+  {
+   "air": "2026-12-07",
+   "series": "Cover to Cover",
+   "title": "Day 16",
+   "ref": "vids-b3:v/CtC_Day16.mp4"
+  },
+  {
+   "air": "2026-12-07",
+   "series": "Hebrew Word Study",
+   "title": "Tselem",
+   "ref": "v2-videos:v/HW9_Tselem.mp4"
+  }
+ ],
+ "snippets": []
+}
