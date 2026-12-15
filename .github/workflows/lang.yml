@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      matrix: { job: ["es 2026-12-18", "fr 2026-12-18", "sw 2026-12-18"] }
+      matrix: { job: ["es 2026-12-19", "fr 2026-12-19", "sw 2026-12-19"] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
