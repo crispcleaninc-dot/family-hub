@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-18",
+ "seconds": 10825.410396,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2728.5,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2739.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2806.7,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3620.9,
+   "what": "Recap"
+  },
+  {
+   "at": 3625.9,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 7"
+  },
+  {
+   "at": 3840.6,
+   "what": "Recap: Cover to Cover \u00b7 Day 5"
+  },
+  {
+   "at": 4769.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 6"
+  },
+  {
+   "at": 5775.0,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5786.3,
+   "what": "Recap: Cover to Cover \u00b7 Day 7"
+  },
+  {
+   "at": 6613.7,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 6625.8,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8118.4,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8130.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8191.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10795.4,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-17",
+   "series": "Sharp Tongues",
+   "title": "Episode 7",
+   "ref": "v2-videos:v/Sharp_Ep7.mp4"
+  },
+  {
+   "air": "2026-11-26",
+   "series": "Cover to Cover",
+   "title": "Day 5",
+   "ref": "cc-redo:Day05_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-27",
+   "series": "Cover to Cover",
+   "title": "Day 6",
+   "ref": "cc-redo:Day06_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-28",
+   "series": "Cover to Cover",
+   "title": "Day 7",
+   "ref": "cc-redo:Day07_Reading_Drama.mp4"
+  }
+ ],
+ "snippets": []
+}
