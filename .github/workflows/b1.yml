@@ -1,27 +1,13 @@
-name: v2-batch8
-on: { push: { branches: [v2-batch8] } }
+name: v2-batch8b
+on: { push: { branches: [v2-batch8b] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "wli1", "k": "en0"}, {"ep": "wli1s", "k": "en0"}] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli1", "s": "wli1_a"}, {"ep": "wli1", "s": "wli1_b"}, {"ep": "wli1", "s": "wli1_c"}, {"ep": "wli1", "s": "wli1_d"}, {"ep": "wli1", "s": "wli1_e"}, {"ep": "wli1", "s": "wli1_f"}, {"ep": "wli1", "s": "wli1_g"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli1", "s": "wli1_b"}, {"ep": "wli1", "s": "wli1_d"}, {"ep": "wli1", "s": "wli1_f"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=9901 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client; SEED=9931 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -31,7 +17,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli1", "s": "wli1_a"}, {"ep": "wli1", "s": "wli1_b"}, {"ep": "wli1", "s": "wli1_c"}, {"ep": "wli1", "s": "wli1_d"}, {"ep": "wli1", "s": "wli1_e"}, {"ep": "wli1", "s": "wli1_f"}, {"ep": "wli1", "s": "wli1_g"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli1", "s": "wli1_b"}, {"ep": "wli1", "s": "wli1_d"}, {"ep": "wli1", "s": "wli1_f"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
