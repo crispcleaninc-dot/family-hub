@@ -1,5 +1,5 @@
 /**
- * MATTERMIND AI — Code.gs  v2.0.0
+ * MATTERMIND AI — Code.gs  v2.0.1
  * Personal AI Case & Bureaucracy Manager
  *
  * SETUP
@@ -268,7 +268,7 @@ function clearAnthropicKey() {
  */
 function getClaudeModelOptions() {
   const p = PropertiesService.getScriptProperties();
-  const configured = p.getProperty('ANTHROPIC_MODEL') || '';
+  const configured = String(p.getProperty('ANTHROPIC_MODEL') || '').replace(/^auto$/i, '');
   const lastResolved = p.getProperty('LAST_RESOLVED_MODEL') || APP.DEFAULT_MODEL;
 
   return {
@@ -295,7 +295,7 @@ function resolveModel_() {
     'claude-3-haiku-20240307',
   ];
 
-  if (!saved || RETIRED_MODELS.includes(saved)) {
+  if (!saved || saved.toUpperCase() === 'AUTO' || RETIRED_MODELS.includes(saved)) {
     if (saved) p.deleteProperty('ANTHROPIC_MODEL'); // clear the bad value
     p.setProperty('LAST_RESOLVED_MODEL', APP.DEFAULT_MODEL);
     return APP.DEFAULT_MODEL;
@@ -1667,14 +1667,16 @@ function runReminderEngine() {
   tasks.forEach(task => {
     const matter = matterMap[task.matterId];
     if (!matter || matter.status === 'Archived') return; // pause reminders for archived matters
-    const email = task.reminderEmail || globalEmail;
-    if (!email) return;
+    const okMail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/; // an old step may hold a mistyped address; use the saved one instead
+    const email = okMail.test(task.reminderEmail) ? task.reminderEmail : globalEmail;
+    if (!okMail.test(email)) return;
 
     if (task.snoozeUntil && task.snoozeUntil > today_()) return;
     const stage = getReminderStage_(task);
     if (!stage || task.lastReminderKey === stage.key) return;
 
-    sendReminderEmail_(email, matter, task, stage);
+    try { sendReminderEmail_(email, matter, task, stage); }
+    catch (err) { Logger.log('Reminder not sent for ' + task.id + ': ' + err); return; } // one failure must not stop the rest
     updateRow_('Tasks', task.id, { lastReminderKey:stage.key, lastReminderAt:isoNow_(), updatedAt:isoNow_() });
     sent.push({ taskId:task.id, email, stage:stage.label });
   });
