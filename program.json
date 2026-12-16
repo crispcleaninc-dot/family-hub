@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-22",
+ "seconds": 10828.471333,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2713.9,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2733.0,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2823.4,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3638.4,
+   "what": "Recap"
+  },
+  {
+   "at": 3643.4,
+   "what": "Recap: Hebrew Word Study \u00b7 Berit"
+  },
+  {
+   "at": 3695.9,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 5"
+  },
+  {
+   "at": 3850.1,
+   "what": "Recap: Cover to Cover \u00b7 Day 20"
+  },
+  {
+   "at": 4733.6,
+   "what": "Recap: Hebrew Word Study \u00b7 Chesed"
+  },
+  {
+   "at": 4787.1,
+   "what": "Recap: To God Be the Glory \u00b7 Rahab"
+  },
+  {
+   "at": 4917.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 21"
+  },
+  {
+   "at": 5738.5,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5751.5,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 6"
+  },
+  {
+   "at": 5939.9,
+   "what": "Recap: God Sends a Deliverer \u00b7 Esther"
+  },
+  {
+   "at": 6086.9,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 7"
+  },
+  {
+   "at": 6301.6,
+   "what": "Recap: Cover to Cover \u00b7 Day 1"
+  },
+  {
+   "at": 7258.8,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 7270.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8120.3,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8130.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8194.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10798.4,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-12-10",
+   "series": "Hebrew Word Study",
+   "title": "Berit",
+   "ref": "v2-videos:v/HW12_Berit.mp4"
+  },
+  {
+   "air": "2026-12-10",
+   "series": "Sharp Tongues",
+   "title": "Episode 5",
+   "ref": "v2-videos:v/Sharp_Ep5.mp4"
+  },
+  {
+   "air": "2026-12-11",
+   "series": "Cover to Cover",
+   "title": "Day 20",
+   "ref": "vids-b3:v/CtC_Day20.mp4"
+  },
+  {
+   "air": "2026-12-11",
+   "series": "Hebrew Word Study",
+   "title": "Chesed",
+   "ref": "v2-videos:v/HW13_Chesed.mp4"
+  },
+  {
+   "air": "2026-12-11",
+   "series": "To God Be the Glory",
+   "title": "Rahab",
+   "ref": "vids-b3:v/Rahab_Glory_Ep3.mp4"
+  },
+  {
+   "air": "2026-12-12",
+   "series": "Cover to Cover",
+   "title": "Day 21",
+   "ref": "vids-b3:v/CtC_Day21.mp4"
+  },
+  {
+   "air": "2026-12-13",
+   "series": "Sharp Tongues",
+   "title": "Episode 6",
+   "ref": "v2-videos:v/Sharp_Ep6.mp4"
+  },
+  {
+   "air": "2026-12-13",
+   "series": "God Sends a Deliverer",
+   "title": "Esther",
+   "ref": "esther-out:Esther_Deliverer_Ep4.mp4"
+  },
+  {
+   "air": "2026-12-17",
+   "series": "Sharp Tongues",
+   "title": "Episode 7",
+   "ref": "v2-videos:v/Sharp_Ep7.mp4"
+  },
+  {
+   "air": "2026-11-22",
+   "series": "Cover to Cover",
+   "title": "Day 1",
+   "ref": "cc-redo:Day01_Reading_Drama_v2.mp4"
+  }
+ ],
+ "snippets": []
+}
