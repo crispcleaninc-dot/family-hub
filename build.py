@@ -181,7 +181,21 @@ def ad_check():
 def seg(path, label):
     ad_check()
     prog.append(dict(at=round(sum(s[1] for s in segs), 1), what=label)); segs.append((path, dur(path)))
-_ir = fetch("stream-intro:Community_Covenant_Intro.mp4"); _ic = os.path.join(WD, "intro_clean.mp4")
+# Dec 16 2026: her drum at the start of every program, and one of our own songs under the closing card.
+OUR_SONGS = ['flute-drum-birds-wind.mp3', 'settling-mix.mp3', 'hand-drum-birds-wind.mp3']
+def drum_under(v, vol=0.45):
+    d = fetch('stream-intro:Wisdom_Reels_Drum.mp3'); o = v[:-4] + '_drum.mp4'; t = dur(v)
+    run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', d, '-filter_complex',
+         '[1:a]volume=%.2f,afade=t=out:st=%.2f:d=1.5[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (vol, max(0.1, t - 1.5)),
+         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, o])
+    return o
+def with_song(v):
+    p = '%s/assets/streamsafe/%s' % (CC, OUR_SONGS[DAY.toordinal() % len(OUR_SONGS)]); o = v[:-4] + '_song.mp4'; t = dur(v)
+    run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-stream_loop', '-1', '-i', p, '-filter_complex',
+         '[1:a]atrim=0:%.2f,asetpts=N/SR/TB,loudnorm=I=-18:TP=-2,aresample=48000,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t, max(0.1, t - 4)),
+         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, o])
+    return o
+_ir = fetch("stream-intro:Community_Covenant_Intro_drum.mp4"); _ic = os.path.join(WD, "intro_clean.mp4")  # Dec 16 2026: her drum intro replaces Clean Soul
 run(["ffmpeg", "-y", "-v", "error", "-i", _ir, "-vf", "delogo=x=1150:y=1018:w=340:h=44", "-c:a", "copy", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", _ic])  # no on-screen AI text (her Dec 13 rule)
 intro = os.path.join(WD, "intro.mp4"); norm(_ic, intro)
 ID = dur(intro)
@@ -224,7 +238,7 @@ while tgt > 30:
     now = sum(x[1] for x in segs); chunk = min(tgt, max(60, NEXT_AD[0] - now))
     B, tb = reels_block('reelsB%d' % k, chunk); seg(B, 'Wisdom Reels'); tgt -= tb; k += 1
 title_card(os.path.join(WD, 'end.png'), 'Thank you for reading with us', 'Community Covenant', 'covenant.crispusmundo.com · Subscribe @CommunityCovenantApp · Faith and Findings Forum on Facebook · Live again tomorrow 5 AM ET')
-still(os.path.join(WD, 'end.png'), 30, os.path.join(WD, 'end.mp4')); seg(os.path.join(WD, 'end.mp4'), 'Closing')
+still(os.path.join(WD, 'end.png'), 30, os.path.join(WD, 'end.mp4')); seg(with_song(os.path.join(WD, 'end.mp4')), 'Closing')
 concat([s[0] for s in segs], 'program.mp4')
 T = dur('program.mp4'); ST['last'] = str(DAY)
 json.dump(ST, open('state.json', 'w')); json.dump(dict(date=str(DAY), seconds=T, chapters=prog, recap=pick, snippets=sn), open('program.json', 'w'), indent=1)
