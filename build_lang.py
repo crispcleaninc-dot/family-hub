@@ -158,7 +158,21 @@ def reels_until(t_end, tag):
         chunk = min(t_end - now(), max(60, NEXT_AD[0] - now()))
         A, ta = reels_block('%s%d' % (tag, k), chunk); seg(A, 'Wisdom Reels'); k += 1
 # ---- 1) welcome + reels (~45 min)
-seg(card('intro', L['intro'], 8, L['intro_say']), 'Welcome')
+# Dec 16 2026: her drum at the start of every program, and one of our own songs under the closing card.
+OUR_SONGS = ['flute-drum-birds-wind.mp3', 'settling-mix.mp3', 'hand-drum-birds-wind.mp3']
+def drum_under(v, vol=0.45):
+    d = fetch('stream-intro:Wisdom_Reels_Drum.mp3'); o = v[:-4] + '_drum.mp4'; t = dur(v)
+    run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', d, '-filter_complex',
+         '[1:a]volume=%.2f,afade=t=out:st=%.2f:d=1.5[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (vol, max(0.1, t - 1.5)),
+         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, o])
+    return o
+def with_song(v):
+    p = '%s/assets/streamsafe/%s' % (CC, OUR_SONGS[DAY.toordinal() % len(OUR_SONGS)]); o = v[:-4] + '_song.mp4'; t = dur(v)
+    run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-stream_loop', '-1', '-i', p, '-filter_complex',
+         '[1:a]atrim=0:%.2f,asetpts=N/SR/TB,loudnorm=I=-18:TP=-2,aresample=48000,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t, max(0.1, t - 4)),
+         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, o])
+    return o
+seg(drum_under(card('intro', L['intro'], 8, L['intro_say'])), 'Welcome')
 reels_until(1500, 'rA')
 # ---- 2) recap: dubbed Shorts, then two full readings
 seg(card('rc', L['recap'], 5), 'Recap')
@@ -184,7 +198,7 @@ for j in range(4):
     segs.append((nv, dur(nv)))
 # ---- 3) more reels to 2 hours, closing card
 reels_until(TARGET - 30, 'rB')
-seg(card('end', L['end'], 25), 'Closing')
+seg(with_song(card('end', L['end'], 25)), 'Closing')
 concat([s[0] for s in segs], 'program.mp4')
 T = dur('program.mp4')
 json.dump(dict(lang=LANG, date=str(DAY), seconds=T, chapters=prog), open('program.json', 'w'), indent=1, ensure_ascii=False)
