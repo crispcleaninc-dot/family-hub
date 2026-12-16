@@ -1,0 +1,17 @@
+name: melody-handler
+on: { push: { branches: [melody-handler] } }
+permissions: { contents: write }
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy: { fail-fast: false, matrix: { k: [m1, m2, m3, m4] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==4.44.2 scipy librosa
+      - run: K=${{ matrix.k }} python3 melody.py
+      - run: |
+          git config user.name fnf; git config user.email noreply@anthropic.com
+          cd out && git init -q -b melody-out-${{ matrix.k }} && git add -A && git commit -qm "${{ matrix.k }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" melody-out-${{ matrix.k }}
