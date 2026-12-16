@@ -19,10 +19,10 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "trp1", "s": "trp1_d"}, {"ep": "trp1", "s": "trp1_f"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "trp1", "s": "trp1_d"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=4242 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client; SEED=7171 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -32,7 +32,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "trp1", "s": "trp1_d"}, {"ep": "trp1", "s": "trp1_f"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "trp1", "s": "trp1_d"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
