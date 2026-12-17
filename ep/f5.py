@@ -1,6 +1,7 @@
 import os, json, traceback, time
 ep = os.environ['EP']; k = os.environ['K']; lang = k[:2]
 items = json.load(open(f'ep/{ep}/lines.json'))[k]
+P = int(os.environ.get('P', '0')); NP = int(os.environ.get('NP', '1')); items = items[P::NP]
 REF_T = "I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid."
 os.makedirs('out', exist_ok=True)
 from f5_tts.api import F5TTS

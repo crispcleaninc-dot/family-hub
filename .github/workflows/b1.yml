@@ -1,28 +1,27 @@
-name: v2-batch9
-on: { push: { branches: [v2-batch11] } }
+name: v2-batch12
+on: { push: { branches: [v2-batch12] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-    if: false
-    strategy: { fail-fast: false, matrix: { include: [{"ep": "trp1", "k": "en0"}] } }
+    timeout-minutes: 140
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { include: [{"ep": "wli2", "k": "en0", "p": 0, "np": 4}, {"ep": "wli2", "k": "en0", "p": 1, "np": 4}, {"ep": "wli2", "k": "en0", "p": 2, "np": 4}, {"ep": "wli2", "k": "en0", "p": 3, "np": 4}, {"ep": "wli2s", "k": "en0", "p": 0, "np": 1}, {"ep": "trp2", "k": "en0", "p": 0, "np": 4}, {"ep": "trp2", "k": "en0", "p": 1, "np": 4}, {"ep": "trp2", "k": "en0", "p": 2, "np": 4}, {"ep": "trp2", "k": "en0", "p": 3, "np": 4}, {"ep": "trp2s", "k": "en0", "p": 0, "np": 1}, {"ep": "xm1", "k": "en0", "p": 0, "np": 4}, {"ep": "xm1", "k": "en0", "p": 1, "np": 4}, {"ep": "xm1", "k": "en0", "p": 2, "np": 4}, {"ep": "xm1", "k": "en0", "p": 3, "np": 4}, {"ep": "xm1s", "k": "en0", "p": 0, "np": 1}, {"ep": "xm2", "k": "en0", "p": 0, "np": 4}, {"ep": "xm2", "k": "en0", "p": 1, "np": 4}, {"ep": "xm2", "k": "en0", "p": 2, "np": 4}, {"ep": "xm2", "k": "en0", "p": 3, "np": 4}, {"ep": "xm2s", "k": "en0", "p": 0, "np": 1}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}.txt 2>&1 || true
+      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}
+          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "trp1", "s": "trp1_d"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli2", "s": "wli2_a"}, {"ep": "wli2", "s": "wli2_b"}, {"ep": "wli2", "s": "wli2_c"}, {"ep": "wli2", "s": "wli2_d"}, {"ep": "wli2", "s": "wli2_e"}, {"ep": "wli2", "s": "wli2_f"}, {"ep": "wli2", "s": "wli2_g"}, {"ep": "trp2", "s": "trp2_a"}, {"ep": "trp2", "s": "trp2_b"}, {"ep": "trp2", "s": "trp2_c"}, {"ep": "trp2", "s": "trp2_d"}, {"ep": "trp2", "s": "trp2_e"}, {"ep": "trp2", "s": "trp2_f"}, {"ep": "trp2", "s": "trp2_g"}, {"ep": "xm1", "s": "xm1_a"}, {"ep": "xm1", "s": "xm1_b"}, {"ep": "xm1", "s": "xm1_c"}, {"ep": "xm1", "s": "xm1_d"}, {"ep": "xm1", "s": "xm1_e"}, {"ep": "xm1", "s": "xm1_f"}, {"ep": "xm1", "s": "xm1_g"}, {"ep": "xm2", "s": "xm2_a"}, {"ep": "xm2", "s": "xm2_b"}, {"ep": "xm2", "s": "xm2_c"}, {"ep": "xm2", "s": "xm2_d"}, {"ep": "xm2", "s": "xm2_e"}, {"ep": "xm2", "s": "xm2_f"}, {"ep": "xm2", "s": "xm2_g"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=7171 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client; SEED=2412 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -32,7 +31,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "trp1", "s": "trp1_d"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli2", "s": "wli2_a"}, {"ep": "wli2", "s": "wli2_b"}, {"ep": "wli2", "s": "wli2_c"}, {"ep": "wli2", "s": "wli2_d"}, {"ep": "wli2", "s": "wli2_e"}, {"ep": "wli2", "s": "wli2_f"}, {"ep": "wli2", "s": "wli2_g"}, {"ep": "trp2", "s": "trp2_a"}, {"ep": "trp2", "s": "trp2_b"}, {"ep": "trp2", "s": "trp2_c"}, {"ep": "trp2", "s": "trp2_d"}, {"ep": "trp2", "s": "trp2_e"}, {"ep": "trp2", "s": "trp2_f"}, {"ep": "trp2", "s": "trp2_g"}, {"ep": "xm1", "s": "xm1_a"}, {"ep": "xm1", "s": "xm1_b"}, {"ep": "xm1", "s": "xm1_c"}, {"ep": "xm1", "s": "xm1_d"}, {"ep": "xm1", "s": "xm1_e"}, {"ep": "xm1", "s": "xm1_f"}, {"ep": "xm1", "s": "xm1_g"}, {"ep": "xm2", "s": "xm2_a"}, {"ep": "xm2", "s": "xm2_b"}, {"ep": "xm2", "s": "xm2_c"}, {"ep": "xm2", "s": "xm2_d"}, {"ep": "xm2", "s": "xm2_e"}, {"ep": "xm2", "s": "xm2_f"}, {"ep": "xm2", "s": "xm2_g"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
