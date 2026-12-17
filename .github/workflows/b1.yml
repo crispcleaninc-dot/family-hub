@@ -19,7 +19,7 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli2", "s": "wli2_g"}, {"ep": "trp2", "s": "trp2_a"}, {"ep": "trp2", "s": "trp2_d"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli2", "s": "wli2_g"}, {"ep": "trp2", "s": "trp2_a"}, {"ep": "trp2", "s": "trp2_d"}, {"ep": "wli2", "s": "wli2_a"}, {"ep": "wli2", "s": "wli2_b"}, {"ep": "xm1", "s": "xm1_c"}, {"ep": "xm1", "s": "xm1_d"}, {"ep": "xm1", "s": "xm1_f"}] } }
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q gradio_client; SEED=3113 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
@@ -32,7 +32,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli2", "s": "wli2_g"}, {"ep": "trp2", "s": "trp2_a"}, {"ep": "trp2", "s": "trp2_d"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "wli2", "s": "wli2_g"}, {"ep": "trp2", "s": "trp2_a"}, {"ep": "trp2", "s": "trp2_d"}, {"ep": "wli2", "s": "wli2_a"}, {"ep": "wli2", "s": "wli2_b"}, {"ep": "xm1", "s": "xm1_c"}, {"ep": "xm1", "s": "xm1_d"}, {"ep": "xm1", "s": "xm1_f"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
