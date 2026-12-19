@@ -1,12 +1,11 @@
-name: v2-batch12b
-on: { push: { branches: [v2-batch12b] } }
+name: uw-s1
+on: { push: { branches: [uw-s1] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
-    if: false
     timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: { include: [{"ep": "wli2", "k": "en0", "p": 0, "np": 4}, {"ep": "wli2", "k": "en0", "p": 1, "np": 4}, {"ep": "wli2", "k": "en0", "p": 2, "np": 4}, {"ep": "wli2", "k": "en0", "p": 3, "np": 4}, {"ep": "wli2s", "k": "en0", "p": 0, "np": 1}, {"ep": "trp2", "k": "en0", "p": 0, "np": 4}, {"ep": "trp2", "k": "en0", "p": 1, "np": 4}, {"ep": "trp2", "k": "en0", "p": 2, "np": 4}, {"ep": "trp2", "k": "en0", "p": 3, "np": 4}, {"ep": "trp2s", "k": "en0", "p": 0, "np": 1}, {"ep": "xm1", "k": "en0", "p": 0, "np": 4}, {"ep": "xm1", "k": "en0", "p": 1, "np": 4}, {"ep": "xm1", "k": "en0", "p": 2, "np": 4}, {"ep": "xm1", "k": "en0", "p": 3, "np": 4}, {"ep": "xm1s", "k": "en0", "p": 0, "np": 1}, {"ep": "xm2", "k": "en0", "p": 0, "np": 4}, {"ep": "xm2", "k": "en0", "p": 1, "np": 4}, {"ep": "xm2", "k": "en0", "p": 2, "np": 4}, {"ep": "xm2", "k": "en0", "p": 3, "np": 4}, {"ep": "xm2s", "k": "en0", "p": 0, "np": 1}] } }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { include: [{"ep": "uw1", "k": "en0", "p": 0, "np": 4}, {"ep": "uw1", "k": "en0", "p": 1, "np": 4}, {"ep": "uw1", "k": "en0", "p": 2, "np": 4}, {"ep": "uw1", "k": "en0", "p": 3, "np": 4}, {"ep": "uw2", "k": "en0", "p": 0, "np": 4}, {"ep": "uw2", "k": "en0", "p": 1, "np": 4}, {"ep": "uw2", "k": "en0", "p": 2, "np": 4}, {"ep": "uw2", "k": "en0", "p": 3, "np": 4}, {"ep": "uw3", "k": "en0", "p": 0, "np": 4}, {"ep": "uw3", "k": "en0", "p": 1, "np": 4}, {"ep": "uw3", "k": "en0", "p": 2, "np": 4}, {"ep": "uw3", "k": "en0", "p": 3, "np": 4}, {"ep": "uw4", "k": "en0", "p": 0, "np": 4}, {"ep": "uw4", "k": "en0", "p": 1, "np": 4}, {"ep": "uw4", "k": "en0", "p": 2, "np": 4}, {"ep": "uw4", "k": "en0", "p": 3, "np": 4}, {"ep": "uw5", "k": "en0", "p": 0, "np": 4}, {"ep": "uw5", "k": "en0", "p": 1, "np": 4}, {"ep": "uw5", "k": "en0", "p": 2, "np": 4}, {"ep": "uw5", "k": "en0", "p": 3, "np": 4}, {"ep": "uw6", "k": "en0", "p": 0, "np": 4}, {"ep": "uw6", "k": "en0", "p": 1, "np": 4}, {"ep": "uw6", "k": "en0", "p": 2, "np": 4}, {"ep": "uw6", "k": "en0", "p": 3, "np": 4}, {"ep": "uw7", "k": "en0", "p": 0, "np": 4}, {"ep": "uw7", "k": "en0", "p": 1, "np": 4}, {"ep": "uw7", "k": "en0", "p": 2, "np": 4}, {"ep": "uw7", "k": "en0", "p": 3, "np": 4}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,10 +18,10 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "xm2", "s": "xm2_d"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "uw1", "s": "w1_a"}, {"ep": "uw1", "s": "w1_b"}, {"ep": "uw1", "s": "w1_c"}, {"ep": "uw1", "s": "w1_d"}, {"ep": "uw1", "s": "w1_e"}, {"ep": "uw1", "s": "w1_f"}, {"ep": "uw1", "s": "w1_g"}, {"ep": "uw1", "s": "w1_h"}, {"ep": "uw1", "s": "w1_i"}, {"ep": "uw2", "s": "w2_a"}, {"ep": "uw2", "s": "w2_b"}, {"ep": "uw2", "s": "w2_c"}, {"ep": "uw2", "s": "w2_d"}, {"ep": "uw2", "s": "w2_e"}, {"ep": "uw2", "s": "w2_f"}, {"ep": "uw2", "s": "w2_g"}, {"ep": "uw3", "s": "w3_a"}, {"ep": "uw3", "s": "w3_b"}, {"ep": "uw3", "s": "w3_c"}, {"ep": "uw3", "s": "w3_d"}, {"ep": "uw3", "s": "w3_e"}, {"ep": "uw3", "s": "w3_f"}, {"ep": "uw4", "s": "w4_a"}, {"ep": "uw4", "s": "w4_b"}, {"ep": "uw4", "s": "w4_c"}, {"ep": "uw4", "s": "w4_d"}, {"ep": "uw4", "s": "w4_e"}, {"ep": "uw4", "s": "w4_f"}, {"ep": "uw5", "s": "w5_a"}, {"ep": "uw5", "s": "w5_b"}, {"ep": "uw5", "s": "w5_c"}, {"ep": "uw5", "s": "w5_d"}, {"ep": "uw5", "s": "w5_e"}, {"ep": "uw5", "s": "w5_f"}, {"ep": "uw5", "s": "w5_g"}, {"ep": "uw6", "s": "w6_a"}, {"ep": "uw6", "s": "w6_b"}, {"ep": "uw6", "s": "w6_c"}, {"ep": "uw6", "s": "w6_d"}, {"ep": "uw6", "s": "w6_e"}, {"ep": "uw6", "s": "w6_f"}, {"ep": "uw7", "s": "w7_a"}, {"ep": "uw7", "s": "w7_b"}, {"ep": "uw7", "s": "w7_c"}, {"ep": "uw7", "s": "w7_d"}, {"ep": "uw7", "s": "w7_e"}, {"ep": "uw7", "s": "w7_f"}, {"ep": "uw7", "s": "w7_g"}] } }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client; SEED=7373 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client; SEED=1919 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -32,7 +31,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "xm2", "s": "xm2_d"}] } }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: { include: [{"ep": "uw1", "s": "w1_a"}, {"ep": "uw1", "s": "w1_b"}, {"ep": "uw1", "s": "w1_c"}, {"ep": "uw1", "s": "w1_d"}, {"ep": "uw1", "s": "w1_e"}, {"ep": "uw1", "s": "w1_f"}, {"ep": "uw1", "s": "w1_g"}, {"ep": "uw1", "s": "w1_h"}, {"ep": "uw1", "s": "w1_i"}, {"ep": "uw2", "s": "w2_a"}, {"ep": "uw2", "s": "w2_b"}, {"ep": "uw2", "s": "w2_c"}, {"ep": "uw2", "s": "w2_d"}, {"ep": "uw2", "s": "w2_e"}, {"ep": "uw2", "s": "w2_f"}, {"ep": "uw2", "s": "w2_g"}, {"ep": "uw3", "s": "w3_a"}, {"ep": "uw3", "s": "w3_b"}, {"ep": "uw3", "s": "w3_c"}, {"ep": "uw3", "s": "w3_d"}, {"ep": "uw3", "s": "w3_e"}, {"ep": "uw3", "s": "w3_f"}, {"ep": "uw4", "s": "w4_a"}, {"ep": "uw4", "s": "w4_b"}, {"ep": "uw4", "s": "w4_c"}, {"ep": "uw4", "s": "w4_d"}, {"ep": "uw4", "s": "w4_e"}, {"ep": "uw4", "s": "w4_f"}, {"ep": "uw5", "s": "w5_a"}, {"ep": "uw5", "s": "w5_b"}, {"ep": "uw5", "s": "w5_c"}, {"ep": "uw5", "s": "w5_d"}, {"ep": "uw5", "s": "w5_e"}, {"ep": "uw5", "s": "w5_f"}, {"ep": "uw5", "s": "w5_g"}, {"ep": "uw6", "s": "w6_a"}, {"ep": "uw6", "s": "w6_b"}, {"ep": "uw6", "s": "w6_c"}, {"ep": "uw6", "s": "w6_d"}, {"ep": "uw6", "s": "w6_e"}, {"ep": "uw6", "s": "w6_f"}, {"ep": "uw7", "s": "w7_a"}, {"ep": "uw7", "s": "w7_b"}, {"ep": "uw7", "s": "w7_c"}, {"ep": "uw7", "s": "w7_d"}, {"ep": "uw7", "s": "w7_e"}, {"ep": "uw7", "s": "w7_f"}, {"ep": "uw7", "s": "w7_g"}] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

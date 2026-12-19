@@ -14,7 +14,7 @@ def call(c):
     for p in eps[name]['parameters']:
         n = p['parameter_name']
         if n in ('input_image', 'image', 'start_image'): kw[n] = handle_file(src)
-        elif n == 'prompt': kw[n] = M[sid] + ", dark moody cinematic biblical film, realistic natural motion, ancient Israel"
+        elif n == 'prompt': kw[n] = M[sid] + ", cinematic film, realistic natural motion"
         elif 'negative' in n: kw[n] = NEG
         elif n in ('duration_seconds', 'duration'): kw[n] = 3.5
         elif n == 'steps': kw[n] = 6
