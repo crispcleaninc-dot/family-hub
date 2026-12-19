@@ -1,0 +1,7 @@
+x5_e fail0 You have exceeded your ZeroGPU quota (105s requested vs. 35s left). Try again in 19:45:16. Authenticate with a Hugging Face token for more quota - htt
+x5_e fail1 You have exceeded your ZeroGPU quota (105s requested vs. 35s left). Try again in 19:44:36. Authenticate with a Hugging Face token for more quota - htt
+x5_e fail2 You have exceeded your ZeroGPU quota (105s requested vs. 35s left). Try again in 19:43:56. Authenticate with a Hugging Face token for more quota - htt
+x5_e poll fail0 HTTP Error 402: Payment Required
+x5_e poll fail1 HTTP Error 402: Payment Required
+x5_e poll fail2 HTTP Error 402: Payment Required
+x5_e ok pollinations
