@@ -1,0 +1,4 @@
+h12_b fail0 You have exceeded your ZeroGPU quota (105s requested vs. 99s left). Try again in 23:48:46. Authenticate with a Hugging Face token for more quota - htt
+h12_b fail1 You have exceeded your ZeroGPU quota (105s requested vs. 99s left). Try again in 23:48:05. Authenticate with a Hugging Face token for more quota - htt
+h12_b fail2 You have exceeded your ZeroGPU quota (105s requested vs. 99s left). Try again in 23:47:25. Authenticate with a Hugging Face token for more quota - htt
+h12_b ok pollinations
