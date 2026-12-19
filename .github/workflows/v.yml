@@ -1,0 +1,12 @@
+name: voice-s2
+on: { push: { branches: [voice-s2] } }
+permissions: { contents: write }
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q faster-whisper; mkdir -p out; python3 asr.py | tee out/asr.txt
+      - run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan voice-s2-out && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin voice-s2-out
