@@ -1,0 +1,4 @@
+x7_d fail0 You have exceeded your ZeroGPU quota (105s requested vs. 24s left). Try again in 22:01:51. Authenticate with a Hugging Face token for more quota - htt
+x7_d fail1 You have exceeded your ZeroGPU quota (105s requested vs. 24s left). Try again in 22:01:11. Authenticate with a Hugging Face token for more quota - htt
+x7_d fail2 You have exceeded your ZeroGPU quota (105s requested vs. 24s left). Try again in 22:00:31. Authenticate with a Hugging Face token for more quota - htt
+x7_d ok pollinations
