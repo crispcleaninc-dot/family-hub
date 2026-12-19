@@ -1,0 +1,8 @@
+c11_d fail0 You have exceeded your ZeroGPU quota (105s requested vs. 36s left). Try again in 21:00:26. Authenticate with a Hugging Face token for more quota - htt
+c11_d fail1 You have exceeded your ZeroGPU quota (105s requested vs. 36s left). Try again in 20:59:46. Authenticate with a Hugging Face token for more quota - htt
+c11_d fail2 You have exceeded your ZeroGPU quota (105s requested vs. 36s left). Try again in 20:59:05. Authenticate with a Hugging Face token for more quota - htt
+c11_d poll fail0 HTTP Error 402: Payment Required
+c11_d poll fail1 HTTP Error 402: Payment Required
+c11_d poll fail2 HTTP Error 402: Payment Required
+c11_d poll fail3 HTTP Error 402: Payment Required
+c11_d poll fail4 HTTP Error 402: Payment Required
