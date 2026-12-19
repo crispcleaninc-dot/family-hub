@@ -1,37 +1,13 @@
-name: ser-s2
-on: { push: { branches: [ser-s2] } }
+name: redo-a
+on: { push: { branches: [redo-a] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "com8", "k": "en0", "p": 0, "np": 1}, {"ep": "com9", "k": "en0", "p": 0, "np": 1}, {"ep": "com10", "k": "en0", "p": 0, "np": 1}, {"ep": "com11", "k": "en0", "p": 0, "np": 1}, {"ep": "com12", "k": "en0", "p": 0, "np": 1}, {"ep": "com13", "k": "en0", "p": 0, "np": 1}, {"ep": "com14", "k": "en0", "p": 0, "np": 1}, {"ep": "hed8", "k": "en0", "p": 0, "np": 2}, {"ep": "hed8", "k": "en0", "p": 1, "np": 2}, {"ep": "hed9", "k": "en0", "p": 0, "np": 2}, {"ep": "hed9", "k": "en0", "p": 1, "np": 2}, {"ep": "hed10", "k": "en0", "p": 0, "np": 2}, {"ep": "hed10", "k": "en0", "p": 1, "np": 2}, {"ep": "hed11", "k": "en0", "p": 0, "np": 2}, {"ep": "hed11", "k": "en0", "p": 1, "np": 2}, {"ep": "hed12", "k": "en0", "p": 0, "np": 2}, {"ep": "hed12", "k": "en0", "p": 1, "np": 2}, {"ep": "hed13", "k": "en0", "p": 0, "np": 2}, {"ep": "hed13", "k": "en0", "p": 1, "np": 2}, {"ep": "hed14", "k": "en0", "p": 0, "np": 2}, {"ep": "hed14", "k": "en0", "p": 1, "np": 2}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
-  edge:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "com8", "l": "en"}, {"ep": "com8", "l": "fr"}, {"ep": "com8", "l": "es"}, {"ep": "com9", "l": "en"}, {"ep": "com9", "l": "fr"}, {"ep": "com9", "l": "es"}, {"ep": "com10", "l": "en"}, {"ep": "com10", "l": "fr"}, {"ep": "com10", "l": "es"}, {"ep": "com11", "l": "en"}, {"ep": "com11", "l": "fr"}, {"ep": "com11", "l": "es"}, {"ep": "com12", "l": "en"}, {"ep": "com12", "l": "fr"}, {"ep": "com12", "l": "es"}, {"ep": "com13", "l": "en"}, {"ep": "com13", "l": "fr"}, {"ep": "com13", "l": "es"}, {"ep": "com14", "l": "en"}, {"ep": "com14", "l": "fr"}, {"ep": "com14", "l": "es"}, {"ep": "hed8", "l": "en"}, {"ep": "hed8", "l": "fr"}, {"ep": "hed8", "l": "es"}, {"ep": "hed9", "l": "en"}, {"ep": "hed9", "l": "fr"}, {"ep": "hed9", "l": "es"}, {"ep": "hed10", "l": "en"}, {"ep": "hed10", "l": "fr"}, {"ep": "hed10", "l": "es"}, {"ep": "hed11", "l": "en"}, {"ep": "hed11", "l": "fr"}, {"ep": "hed11", "l": "es"}, {"ep": "hed12", "l": "en"}, {"ep": "hed12", "l": "fr"}, {"ep": "hed12", "l": "es"}, {"ep": "hed13", "l": "en"}, {"ep": "hed13", "l": "fr"}, {"ep": "hed13", "l": "es"}, {"ep": "hed14", "l": "en"}, {"ep": "hed14", "l": "fr"}, {"ep": "hed14", "l": "es"}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "com8", "s": "c8_a"}, {"ep": "com8", "s": "c8_b"}, {"ep": "com8", "s": "c8_c"}, {"ep": "com8", "s": "c8_d"}, {"ep": "com9", "s": "c9_a"}, {"ep": "com9", "s": "c9_b"}, {"ep": "com9", "s": "c9_c"}, {"ep": "com9", "s": "c9_d"}, {"ep": "com10", "s": "c10_a"}, {"ep": "com10", "s": "c10_b"}, {"ep": "com10", "s": "c10_c"}, {"ep": "com10", "s": "c10_d"}, {"ep": "com11", "s": "c11_a"}, {"ep": "com11", "s": "c11_b"}, {"ep": "com11", "s": "c11_c"}, {"ep": "com11", "s": "c11_d"}, {"ep": "com12", "s": "c12_a"}, {"ep": "com12", "s": "c12_b"}, {"ep": "com12", "s": "c12_c"}, {"ep": "com12", "s": "c12_d"}, {"ep": "com13", "s": "c13_a"}, {"ep": "com13", "s": "c13_b"}, {"ep": "com13", "s": "c13_c"}, {"ep": "com13", "s": "c13_d"}, {"ep": "com14", "s": "c14_a"}, {"ep": "com14", "s": "c14_b"}, {"ep": "com14", "s": "c14_c"}, {"ep": "com14", "s": "c14_d"}, {"ep": "hed8", "s": "h8_a"}, {"ep": "hed8", "s": "h8_b"}, {"ep": "hed8", "s": "h8_c"}, {"ep": "hed8", "s": "h8_d"}, {"ep": "hed8", "s": "h8_e"}, {"ep": "hed9", "s": "h9_a"}, {"ep": "hed9", "s": "h9_b"}, {"ep": "hed9", "s": "h9_c"}, {"ep": "hed9", "s": "h9_d"}, {"ep": "hed9", "s": "h9_e"}, {"ep": "hed10", "s": "h10_a"}, {"ep": "hed10", "s": "h10_b"}, {"ep": "hed10", "s": "h10_c"}, {"ep": "hed10", "s": "h10_d"}, {"ep": "hed10", "s": "h10_e"}, {"ep": "hed11", "s": "h11_a"}, {"ep": "hed11", "s": "h11_b"}, {"ep": "hed11", "s": "h11_c"}, {"ep": "hed11", "s": "h11_d"}, {"ep": "hed11", "s": "h11_e"}, {"ep": "hed12", "s": "h12_a"}, {"ep": "hed12", "s": "h12_b"}, {"ep": "hed12", "s": "h12_c"}, {"ep": "hed12", "s": "h12_d"}, {"ep": "hed13", "s": "h13_a"}, {"ep": "hed13", "s": "h13_b"}, {"ep": "hed13", "s": "h13_c"}, {"ep": "hed13", "s": "h13_d"}, {"ep": "hed13", "s": "h13_e"}, {"ep": "hed14", "s": "h14_a"}, {"ep": "hed14", "s": "h14_b"}, {"ep": "hed14", "s": "h14_c"}, {"ep": "hed14", "s": "h14_d"}, {"ep": "hed14", "s": "h14_e"}]} }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: {"include": [{"ep": "com1", "s": "c1_d"}, {"ep": "com2", "s": "c2_a"}, {"ep": "com2", "s": "c2_b"}, {"ep": "com2", "s": "c2_c"}, {"ep": "com2", "s": "c2_d"}, {"ep": "com3", "s": "c3_a"}, {"ep": "com3", "s": "c3_d"}, {"ep": "com4", "s": "c4_a"}, {"ep": "com4", "s": "c4_d"}, {"ep": "com5", "s": "c5_a"}, {"ep": "com5", "s": "c5_d"}, {"ep": "com6", "s": "c6_a"}, {"ep": "com6", "s": "c6_d"}, {"ep": "com7", "s": "c7_a"}, {"ep": "com7", "s": "c7_d"}, {"ep": "com8", "s": "c8_a"}, {"ep": "com8", "s": "c8_d"}, {"ep": "com9", "s": "c9_d"}, {"ep": "com10", "s": "c10_a"}, {"ep": "com10", "s": "c10_d"}, {"ep": "com11", "s": "c11_a"}, {"ep": "com11", "s": "c11_d"}, {"ep": "com12", "s": "c12_a"}, {"ep": "com12", "s": "c12_d"}, {"ep": "com13", "s": "c13_a"}, {"ep": "com13", "s": "c13_d"}, {"ep": "com14", "s": "c14_a"}]} }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client pillow; SEED=2020 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client pillow; SEED=3131 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"

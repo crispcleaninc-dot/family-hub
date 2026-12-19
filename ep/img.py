@@ -17,11 +17,11 @@ if not os.path.exists(f'out/{sid}.webp'):
     import urllib.request, urllib.parse
     for a in range(5):
         try:
-            u = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(p + NEG) + f'?width={w}&height={h}&seed={7301+a}&nologo=true&model=flux'
+            u = 'https://image.pollinations.ai/prompt/' + urllib.parse.quote(p + NEG) + f'?width={w}&height={h+96}&seed={7301+a}&nologo=true&model=flux'
             data = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=180).read()
             if len(data) > 20000: open(f'out/{sid}.jpg', 'wb').write(data); log.append(sid + ' ok pollinations'); break
             log.append(f'{sid} poll small {len(data)}')
         except Exception as e: log.append(f'{sid} poll fail{a} {str(e)[:150]}'); time.sleep(30)
     if os.path.exists(f'out/{sid}.jpg'):
-        from PIL import Image; Image.open(f'out/{sid}.jpg').convert('RGB').save(f'out/{sid}.webp', quality=92); os.remove(f'out/{sid}.jpg')
+        from PIL import Image; _im = Image.open(f'out/{sid}.jpg').convert('RGB'); _im.crop((0, 0, _im.width, _im.height - int(96 * _im.height / (h + 96)))).resize((w, h)).save(f'out/{sid}.webp', quality=92); os.remove(f'out/{sid}.jpg')
 open(f'out/log_img_{sid}.txt', 'w').write('\n'.join(log)); print('\n'.join(log))
