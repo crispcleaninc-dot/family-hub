@@ -1,45 +1,14 @@
-name: uw-s2
-on: { push: { branches: [uw-s2] } }
+name: uw-s2-dub
+on: { push: { branches: [uw-s2-dub] } }
 permissions: { contents: write }
 jobs:
-  f5:
+  edge:
     runs-on: ubuntu-latest
-    timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "uw8", "k": "en0", "p": 0, "np": 3}, {"ep": "uw8", "k": "en0", "p": 1, "np": 3}, {"ep": "uw8", "k": "en0", "p": 2, "np": 3}, {"ep": "uw9", "k": "en0", "p": 0, "np": 3}, {"ep": "uw9", "k": "en0", "p": 1, "np": 3}, {"ep": "uw9", "k": "en0", "p": 2, "np": 3}, {"ep": "uw10", "k": "en0", "p": 0, "np": 3}, {"ep": "uw10", "k": "en0", "p": 1, "np": 3}, {"ep": "uw10", "k": "en0", "p": 2, "np": 3}, {"ep": "uw11", "k": "en0", "p": 0, "np": 3}, {"ep": "uw11", "k": "en0", "p": 1, "np": 3}, {"ep": "uw11", "k": "en0", "p": 2, "np": 3}, {"ep": "uw12", "k": "en0", "p": 0, "np": 3}, {"ep": "uw12", "k": "en0", "p": 1, "np": 3}, {"ep": "uw12", "k": "en0", "p": 2, "np": 3}, {"ep": "uw13", "k": "en0", "p": 0, "np": 3}, {"ep": "uw13", "k": "en0", "p": 1, "np": 3}, {"ep": "uw13", "k": "en0", "p": 2, "np": 3}, {"ep": "uw14", "k": "en0", "p": 0, "np": 3}, {"ep": "uw14", "k": "en0", "p": 1, "np": 3}, {"ep": "uw14", "k": "en0", "p": 2, "np": 3}]} }
+    strategy: { fail-fast: false, max-parallel: 14, matrix: {"include": [{"ep": "uw8", "l": "fr"}, {"ep": "uw8", "l": "es"}, {"ep": "uw9", "l": "fr"}, {"ep": "uw9", "l": "es"}, {"ep": "uw10", "l": "fr"}, {"ep": "uw10", "l": "es"}, {"ep": "uw11", "l": "fr"}, {"ep": "uw11", "l": "es"}, {"ep": "uw12", "l": "fr"}, {"ep": "uw12", "l": "es"}, {"ep": "uw13", "l": "fr"}, {"ep": "uw13", "l": "es"}, {"ep": "uw14", "l": "fr"}, {"ep": "uw14", "l": "es"}]} }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
-  img:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 10, matrix: {"include": [{"ep": "uw8", "s": "x1_a"}, {"ep": "uw8", "s": "x1_b"}, {"ep": "uw8", "s": "x1_c"}, {"ep": "uw8", "s": "x1_d"}, {"ep": "uw8", "s": "x1_e"}, {"ep": "uw8", "s": "x1_f"}, {"ep": "uw8", "s": "x1_g"}, {"ep": "uw8", "s": "x1_h"}, {"ep": "uw8", "s": "x1_z"}, {"ep": "uw9", "s": "x2_a"}, {"ep": "uw9", "s": "x2_b"}, {"ep": "uw9", "s": "x2_c"}, {"ep": "uw9", "s": "x2_d"}, {"ep": "uw9", "s": "x2_e"}, {"ep": "uw9", "s": "x2_f"}, {"ep": "uw9", "s": "x2_g"}, {"ep": "uw9", "s": "x2_h"}, {"ep": "uw9", "s": "x2_z"}, {"ep": "uw10", "s": "x3_a"}, {"ep": "uw10", "s": "x3_b"}, {"ep": "uw10", "s": "x3_c"}, {"ep": "uw10", "s": "x3_d"}, {"ep": "uw10", "s": "x3_e"}, {"ep": "uw10", "s": "x3_f"}, {"ep": "uw10", "s": "x3_g"}, {"ep": "uw10", "s": "x3_h"}, {"ep": "uw10", "s": "x3_z"}, {"ep": "uw11", "s": "x4_a"}, {"ep": "uw11", "s": "x4_b"}, {"ep": "uw11", "s": "x4_c"}, {"ep": "uw11", "s": "x4_d"}, {"ep": "uw11", "s": "x4_e"}, {"ep": "uw11", "s": "x4_f"}, {"ep": "uw11", "s": "x4_g"}, {"ep": "uw11", "s": "x4_h"}, {"ep": "uw11", "s": "x4_i"}, {"ep": "uw11", "s": "x4_z"}, {"ep": "uw12", "s": "x5_a"}, {"ep": "uw12", "s": "x5_b"}, {"ep": "uw12", "s": "x5_c"}, {"ep": "uw12", "s": "x5_d"}, {"ep": "uw12", "s": "x5_e"}, {"ep": "uw12", "s": "x5_f"}, {"ep": "uw12", "s": "x5_g"}, {"ep": "uw12", "s": "x5_h"}, {"ep": "uw12", "s": "x5_z"}, {"ep": "uw13", "s": "x6_a"}, {"ep": "uw13", "s": "x6_b"}, {"ep": "uw13", "s": "x6_c"}, {"ep": "uw13", "s": "x6_d"}, {"ep": "uw13", "s": "x6_e"}, {"ep": "uw13", "s": "x6_f"}, {"ep": "uw13", "s": "x6_g"}, {"ep": "uw13", "s": "x6_h"}, {"ep": "uw13", "s": "x6_i"}, {"ep": "uw13", "s": "x6_z"}, {"ep": "uw14", "s": "x7_a"}, {"ep": "uw14", "s": "x7_b"}, {"ep": "uw14", "s": "x7_c"}, {"ep": "uw14", "s": "x7_d"}, {"ep": "uw14", "s": "x7_e"}, {"ep": "uw14", "s": "x7_f"}, {"ep": "uw14", "s": "x7_g"}, {"ep": "uw14", "s": "x7_h"}, {"ep": "uw14", "s": "x7_i"}, {"ep": "uw14", "s": "x7_z"}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install -q gradio_client pillow; SEED=1919 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-img-${{ matrix.s }}
-  i2v:
-    needs: img
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "uw8", "s": "x1_a"}, {"ep": "uw8", "s": "x1_b"}, {"ep": "uw8", "s": "x1_c"}, {"ep": "uw8", "s": "x1_d"}, {"ep": "uw8", "s": "x1_e"}, {"ep": "uw8", "s": "x1_f"}, {"ep": "uw8", "s": "x1_g"}, {"ep": "uw8", "s": "x1_h"}, {"ep": "uw8", "s": "x1_z"}, {"ep": "uw9", "s": "x2_a"}, {"ep": "uw9", "s": "x2_b"}, {"ep": "uw9", "s": "x2_c"}, {"ep": "uw9", "s": "x2_d"}, {"ep": "uw9", "s": "x2_e"}, {"ep": "uw9", "s": "x2_f"}, {"ep": "uw9", "s": "x2_g"}, {"ep": "uw9", "s": "x2_h"}, {"ep": "uw9", "s": "x2_z"}, {"ep": "uw10", "s": "x3_a"}, {"ep": "uw10", "s": "x3_b"}, {"ep": "uw10", "s": "x3_c"}, {"ep": "uw10", "s": "x3_d"}, {"ep": "uw10", "s": "x3_e"}, {"ep": "uw10", "s": "x3_f"}, {"ep": "uw10", "s": "x3_g"}, {"ep": "uw10", "s": "x3_h"}, {"ep": "uw10", "s": "x3_z"}, {"ep": "uw11", "s": "x4_a"}, {"ep": "uw11", "s": "x4_b"}, {"ep": "uw11", "s": "x4_c"}, {"ep": "uw11", "s": "x4_d"}, {"ep": "uw11", "s": "x4_e"}, {"ep": "uw11", "s": "x4_f"}, {"ep": "uw11", "s": "x4_g"}, {"ep": "uw11", "s": "x4_h"}, {"ep": "uw11", "s": "x4_i"}, {"ep": "uw11", "s": "x4_z"}, {"ep": "uw12", "s": "x5_a"}, {"ep": "uw12", "s": "x5_b"}, {"ep": "uw12", "s": "x5_c"}, {"ep": "uw12", "s": "x5_d"}, {"ep": "uw12", "s": "x5_e"}, {"ep": "uw12", "s": "x5_f"}, {"ep": "uw12", "s": "x5_g"}, {"ep": "uw12", "s": "x5_h"}, {"ep": "uw12", "s": "x5_z"}, {"ep": "uw13", "s": "x6_a"}, {"ep": "uw13", "s": "x6_b"}, {"ep": "uw13", "s": "x6_c"}, {"ep": "uw13", "s": "x6_d"}, {"ep": "uw13", "s": "x6_e"}, {"ep": "uw13", "s": "x6_f"}, {"ep": "uw13", "s": "x6_g"}, {"ep": "uw13", "s": "x6_h"}, {"ep": "uw13", "s": "x6_i"}, {"ep": "uw13", "s": "x6_z"}, {"ep": "uw14", "s": "x7_a"}, {"ep": "uw14", "s": "x7_b"}, {"ep": "uw14", "s": "x7_c"}, {"ep": "uw14", "s": "x7_d"}, {"ep": "uw14", "s": "x7_e"}, {"ep": "uw14", "s": "x7_f"}, {"ep": "uw14", "s": "x7_g"}, {"ep": "uw14", "s": "x7_h"}, {"ep": "uw14", "s": "x7_i"}, {"ep": "uw14", "s": "x7_z"}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: |
-          mkdir -p img; git fetch -q origin b2-${{ matrix.ep }}-img-${{ matrix.s }} && git archive FETCH_HEAD out | tar -x -C img --strip-components=1 || true
-          pip install -q gradio_client; EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/i2v.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-mot-${{ matrix.s }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-mot-${{ matrix.s }}
+          git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
