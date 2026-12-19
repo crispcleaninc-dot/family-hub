@@ -1,0 +1,84 @@
+{
+ "title": "Days 29–35 · Exodus 30 – Leviticus 9",
+ "days": [
+  {
+   "day": 29,
+   "reading": "Exodus 30–32",
+   "date": "Sunday, December 20",
+   "items": [
+    "vids-w1:out_uw1.mp4",
+    "vids-w1:out_com1_en.mp4",
+    "vids-w1:out_hed1_en.mp4"
+   ]
+  },
+  {
+   "day": 30,
+   "reading": "Exodus 33–34",
+   "date": "Monday, December 21",
+   "items": [
+    "vids-w1:out_uw2.mp4",
+    "vids-w1:out_com2_en.mp4",
+    "vids-w1:out_hed2_en.mp4"
+   ]
+  },
+  {
+   "day": 31,
+   "reading": "Exodus 35–37",
+   "date": "Tuesday, December 22",
+   "items": [
+    "vids-w1:out_uw3.mp4",
+    "vids-w1:out_com3_en.mp4",
+    "vids-w1:out_hed3_en.mp4"
+   ]
+  },
+  {
+   "day": 32,
+   "reading": "Exodus 38–39",
+   "date": "Wednesday, December 23",
+   "items": [
+    "vids-w1:out_uw4.mp4",
+    "vids-w1:out_com4_en.mp4",
+    "vids-w1:out_hed4_en.mp4"
+   ]
+  },
+  {
+   "day": 33,
+   "reading": "Exodus 40 & Leviticus 1–3",
+   "date": "Thursday, December 24",
+   "items": [
+    "vids-w1:out_uw5.mp4",
+    "vids-w1:out_com5_en.mp4",
+    "vids-w1:out_hed5_en.mp4"
+   ]
+  },
+  {
+   "day": 34,
+   "reading": "Leviticus 4–6",
+   "date": "Friday, December 25",
+   "items": [
+    "vids-w1:out_uw6.mp4",
+    "vids-w1:out_com6_en.mp4",
+    "vids-w1:out_hed6_en.mp4"
+   ]
+  },
+  {
+   "day": 35,
+   "reading": "Leviticus 7–9",
+   "date": "Saturday, December 26",
+   "items": [
+    "vids-w1:out_uw7.mp4",
+    "vids-w1:out_com7_en.mp4",
+    "vids-w1:out_hed7_en.mp4"
+   ]
+  }
+ ],
+ "songs": [
+  "vids-w1:peter_song.mp4"
+ ],
+ "beats": [
+  "melody-out-m1:guide-m1.mp3",
+  "melody-out-m2:guide-m2.mp3",
+  "melody-out-m3:guide-m3.mp3",
+  "melody-out-m4:guide-m4.mp3"
+ ]
+}
