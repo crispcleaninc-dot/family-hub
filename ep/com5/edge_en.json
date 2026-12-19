@@ -1,0 +1,44 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, hurry! The big sale ends in one hour! Seventy percent off! Take your rent money and run!"
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Has the cloud moved?"
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"What cloud?"
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Israel did not move until the cloud moved. Listen."
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"The cloud has not moved. My rent money has not moved. And I am not moving."
+],
+"d3": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, the sale!"
+],
+"b4": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Let it end."
+]
+}

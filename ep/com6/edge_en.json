@@ -1,0 +1,38 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, the cashier gave you twenty dollars extra. She didn't notice. Keep it. God is blessing you."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"God is blessing me through a cashier's mistake? That is not a blessing. That is your handwriting."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"God said give it back. And add to it."
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"My daughter, here is your twenty dollars. And four more."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Four more? Why four more?"
+],
+"b4": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"A fifth part. You know the verse. That is why you are sweating."
+]
+}
