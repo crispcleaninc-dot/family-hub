@@ -1,0 +1,8 @@
+x1_a fail0 You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+x1_a fail1 You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+x1_a fail2 You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+x1_a poll fail0 HTTP Error 402: Payment Required
+x1_a poll fail1 HTTP Error 402: Payment Required
+x1_a poll fail2 HTTP Error 402: Payment Required
+x1_a poll fail3 HTTP Error 402: Payment Required
+x1_a poll fail4 HTTP Error 402: Payment Required
