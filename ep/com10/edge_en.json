@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, everybody at church is saying the choir fight was your fault. You should carry it. Say sorry for everything."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"I will say sorry for what I did. Not for what you did. Blame has a place to go. Listen."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Jesus carried mine. So this one is for you. I bought you a goat. Take it to the wilderness. Go."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, where am I going to find a wilderness in Detroit?"
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Have you seen the parking lot at the mall on Christmas Eve? Go."
+]
+}

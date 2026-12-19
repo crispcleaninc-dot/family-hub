@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, why are you packing extra food? Eat it all. You paid for it. Nobody leaves food for strangers anymore."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Nobody? God did. Even at harvest time, He told His people to leave the corners."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Good evening, my son. Jollof and chicken. For the night shift."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, what about me? Did you leave a corner for me?"
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Yes. That corner. Go and stand in it."
+]
+}

@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, I installed a new app on your phone. Daily horoscope. Very accurate. It says today you will meet a tall dark stranger."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"The only tall dark stranger I see today is you. And God already told me what to do with your app."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Press and hold. Delete. Are you sure? Yes. I am very sure."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mama, I have twelve more apps."
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"And I have twelve more fingers. Bring them."
+]
+}
