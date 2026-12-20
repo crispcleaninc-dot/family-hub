@@ -1,10 +1,10 @@
-name: w6-fix2
-on: { push: { branches: [w6-fix2] } }
+name: w6-fix3
+on: { push: { branches: [w6-fix3] } }
 permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 5, matrix: {"include": [{"ep": "uw40", "s": "x5_g"}, {"ep": "uw36", "s": "x1_c"}]} }
+    strategy: { fail-fast: false, max-parallel: 5, matrix: {"include": [{"ep": "com41", "s": "c41_a"}, {"ep": "com42", "s": "c42_b"}, {"ep": "hed36", "s": "h36_f"}, {"ep": "hed37", "s": "h37_b"}, {"ep": "hed38", "s": "h38_e"}, {"ep": "uw37", "s": "x2_d"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: true
@@ -18,7 +18,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "uw40", "s": "x5_g"}, {"ep": "uw36", "s": "x1_c"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "com41", "s": "c41_a"}, {"ep": "com42", "s": "c42_b"}, {"ep": "hed36", "s": "h36_f"}, {"ep": "hed37", "s": "h37_b"}, {"ep": "hed38", "s": "h38_e"}, {"ep": "uw37", "s": "x2_d"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
