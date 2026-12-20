@@ -1,0 +1,26 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Auntie! Let me read your palm. Ah... I see a tall handsome man. I see money. I see a new car. Twenty dollars, please."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"You want to read my palm? Let me read you something first. Deuteronomy eighteen."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Now give me your hand. Ah. I see... fire. A lake. A very, very long stay."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Refund! I want a refund!"
+]
+}

@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Psst. Auntie. You promised the pastor five hundred dollars for the new roof. That was October. He has forgotten. Buy yourself shoes."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Pastor may forget. Heaven has a very good memory."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Five hundred for the roof. And the shoe money too. God loves a cheerful giver."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"You're not even sad! Why are you smiling?"
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Because I'm cheerful. Bye-bye."
+]
+}

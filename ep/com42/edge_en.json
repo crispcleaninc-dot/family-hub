@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Sorry, Auntie. New wall. Private property. No church parking today. Go home."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"A wall. Okay. Ladies? You know what to do."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Once around. Twice. Three times... Seven times! Choir! Now!"
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Why are you walking in circles? Stop! You're making me dizzy!"
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Wall is down. Parking is open. And somebody is lying under the bricks."
+]
+}

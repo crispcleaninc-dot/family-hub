@@ -1,0 +1,38 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Fresh tomatoes, Auntie! One kilo, very cheap. See? The scale doesn't lie."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Mm. Your scale is very confident. Let me introduce it to my scale."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"You brought your own scale... to the market?"
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Since nineteen eighty-five. And Moses agrees with me."
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Your one kilo is six hundred grams. Your scale has a magnet under it. And your tomatoes... are painted."
+],
+"d3": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"The paint was organic."
+]
+}
