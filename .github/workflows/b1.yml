@@ -1,5 +1,5 @@
-name: uw-s5
-on: { push: { branches: [uw-s5] } }
+name: fix-w345
+on: { push: { branches: [fix-w345] } }
 permissions: { contents: write }
 jobs:
   f5:
@@ -16,7 +16,6 @@ jobs:
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
-  edge:
     runs-on: ubuntu-latest
     strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "uw29", "l": "fr"}, {"ep": "uw29", "l": "es"}, {"ep": "uw30", "l": "fr"}, {"ep": "uw30", "l": "es"}, {"ep": "uw31", "l": "fr"}, {"ep": "uw31", "l": "es"}, {"ep": "uw32", "l": "fr"}, {"ep": "uw32", "l": "es"}, {"ep": "uw33", "l": "fr"}, {"ep": "uw33", "l": "es"}, {"ep": "uw34", "l": "fr"}, {"ep": "uw34", "l": "es"}, {"ep": "uw35", "l": "fr"}, {"ep": "uw35", "l": "es"}]} }
     steps:
@@ -31,7 +30,7 @@ jobs:
     strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "uw29", "s": "w1_a"}, {"ep": "uw29", "s": "w1_b"}, {"ep": "uw29", "s": "w1_c"}, {"ep": "uw29", "s": "w1_d"}, {"ep": "uw29", "s": "w1_e"}, {"ep": "uw29", "s": "w1_f"}, {"ep": "uw29", "s": "w1_g"}, {"ep": "uw30", "s": "w2_a"}, {"ep": "uw30", "s": "w2_b"}, {"ep": "uw30", "s": "w2_c"}, {"ep": "uw30", "s": "w2_d"}, {"ep": "uw30", "s": "w2_e"}, {"ep": "uw30", "s": "w2_f"}, {"ep": "uw31", "s": "w3_a"}, {"ep": "uw31", "s": "w3_b"}, {"ep": "uw31", "s": "w3_c"}, {"ep": "uw31", "s": "w3_d"}, {"ep": "uw31", "s": "w3_e"}, {"ep": "uw31", "s": "w3_f"}, {"ep": "uw32", "s": "w4_a"}, {"ep": "uw32", "s": "w4_b"}, {"ep": "uw32", "s": "w4_c"}, {"ep": "uw32", "s": "w4_d"}, {"ep": "uw32", "s": "w4_e"}, {"ep": "uw32", "s": "w4_f"}, {"ep": "uw32", "s": "w4_g"}, {"ep": "uw33", "s": "w5_a"}, {"ep": "uw33", "s": "w5_b"}, {"ep": "uw33", "s": "w5_c"}, {"ep": "uw33", "s": "w5_d"}, {"ep": "uw33", "s": "w5_e"}, {"ep": "uw33", "s": "w5_f"}, {"ep": "uw33", "s": "w5_g"}, {"ep": "uw34", "s": "w6_a"}, {"ep": "uw34", "s": "w6_b"}, {"ep": "uw34", "s": "w6_c"}, {"ep": "uw34", "s": "w6_d"}, {"ep": "uw34", "s": "w6_e"}, {"ep": "uw34", "s": "w6_f"}, {"ep": "uw34", "s": "w6_z"}, {"ep": "uw35", "s": "w7_a"}, {"ep": "uw35", "s": "w7_b"}, {"ep": "uw35", "s": "w7_c"}, {"ep": "uw35", "s": "w7_d"}, {"ep": "uw35", "s": "w7_e"}, {"ep": "uw35", "s": "w7_f"}, {"ep": "uw35", "s": "w7_g"}, {"ep": "uw35", "s": "w7_z"}]} }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client pillow; SEED=2121 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client pillow; SEED=3131 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
