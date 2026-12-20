@@ -1,10 +1,10 @@
-name: w6-fix4
-on: { push: { branches: [w6-fix4] } }
+name: w6-fix5
+on: { push: { branches: [w6-fix5] } }
 permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 5, matrix: {"include": [{"ep": "uw36", "s": "x1_c"}]} }
+    strategy: { fail-fast: false, max-parallel: 5, matrix: {"include": [{"ep": "uw39", "s": "x4_d"}, {"ep": "uw41", "s": "x6_d"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: true
@@ -18,7 +18,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "uw36", "s": "x1_c"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "uw39", "s": "x4_d"}, {"ep": "uw41", "s": "x6_d"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
