@@ -1,11 +1,11 @@
-name: uw-s5
-on: { push: { branches: [uw-s5] } }
+name: uw-s6
+on: { push: { branches: [uw-s6] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "uw29", "k": "en0", "p": 0, "np": 3}, {"ep": "uw29", "k": "en0", "p": 1, "np": 3}, {"ep": "uw29", "k": "en0", "p": 2, "np": 3}, {"ep": "uw30", "k": "en0", "p": 0, "np": 3}, {"ep": "uw30", "k": "en0", "p": 1, "np": 3}, {"ep": "uw30", "k": "en0", "p": 2, "np": 3}, {"ep": "uw31", "k": "en0", "p": 0, "np": 3}, {"ep": "uw31", "k": "en0", "p": 1, "np": 3}, {"ep": "uw31", "k": "en0", "p": 2, "np": 3}, {"ep": "uw32", "k": "en0", "p": 0, "np": 3}, {"ep": "uw32", "k": "en0", "p": 1, "np": 3}, {"ep": "uw32", "k": "en0", "p": 2, "np": 3}, {"ep": "uw33", "k": "en0", "p": 0, "np": 3}, {"ep": "uw33", "k": "en0", "p": 1, "np": 3}, {"ep": "uw33", "k": "en0", "p": 2, "np": 3}, {"ep": "uw34", "k": "en0", "p": 0, "np": 3}, {"ep": "uw34", "k": "en0", "p": 1, "np": 3}, {"ep": "uw34", "k": "en0", "p": 2, "np": 3}, {"ep": "uw35", "k": "en0", "p": 0, "np": 3}, {"ep": "uw35", "k": "en0", "p": 1, "np": 3}, {"ep": "uw35", "k": "en0", "p": 2, "np": 3}]} }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "uw36", "k": "en0", "p": 0, "np": 3}, {"ep": "uw36", "k": "en0", "p": 1, "np": 3}, {"ep": "uw36", "k": "en0", "p": 2, "np": 3}, {"ep": "uw37", "k": "en0", "p": 0, "np": 3}, {"ep": "uw37", "k": "en0", "p": 1, "np": 3}, {"ep": "uw37", "k": "en0", "p": 2, "np": 3}, {"ep": "uw38", "k": "en0", "p": 0, "np": 3}, {"ep": "uw38", "k": "en0", "p": 1, "np": 3}, {"ep": "uw38", "k": "en0", "p": 2, "np": 3}, {"ep": "uw39", "k": "en0", "p": 0, "np": 3}, {"ep": "uw39", "k": "en0", "p": 1, "np": 3}, {"ep": "uw39", "k": "en0", "p": 2, "np": 3}, {"ep": "uw40", "k": "en0", "p": 0, "np": 3}, {"ep": "uw40", "k": "en0", "p": 1, "np": 3}, {"ep": "uw40", "k": "en0", "p": 2, "np": 3}, {"ep": "uw41", "k": "en0", "p": 0, "np": 3}, {"ep": "uw41", "k": "en0", "p": 1, "np": 3}, {"ep": "uw41", "k": "en0", "p": 2, "np": 3}, {"ep": "uw42", "k": "en0", "p": 0, "np": 3}, {"ep": "uw42", "k": "en0", "p": 1, "np": 3}, {"ep": "uw42", "k": "en0", "p": 2, "np": 3}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +18,7 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   edge:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "uw29", "l": "fr"}, {"ep": "uw29", "l": "es"}, {"ep": "uw30", "l": "fr"}, {"ep": "uw30", "l": "es"}, {"ep": "uw31", "l": "fr"}, {"ep": "uw31", "l": "es"}, {"ep": "uw32", "l": "fr"}, {"ep": "uw32", "l": "es"}, {"ep": "uw33", "l": "fr"}, {"ep": "uw33", "l": "es"}, {"ep": "uw34", "l": "fr"}, {"ep": "uw34", "l": "es"}, {"ep": "uw35", "l": "fr"}, {"ep": "uw35", "l": "es"}]} }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "uw36", "l": "fr"}, {"ep": "uw36", "l": "es"}, {"ep": "uw37", "l": "fr"}, {"ep": "uw37", "l": "es"}, {"ep": "uw38", "l": "fr"}, {"ep": "uw38", "l": "es"}, {"ep": "uw39", "l": "fr"}, {"ep": "uw39", "l": "es"}, {"ep": "uw40", "l": "fr"}, {"ep": "uw40", "l": "es"}, {"ep": "uw41", "l": "fr"}, {"ep": "uw41", "l": "es"}, {"ep": "uw42", "l": "fr"}, {"ep": "uw42", "l": "es"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
@@ -26,12 +26,23 @@ jobs:
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
           git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
-  img:
+  refs:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "uw29", "s": "w1_a"}, {"ep": "uw29", "s": "w1_b"}, {"ep": "uw29", "s": "w1_c"}, {"ep": "uw29", "s": "w1_d"}, {"ep": "uw29", "s": "w1_e"}, {"ep": "uw29", "s": "w1_f"}, {"ep": "uw29", "s": "w1_g"}, {"ep": "uw30", "s": "w2_a"}, {"ep": "uw30", "s": "w2_b"}, {"ep": "uw30", "s": "w2_c"}, {"ep": "uw30", "s": "w2_d"}, {"ep": "uw30", "s": "w2_e"}, {"ep": "uw30", "s": "w2_f"}, {"ep": "uw31", "s": "w3_a"}, {"ep": "uw31", "s": "w3_b"}, {"ep": "uw31", "s": "w3_c"}, {"ep": "uw31", "s": "w3_d"}, {"ep": "uw31", "s": "w3_e"}, {"ep": "uw31", "s": "w3_f"}, {"ep": "uw32", "s": "w4_a"}, {"ep": "uw32", "s": "w4_b"}, {"ep": "uw32", "s": "w4_c"}, {"ep": "uw32", "s": "w4_d"}, {"ep": "uw32", "s": "w4_e"}, {"ep": "uw32", "s": "w4_f"}, {"ep": "uw32", "s": "w4_g"}, {"ep": "uw33", "s": "w5_a"}, {"ep": "uw33", "s": "w5_b"}, {"ep": "uw33", "s": "w5_c"}, {"ep": "uw33", "s": "w5_d"}, {"ep": "uw33", "s": "w5_e"}, {"ep": "uw33", "s": "w5_f"}, {"ep": "uw33", "s": "w5_g"}, {"ep": "uw34", "s": "w6_a"}, {"ep": "uw34", "s": "w6_b"}, {"ep": "uw34", "s": "w6_c"}, {"ep": "uw34", "s": "w6_d"}, {"ep": "uw34", "s": "w6_e"}, {"ep": "uw34", "s": "w6_f"}, {"ep": "uw34", "s": "w6_z"}, {"ep": "uw35", "s": "w7_a"}, {"ep": "uw35", "s": "w7_b"}, {"ep": "uw35", "s": "w7_c"}, {"ep": "uw35", "s": "w7_d"}, {"ep": "uw35", "s": "w7_e"}, {"ep": "uw35", "s": "w7_f"}, {"ep": "uw35", "s": "w7_g"}, {"ep": "uw35", "s": "w7_z"}]} }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client pillow; SEED=2121 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client pillow; python3 ep/refgen.py || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-uw-s6-refs && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-uw-s6-refs
+  img:
+    needs: refs
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "uw36", "s": "x1_a"}, {"ep": "uw36", "s": "x1_b"}, {"ep": "uw36", "s": "x1_c"}, {"ep": "uw36", "s": "x1_d"}, {"ep": "uw36", "s": "x1_e"}, {"ep": "uw36", "s": "x1_f"}, {"ep": "uw36", "s": "x1_g"}, {"ep": "uw37", "s": "x2_a"}, {"ep": "uw37", "s": "x2_b"}, {"ep": "uw37", "s": "x2_c"}, {"ep": "uw37", "s": "x2_d"}, {"ep": "uw37", "s": "x2_e"}, {"ep": "uw37", "s": "x2_f"}, {"ep": "uw37", "s": "x2_g"}, {"ep": "uw38", "s": "x3_a"}, {"ep": "uw38", "s": "x3_b"}, {"ep": "uw38", "s": "x3_c"}, {"ep": "uw38", "s": "x3_d"}, {"ep": "uw38", "s": "x3_e"}, {"ep": "uw38", "s": "x3_f"}, {"ep": "uw39", "s": "x4_a"}, {"ep": "uw39", "s": "x4_b"}, {"ep": "uw39", "s": "x4_c"}, {"ep": "uw39", "s": "x4_d"}, {"ep": "uw39", "s": "x4_e"}, {"ep": "uw39", "s": "x4_f"}, {"ep": "uw39", "s": "x4_g"}, {"ep": "uw40", "s": "x5_a"}, {"ep": "uw40", "s": "x5_b"}, {"ep": "uw40", "s": "x5_c"}, {"ep": "uw40", "s": "x5_d"}, {"ep": "uw40", "s": "x5_e"}, {"ep": "uw40", "s": "x5_f"}, {"ep": "uw40", "s": "x5_g"}, {"ep": "uw41", "s": "x6_a"}, {"ep": "uw41", "s": "x6_b"}, {"ep": "uw41", "s": "x6_c"}, {"ep": "uw41", "s": "x6_d"}, {"ep": "uw41", "s": "x6_e"}, {"ep": "uw41", "s": "x6_f"}, {"ep": "uw41", "s": "x6_g"}, {"ep": "uw42", "s": "x7_a"}, {"ep": "uw42", "s": "x7_b"}, {"ep": "uw42", "s": "x7_c"}, {"ep": "uw42", "s": "x7_d"}, {"ep": "uw42", "s": "x7_e"}, {"ep": "uw42", "s": "x7_f"}, {"ep": "uw42", "s": "x7_g"}]} }
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin b2-uw-s6-refs && git archive FETCH_HEAD out | tar -x -C /tmp && cp -n /tmp/out/*.webp ep/refs/ || true
+      - run: pip install -q gradio_client pillow; SEED=2626 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -41,7 +52,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "uw29", "s": "w1_a"}, {"ep": "uw29", "s": "w1_b"}, {"ep": "uw29", "s": "w1_c"}, {"ep": "uw29", "s": "w1_d"}, {"ep": "uw29", "s": "w1_e"}, {"ep": "uw29", "s": "w1_f"}, {"ep": "uw29", "s": "w1_g"}, {"ep": "uw30", "s": "w2_a"}, {"ep": "uw30", "s": "w2_b"}, {"ep": "uw30", "s": "w2_c"}, {"ep": "uw30", "s": "w2_d"}, {"ep": "uw30", "s": "w2_e"}, {"ep": "uw30", "s": "w2_f"}, {"ep": "uw31", "s": "w3_a"}, {"ep": "uw31", "s": "w3_b"}, {"ep": "uw31", "s": "w3_c"}, {"ep": "uw31", "s": "w3_d"}, {"ep": "uw31", "s": "w3_e"}, {"ep": "uw31", "s": "w3_f"}, {"ep": "uw32", "s": "w4_a"}, {"ep": "uw32", "s": "w4_b"}, {"ep": "uw32", "s": "w4_c"}, {"ep": "uw32", "s": "w4_d"}, {"ep": "uw32", "s": "w4_e"}, {"ep": "uw32", "s": "w4_f"}, {"ep": "uw32", "s": "w4_g"}, {"ep": "uw33", "s": "w5_a"}, {"ep": "uw33", "s": "w5_b"}, {"ep": "uw33", "s": "w5_c"}, {"ep": "uw33", "s": "w5_d"}, {"ep": "uw33", "s": "w5_e"}, {"ep": "uw33", "s": "w5_f"}, {"ep": "uw33", "s": "w5_g"}, {"ep": "uw34", "s": "w6_a"}, {"ep": "uw34", "s": "w6_b"}, {"ep": "uw34", "s": "w6_c"}, {"ep": "uw34", "s": "w6_d"}, {"ep": "uw34", "s": "w6_e"}, {"ep": "uw34", "s": "w6_f"}, {"ep": "uw34", "s": "w6_z"}, {"ep": "uw35", "s": "w7_a"}, {"ep": "uw35", "s": "w7_b"}, {"ep": "uw35", "s": "w7_c"}, {"ep": "uw35", "s": "w7_d"}, {"ep": "uw35", "s": "w7_e"}, {"ep": "uw35", "s": "w7_f"}, {"ep": "uw35", "s": "w7_g"}, {"ep": "uw35", "s": "w7_z"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "uw36", "s": "x1_a"}, {"ep": "uw36", "s": "x1_b"}, {"ep": "uw36", "s": "x1_c"}, {"ep": "uw36", "s": "x1_d"}, {"ep": "uw36", "s": "x1_e"}, {"ep": "uw36", "s": "x1_f"}, {"ep": "uw36", "s": "x1_g"}, {"ep": "uw37", "s": "x2_a"}, {"ep": "uw37", "s": "x2_b"}, {"ep": "uw37", "s": "x2_c"}, {"ep": "uw37", "s": "x2_d"}, {"ep": "uw37", "s": "x2_e"}, {"ep": "uw37", "s": "x2_f"}, {"ep": "uw37", "s": "x2_g"}, {"ep": "uw38", "s": "x3_a"}, {"ep": "uw38", "s": "x3_b"}, {"ep": "uw38", "s": "x3_c"}, {"ep": "uw38", "s": "x3_d"}, {"ep": "uw38", "s": "x3_e"}, {"ep": "uw38", "s": "x3_f"}, {"ep": "uw39", "s": "x4_a"}, {"ep": "uw39", "s": "x4_b"}, {"ep": "uw39", "s": "x4_c"}, {"ep": "uw39", "s": "x4_d"}, {"ep": "uw39", "s": "x4_e"}, {"ep": "uw39", "s": "x4_f"}, {"ep": "uw39", "s": "x4_g"}, {"ep": "uw40", "s": "x5_a"}, {"ep": "uw40", "s": "x5_b"}, {"ep": "uw40", "s": "x5_c"}, {"ep": "uw40", "s": "x5_d"}, {"ep": "uw40", "s": "x5_e"}, {"ep": "uw40", "s": "x5_f"}, {"ep": "uw40", "s": "x5_g"}, {"ep": "uw41", "s": "x6_a"}, {"ep": "uw41", "s": "x6_b"}, {"ep": "uw41", "s": "x6_c"}, {"ep": "uw41", "s": "x6_d"}, {"ep": "uw41", "s": "x6_e"}, {"ep": "uw41", "s": "x6_f"}, {"ep": "uw41", "s": "x6_g"}, {"ep": "uw42", "s": "x7_a"}, {"ep": "uw42", "s": "x7_b"}, {"ep": "uw42", "s": "x7_c"}, {"ep": "uw42", "s": "x7_d"}, {"ep": "uw42", "s": "x7_e"}, {"ep": "uw42", "s": "x7_f"}, {"ep": "uw42", "s": "x7_g"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
