@@ -1,0 +1,38 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Your car is making that noise again, Auntie. Ignore it. Drive faster. You'll be late for the wedding."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"This car has been talking to me for three days. Clank, clank, clank."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Balaam's donkey talked too. He beat it three times. And the angel with the sword was standing right in front of him."
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"I'm pulling over. If my Toyota is prophesying, I am listening."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Mechanic says the brake line was about to go. Lucky."
+],
+"b4": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Not luck. Donkey ministry."
+]
+}
