@@ -1,0 +1,8 @@
+r_l fail0 You have exceeded your ZeroGPU quota (105s requested vs. 74s left). Try again in 2:25:21. Authenticate with a Hugging Face token for more quota - http
+r_l fail1 You have exceeded your ZeroGPU quota (105s requested vs. 74s left). Try again in 2:23:51. Authenticate with a Hugging Face token for more quota - http
+r_l fail2 You have exceeded your ZeroGPU quota (105s requested vs. 74s left). Try again in 2:22:20. Authenticate with a Hugging Face token for more quota - http
+r_l fail3 You have exceeded your ZeroGPU quota (105s requested vs. 74s left). Try again in 2:20:50. Authenticate with a Hugging Face token for more quota - http
+r_l fail4 You have exceeded your ZeroGPU quota (105s requested vs. 74s left). Try again in 2:19:20. Authenticate with a Hugging Face token for more quota - http
+r_l fail5 You have exceeded your ZeroGPU quota (105s requested vs. 74s left). Try again in 2:17:50. Authenticate with a Hugging Face token for more quota - http
+r_l fail6 You have exceeded your ZeroGPU quota (105s requested vs. 74s left). Try again in 2:16:19. Authenticate with a Hugging Face token for more quota - http
+r_l fail7 You have exceeded your ZeroGPU quota (105s requested vs. 74s left). Try again in 2:14:49. Authenticate with a Hugging Face token for more quota - http
