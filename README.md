@@ -4,3 +4,4 @@ The Unseen War (war_eps*.py), Auntie Bisi vs. the Devil + The Broken Hedge (ser_
 - Generate: in a family-hub clone, `python3 mk_ser.py <branch> com..,hed..` / `python3 mk_war.py <branch> uw..`, commit ep/ + .github, push branch.
 - Render: pull.py <eps> -> /tmp/uwo, dewm.py <eps> (crop pollinations fallbacks), render_war.py <ep> --nopull (LG=en|fr|es), loop_ser.sh <eps>.
 - Rules: KJV/Darby/RV verses (bib.py, kv.py), her F5 voice in English, no "Amen" (use Received), no AI text on screen, no modern objects in Bible shots.
+- Bible data: copy data/kjv.json to /tmp/kjv.json and data/FreJND.json, data/SpaRV.json to /tmp/bib/ before running.
