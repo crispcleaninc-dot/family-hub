@@ -20,7 +20,7 @@ ep = sys.argv[1]; out = sys.argv[2]; LG = sys.argv[3] if len(sys.argv) > 3 else 
 S = SE.get(ep) or WE[ep]; ser = S.get('series', 'uw' if ep.startswith('uw') else ep[:3])
 g = int(''.join(c for c in ep if c.isdigit())); n = g; li = {'en': 0, 'fr': 1, 'es': 2}[LG]
 if ser == 'uw':
-    title = S['title'][0] if LG == 'en' else S.get('fr_es_title', (S['title'][0],) * 3)[li]
+    title = S['title'][0] if LG == 'en' else S.get('fr_es_title', (S['title'][0],) * 2)[li - 1]
     title = ' '.join(w.capitalize() if w.isupper() else w for w in title.split())
 else:
     title = S['title'][li]
@@ -93,6 +93,8 @@ logo_h = sum(p.height for p in parts) + gap * (len(parts) - 1)
 LOGO = Image.new('RGBA', (max(p.width for p in parts), logo_h))
 y = 0
 for p in parts: LOGO.alpha_composite(p, ((LOGO.width - p.width) // 2, y)); y += p.height + gap
+if SW > SH:  # landscape (The Unseen War): smaller logo so the whole card fits 1080 high
+    LOGO = LOGO.resize((int(LOGO.width * 0.62), int(LOGO.height * 0.62)), Image.LANCZOS)
 LOGOG = glow(LOGO, gcol)
 TT = text_layer(title.upper() if ser == 'com' else title, font(PLAY if ser != 'com' else BANG, 92, 800),
                 [(255, 246, 214), (240, 196, 110), (190, 130, 50)] if ser != 'com' else [(255, 255, 255), (255, 220, 120)],
@@ -129,7 +131,7 @@ def comp(base, layer, cx, cy, alpha=1.0, scale=1.0):
     base[ya:yb, xa:xb] = base[ya:yb, xa:xb] * (1 - al) + s[..., 2::-1] * al
 
 def ease(t): t = min(1, max(0, t)); return 1 - (1 - t) ** 3
-LY = (1230 if SH > SW else 400) - LOGO.height // 2; TY = LY + LOGO.height // 2 + (110 if TAG is not None else 60)
+LY = (1230 - LOGO.height // 2) if SH > SW else (60 + LOGO.height // 2); TY = LY + LOGO.height // 2 + (110 if TAG is not None else 60)
 cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{SW}x{SH}', '-r', str(FPS), '-i', '-',
        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', out]
 p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
