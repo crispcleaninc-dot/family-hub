@@ -6,7 +6,9 @@ REF_T = "I know that room. I sat in it at seventeen. Nobody asked me what happen
 os.makedirs('out', exist_ok=True)
 from f5_tts.api import F5TTS
 tts = F5TTS(model='F5TTS_v1_Base'); sp = 0.88
+PRON = [('To God be the glory', 'To God, be the glory'), ('to God be the glory', 'to God, be the glory')]
 for sid, text, slow in items:
+    for a, b in PRON: text = text.replace(a, b)
     t0 = time.time()
     try:
         tts.infer(ref_file='ep/her.wav', ref_text=REF_T, gen_text=text, speed=(sp * 0.86 if slow else sp),
