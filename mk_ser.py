@@ -1,7 +1,7 @@
 """Write family-hub ep/<ep>/ inputs + workflow for a branch. usage: python3 mk_ser.py BRANCH ep1,ep2 [--noimg] [--nof5]"""
 import sys, os, json
 sys.path.insert(0, '/home/claude/war')
-import ser_eps as S, ser_eps2, ser_eps3, ser_eps4, ser_eps5, kv, bib
+import ser_eps as S, ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, kv, bib, w6
 R = '/tmp/b4'; BR = sys.argv[1]; EPS = sys.argv[2].split(',')
 LANGI = {'en': 0, 'fr': 1, 'es': 2}
 def text(r, lang):
@@ -13,7 +13,13 @@ for e in EPS:
     rows = [r for r in d['L'] if len(r) == 4]
     en0 = [[r[0], text(r, 'en'), 0] for r in rows if r[2] == 'N']
     json.dump({'en0': en0}, open(f'{R}/ep/{e}/lines.json', 'w'), indent=0, ensure_ascii=False)
-    json.dump({s: [p, 768, 1344] for s, p in d['shots'].items()}, open(f'{R}/ep/{e}/shots.json', 'w'), indent=0, ensure_ascii=False)
+    json.dump({s: [p, 768, 1344] + ([w6.refs_for(p, ser_eps6.CHARS)] if w6.is_w6(e) else []) for s, p in d['shots'].items()}, open(f'{R}/ep/{e}/shots.json', 'w'), indent=0, ensure_ascii=False)
+    if w6.is_w6(e):  # week 6+: every shot moves
+        UNS = 'the shadowy figure moves slowly, smoke curls and drifts, shafts of golden light sweep across, camera slowly pushes in'
+        BIBM = 'robes and dust move in the wind, people move naturally, camera slowly pans across the scene'
+        LIVE = 'natural expressive movement, the person gestures and reacts, hair and clothes stir, camera slowly pushes in'
+        json.dump({s: ser_eps6.MOTION.get(s) or (BIBM if 'ancient Israel' in p else UNS if 'unseen spiritual realm' in p else LIVE) for s, p in d['shots'].items()},
+                  open(f'{R}/ep/{e}/motion.json', 'w'), indent=0, ensure_ascii=False)
     for lang in ('en', 'fr', 'es'):
         V = S.VOICES[lang]
         J = {r[0]: [*V[r[2]], text(r, lang)] for r in rows if not (lang == 'en' and r[2] == 'N')}
@@ -53,7 +59,12 @@ wf += f'''  edge:
       - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{{{ matrix.ep }}}} LANG2=${{{{ matrix.l }}}} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
 {PUSH("b2-${{ matrix.ep }}-dub-${{ matrix.l }}")}
 '''
-if '--noimg' not in sys.argv and imm:
+W6 = any(w6.is_w6(e) for e in EPS)
+if W6 and '--noimg' not in sys.argv and imm:
+    used = {k for e in EPS for p in S.E[e]['shots'].values() for k in w6.refs_for(p, ser_eps6.CHARS)}
+    new = w6.stage(R, used, ser_eps6.CHARS); print('refs used', sorted(used), 'new', sorted(new))
+    wf += w6.jobs(BR, J, PUSH, imm, new, 2626, mot='--nomot' not in sys.argv)
+elif '--noimg' not in sys.argv and imm:
     wf += f'''  img:
     runs-on: ubuntu-latest
     strategy: {{ fail-fast: false, max-parallel: 12, matrix: {J(imm)} }}

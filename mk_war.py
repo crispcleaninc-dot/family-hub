@@ -5,7 +5,8 @@ import sys, os, json, importlib
 sys.path.insert(0, '/home/claude/war')
 import kv, bib
 R = '/tmp/b4'; BR = sys.argv[1]; EPS = sys.argv[2].split(',')
-MODS = ['war_eps3', 'war_eps4', 'war_eps5']
+MODS = ['war_eps3', 'war_eps4', 'war_eps5', 'war_eps6']
+import w6, war_eps6
 E, TR, VREF = {}, {}, {}
 for m in MODS:
     M = importlib.import_module(m); E.update(M.E); TR.update(M.TR); VREF.update(M.VREF)
@@ -15,7 +16,7 @@ for e in EPS:
     d = E[e]; os.makedirs(f'{R}/ep/{e}', exist_ok=True)
     rows = [r for r in d['L'] if len(r) == 3]
     json.dump({'en0': [[r[0], r[2], 0] for r in rows]}, open(f'{R}/ep/{e}/lines.json', 'w'), indent=0, ensure_ascii=False)
-    json.dump({s: [p, 1344, 768] for s, p in d['shots'].items()}, open(f'{R}/ep/{e}/shots.json', 'w'), indent=0, ensure_ascii=False)
+    json.dump({s: [p, 1344, 768] + ([w6.refs_for(p, war_eps6.CHARS)] if w6.is_w6(e) else []) for s, p in d['shots'].items()}, open(f'{R}/ep/{e}/shots.json', 'w'), indent=0, ensure_ascii=False)
     json.dump(d['motion'], open(f'{R}/ep/{e}/motion.json', 'w'), indent=0, ensure_ascii=False)
     for i, lang in enumerate(('fr', 'es')):
         J = {}
@@ -57,7 +58,12 @@ wf += f'''  edge:
       - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{{{ matrix.ep }}}} LANG2=${{{{ matrix.l }}}} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
 {PUSH("b2-${{ matrix.ep }}-dub-${{ matrix.l }}")}
 '''
-if '--noimg' not in sys.argv:
+W6 = any(w6.is_w6(e) for e in EPS)
+if W6 and '--noimg' not in sys.argv:
+    used = {k for e in EPS for p in E[e]['shots'].values() for k in w6.refs_for(p, war_eps6.CHARS)}
+    new = w6.stage(R, used, war_eps6.CHARS); print('refs used', sorted(used), 'new', sorted(new))
+    wf += w6.jobs(BR, J, PUSH, imm, new, 2626, mot='--nomot' not in sys.argv)
+elif '--noimg' not in sys.argv:
     wf += f'''  img:
     runs-on: ubuntu-latest
     strategy: {{ fail-fast: false, max-parallel: 12, matrix: {J(imm)} }}

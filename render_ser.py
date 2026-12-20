@@ -4,9 +4,11 @@ import sys, os, re, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, '/home/claude/war')
 from ser_eps import E
-import ser_eps2, ser_eps3, ser_eps4, ser_eps5
+import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6
 import kv
 ep = sys.argv[1]; S = E[ep]; LG = os.environ.get('LG', 'en')
+W6 = S['n'] >= 36  # week 6+: animated intro, big 1-3 word center captions, one color grade, angel flashes
+FONTS = '/home/claude/war/fonts'
 REPO = '/tmp/b4'; B = f'/tmp/uwo/{ep}'; W = f'/tmp/uwr/{ep}_{LG}'
 for d in ('img', 'mot', 'voice'): os.makedirs(f'{B}/{d}', exist_ok=True)
 os.makedirs(W, exist_ok=True)
@@ -36,6 +38,8 @@ def load(src, key):
 POP = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'; POPR = '/usr/share/fonts/truetype/google-fonts/Poppins-Regular.ttf'
 SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
 UNSEEN = {s for s, p in S['shots'].items() if 'unseen spiritual realm' in p}
+ANGELS = {s for s, p in S['shots'].items() if 'angel' in p and 'armor' in p}
+GRADE = 'eq=contrast=1.07:saturation=0.9:gamma=0.97,colorbalance=rs=0.03:bs=-0.025:rh=0.035:bh=-0.03'  # one warm cinematic grade for every shot
 def en(r): return kv.v(r[3][2:]) if isinstance(r[3], str) else r[3][0]
 
 # ---- timeline: n0 over the title card, n9 over the end card
@@ -49,7 +53,7 @@ for r in rows:
         cur = seg_id; s0 = t
     voice.append((t, a))
     if lid != 'n0':
-        words = text.split(); n = max(1, round(len(words) / (3 if not ref else 6))); per = len(words) / n
+        words = text.split(); n = max(1, round(len(words) / ((2.4 if W6 else 3) if not ref else (5 if W6 else 6)))); per = len(words) / n
         ch = [' '.join(words[round(k * per):round((k + 1) * per)]) for k in range(n)]
         acc = t; tot = sum(len(c) for c in ch)
         for c in ch:
@@ -136,11 +140,15 @@ if VREF:
 lst = []
 for k, (sid, a, b) in enumerate(segs):
     dd = max(0.5, b - a); out = f'{W}/seg{k:02d}.mp4'
+    if sid == 'TITLE' and W6:
+        subprocess.run(['python3', '/home/claude/war/intro.py', ep, out, LG], env={**os.environ, 'DUR': f'{dd:.3f}'}, check=True)
+        lst.append(out); continue
     if sid in ('TITLE', 'END', 'VERSE'):
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', f'{W}/{sid}.png', '-t', f'{dd:.3f}', '-vf',
                         f'fps={FPS},format=yuv420p,fade=t=in:d=0.4', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', out], check=True)
         lst.append(out); continue
     grade = 'eq=contrast=1.08:saturation=0.85:brightness=-0.02,colorbalance=bs=0.06:bm=0.03' if sid in UNSEEN else 'eq=contrast=1.05:saturation=1.0'
+    if W6: grade = GRADE + (',fade=t=in:d=0.6:color=white' if sid in ANGELS else '')
     mvf = f'{B}/mot/{sid}.mp4'
     if os.path.exists(mvf) and os.path.getsize(mvf) > 50000:
         md = dur(mvf); pre = f"[0:v]setpts={dd / md:.4f}*PTS[v]" if dd <= md * 1.6 else \
@@ -150,8 +158,10 @@ for k, (sid, a, b) in enumerate(segs):
     else:
         cover(f'{B}/img/{sid}.webp', (int(SW * 1.18), int(SH * 1.18))).save(f'{W}/i{k}.png')
         z = "min(1+0.0006*on,1.16)" if k % 2 == 0 else "max(1.16-0.0006*on,1)"
+        xx = 'iw/2-(iw/zoom/2)' if not W6 else ('iw/2-(iw/zoom/2)+(iw/zoom/2)*0.12*sin(on/45)' if k % 3 == 0 else '(iw-iw/zoom)*on/(%d)' % max(1, int(dd * FPS)) if k % 3 == 1 else '(iw-iw/zoom)*(1-on/(%d))' % max(1, int(dd * FPS)))
+        if W6: z = "min(1+0.0012*on,1.22)" if k % 2 == 0 else "max(1.22-0.0012*on,1.04)"
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', f'{W}/i{k}.png', '-vf',
-                        f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={SW}x{SH}:fps={FPS},{grade},vignette=PI/6,setsar=1,format=yuv420p,fade=t=in:d=0.25",
+                        f"zoompan=z='{z}':x='{xx}':y='ih/2-(ih/zoom/2)':d=1:s={SW}x{SH}:fps={FPS},{grade},vignette=PI/6,setsar=1,format=yuv420p,fade=t=in:d=0.25",
                         '-t', f'{dd:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', out], check=True)
     lst.append(out)
 open(f'{W}/list.txt', 'w').write(''.join(f"file '{x}'\n" for x in lst))
@@ -165,6 +175,7 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Poppins,86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,7,3,2,70,70,640,1
+Style: Big,Bebas Neue,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,9,4,5,60,60,0,1
 Style: Kjv,DejaVu Serif,62,&H0080D8F5,&H00FFFFFF,&H00000000,&H64000000,1,1,0,0,100,100,0,0,1,6,3,2,70,70,600,1
 Style: Ref,Poppins,44,&H0080D8F5,&H00FFFFFF,&H00000000,&H90101010,1,0,0,0,100,100,1,0,3,8,0,8,40,40,170,1
 Style: Uns,Poppins,40,&H00E6E6FF,&H00FFFFFF,&H00000000,&H90101010,1,0,0,0,100,100,3,0,3,8,0,8,40,40,110,1
@@ -174,7 +185,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 _vw = [(a, b) for sid, a, b in segs if sid == 'VERSE']
 caps = [c for c in caps if not any(c[0] < vb and c[1] > va for va, vb in _vw)]  # keep the verse card clean
-ev = [f'Dialogue: 0,{at(a)},{at(b)},{"Kjv" if k_ == "K" else "Cap"},,0,0,0,,{c}' for a, b, c, k_, r_ in caps]
+ev = [f'Dialogue: 0,{at(a)},{at(b)},{"Kjv" if k_ == "K" else ("Big" if W6 else "Cap")},,0,0,0,,{c.upper() if (W6 and k_ != "K") else c}' for a, b, c, k_, r_ in caps]
 span = {}
 for a, b, c, k_, r_ in caps:
     if r_: span[r_] = (min(a, span.get(r_, (a, b))[0]), max(b, span.get(r_, (a, b))[1]))
@@ -183,6 +194,6 @@ ev += [f'Dialogue: 1,{at(a + 0.2)},{at(b)},Uns,,0,0,0,,IN THE UNSEEN' for sid, a
 open(f'{W}/cap.ass', 'w', encoding='utf-8').write(head + '\n'.join(ev) + '\n')
 OUT = f'/home/claude/war/out_{ep}_{LG}.mp4'
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-i', f'{W}/audio.wav',
-                '-vf', f'ass={W}/cap.ass', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
+                '-vf', f'ass={W}/cap.ass:fontsdir={FONTS}', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], check=True)
 print('rendered', OUT, round(dur(OUT), 1))

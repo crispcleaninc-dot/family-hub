@@ -10,6 +10,10 @@ def _map(lang, book, c, v):
     if book == 'Numbers' and c == 30: return 30, v + 1
     if lang == 'fr' and book == 'Deuteronomy' and c == 12 and v == 32: return 13, 1
     if lang == 'fr' and book == 'Deuteronomy' and c == 13: return 13, v + 1
+    if lang == 'fr' and book == 'Deuteronomy' and c == 22 and v == 30: return 23, 1   # Darby follows the Hebrew numbering
+    if lang == 'fr' and book == 'Deuteronomy' and c == 23: return 23, v + 1
+    if lang == 'fr' and book == 'Deuteronomy' and c == 29 and v == 1: return 28, 69
+    if lang == 'fr' and book == 'Deuteronomy' and c == 29: return 29, v - 1
     return c, v
 def verse(lang, ref):
     m = re.match(r'(.+?) (\d+):(\d+)(?:-(\d+))?$', ref); book, c, a, b = m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4) or m.group(3))

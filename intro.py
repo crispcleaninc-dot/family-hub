@@ -5,17 +5,17 @@ import sys, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, '/home/claude/war')
 from ser_eps import E as SE
-import ser_eps2, ser_eps3, ser_eps4, ser_eps5
+import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6
 import importlib
 WE = {}
-for m in ('war_eps', 'war_eps2', 'war_eps3', 'war_eps4', 'war_eps5'):
+for m in ('war_eps', 'war_eps2', 'war_eps3', 'war_eps4', 'war_eps5', 'war_eps6'):
     try: WE.update(importlib.import_module(m).E)
     except Exception: pass
 F = __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'fonts') + '/'
 DECO = F + 'CinzelDecorative-Black.ttf'; CIN = F + 'Cinzel.ttf'; PLAY = F + 'Playfair.ttf'
 BANG = F + 'Bangers-Regular.ttf'; BEBAS = F + 'BebasNeue-Regular.ttf'
 POP = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'
-SW, SH, FPS, DUR = 1080, 1920, 30, 4.0
+SW, SH, FPS, DUR = 1080, 1920, 30, float(__import__('os').environ.get('DUR', '4.0'))
 ep = sys.argv[1]; out = sys.argv[2]; LG = sys.argv[3] if len(sys.argv) > 3 else 'en'
 S = SE.get(ep) or WE[ep]; ser = S.get('series', 'uw' if ep.startswith('uw') else ep[:3])
 g = int(''.join(c for c in ep if c.isdigit())); n = g; li = {'en': 0, 'fr': 1, 'es': 2}[LG]
@@ -24,6 +24,7 @@ if ser == 'uw':
     title = ' '.join(w.capitalize() if w.isupper() else w for w in title.split())
 else:
     title = S['title'][li]
+if ser == 'uw': SW, SH = 1920, 1080
 shots = list(S['shots']); bgshot = shots[1] if ser == 'com' and len(shots) > 1 else shots[0]
 
 def font(p, s, w=None):
@@ -128,7 +129,7 @@ def comp(base, layer, cx, cy, alpha=1.0, scale=1.0):
     base[ya:yb, xa:xb] = base[ya:yb, xa:xb] * (1 - al) + s[..., 2::-1] * al
 
 def ease(t): t = min(1, max(0, t)); return 1 - (1 - t) ** 3
-LY = 1230 - LOGO.height // 2; TY = LY + LOGO.height // 2 + (110 if TAG is not None else 60)
+LY = (1230 if SH > SW else 400) - LOGO.height // 2; TY = LY + LOGO.height // 2 + (110 if TAG is not None else 60)
 cmd = ['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{SW}x{SH}', '-r', str(FPS), '-i', '-',
        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', out]
 p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

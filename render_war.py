@@ -8,9 +8,12 @@ from war_eps2 import E as E2
 from war_eps3 import E as E3, VREF as VREF3
 from war_eps4 import E as E4, VREF as VREF4
 from war_eps5 import E as E5, VREF as VREF5
-E = {**E, **E2, **E3, **E4, **E5}
+from war_eps6 import E as E6, VREF as VREF6
+E = {**E, **E2, **E3, **E4, **E5, **E6}
 from kv import v as K
 ep = sys.argv[1]; S = E[ep]; LG = os.environ.get('LG', 'en')
+W6 = int(ep[2:]) >= 36  # week 6+: animated intro, big 1-3 word center captions, one color grade, angel flashes
+FONTS = '/home/claude/war/fonts'
 REPO = '/tmp/b4'; B = f'/tmp/uwo/{ep}'; W = f'/tmp/uwr/{ep}_' + os.environ.get('LG', 'en')
 for d in ('img', 'mot', 'voice'): os.makedirs(f'{B}/{d}', exist_ok=True)
 os.makedirs(W, exist_ok=True)
@@ -43,6 +46,8 @@ def load(src, key):
 POP = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'; POPR = '/usr/share/fonts/truetype/google-fonts/Poppins-Regular.ttf'
 SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
 UNSEEN = {s for s, p in S['shots'].items() if 'unseen spiritual realm' in p}
+ANGELS = {s for s, p in S['shots'].items() if 'angel' in p and 'armor' in p}
+GRADE = 'eq=contrast=1.07:saturation=0.9:gamma=0.97,colorbalance=rs=0.03:bs=-0.025:rh=0.035:bh=-0.03'  # one warm cinematic grade for every shot
 REFS = {}
 for r in S['L']:
     if len(r) == 3:
@@ -50,7 +55,7 @@ for r in S['L']:
 # match KJV lines back to their reference
 CAND = ['Exodus 32:1', 'Exodus 33:14-15', 'Exodus 35:21', 'Exodus 36:5', 'Exodus 39:30', 'Exodus 40:9', 'Exodus 40:34',
         'Leviticus 5:5', 'Leviticus 6:5', 'Leviticus 9:24', 'Leviticus 10:1', 'Leviticus 13:46', 'Leviticus 14:3', 'Leviticus 16:22',
-        'Leviticus 19:16', 'Leviticus 19:17', 'Leviticus 20:26', 'Leviticus 23:3', 'Leviticus 25:10'] + sorted(set(VREF3.values()) | set(VREF4.values()) | set(VREF5.values()))
+        'Leviticus 19:16', 'Leviticus 19:17', 'Leviticus 20:26', 'Leviticus 23:3', 'Leviticus 25:10'] + sorted(set(VREF3.values()) | set(VREF4.values()) | set(VREF5.values()) | set(VREF6.values()))
 for r in S['L']:
     if len(r) == 3:
         for c in CAND:
@@ -69,7 +74,7 @@ for r in S['L']:
         cur = shot; s0 = t
     a = load(f'{B}/voice/{LG}_{lid}.wav', lid); d = len(a) / SR
     voice.append((t, a))
-    words = text.split(); n = max(1, round(len(words) / 9)); per = len(words) / n
+    words = text.split(); n = max(1, round(len(words) / ((5 if lid in REFS else 2.4) if W6 else 9))); per = len(words) / n
     ch = [' '.join(words[round(k * per):round((k + 1) * per)]) for k in range(n)]
     acc = t; tot = sum(len(c) for c in ch)
     for c in ch:
@@ -114,7 +119,7 @@ def ctext(d, y, txt, f, col):
 unseen_first = next(s for s in S['shots'] if s in UNSEEN) if UNSEEN else list(S['shots'])[0]
 tc = cover(f'{B}/img/{unseen_first}.webp', (SW, SH)).filter(ImageFilter.GaussianBlur(5))
 tc = Image.blend(tc, Image.new('RGB', tc.size, (6, 6, 12)), 0.5); d = ImageDraw.Draw(tc)
-ctext(d, 330, 'THE UNSEEN WAR' + next((f' · SEASON {k}' for k in (5, 4, 3, 2) if f'SEASON {k}' in S['title'][1]), ''), ImageFont.truetype(POP, 44), (200, 200, 210))
+ctext(d, 330, 'THE UNSEEN WAR' + next((f' · SEASON {k}' for k in (6, 5, 4, 3, 2) if f'SEASON {k}' in S['title'][1]), ''), ImageFont.truetype(POP, 44), (200, 200, 210))
 title = S['title'][0]; fs = 120 if len(title) < 20 else 96
 ctext(d, 410, title, ImageFont.truetype(SERIF, fs), (245, 214, 140))
 ctext(d, 600, f'EPISODE {S["n"]}', ImageFont.truetype(POP, 48), (255, 255, 255))
@@ -135,8 +140,11 @@ lst = []
 for k, (sid, a, b) in enumerate(segs):
     dd = max(0.5, b - a); out = f'{W}/seg{k:02d}.mp4'
     grade = 'eq=contrast=1.08:saturation=0.85:brightness=-0.02,colorbalance=bs=0.06:bm=0.03' if sid in UNSEEN else 'eq=contrast=1.05:saturation=0.95'
+    if W6: grade = GRADE + (',fade=t=in:d=0.6:color=white' if sid in ANGELS else '')
     mv = f'{B}/mot/{sid}.mp4'
-    if sid == 'TITLE':
+    if sid == 'TITLE' and W6:
+        subprocess.run(['python3', '/home/claude/war/intro.py', ep, out, LG], env={**os.environ, 'DUR': f'{dd:.3f}'}, check=True)
+    elif sid == 'TITLE':
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', f'{W}/TITLE.png', '-t', f'{dd:.3f}', '-vf',
                         f'fps={FPS},format=yuv420p,fade=t=in:d=0.5,fade=t=out:st={dd - 0.4:.2f}:d=0.4', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', out], check=True)
     elif sid not in SKIP and os.path.exists(mv) and os.path.getsize(mv) > 50000 and subprocess.run(['ffprobe', '-v', 'error', mv], capture_output=True).returncode == 0:
@@ -151,8 +159,10 @@ for k, (sid, a, b) in enumerate(segs):
     else:
         cover(f'{B}/img/{sid}.webp', (int(SW * 1.2), int(SH * 1.2))).save(f'{W}/i{k}.png')
         z = "min(1+0.0005*on,1.15)" if k % 2 == 0 else "max(1.15-0.0005*on,1)"
+        xx = 'iw/2-(iw/zoom/2)' if not W6 else ('(iw-iw/zoom)*on/(%d)' % max(1, int(dd * FPS)) if k % 2 else '(iw-iw/zoom)*(1-on/(%d))' % max(1, int(dd * FPS)))
+        if W6: z = "min(1+0.0010*on,1.2)" if k % 2 == 0 else "max(1.2-0.0010*on,1.05)"
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', f'{W}/i{k}.png', '-vf',
-                        f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={SW}x{SH}:fps={FPS},{grade},vignette=PI/5,setsar=1,format=yuv420p,fade=t=in:d=0.35",
+                        f"zoompan=z='{z}':x='{xx}':y='ih/2-(ih/zoom/2)':d=1:s={SW}x{SH}:fps={FPS},{grade},vignette=PI/5,setsar=1,format=yuv420p,fade=t=in:d=0.35",
                         '-t', f'{dd:.3f}', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', out], check=True)
     lst.append(out)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', f'{W}/END.png', '-t', f'{TOT - segs[-1][2]:.3f}', '-vf',
@@ -170,6 +180,7 @@ WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,Poppins,58,&H00FFFFFF,&H00FFFFFF,&H70101010,&H70101010,1,0,0,0,100,100,0,0,3,12,0,2,160,160,70,1
+Style: Big,Bebas Neue,120,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,8,4,5,80,80,0,1
 Style: Kjv,DejaVu Serif,56,&H0080D8F5,&H00FFFFFF,&H70101010,&H70101010,1,1,0,0,100,100,0,0,3,12,0,2,160,160,70,1
 Style: Ref,Poppins,44,&H0080D8F5,&H00FFFFFF,&H00000000,&H90101010,1,0,0,0,100,100,1,0,3,8,0,9,40,50,40,1
 Style: Uns,Poppins,40,&H00E6E6FF,&H00FFFFFF,&H00000000,&H90101010,1,0,0,0,100,100,3,0,3,8,0,7,50,40,40,1
@@ -179,7 +190,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 ev = []
 for a, b, c, kind, ref in caps:
-    ev.append(f'Dialogue: 0,{at(a)},{at(b)},{"Kjv" if kind == "K" else "Cap"},,0,0,0,,{c}')
+    ev.append(f'Dialogue: 0,{at(a)},{at(b)},{"Kjv" if kind == "K" else ("Big" if W6 else "Cap")},,0,0,0,,{c.upper() if (W6 and kind != "K") else c}')
 refspan = {}
 for a, b, c, kind, ref in caps:
     if ref: refspan[ref] = (min(a, refspan.get(ref, (a, b))[0]), max(b, refspan.get(ref, (a, b))[1]))
@@ -191,6 +202,6 @@ def srt(x): return f'{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60)
 OUT = f'/home/claude/war/out_{ep}.mp4' if LG == 'en' else f'/home/claude/war/out_{ep}_{LG}.mp4'
 open(OUT.replace('.mp4', '.srt'), 'w', encoding='utf-8').write(''.join(f'{i + 1}\n{srt(a)} --> {srt(b)}\n{c}\n\n' for i, (a, b, c, k_, r_) in enumerate(caps)))
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{W}/list.txt', '-i', f'{W}/audio.wav',
-                '-vf', f'ass={W}/cap.ass', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
+                '-vf', f'ass={W}/cap.ass:fontsdir={FONTS}', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21',
                 '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', OUT], check=True)
 print('rendered', OUT, round(dur(OUT), 1))
