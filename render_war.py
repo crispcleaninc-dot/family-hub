@@ -35,6 +35,17 @@ for r in S['L']:
 print(ep, 'missing', missing)
 if missing and '--force' not in sys.argv: sys.exit(1)
 
+def chunks3(words, mx=3):
+    """1-3 word caption chunks that never run across a sentence or clause end"""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= mx or w[-1] in '.,?!;:':
+            out.append(' '.join(cur)); cur = []
+    if cur:
+        if len(cur) == 1 and out and len(out[-1].split()) < mx and out[-1][-1] not in '.,?!;:': out[-1] += ' ' + cur[0]
+        else: out.append(' '.join(cur))
+    return out
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
 def at(x): return f'{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}'
 def load(src, key):
@@ -75,7 +86,7 @@ for r in S['L']:
     a = load(f'{B}/voice/{LG}_{lid}.wav', lid); d = len(a) / SR
     voice.append((t, a))
     words = text.split(); n = max(1, round(len(words) / ((5 if lid in REFS else 2.4) if W6 else 9))); per = len(words) / n
-    ch = [' '.join(words[round(k * per):round((k + 1) * per)]) for k in range(n)]
+    ch = chunks3(words) if (W6 and lid not in REFS) else [' '.join(words[round(k * per):round((k + 1) * per)]) for k in range(n)]
     acc = t; tot = sum(len(c) for c in ch)
     for c in ch:
         cd = d * len(c) / tot; caps.append((acc, acc + cd, c, 'K' if lid in REFS else 'N', REFS.get(lid))); acc += cd

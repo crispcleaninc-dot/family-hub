@@ -74,7 +74,7 @@ ep('uw36', 1, [
 ], {
  'x1_a': f"{TYRESE} standing on the porch of a small Detroit house at night in the cold, breath fogging, fist raised to knock, porch light on" + MOD,
  'x1_b': f"{FEAR} clinging to the back of a teenage boy in a red varsity jacket on a dark porch, its arms wrapped around his neck" + NAMED,
- 'x1_c': f"{TYRESE} sitting at a kitchen table at night still in his jacket, head in his hands, {NAOMI} across from him listening, {HOUSE}" + MOD,
+ 'x1_c': f"{TYRESE} sitting at a kitchen table at night still in his jacket, frightened and close to tears, his head in his hands, {NAOMI} across from him listening with deep concern, {HOUSE}" + MOD,
  'x1_d': f"{MARCUS} standing in a dim hallway at night staring toward the front door, eyes wide, {HOUSE}" + MOD,
  'x1_e': "an Israelite priest in white linen robes and a turban standing before the ranks of the army of Israel, enemy horses and chariots on the far hills" + BIB,
  'x1_f': f"{NAOMI} with her hand on a teenage boy's shoulder, reading from an open Bible at a kitchen table at night, a teapot between them, {HOUSE}" + MOD,
@@ -177,7 +177,7 @@ ep('uw39', 4, [
  'x4_a': "elderly Black men and women in winter coats sitting on folding chairs on the porches of a row of small Detroit houses at dusk, porch lights on, snow on the ground" + MOD,
  'x4_b': f"{DRE} leaning on the hood of a black car parked on a snowy Detroit street at night, arms folded, waiting, under a streetlight" + MOD,
  'x4_c': f"{WALTER} standing on a porch at night with one hand raised, praying out loud, neighbors on the other porches standing with him" + MOD,
- 'x4_d': "Moses reading from a great scroll to the vast assembly of Israel in the valley between two mountains, one green and one barren" + BIB,
+ 'x4_d': "Moses reading aloud from an unrolled ancient parchment scroll wound on two wooden rods, the vast assembly of Israel listening in the valley between two mountains, one green and one barren" + BIB,
  'x4_e': f"{ARMOR} standing in the middle of a snowy Detroit street at night, more armored angels with shields standing on the porches behind him, light blazing" + UNSEEN,
  'x4_f': "a swarm of shadowy robed figures scattering and fleeing in seven directions down dark snowy streets away from a blaze of golden light" + UNSEEN,
  'x4_g': f"{WALTER} sitting back down in a folding chair on a porch at night, calm, pouring coffee from a thermos" + MOD,
@@ -216,7 +216,7 @@ ep('uw40', 5, [
  'x5_d': "an aged Moses standing where a road divides in the wilderness, the people of Israel behind him, one road leading down to green valleys and the other into barren desert" + BIB,
  'x5_e': f"{TYRESE} with his eyes closed and head bowed at a kitchen table, {MARCUS} beside him with a hand on his shoulder, {HOUSE}" + MOD,
  'x5_f': f"{FEAR} falling off the back of a teenage boy and crawling away across a kitchen floor toward the gap under the door" + NAMED,
- 'x5_g': f"the shadow of great angel wings falling across the lit window of a run-down Detroit apartment building at night, {DRE} visible inside sitting alone" + UNSEEN,
+ 'x5_g': "the outside of a run-down brick apartment building in Detroit at night seen from the street, one lit window high up with the small silhouette of a lone young man inside, the enormous faint shadow of spread angel wings cast across the brick wall around that window" + UNSEEN,
 }, {'x5_f': 'the shadow slides off the boy and crawls away fast across the floor, smoke trailing, the boy straightens up'})
 
 ep('uw41', 6, [
@@ -248,7 +248,7 @@ ep('uw41', 6, [
  'x6_a': f"{TYRESE} alone at a kitchen table at night pressing send on his phone, exhaling with relief, {HOUSE}" + MOD,
  'x6_b': f"{LORNA} standing on a Detroit porch in the early morning in her scrubs, exhausted, at an open front door" + MOD,
  'x6_c': f"{LORNA} weeping in the arms of {NAOMI} in a small kitchen in morning light" + MOD,
- 'x6_d': "an aged Moses with long white hair lifting his hands in blessing over the tribes of Israel from a high hill, golden evening light" + BIB,
+ 'x6_d': "an aged Moses with long white hair standing on a high hill seen from the side, both arms raised in blessing inside long wide sleeves that cover his arms and wrists completely, the tents of the tribes of Israel spread out below in golden evening light" + BIB,
  'x6_e': f"{WALTER} at the head of a crowded Sunday dinner table, {LORNA} seated beside him smiling for the first time, {GHOUSE}" + MOD,
  'x6_f': "a small Detroit house at night in the unseen realm, held up from beneath by two enormous glowing hands of light rising out of the ground" + UNSEEN,
  'x6_g': "Joshua in bronze armor standing alone at the edge of the Jordan river at dawn, looking across toward the promised land" + BIB,

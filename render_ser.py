@@ -27,6 +27,17 @@ missing += [('voice ' + r[0]) for r in rows if not (os.path.exists(f'{B}/voice/{
 print(ep, LG, 'missing', missing)
 if missing and '--force' not in sys.argv: sys.exit(1)
 
+def chunks3(words, mx=3):
+    """1-3 word caption chunks that never run across a sentence or clause end"""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) >= mx or w[-1] in '.,?!;:':
+            out.append(' '.join(cur)); cur = []
+    if cur:
+        if len(cur) == 1 and out and len(out[-1].split()) < mx and out[-1][-1] not in '.,?!;:': out[-1] += ' ' + cur[0]
+        else: out.append(' '.join(cur))
+    return out
 def dur(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
 def at(x): return f'{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}'
 def load(src, key):
@@ -38,6 +49,7 @@ def load(src, key):
 POP = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'; POPR = '/usr/share/fonts/truetype/google-fonts/Poppins-Regular.ttf'
 SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
 UNSEEN = {s for s, p in S['shots'].items() if 'unseen spiritual realm' in p}
+SKIP = set(sys.argv[sys.argv.index('--nomot') + 1].split(',')) if '--nomot' in sys.argv else set()  # shots whose motion clip drifted: use the still
 ANGELS = {s for s, p in S['shots'].items() if 'angel' in p and 'armor' in p}
 GRADE = 'eq=contrast=1.05:saturation=0.92:gamma=1.12:brightness=0.015,colorbalance=rs=0.03:bs=-0.025:rh=0.035:bh=-0.03'  # one warm cinematic grade for every shot
 def en(r): return kv.v(r[3][2:]) if isinstance(r[3], str) else r[3][0]
@@ -54,7 +66,7 @@ for r in rows:
     voice.append((t, a))
     if lid != 'n0':
         words = text.split(); n = max(1, round(len(words) / ((2.4 if W6 else 3) if not ref else (5 if W6 else 6)))); per = len(words) / n
-        ch = [' '.join(words[round(k * per):round((k + 1) * per)]) for k in range(n)]
+        ch = chunks3(words) if (W6 and not ref) else [' '.join(words[round(k * per):round((k + 1) * per)]) for k in range(n)]
         acc = t; tot = sum(len(c) for c in ch)
         for c in ch:
             cd = d * len(c) / tot; caps.append((acc, acc + cd, c, 'K' if ref else 'N', ref)); acc += cd
@@ -150,7 +162,7 @@ for k, (sid, a, b) in enumerate(segs):
     grade = 'eq=contrast=1.08:saturation=0.85:brightness=-0.02,colorbalance=bs=0.06:bm=0.03' if sid in UNSEEN else 'eq=contrast=1.05:saturation=1.0'
     if W6: grade = GRADE + (',fade=t=in:d=0.6:color=white' if sid in ANGELS else '')
     mvf = f'{B}/mot/{sid}.mp4'
-    if os.path.exists(mvf) and os.path.getsize(mvf) > 50000:
+    if sid not in SKIP and os.path.exists(mvf) and os.path.getsize(mvf) > 50000:
         md = dur(mvf); pre = f"[0:v]setpts={dd / md:.4f}*PTS[v]" if dd <= md * 1.6 else \
             f"[0:v]setpts=1.3*PTS,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[pp];[pp]loop=loop={int(dd / (2 * md * 1.3)) + 1}:size=999:start=0[v]"
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', mvf, '-filter_complex', pre + f";[v]scale={SW}:{SH}:force_original_aspect_ratio=increase,crop={SW}:{SH},fps={FPS},{grade},setsar=1,format=yuv420p,fade=t=in:d=0.25[o]",
