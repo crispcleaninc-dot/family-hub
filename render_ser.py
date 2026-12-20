@@ -39,7 +39,7 @@ POP = '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf'; POPR = '/usr/sh
 SERIF = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
 UNSEEN = {s for s, p in S['shots'].items() if 'unseen spiritual realm' in p}
 ANGELS = {s for s, p in S['shots'].items() if 'angel' in p and 'armor' in p}
-GRADE = 'eq=contrast=1.07:saturation=0.9:gamma=0.97,colorbalance=rs=0.03:bs=-0.025:rh=0.035:bh=-0.03'  # one warm cinematic grade for every shot
+GRADE = 'eq=contrast=1.05:saturation=0.92:gamma=1.12:brightness=0.015,colorbalance=rs=0.03:bs=-0.025:rh=0.035:bh=-0.03'  # one warm cinematic grade for every shot
 def en(r): return kv.v(r[3][2:]) if isinstance(r[3], str) else r[3][0]
 
 # ---- timeline: n0 over the title card, n9 over the end card
