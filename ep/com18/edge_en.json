@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Auntie! That taxi just cut you off and splashed your church dress! Say it. Say the word. You know the word."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Oh, I will say it. Loudly."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Driver! Numbers six! The Lord bless thee, and keep thee! The Lord make his face shine upon thee! And give you better brakes!"
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"No! Not the blessing! Anything but the blessing!"
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"And you too. The Lord give thee peace. Go and find some."
+]
+}
