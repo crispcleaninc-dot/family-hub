@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Auntie, you promised jollof to three parties this Saturday. And now your knee hurts. Just cancel. Nobody holds you to it."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Numbers thirty. When you open your mouth and vow, you do what came out of your mouth."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Three pots by yourself?"
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Who said by myself? My choir owes me favors. Twelve women, twelve spoons, three pots."
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"And next time, I'll promise two."
+]
+}

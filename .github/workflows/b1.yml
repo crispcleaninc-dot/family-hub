@@ -1,27 +1,13 @@
-name: fix-w345
-on: { push: { branches: [fix-w345] } }
+name: regen-w345
+on: { push: { branches: [regen-w345] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "uw16", "k": "en0", "p": 0, "np": 3}, {"ep": "hed26", "k": "en0", "p": 0, "np": 2}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "uw19", "s": "y5_e"}, {"ep": "uw24", "s": "z3_e"}, {"ep": "uw34", "s": "w6_d"}, {"ep": "uw35", "s": "w7_e"}, {"ep": "com25", "s": "c25_a"}, {"ep": "com25", "s": "c25_b"}, {"ep": "hed16", "s": "h16_c"}, {"ep": "hed16", "s": "h16_e"}, {"ep": "hed35", "s": "h35_f"}]} }
+    strategy: { fail-fast: false, max-parallel: 4, matrix: {"include": [{"ep": "com15", "s": "c15_d"}, {"ep": "com15", "s": "c15_e"}, {"ep": "com16", "s": "c16_c"}, {"ep": "com17", "s": "c17_c"}, {"ep": "com19", "s": "c19_c"}, {"ep": "com20", "s": "c20_e"}, {"ep": "com21", "s": "c21_d"}, {"ep": "com23", "s": "c23_b"}, {"ep": "com23", "s": "c23_c"}, {"ep": "com25", "s": "c25_b"}, {"ep": "com26", "s": "c26_d"}, {"ep": "com27", "s": "c27_b"}, {"ep": "com27", "s": "c27_f"}, {"ep": "com29", "s": "c29_a"}, {"ep": "com29", "s": "c29_d"}, {"ep": "com30", "s": "c30_e"}, {"ep": "com33", "s": "c33_a"}, {"ep": "com34", "s": "c34_b"}, {"ep": "com34", "s": "c34_e"}, {"ep": "com35", "s": "c35_b"}, {"ep": "com35", "s": "c35_c"}, {"ep": "hed15", "s": "h15_e"}, {"ep": "hed16", "s": "h16_b"}, {"ep": "hed16", "s": "h16_c"}, {"ep": "hed18", "s": "h18_c"}, {"ep": "hed20", "s": "h20_e"}, {"ep": "hed21", "s": "h21_b"}, {"ep": "hed21", "s": "h21_e"}, {"ep": "hed22", "s": "h22_d"}, {"ep": "hed23", "s": "h23_c"}, {"ep": "hed23", "s": "h23_f"}, {"ep": "hed24", "s": "h24_b"}, {"ep": "hed24", "s": "h24_c"}, {"ep": "hed24", "s": "h24_e"}, {"ep": "hed25", "s": "h25_g"}, {"ep": "hed26", "s": "h26_b"}, {"ep": "hed26", "s": "h26_c"}, {"ep": "hed26", "s": "h26_d"}, {"ep": "hed26", "s": "h26_e"}, {"ep": "hed26", "s": "h26_f"}, {"ep": "hed27", "s": "h27_d"}, {"ep": "hed28", "s": "h28_a"}, {"ep": "hed28", "s": "h28_b"}, {"ep": "hed28", "s": "h28_e"}, {"ep": "hed29", "s": "h29_b"}, {"ep": "hed29", "s": "h29_c"}, {"ep": "hed29", "s": "h29_e"}, {"ep": "hed32", "s": "h32_a"}, {"ep": "hed33", "s": "h33_e"}, {"ep": "hed34", "s": "h34_c"}, {"ep": "uw15", "s": "y1_a"}, {"ep": "uw15", "s": "y1_h"}, {"ep": "uw16", "s": "y2_a"}, {"ep": "uw16", "s": "y2_e"}, {"ep": "uw17", "s": "y3_z"}, {"ep": "uw18", "s": "y4_g"}, {"ep": "uw22", "s": "z1_f"}, {"ep": "uw24", "s": "z3_c"}, {"ep": "uw25", "s": "z4_e"}, {"ep": "uw25", "s": "z4_f"}, {"ep": "uw26", "s": "z5_c"}, {"ep": "uw27", "s": "z6_d"}, {"ep": "uw28", "s": "z7_a"}, {"ep": "uw28", "s": "z7_g"}, {"ep": "uw28", "s": "z7_h"}, {"ep": "uw29", "s": "w1_b"}, {"ep": "uw30", "s": "w2_c"}, {"ep": "uw30", "s": "w2_e"}, {"ep": "uw31", "s": "w3_a"}, {"ep": "uw33", "s": "w5_a"}, {"ep": "uw33", "s": "w5_f"}, {"ep": "uw33", "s": "w5_g"}, {"ep": "uw35", "s": "w7_c"}, {"ep": "com15", "s": "c15_c"}]} }
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q gradio_client pillow; SEED=3131 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img.py || true
+      - run: pip install -q gradio_client pillow; SEED=5353 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img2.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -31,7 +17,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "uw19", "s": "y5_e"}, {"ep": "uw24", "s": "z3_e"}, {"ep": "uw34", "s": "w6_d"}, {"ep": "uw35", "s": "w7_e"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "uw15", "s": "y1_a"}, {"ep": "uw15", "s": "y1_h"}, {"ep": "uw16", "s": "y2_a"}, {"ep": "uw16", "s": "y2_e"}, {"ep": "uw17", "s": "y3_z"}, {"ep": "uw18", "s": "y4_g"}, {"ep": "uw22", "s": "z1_f"}, {"ep": "uw24", "s": "z3_c"}, {"ep": "uw25", "s": "z4_e"}, {"ep": "uw25", "s": "z4_f"}, {"ep": "uw26", "s": "z5_c"}, {"ep": "uw27", "s": "z6_d"}, {"ep": "uw28", "s": "z7_a"}, {"ep": "uw28", "s": "z7_g"}, {"ep": "uw28", "s": "z7_h"}, {"ep": "uw29", "s": "w1_b"}, {"ep": "uw30", "s": "w2_c"}, {"ep": "uw30", "s": "w2_e"}, {"ep": "uw31", "s": "w3_a"}, {"ep": "uw33", "s": "w5_a"}, {"ep": "uw33", "s": "w5_f"}, {"ep": "uw33", "s": "w5_g"}, {"ep": "uw35", "s": "w7_c"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
