@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-21",
+ "seconds": 10807.088813,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2717.7,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2729.7,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2811.3,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3612.8,
+   "what": "Recap"
+  },
+  {
+   "at": 3617.8,
+   "what": "Recap: Cover to Cover \u00b7 Day 6"
+  },
+  {
+   "at": 4623.8,
+   "what": "Recap: Cover to Cover \u00b7 Day 7"
+  },
+  {
+   "at": 5451.2,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5465.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 8"
+  },
+  {
+   "at": 6513.0,
+   "what": "Recap: Hebrew Word Study \u00b7 Bara"
+  },
+  {
+   "at": 6567.2,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 1"
+  },
+  {
+   "at": 6828.2,
+   "what": "Recap: Sharp Tongues \u00b7 Episode 2"
+  },
+  {
+   "at": 7029.8,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 7041.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8126.9,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8138.3,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8216.7,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10777.1,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-11-27",
+   "series": "Cover to Cover",
+   "title": "Day 6",
+   "ref": "cc-redo:Day06_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-28",
+   "series": "Cover to Cover",
+   "title": "Day 7",
+   "ref": "cc-redo:Day07_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-29",
+   "series": "Cover to Cover",
+   "title": "Day 8",
+   "ref": "cc-redo:Day08_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-29",
+   "series": "Hebrew Word Study",
+   "title": "Bara",
+   "ref": "v2-videos:v/HW1_Bara.mp4"
+  },
+  {
+   "air": "2026-11-29",
+   "series": "Sharp Tongues",
+   "title": "Episode 1",
+   "ref": "v2-videos:v/Sharp_Ep1.mp4"
+  },
+  {
+   "air": "2026-11-29",
+   "series": "Sharp Tongues",
+   "title": "Episode 2",
+   "ref": "v2-videos:v/Sharp_Ep2.mp4"
+  }
+ ],
+ "snippets": []
+}
