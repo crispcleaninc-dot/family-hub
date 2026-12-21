@@ -110,15 +110,8 @@ def reels_block(name, target):
         secs = round(dur(mp3) + 3.0, 2); o = os.path.join(WD, '%s_%03d.mp4' % (name, len(parts)))
         still(png, secs, o, mp3); parts.append(o); t += secs
     raw = os.path.join(WD, name + '_raw.mp4'); concat(parts, raw)
-    bl = os.path.join(WD, name + '_bed.txt'); n = 0; tt = 0.0; lines = []
-    while tt < t + 5:
-        m = mus[(POS['mus'] + n) % len(mus)]; p = '%s/assets/streamsafe/%s' % (CC, m['file']); lines.append("file '%s'\n" % os.path.abspath(p)); tt += dur(p); n += 1
-    POS['mus'] = (POS['mus'] + n) % len(mus); open(bl, 'w').write(''.join(lines)); bed = os.path.join(WD, name + '_bed.wav')
-    run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', bl, '-t', str(t), '-ar', '48000', '-ac', '2', bed])
-    out = os.path.join(WD, name + '.mp4')
-    run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-i', bed, '-filter_complex',
-         '[1:a]volume=0.14,afade=t=in:d=3,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t - 4),
-         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, out])
+    # Dec 21 2026: NO music bed under the voices (she hates the music that was playing under the lives).
+    out = raw
     return out, t
 # ---- subscribe breaks
 def ad_card(title, path, key):
@@ -172,7 +165,7 @@ def with_song(v):
          '[1:a]atrim=0:%.2f,asetpts=N/SR/TB,loudnorm=I=-18:TP=-2,aresample=48000,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t, max(0.1, t - 4)),
          '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, o])
     return o
-seg(drum_under(card('intro', L['intro'], 8, L['intro_say'])), 'Welcome')
+seg(card('intro', L['intro'], 8, L['intro_say']), 'Welcome')  # Dec 21 2026: no starting drum (gives her a headache)
 reels_until(1500, 'rA')
 # ---- 2) recap: dubbed Shorts, then two full readings
 seg(card('rc', L['recap'], 5), 'Recap')
