@@ -202,43 +202,33 @@ ST['hook'] = (hk + 2) % max(1, len(FR))
 if hook_parts:
     hook = os.path.join(WD, 'hook.mp4'); concat(hook_parts, hook); seg(hook, 'Opening Word')
 seg(intro, 'Welcome · Community Covenant')
-tgt = 3600 - sum(x[1] for x in segs) - 6; k = 0
-while tgt > 30:
-    now = sum(x[1] for x in segs); chunk = min(tgt, max(60, NEXT_AD[0] - now))
-    A, ta = reels_block('reelsA%d' % k, chunk); seg(A, 'Wisdom Reels'); tgt -= ta; k += 1
-# ---- recap hour
-title_card(os.path.join(WD, 'rc.png'), 'Recap', 'Catch up on what you missed', 'Faith and Findings · Community Covenant')
-still(os.path.join(WD, 'rc.png'), 5, os.path.join(WD, 'rc.mp4')); seg(os.path.join(WD, 'rc.mp4'), 'Recap')
-aired = [c for c in catalog.C if c['air'] < str(DAY)]
-yday = [c for c in aired if c['air'] == str(DAY - dt.timedelta(1))]
-queue = [c for c in aired if c not in yday]
-pick, rt, budget, qi = [], 0.0, 3600 - 5 - ID - 4, ST['recap']
-for c in yday + queue[qi:] + queue[:qi]:
-    if len(pick) and c in pick: continue
+# Dec 21 2026: her direction: the lives are built around OUR SERIES (captivating drama with comedy) to keep people
+# watching, not Wisdom Reels alone. Each cycle: a series episode (title card, no music) then a short Wisdom Reels
+# break (her voices, no music), with subscribe breaks every 45 min. Newest episodes first, then the rest of the shows.
+SER = [x for x in json.load(open('series.json')) if x['lang'] == 'en' and x['air'] <= str(DAY)]
+SER.sort(key=lambda x: x['air'], reverse=True)
+fresh = [x for x in SER if x['air'] >= str(DAY - dt.timedelta(1))]
+older = [x for x in SER if x not in fresh] + [c for c in catalog.C if c['air'] < str(DAY) and c['series'] != 'Hebrew Word Study']
+mi = ST.get('mix', 0) % max(1, len(older)); pool = fresh + older[mi:] + older[:mi]
+pick, k, used_refs = [], 0, set()
+END_AT = 3 * 3600 - 40
+for c in pool:
+    if sum(x[1] for x in segs) >= END_AT - 120: break
+    if c['ref'] in used_refs: continue
     try: src = fetch(c['ref'])
     except Exception: continue
-    d = dur(src) + 4
-    if rt + d > budget + 120: break
-    pick.append(c); rt += d
-    if c in queue: ST['recap'] = queue.index(c) + 1
-    if rt >= budget: break
-for i, c in enumerate(pick):
-    png = os.path.join(WD, 'ct%d.png' % i); title_card(png, c['series'], c['title'], 'First aired ' + dt.date.fromisoformat(c['air']).strftime('%B %-d'))
-    tc = os.path.join(WD, 'ct%d.mp4' % i); still(png, 4, tc); seg(tc, 'Recap: %s · %s' % (c['series'], c['title']))
-    nv = os.path.join(WD, 'rv%d.mp4' % i); norm(fetch(c['ref']), nv); segs.append((nv, dur(nv)))
-seg(intro, 'Community Covenant · how to join')
-# ---- 7-8: today's snippet + more reels
-sn = catalog.snippets(DAY); used = 0.0
-if sn:
-    title_card(os.path.join(WD, 'td.png'), DAY.strftime('%A, %B %-d'), "Today's reading", 'Read along in the Community Covenant app · Faith and Findings + YouTube')
-    still(os.path.join(WD, 'td.png'), 5, os.path.join(WD, 'td.mp4')); seg(os.path.join(WD, 'td.mp4'), "Today's snippet")
-    for i, s in enumerate(sn):
-        nv = os.path.join(WD, 'sn%d.mp4' % i); norm(fetch(s['ref']), nv); segs.append((nv, dur(nv)))
-used = sum(s[1] for s in segs)
-tgt = max(600, 3 * 3600 - used - 40); k = 0
-while tgt > 30:
-    now = sum(x[1] for x in segs); chunk = min(tgt, max(60, NEXT_AD[0] - now))
-    B, tb = reels_block('reelsB%d' % k, chunk); seg(B, 'Wisdom Reels'); tgt -= tb; k += 1
+    used_refs.add(c['ref']); i = len(pick); pick.append(c)
+    png = os.path.join(WD, 'ct%d.png' % i); title_card(png, c['series'], c['title'], 'Keep watching · Community Covenant')
+    tc = os.path.join(WD, 'ct%d.mp4' % i); still(png, 4, tc); seg(tc, '%s · %s' % (c['series'], c['title']))
+    nv = os.path.join(WD, 'rv%d.mp4' % i); norm(src, nv); segs.append((nv, dur(nv)))
+    if c in older: ST['mix'] = (older.index(c) + 1) % max(1, len(older))
+    left = END_AT - sum(x[1] for x in segs)
+    if left > 60:
+        B, tb = reels_block('reelsM%d' % k, min(180, left)); seg(B, 'Wisdom Reels'); k += 1
+left = END_AT - sum(x[1] for x in segs)
+while left > 30:
+    B, tb = reels_block('reelsB%d' % k, min(600, left)); seg(B, 'Wisdom Reels'); k += 1; left -= tb
+sn = []
 title_card(os.path.join(WD, 'end.png'), 'Thank you for reading with us', 'Community Covenant', 'covenant.crispusmundo.com · Subscribe @CommunityCovenantApp · Faith and Findings Forum on Facebook · New programs all day, every day')
 still(os.path.join(WD, 'end.png'), 30, os.path.join(WD, 'end.mp4')); seg(with_song(os.path.join(WD, 'end.mp4')), 'Closing')
 concat([s[0] for s in segs], 'program.mp4')
