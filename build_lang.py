@@ -166,7 +166,16 @@ def with_song(v):
          '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, o])
     return o
 seg(card('intro', L['intro'], 8, L['intro_say']), 'Welcome')  # Dec 21 2026: no starting drum (gives her a headache)
-reels_until(1500, 'rA')
+# Dec 21 2026: her direction: lead with OUR SERIES (drama with comedy) to keep people watching, short Wisdom Reels
+# breaks (no music) between episodes. Spanish/French have the series dubbed; Swahili keeps the reels.
+SER = sorted([x for x in json.load(open('series.json')) if x['lang'] == LANG and x['air'] <= str(DAY)], key=lambda x: x['air'], reverse=True)
+for i, c in enumerate(SER):
+    if now() >= 2700: break
+    try: nv = os.path.join(WD, 'se%d.mp4' % i); norm(fetch(c['ref']), nv)
+    except Exception as e: print('series missing', c['ref'], e); continue
+    seg(card('sc%d' % i, [c['series'], c['title'], ''], 4), c['title']); segs.append((nv, dur(nv)))
+    reels_until(now() + 150, 'rS%d_' % i)
+if not SER: reels_until(1500, 'rA')
 # ---- 2) recap: dubbed Shorts, then two full readings
 seg(card('rc', L['recap'], 5), 'Recap')
 seg(card('sh', L['shorts'], 4), 'Cover to Cover Shorts')
