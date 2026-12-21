@@ -25,7 +25,7 @@ jobs:
           done; ls photos | wc -l
       - run: |
           for D in $(cat req.txt); do
-            python3 build.py $D cc
+            python3 build.py ${D:0:10} cc
             mkdir -p out && rm -f out/* && split -b 90m -d -a 2 program.mp4 out/part && cp program.json out/
             git config --global user.name "Claude"; git config --global user.email "noreply@anthropic.com"
             ( cd out && git init -q -b live-out-$D && git add -A && git commit -qm "live program $D" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live-out-$D ) 

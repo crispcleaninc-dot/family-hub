@@ -228,7 +228,7 @@ seg(intro, 'Community Covenant · how to join')
 # ---- 7-8: today's snippet + more reels
 sn = catalog.snippets(DAY); used = 0.0
 if sn:
-    title_card(os.path.join(WD, 'td.png'), DAY.strftime('%A, %B %-d'), "Today's reading", 'Full reading tonight at 7 PM · Faith and Findings + YouTube')
+    title_card(os.path.join(WD, 'td.png'), DAY.strftime('%A, %B %-d'), "Today's reading", 'Read along in the Community Covenant app · Faith and Findings + YouTube')
     still(os.path.join(WD, 'td.png'), 5, os.path.join(WD, 'td.mp4')); seg(os.path.join(WD, 'td.mp4'), "Today's snippet")
     for i, s in enumerate(sn):
         nv = os.path.join(WD, 'sn%d.mp4' % i); norm(fetch(s['ref']), nv); segs.append((nv, dur(nv)))
@@ -237,7 +237,7 @@ tgt = max(600, 3 * 3600 - used - 40); k = 0
 while tgt > 30:
     now = sum(x[1] for x in segs); chunk = min(tgt, max(60, NEXT_AD[0] - now))
     B, tb = reels_block('reelsB%d' % k, chunk); seg(B, 'Wisdom Reels'); tgt -= tb; k += 1
-title_card(os.path.join(WD, 'end.png'), 'Thank you for reading with us', 'Community Covenant', 'covenant.crispusmundo.com · Subscribe @CommunityCovenantApp · Faith and Findings Forum on Facebook · Live again tomorrow 5 AM ET')
+title_card(os.path.join(WD, 'end.png'), 'Thank you for reading with us', 'Community Covenant', 'covenant.crispusmundo.com · Subscribe @CommunityCovenantApp · Faith and Findings Forum on Facebook · New programs all day, every day')
 still(os.path.join(WD, 'end.png'), 30, os.path.join(WD, 'end.mp4')); seg(with_song(os.path.join(WD, 'end.mp4')), 'Closing')
 concat([s[0] for s in segs], 'program.mp4')
 T = dur('program.mp4'); ST['last'] = str(DAY)
