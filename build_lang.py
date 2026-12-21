@@ -153,6 +153,14 @@ def reels_until(t_end, tag):
 # ---- 1) welcome + reels (~45 min)
 # Dec 16 2026: her drum at the start of every program, and one of our own songs under the closing card.
 OUR_SONGS = ['flute-drum-birds-wind.mp3', 'settling-mix.mp3', 'hand-drum-birds-wind.mp3']
+try: MJ = json.load(open('music.json'))  # Dec 21 2026: her approved songs (Our Music Catalog)
+except Exception: MJ = {'opening': OUR_SONGS, 'closing': OUR_SONGS}
+OUR_SONGS = MJ.get('closing') or OUR_SONGS
+def opening_music(png, secs=35):
+    f = MJ.get('opening') or OUR_SONGS; p = '%s/assets/streamsafe/%s' % (CC, f[DAY.toordinal() % len(f)])
+    a = os.path.join(WD, 'open_music.m4a'); o = os.path.join(WD, 'open_music.mp4')
+    run(['ffmpeg', '-y', '-v', 'error', '-i', p, '-t', str(secs), '-af', 'loudnorm=I=-18:TP=-2,afade=t=in:d=1.5,afade=t=out:st=%d:d=4' % (secs - 4), '-ar', '48000', '-ac', '2', '-c:a', 'aac', a])
+    still(png, secs, o, a, 0.0); return o
 def drum_under(v, vol=0.45):
     d = fetch('stream-intro:Wisdom_Reels_Drum.mp3'); o = v[:-4] + '_drum.mp4'; t = dur(v)
     run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', d, '-filter_complex',
@@ -165,6 +173,7 @@ def with_song(v):
          '[1:a]atrim=0:%.2f,asetpts=N/SR/TB,loudnorm=I=-18:TP=-2,aresample=48000,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t, max(0.1, t - 4)),
          '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, o])
     return o
+_ip = os.path.join(WD, 'intro_m.png'); title_card(_ip, 'Community Covenant', L['intro'][1] if len(L['intro']) > 1 else '', ''); seg(opening_music(_ip), 'Opening music (approved song)')
 seg(card('intro', L['intro'], 8, L['intro_say']), 'Welcome')  # Dec 21 2026: no starting drum (gives her a headache)
 # Dec 21 2026: her direction: lead with OUR SERIES (drama with comedy) to keep people watching, short Wisdom Reels
 # breaks (no music) between episodes. Spanish/French have the series dubbed; Swahili keeps the reels.
