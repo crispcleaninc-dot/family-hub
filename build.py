@@ -175,6 +175,14 @@ def seg(path, label):
     prog.append(dict(at=round(sum(s[1] for s in segs), 1), what=label)); segs.append((path, dur(path)))
 # Dec 16 2026: her drum at the start of every program, and one of our own songs under the closing card.
 OUR_SONGS = ['flute-drum-birds-wind.mp3', 'settling-mix.mp3', 'hand-drum-birds-wind.mp3']
+try: MJ = json.load(open('music.json'))  # Dec 21 2026: her approved songs (Our Music Catalog)
+except Exception: MJ = {'opening': OUR_SONGS, 'closing': OUR_SONGS}
+OUR_SONGS = MJ.get('closing') or OUR_SONGS
+def opening_music(png, secs=35):
+    f = MJ.get('opening') or OUR_SONGS; p = '%s/assets/streamsafe/%s' % (CC, f[DAY.toordinal() % len(f)])
+    a = os.path.join(WD, 'open_music.m4a'); o = os.path.join(WD, 'open_music.mp4')
+    run(['ffmpeg', '-y', '-v', 'error', '-i', p, '-t', str(secs), '-af', 'loudnorm=I=-18:TP=-2,afade=t=in:d=1.5,afade=t=out:st=%d:d=4' % (secs - 4), '-ar', '48000', '-ac', '2', '-c:a', 'aac', a])
+    still(png, secs, o, a, 0.0); return o
 def drum_under(v, vol=0.45):
     d = fetch('stream-intro:Wisdom_Reels_Drum.mp3'); o = v[:-4] + '_drum.mp4'; t = dur(v)
     run(['ffmpeg', '-y', '-v', 'error', '-i', v, '-i', d, '-filter_complex',
@@ -192,6 +200,7 @@ def with_song(v):
 title_card(os.path.join(WD, 'intro.png'), 'Community Covenant', 'You are not alone', 'Scripture read aloud · read along at covenant.crispusmundo.com')
 intro = os.path.join(WD, "intro.mp4"); still(os.path.join(WD, 'intro.png'), 5, intro)
 ID = dur(intro)
+seg(opening_music(os.path.join(WD, 'intro.png')), 'Opening music (approved song)')
 FR = [r for r in R if r.get('founder') and os.path.exists('%s/assets/reels-founder/%d.mp3' % (CC, r['i']))]
 hk = ST.get('hook', 0); hook_parts = []
 for j in range(2 if FR else 0):
