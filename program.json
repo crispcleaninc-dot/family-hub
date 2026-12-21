@@ -1,0 +1,101 @@
+{
+ "date": "2026-12-21",
+ "seconds": 10811.475021,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 12.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2721.5,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2733.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 2809.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 3632.1,
+   "what": "Recap"
+  },
+  {
+   "at": 3637.1,
+   "what": "Recap: Cover to Cover \u00b7 Day 2"
+  },
+  {
+   "at": 4382.4,
+   "what": "Recap: Cover to Cover \u00b7 Day 3"
+  },
+  {
+   "at": 5378.0,
+   "what": "Recap: Cover to Cover \u00b7 Day 4"
+  },
+  {
+   "at": 6085.2,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 6099.1,
+   "what": "Recap: Cover to Cover \u00b7 Day 5"
+  },
+  {
+   "at": 7027.5,
+   "what": "Community Covenant \u00b7 how to join"
+  },
+  {
+   "at": 7039.6,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8117.5,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8128.9,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 8204.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10781.4,
+   "what": "Closing"
+  }
+ ],
+ "recap": [
+  {
+   "air": "2026-11-23",
+   "series": "Cover to Cover",
+   "title": "Day 2",
+   "ref": "cc-redo:Day02_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-24",
+   "series": "Cover to Cover",
+   "title": "Day 3",
+   "ref": "cc-redo:Day03_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-25",
+   "series": "Cover to Cover",
+   "title": "Day 4",
+   "ref": "cc-redo:Day04_Reading_Drama.mp4"
+  },
+  {
+   "air": "2026-11-26",
+   "series": "Cover to Cover",
+   "title": "Day 5",
+   "ref": "cc-redo:Day05_Reading_Drama.mp4"
+  }
+ ],
+ "snippets": []
+}
