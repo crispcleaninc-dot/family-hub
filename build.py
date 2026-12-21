@@ -133,16 +133,8 @@ def reels_block(name, target):
         png = os.path.join(WD, 'r%d.png' % r['i']); reel_card(r, png); secs = round(dur(v) + 3.2, 2)
         o = os.path.join(WD, '%s_%03d.mp4' % (name, len(parts))); still(png, secs, o, v); parts.append(o); t += secs
     ST['reel'] = k % len(R); raw = os.path.join(WD, name + '_raw.mp4'); concat(parts, raw)
-    # settling music bed under the voices
-    bl = os.path.join(WD, name + '_bed.txt'); n = 0; tt = 0.0; lines = []
-    while tt < t + 5:
-        m = mus[(ST['mus'] + n) % len(mus)]; p = '%s/assets/streamsafe/%s' % (CC, m['file']); lines.append("file '%s'\n" % os.path.abspath(p)); tt += dur(p); n += 1
-    ST['mus'] = (ST['mus'] + n) % len(mus); open(bl, 'w').write(''.join(lines)); bed = os.path.join(WD, name + '_bed.wav')
-    run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', bl, '-t', str(t), '-ar', '48000', '-ac', '2', bed])
-    out = os.path.join(WD, name + '.mp4')
-    run(['ffmpeg', '-y', '-v', 'error', '-i', raw, '-i', bed, '-filter_complex',
-         '[1:a]volume=0.14,afade=t=in:d=3,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t - 4),
-         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, out])
+    # Dec 21 2026: NO music bed under the voices (she hates the music that was playing under the lives).
+    out = raw
     return out, t
 
 ADS = [
@@ -195,12 +187,22 @@ def with_song(v):
          '[1:a]atrim=0:%.2f,asetpts=N/SR/TB,loudnorm=I=-18:TP=-2,aresample=48000,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=4[b];[0:a][b]amix=inputs=2:duration=first:normalize=0[a]' % (t, max(0.1, t - 4)),
          '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, o])
     return o
-_ir = fetch("stream-intro:Community_Covenant_Intro_drum.mp4"); _ic = os.path.join(WD, "intro_clean.mp4")  # Dec 16 2026: her drum intro replaces Clean Soul
-run(["ffmpeg", "-y", "-v", "error", "-i", _ir, "-vf", "delogo=x=1150:y=1018:w=340:h=44", "-c:a", "copy", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", _ic])  # no on-screen AI text (her Dec 13 rule)
-intro = os.path.join(WD, "intro.mp4"); norm(_ic, intro)
+# Dec 21 2026: NO starting music (her rule: the starting drum gives her a headache). The program opens on a strong
+# moment in HER voice (founder-voice Wisdom Reels, words on screen, no music under them), then a quiet welcome card.
+title_card(os.path.join(WD, 'intro.png'), 'Community Covenant', 'You are not alone', 'Scripture read aloud · read along at covenant.crispusmundo.com')
+intro = os.path.join(WD, "intro.mp4"); still(os.path.join(WD, 'intro.png'), 5, intro)
 ID = dur(intro)
+FR = [r for r in R if r.get('founder') and os.path.exists('%s/assets/reels-founder/%d.mp3' % (CC, r['i']))]
+hk = ST.get('hook', 0); hook_parts = []
+for j in range(2 if FR else 0):
+    r = FR[(hk + j) % len(FR)]; v = '%s/assets/reels-founder/%d.mp3' % (CC, r['i'])
+    png = os.path.join(WD, 'hook%d.png' % j); reel_card(r, png); o = os.path.join(WD, 'hook%d.mp4' % j)
+    still(png, round(dur(v) + 2.5, 2), o, v, 0.3); hook_parts.append(o)
+ST['hook'] = (hk + 2) % max(1, len(FR))
+if hook_parts:
+    hook = os.path.join(WD, 'hook.mp4'); concat(hook_parts, hook); seg(hook, 'Opening Word')
 seg(intro, 'Welcome · Community Covenant')
-tgt = 3600 - ID - 6; k = 0
+tgt = 3600 - sum(x[1] for x in segs) - 6; k = 0
 while tgt > 30:
     now = sum(x[1] for x in segs); chunk = min(tgt, max(60, NEXT_AD[0] - now))
     A, ta = reels_block('reelsA%d' % k, chunk); seg(A, 'Wisdom Reels'); tgt -= ta; k += 1
