@@ -27,12 +27,23 @@ a.tile .go{margin-left:auto;font-size:1.4rem;color:var(--brand2);flex:none}
 .badge.e{background:#fde2e2;color:var(--bad)}
 .btn{border:0;border-radius:12px;padding:12px 14px;font-size:1rem;font-weight:600;background:var(--accent);color:#fff;width:100%}
 .note{font-size:.8rem;color:var(--muted);text-align:center;margin:16px 0}
+.fix{background:var(--brand);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.fix label{display:block;font-weight:700;font-size:1.2rem;margin-bottom:8px}.fix form{display:flex;gap:8px}
+.fix input{flex:1;min-width:0;font:inherit;padding:14px;border:0;border-radius:12px}.fix form button{border:0;border-radius:12px;background:var(--accent);color:#14232b;font:inherit;font-weight:700;padding:0 18px}
+.fix .q{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.fix .q a{background:#ffffff22;border:1px solid #ffffff55;color:#fff;text-decoration:none;border-radius:999px;padding:10px 14px;font-weight:600;font-size:.95rem}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
 <header><h1>🛠️ Crispus Diagnostics</h1><p>Crisp Cares Environmental Services · field tools</p></header>
 <main>
+  <div class="fix">
+    <label for="sayIn">What’s wrong?</label>
+    <form id="sayF"><input id="sayIn" placeholder="Sink stopper, no heat, blinds…" autocomplete="off"><button>Find it</button></form>
+    <div class="q">
+      <a href="../maintenance/#say=sink%20stopper">🚰 Sink stopper</a><a href="../maintenance/#say=slow%20sink%20clog">🚰 Slow drain</a><a href="field/#go=fn">🔥 No heat</a><a href="field/#go=ac">❄️ AC not cooling</a><a href="field/#go=rf">🧊 Cooler or freezer warm</a><a href="../maintenance/#say=outlet%20no%20power">⚡ Outlet dead</a><a href="../maintenance/#say=blinds">🪟 Blinds</a><a href="../maintenance/#say=deadbolt%20lock">🚪 Lock</a>
+    </div>
+  </div>
   <a class="tile" href="../maintenance/">
     <div class="ic">🏢</div>
     <div><b>Property Maintenance &amp; Grounds</b><span>Work orders, move-in walks, step-by-step how-tos with videos, private unit key. Works offline.</span><div id="woBadge"></div></div>
@@ -48,6 +59,7 @@ a.tile .go{margin-left:auto;font-size:1.4rem;color:var(--brand2);flex:none}
   <div class="note">Crispus Diagnostics · one home for all diagnostic tools</div>
 </main>
 <script>
+document.getElementById('sayF').onsubmit=function(e){ e.preventDefault(); var t=document.getElementById('sayIn').value.trim(); if(t) location.href='../maintenance/#say='+encodeURIComponent(t); };
 (function(){ try{ var d=JSON.parse(localStorage.getItem('pmg_data_v1')||'null'); if(!d) return;
   var open=d.orders.filter(function(o){return !o.archived && o.status!=='done';}), e=open.filter(function(o){return o.pri==='E';}).length;
   document.getElementById('woBadge').innerHTML='<span class="badge">'+open.length+' open</span> '+(e?'<span class="badge e">'+e+' emergency</span>':'');
