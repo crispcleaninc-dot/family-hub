@@ -1,0 +1,3 @@
+x3_b fail0 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+x3_b fail1 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+x3_b ok schnell
