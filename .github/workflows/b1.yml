@@ -1,38 +1,14 @@
-name: wwm-s3
-on: { push: { branches: [wwm-s3] } }
+name: wwm-s3r
+on: { push: { branches: [wwm-s3r] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm103", "k": "en0", "p": 0, "np": 2}, {"ep": "wwm103", "k": "en0", "p": 1, "np": 2}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
-  edge:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm103", "l": "en"}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm103", "s": "x3_a"}, {"ep": "wwm103", "s": "x3_b"}, {"ep": "wwm103", "s": "x3_c"}, {"ep": "wwm103", "s": "x3_d"}, {"ep": "wwm103", "s": "x3_e"}, {"ep": "wwm103", "s": "x3_f"}, {"ep": "wwm103", "s": "x3_g"}, {"ep": "wwm103", "s": "x3_h"}, {"ep": "wwm103", "s": "x3_i"}, {"ep": "wwm103", "s": "x3_j"}, {"ep": "wwm103", "s": "x3_k"}, {"ep": "wwm103", "s": "x3_l"}]} }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm103", "s": "x3_e"}, {"ep": "wwm103", "s": "x3_j"}, {"ep": "wwm103", "s": "x3_k"}, {"ep": "wwm103", "s": "x3_i"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: git fetch -q origin b2-wwm-s1-refs && git archive FETCH_HEAD out | tar -x -C /tmp && cp -n /tmp/out/*.webp ep/refs/ || true
-      - run: pip install -q gradio_client pillow; SEED=2626 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
+      - run: pip install -q gradio_client pillow; SEED=4141 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -42,7 +18,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm103", "s": "x3_a"}, {"ep": "wwm103", "s": "x3_b"}, {"ep": "wwm103", "s": "x3_c"}, {"ep": "wwm103", "s": "x3_d"}, {"ep": "wwm103", "s": "x3_e"}, {"ep": "wwm103", "s": "x3_f"}, {"ep": "wwm103", "s": "x3_g"}, {"ep": "wwm103", "s": "x3_h"}, {"ep": "wwm103", "s": "x3_i"}, {"ep": "wwm103", "s": "x3_j"}, {"ep": "wwm103", "s": "x3_k"}, {"ep": "wwm103", "s": "x3_l"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm103", "s": "x3_e"}, {"ep": "wwm103", "s": "x3_j"}, {"ep": "wwm103", "s": "x3_k"}, {"ep": "wwm103", "s": "x3_i"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
