@@ -114,8 +114,14 @@ def norm(src, out):
           "[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a2]" % (W, H, W, H, W, H, FPS))
     run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-filter_complex', fc, '-map', '[v]', '-map', '[a2]', *VENC, *AENC, out])
 def fetch(ref):
-    br, p = ref.split(':', 1); out = os.path.join(WD, 'src_' + p.replace('/', '_'))
-    if not os.path.exists(out): run(['curl', '-sfL', '-o', out, FH + br + '/' + p])
+    br, p = ref.split(':', 1); out = os.path.join(WD, 'src_' + br + '_' + p.replace('/', '_').replace('+', '_'))
+    if not os.path.exists(out):
+        if '+' in p:  # a file saved in split parts: download each part and join them in order
+            with open(out + '.tmp', 'wb') as fo:
+                for q in p.split('+'):
+                    run(['curl', '-sfL', '-o', out + '.part', FH + br + '/' + q]); fo.write(open(out + '.part', 'rb').read()); os.remove(out + '.part')
+            os.rename(out + '.tmp', out)
+        else: run(['curl', '-sfL', '-o', out, FH + br + '/' + p])
     return out
 def concat(parts, out):
     lst = out + '.txt'; open(lst, 'w').write(''.join("file '%s'\n" % os.path.abspath(p) for p in parts))
@@ -200,7 +206,8 @@ def with_song(v):
 title_card(os.path.join(WD, 'intro.png'), 'Community Covenant', 'You are not alone', 'Scripture read aloud · read along at covenant.crispusmundo.com')
 intro = os.path.join(WD, "intro.mp4"); still(os.path.join(WD, 'intro.png'), 5, intro)
 ID = dur(intro)
-seg(opening_music(os.path.join(WD, 'intro.png')), 'Opening music (approved song)')
+# Dec 22 2026: her order for the morning: Wisdom Reels first, then the complete series movies with our short stories
+# and films, a little music at the end. No music at the start.
 FR = [r for r in R if r.get('founder') and os.path.exists('%s/assets/reels-founder/%d.mp3' % (CC, r['i']))]
 hk = ST.get('hook', 0); hook_parts = []
 for j in range(2 if FR else 0):
@@ -211,35 +218,60 @@ ST['hook'] = (hk + 2) % max(1, len(FR))
 if hook_parts:
     hook = os.path.join(WD, 'hook.mp4'); concat(hook_parts, hook); seg(hook, 'Opening Word')
 seg(intro, 'Welcome · Community Covenant')
-# Dec 21 2026: her direction: the lives are built around OUR SERIES (captivating drama with comedy) to keep people
-# watching, not Wisdom Reels alone. Each cycle: a series episode (title card, no music) then a short Wisdom Reels
-# break (her voices, no music), with subscribe breaks every 45 min. Newest episodes first, then the rest of the shows.
+import movies
+# 1) Wisdom Reels first (her voices, no music under them), about 25 minutes after the opening Word.
+B, tb = reels_block('reelsA', 25 * 60); seg(B, 'Wisdom Reels')
+# 2) Complete series movies (every part back to back, part cards between, no breaks inside a movie), each followed by
+#    one or two of our short stories/films. Newest aired series episodes (The Unseen War, Auntie Bisi, The Broken Hedge)
+#    lead the films pool so the day's new episode still airs.
+END_AT = 3 * 3600 - 160
+MV = [m for m in movies.MOVIES if m['air'] < str(DAY)]
 SER = [x for x in json.load(open('series.json')) if x['lang'] == 'en' and x['air'] <= str(DAY)]
 SER.sort(key=lambda x: x['air'], reverse=True)
 fresh = [x for x in SER if x['air'] >= str(DAY - dt.timedelta(1))]
-older = [x for x in SER if x not in fresh] + [c for c in catalog.C if c['air'] < str(DAY) and c['series'] != 'Hebrew Word Study']
-mi = ST.get('mix', 0) % max(1, len(older)); pool = fresh + older[mi:] + older[:mi]
-pick, k, used_refs = [], 0, set()
-END_AT = 3 * 3600 - 40
-for c in pool:
-    if sum(x[1] for x in segs) >= END_AT - 120: break
+FL = list(movies.FILMS)
+fi = ST.get('film', 0) % max(1, len(FL)); films = fresh + FL[fi:] + FL[:fi]
+pick, used_refs, nm, nf = [], set(), 0, 0
+def play_item(c, label_top, label_big, sub, ad_ok=True):
+    try: src = fetch(c)
+    except Exception: return False
+    i = len(pick); png = os.path.join(WD, 'ct%d.png' % i); title_card(png, label_top, label_big, sub)
+    tc = os.path.join(WD, 'ct%d.mp4' % i); still(png, 4, tc)
+    if ad_ok: seg(tc, '%s · %s' % (label_top, label_big))
+    else: prog.append(dict(at=round(sum(x[1] for x in segs), 1), what='%s · %s' % (label_top, label_big))); segs.append((tc, dur(tc)))
+    nv = os.path.join(WD, 'rv%d.mp4' % i); norm(src, nv); segs.append((nv, dur(nv))); pick.append(dict(series=label_top, title=label_big, ref=c))
+    return True
+def left(): return END_AT - sum(x[1] for x in segs)
+mi = ST.get('movie', 0) % max(1, len(MV))
+order = MV[mi:] + MV[:mi]
+for m in order:
+    if left() < 15 * 60: break
+    n = len(m['parts'])
+    # series opening card (subscribe break may come before it, never inside the movie)
+    png = os.path.join(WD, 'mv%d.png' % nm); title_card(png, 'The complete series', m['series'], 'All %d parts, back to back · Community Covenant' % n)
+    mvc = os.path.join(WD, 'mv%d.mp4' % nm); still(png, 6, mvc); seg(mvc, 'Complete series · ' + m['series'])
+    for k2, (pt, ref) in enumerate(m['parts'], 1):
+        play_item(ref, m['series'], 'Part %d of %d · %s' % (k2, n, pt), 'Keep watching · Community Covenant', ad_ok=False)
+    nm += 1; ST['movie'] = (MV.index(m) + 1) % len(MV)
+    for _ in range(2):
+        while films and (films[0]['ref'] in used_refs): films.pop(0)
+        if not films or left() < 8 * 60: break
+        c = films.pop(0); used_refs.add(c['ref'])
+        if play_item(c['ref'], c['series'], c['title'], 'Keep watching · Community Covenant'): nf += 1
+        if c in FL: ST['film'] = (FL.index(c) + 1) % len(FL)
+# 3) fill what is left with more films, then Wisdom Reels
+while films and left() > 8 * 60:
+    c = films.pop(0)
     if c['ref'] in used_refs: continue
-    try: src = fetch(c['ref'])
-    except Exception: continue
-    used_refs.add(c['ref']); i = len(pick); pick.append(c)
-    png = os.path.join(WD, 'ct%d.png' % i); title_card(png, c['series'], c['title'], 'Keep watching · Community Covenant')
-    tc = os.path.join(WD, 'ct%d.mp4' % i); still(png, 4, tc); seg(tc, '%s · %s' % (c['series'], c['title']))
-    nv = os.path.join(WD, 'rv%d.mp4' % i); norm(src, nv); segs.append((nv, dur(nv)))
-    if c in older: ST['mix'] = (older.index(c) + 1) % max(1, len(older))
-    left = END_AT - sum(x[1] for x in segs)
-    if left > 60:
-        B, tb = reels_block('reelsM%d' % k, min(180, left)); seg(B, 'Wisdom Reels'); k += 1
-left = END_AT - sum(x[1] for x in segs)
-while left > 30:
-    B, tb = reels_block('reelsB%d' % k, min(600, left)); seg(B, 'Wisdom Reels'); k += 1; left -= tb
+    used_refs.add(c['ref'])
+    if play_item(c['ref'], c['series'], c['title'], 'Keep watching · Community Covenant') and c in FL: ST['film'] = (FL.index(c) + 1) % len(FL)
+k = 0
+while left() > 30:
+    B, tb = reels_block('reelsB%d' % k, min(600, left())); seg(B, 'Wisdom Reels'); k += 1
 sn = []
 title_card(os.path.join(WD, 'end.png'), 'Thank you for reading with us', 'Community Covenant', 'covenant.crispusmundo.com · Subscribe @CommunityCovenantApp · Faith and Findings Forum on Facebook · New programs all day, every day')
-still(os.path.join(WD, 'end.png'), 30, os.path.join(WD, 'end.mp4')); seg(with_song(os.path.join(WD, 'end.mp4')), 'Closing')
+# a little music at the end: our approved song under the closing card, about two and a half minutes
+still(os.path.join(WD, 'end.png'), 150, os.path.join(WD, 'end.mp4')); seg(with_song(os.path.join(WD, 'end.mp4')), 'Closing music')
 concat([s[0] for s in segs], 'program.mp4')
 T = dur('program.mp4'); ST['last'] = str(DAY)
 json.dump(ST, open('state.json', 'w')); json.dump(dict(date=str(DAY), seconds=T, chapters=prog, recap=pick, snippets=sn), open('program.json', 'w'), indent=1)
