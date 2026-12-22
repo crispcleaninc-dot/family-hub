@@ -4,10 +4,10 @@ import sys, os, re, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, '/home/claude/war')
 from ser_eps import E
-import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6
+import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps
 import kv
 ep = sys.argv[1]; S = E[ep]; LG = os.environ.get('LG', 'en')
-W6 = S['n'] >= 36  # week 6+: animated intro, big 1-3 word center captions, one color grade, angel flashes
+W6 = S['n'] >= 36 or S['series'] == 'wwm'  # week 6+: animated intro, big 1-3 word center captions, one color grade, angel flashes
 FONTS = '/home/claude/war/fonts'
 REPO = '/tmp/b4'; B = f'/tmp/uwo/{ep}'; W = f'/tmp/uwr/{ep}_{LG}'
 for d in ('img', 'mot', 'voice'): os.makedirs(f'{B}/{d}', exist_ok=True)
@@ -71,7 +71,10 @@ for r in rows:
         for c in ch:
             cd = d * len(c) / tot; caps.append((acc, acc + cd, c, 'K' if ref else 'N', ref)); acc += cd
     t += d + (0.8 if ref else 0.35 if spk != 'N' else 0.5)
-VREF = next((r[3][2:] for r in rows if isinstance(r[3], str)), None)
+VEND = t
+if S['series'] == 'wwm':  # last line plays over its own shot, then a clean end card
+    segs.append((cur, s0, t + 0.3)); cur = 'END'; s0 = t + 0.3; t = t + 3.8
+VREF = next((r[3][2:] for r in rows if isinstance(r[3], str)), None) if S['series'] != 'wwm' else None
 if VREF and cur == 'END':
     # turn the first 3.5 s of the end card into a full-screen verse card
     e0 = s0; segs.append(('VERSE', e0, e0 + 3.5)); cur = 'END'; s0 = e0 + 3.5
@@ -90,8 +93,9 @@ subprocess.run(['ffmpeg', '-y', '-v', 'error', *ins, '-filter_complex', fc, '-ma
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-stream_loop', '-1', '-i', f'{W}/mus1.wav', '-t', f'{TOT:.2f}',
                 '-af', f'afade=t=in:d=1.5,afade=t=out:st={TOT - 2:.2f}:d=2', f'{W}/mus.wav'], check=True)
 mv = 0.36 if S['series'] == 'com' else 0.32
+VOL = f"volume='{mv}*gte(t,{VEND:.2f})':eval=frame" if S['series'] == 'wwm' else f'volume={mv}'  # wwm: no music under the voices, only after the last line
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{W}/mus.wav', '-i', f'{W}/voice.wav', '-filter_complex',
-                f'[0:a]volume={mv}[m];[1:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[md];'
+                f'[0:a]{VOL}[m];[1:a]asplit[v1][v2];[m][v1]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=500[md];'
                 '[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
                 '-map', '[a]', '-ar', '48000', '-ac', '2', '-t', f'{TOT:.2f}', f'{W}/audio.wav'], check=True)
 
