@@ -5,7 +5,7 @@ Rows: (id, shot, speaker, (en, fr, es)) or (id, shot, speaker, 'V:<KJV ref>') or
 Speaker N = narrator (her F5 voice in English). Others are character voices."""
 
 BISI = "a heavyset Nigerian auntie in her sixties wearing a bright orange and purple ankara wrapper dress and a tall matching gele headwrap, reading glasses low on her nose"
-DEVIL = "a skinny comedic devil, a thin pale-skinned man with slicked-back black hair, a narrow face and a sly toothy grin, wearing a shiny red suit, with two curved black horns and a thin pointed red tail"
+DEVIL = "the devil as a smooth deceiver, a polished bald dark-skinned man with a neatly trimmed black beard, two short black ram horns curling back from his temples, a sleek black tailored suit with a blood-red pocket square, cold calm eyes and a quiet smug expression"
 FUN = ", warm lighting, lighthearted comedic moment, cinematic film still, photorealistic, highly detailed, vertical 9:16 composition, no text, no logos"
 VBIB = ", ancient Israel in the wilderness around 1400 BC, long-sleeved robes, hands hidden in wide sleeves, epic biblical film still, photorealistic, highly detailed, vertical 9:16 composition, no text, no lettering, no logos, no wristwatch, no bracelet, no modern objects"
 DRAMA = ", Lagos Nigeria, cinematic film still, moody dramatic lighting, photorealistic, highly detailed, vertical 9:16 composition, no text, no logos"

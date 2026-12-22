@@ -17,7 +17,8 @@ TOBI2 = "a thin worn-out Nigerian young man about twenty-four with faded bleache
 FOLAKE = "a proud Nigerian woman in her fifties with a short gray afro, wearing a purple lace blouse and gold earrings"
 CHAINS = "a dark shadowy figure made of black smoke with faint ember eyes, holding heavy black iron chains"
 ANGEL = "a towering warrior angel in full gleaming white and gold armor with great white wings and a sword of light, face calm and stern"
-CHARS = {'bisi': [BISI], 'devil': [DEVIL], 'mama': [MAMA], 'emeka': [EMEKA], 'ada': [ADA], 'chidi': [CHIDI], 'amaka': [AMAKA],
+DEVILC = "the devil as a silver-tongued gentleman, an older man with a lean face and silver swept-back hair, long black horns curving back, gold eyes with slit pupils, a burgundy velvet suit, holding a black cane with a serpent-head handle"
+CHARS = {'devilc': [DEVILC], 'bisi': [BISI], 'devil': [DEVIL], 'mama': [MAMA], 'emeka': [EMEKA], 'ada': [ADA], 'chidi': [CHIDI], 'amaka': [AMAKA],
          'tobi': [TOBI, TOBI2], 'folake': [FOLAKE], 'angel': [ANGEL]}
 VOICES['en']['F'] = ('en-ZA-LeahNeural', '-6%', '-2Hz'); VOICES['fr']['F'] = ('fr-FR-VivienneMultilingualNeural', '-6%', '-2Hz'); VOICES['es']['F'] = ('es-ES-ElviraNeural', '-6%', '-2Hz')
 MOTION = {}  # shot -> motion prompt (default chosen by mk_ser)
