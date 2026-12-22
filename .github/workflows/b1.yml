@@ -4,7 +4,7 @@ permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm101", "s": "w1_a"}, {"ep": "wwm101", "s": "w1_k"}]} }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm101", "s": "w1_b"}, {"ep": "wwm101", "s": "w1_c"}, {"ep": "wwm101", "s": "w1_f"}, {"ep": "wwm101", "s": "w1_l"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: git fetch -q origin b2-wwm-s1-refs && git archive FETCH_HEAD out | tar -x -C /tmp && cp -n /tmp/out/*.webp ep/refs/ || true
@@ -18,7 +18,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm101", "s": "w1_a"}, {"ep": "wwm101", "s": "w1_b"}, {"ep": "wwm101", "s": "w1_c"}, {"ep": "wwm101", "s": "w1_k"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm101", "s": "w1_b"}, {"ep": "wwm101", "s": "w1_c"}, {"ep": "wwm101", "s": "w1_f"}, {"ep": "wwm101", "s": "w1_l"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
