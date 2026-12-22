@@ -43,21 +43,25 @@ def kontext(src, prompt, seed):
     return False
 seed = int(os.environ.get('SEED', '2626'))
 done = False
-if refs and all(os.path.exists(f'ep/refs/{k}.webp') for k in refs):
-    who = 'this exact person' if len(refs) == 1 else 'these exact people (left to right as shown)'
-    kp = (f"Keep the exact same face, skin tone, hairstyle, body and clothing of {who}. Create a brand new cinematic photograph of them in a new scene: "
-          f"{p}. Replace the whole background. Natural lighting, photorealistic{NEG}")
-    for a in range(2):
-        if kontext(canvas(refs), kp, seed + a): done = True; break
-        time.sleep(30)
-elif refs: log.append(f'missing refs {refs}')
-if not done:
-    for a in range(4):
-        try: c = Client("black-forest-labs/FLUX.1-schnell"); break
-        except Exception as e: log.append('client ' + str(e)[:150]); time.sleep(20)
-    for a in range(3):
-        try:
-            r = c.predict(prompt=p + NEG, seed=seed + a, randomize_seed=False, width=w, height=h, num_inference_steps=4, api_name="/infer")
-            save_cover(r[0] if isinstance(r, (list, tuple)) else r); log.append(sid + ' ok schnell' + (' (NO REF)' if refs else '')); done = True; break
-        except Exception as e: log.append(f'{sid} fail{a} {str(e)[:150]}'); time.sleep(40)
+ROUNDS = int(os.environ.get('ROUNDS', '1'))
+for rnd in range(ROUNDS):
+  if done: break
+  if rnd: log.append(f'round {rnd}: waiting for GPU quota'); time.sleep(420)
+  if refs and all(os.path.exists(f'ep/refs/{k}.webp') for k in refs):
+      who = 'this exact person' if len(refs) == 1 else 'these exact people (left to right as shown)'
+      kp = (f"Keep the exact same face, skin tone, hairstyle, body and clothing of {who}. Create a brand new cinematic photograph of them in a new scene: "
+            f"{p}. Replace the whole background. Natural lighting, photorealistic{NEG}")
+      for a in range(2):
+          if kontext(canvas(refs), kp, seed + a): done = True; break
+          time.sleep(30)
+  elif refs: log.append(f'missing refs {refs}')
+  if not done and (not refs or rnd == ROUNDS - 1):  # keep the reference face unless this is the last chance
+      for a in range(4):
+          try: c = Client("black-forest-labs/FLUX.1-schnell"); break
+          except Exception as e: log.append('client ' + str(e)[:150]); time.sleep(20)
+      for a in range(3):
+          try:
+              r = c.predict(prompt=p + NEG, seed=seed + a, randomize_seed=False, width=w, height=h, num_inference_steps=4, api_name="/infer")
+              save_cover(r[0] if isinstance(r, (list, tuple)) else r); log.append(sid + ' ok schnell' + (' (NO REF)' if refs else '')); done = True; break
+          except Exception as e: log.append(f'{sid} fail{a} {str(e)[:150]}'); time.sleep(40)
 open(f'out/log_img_{sid}.txt', 'w').write('\n'.join(log)); print('\n'.join(log))
