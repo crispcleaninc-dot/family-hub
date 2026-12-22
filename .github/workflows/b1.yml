@@ -1,13 +1,47 @@
-name: wwm-s1b
-on: { push: { branches: [wwm-s1b] } }
+name: wwm-s2
+on: { push: { branches: [wwm-s2] } }
 permissions: { contents: write }
 jobs:
-  img:
+  f5:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm101", "s": "w1_a"}, {"ep": "wwm101", "s": "w1_k"}]} }
+    timeout-minutes: 140
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm102", "k": "en0", "p": 0, "np": 2}, {"ep": "wwm102", "k": "en0", "p": 1, "np": 2}, {"ep": "mtx101", "k": "en0", "p": 0, "np": 2}, {"ep": "mtx101", "k": "en0", "p": 1, "np": 2}]} }
     steps:
       - uses: actions/checkout@v4
-      - run: git fetch -q origin b2-wwm-s1-refs && git archive FETCH_HEAD out | tar -x -C /tmp && cp -n /tmp/out/*.webp ep/refs/ || true
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
+  edge:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm102", "l": "en"}, {"ep": "mtx101", "l": "en"}]} }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
+  refs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client pillow; python3 ep/refgen.py || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-wwm-s2-refs && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-wwm-s2-refs
+  img:
+    needs: refs
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm102", "s": "w2_a"}, {"ep": "wwm102", "s": "w2_b"}, {"ep": "wwm102", "s": "w2_c"}, {"ep": "wwm102", "s": "w2_e"}, {"ep": "wwm102", "s": "w2_f"}, {"ep": "wwm102", "s": "w2_g"}, {"ep": "wwm102", "s": "w2_h"}, {"ep": "wwm102", "s": "w2_i"}, {"ep": "wwm102", "s": "w2_j"}, {"ep": "wwm102", "s": "w2_k"}, {"ep": "wwm102", "s": "w2_l"}, {"ep": "mtx101", "s": "x1_a"}, {"ep": "mtx101", "s": "x1_b"}, {"ep": "mtx101", "s": "x1_c"}, {"ep": "mtx101", "s": "x1_d"}, {"ep": "mtx101", "s": "x1_e"}, {"ep": "mtx101", "s": "x1_f"}, {"ep": "mtx101", "s": "x1_g"}, {"ep": "mtx101", "s": "x1_h"}, {"ep": "mtx101", "s": "x1_i"}, {"ep": "mtx101", "s": "x1_j"}]} }
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin b2-wwm-s2-refs && git archive FETCH_HEAD out | tar -x -C /tmp && cp -n /tmp/out/*.webp ep/refs/ || true
       - run: pip install -q gradio_client pillow; SEED=2626 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
       - if: always()
         run: |
@@ -18,7 +52,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm101", "s": "w1_a"}, {"ep": "wwm101", "s": "w1_k"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm102", "s": "w2_a"}, {"ep": "wwm102", "s": "w2_b"}, {"ep": "wwm102", "s": "w2_c"}, {"ep": "wwm102", "s": "w2_e"}, {"ep": "wwm102", "s": "w2_f"}, {"ep": "wwm102", "s": "w2_g"}, {"ep": "wwm102", "s": "w2_h"}, {"ep": "wwm102", "s": "w2_i"}, {"ep": "wwm102", "s": "w2_j"}, {"ep": "wwm102", "s": "w2_k"}, {"ep": "wwm102", "s": "w2_l"}, {"ep": "mtx101", "s": "x1_a"}, {"ep": "mtx101", "s": "x1_b"}, {"ep": "mtx101", "s": "x1_c"}, {"ep": "mtx101", "s": "x1_d"}, {"ep": "mtx101", "s": "x1_e"}, {"ep": "mtx101", "s": "x1_f"}, {"ep": "mtx101", "s": "x1_g"}, {"ep": "mtx101", "s": "x1_h"}, {"ep": "mtx101", "s": "x1_i"}, {"ep": "mtx101", "s": "x1_j"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
