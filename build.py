@@ -228,7 +228,7 @@ END_AT = 3 * 3600 - 160
 MV = [m for m in movies.MOVIES if m['air'] < str(DAY)]
 SER = [x for x in json.load(open('series.json')) if x['lang'] == 'en' and x['air'] <= str(DAY)]
 SER.sort(key=lambda x: x['air'], reverse=True)
-fresh = [x for x in SER if x['air'] >= str(DAY - dt.timedelta(1))]
+fresh = sorted([x for x in SER if x['air'] >= str(DAY - dt.timedelta(1))], key=lambda x: (x['air'], x['series']))  # oldest first, so Ep 3 plays before Ep 4
 FL = list(movies.FILMS)
 fi = ST.get('film', 0) % max(1, len(FL)); films = fresh + FL[fi:] + FL[:fi]
 pick, used_refs, nm, nf = [], set(), 0, 0
