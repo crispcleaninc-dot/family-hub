@@ -2,15 +2,32 @@ name: live-lang
 on:
   push:
     branches: [live-lang]
+  workflow_dispatch:   # started every day by daily-programs.yml on main
 permissions:
   contents: write
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { jobs: "${{ steps.p.outputs.jobs }}" }
+    steps:
+      - id: p
+        run: |
+          # a push builds the list in PUSH_JOBS; the daily run builds tomorrow's es/fr/sw, skipping any already built
+          PUSH_JOBS='["es 2026-12-23", "fr 2026-12-23", "sw 2026-12-23", "es 2026-12-24", "fr 2026-12-24", "sw 2026-12-24"]'
+          if [ "${{ github.event_name }}" = push ]; then echo "jobs=$PUSH_JOBS" >> $GITHUB_OUTPUT; exit 0; fi
+          T=$(TZ=America/New_York date -d tomorrow +%F); J=""
+          for L in es fr sw; do
+            git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}.git" "live-out-$L-$T" >/dev/null || J="$J\"$L $T\","
+          done
+          echo "jobs=[${J%,}]" >> $GITHUB_OUTPUT; echo "building: [${J%,}]"
   build:
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      matrix: { job: ["es 2026-12-23", "fr 2026-12-23", "sw 2026-12-23", "es 2026-12-24", "fr 2026-12-24", "sw 2026-12-24"] }
+      matrix: { job: "${{ fromJSON(needs.plan.outputs.jobs) }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
