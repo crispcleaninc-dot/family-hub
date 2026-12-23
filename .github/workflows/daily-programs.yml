@@ -1,0 +1,18 @@
+name: daily-programs
+# Every day, build TOMORROW's Community Covenant live programs so the YouTube Live Runner
+# on her computer always has something new: 3 English (live-build) + Spanish, French, Swahili (live-lang).
+# Each build skips programs that already exist. Also startable by hand from the Actions tab.
+on:
+  schedule:
+    - cron: "23 16 * * *"   # 11:23 AM Eastern (12:23 PM in summer), leaves the whole afternoon to build
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh workflow run live.yml --ref live-build -R ${{ github.repository }}
+          gh workflow run lang.yml --ref live-lang -R ${{ github.repository }}
