@@ -1,0 +1,141 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.4.1+cpu
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Put it on your home screen. On an iPhone, tap Share, then Add to Home Screen. On an Android, tap the three dots, then Install app.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:28<00:00, 268.24s/it]100%|██████████| 1/1 [04:28<00:00, 268.24s/it]
+h3 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Scroll down to, Our apps. Everything you need opens from right there.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:24<00:00, 204.99s/it]100%|██████████| 1/1 [03:24<00:00, 204.99s/it]
+h6 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Open it from the Family Hub, and type the pin I gave you. You only see your own page.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:43<00:00, 223.81s/it]100%|██████████| 1/1 [03:43<00:00, 223.81s/it]
+s2 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Then do your chores, and check them off.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [02:54<00:00, 174.17s/it]100%|██████████| 1/1 [02:54<00:00, 174.17s/it]
+s5 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Open your number fifty six app. Tap, Admin login, and type the pin.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:23<00:00, 203.08s/it]100%|██████████| 1/1 [03:23<00:00, 203.08s/it]
+r2 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 To make it automatic, open your Gmail on a computer, go to Settings, then Forwarding, and add that address. I'll get the code and give it to you.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:51<00:00, 291.17s/it]100%|██████████| 1/1 [04:51<00:00, 291.17s/it]
+r5 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 I see the same page you see, so I'll know who wrote, what you sent, and what comes next.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:51<00:00, 231.74s/it]100%|██████████| 1/1 [03:51<00:00, 231.74s/it]
+r8 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Then text me, so I can approve you as the Youth Founder.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:12<00:00, 192.31s/it]100%|██████████| 1/1 [03:12<00:00, 192.31s/it]
+f3 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Then write down three to five adults who could be on the board. I handle the filings, the money, and the signatures.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:22<00:00, 262.60s/it]100%|██████████| 1/1 [04:22<00:00, 262.60s/it]
+f6 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Next, open Scheduled tasks. Open the School and Chores update, and turn on, Require this computer.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:00<00:00, 240.75s/it]100%|██████████| 1/1 [04:00<00:00, 240.75s/it]
+c3 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Passwords, keys, and approvals are mine. If it asks for one, stop, and call me over.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:47<00:00, 227.62s/it]100%|██████████| 1/1 [03:47<00:00, 227.62s/it]
+c6 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Type in a problem from your homework, or tap, Talk with me, and say it out loud.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:39<00:00, 219.01s/it]100%|██████████| 1/1 [03:39<00:00, 219.01s/it]
+m3 ok
