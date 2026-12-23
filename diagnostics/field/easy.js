@@ -15,6 +15,7 @@
   function vis(el) { return el && el.offsetParent !== null && el.innerText.trim(); }
   function text() {
     var v = document.querySelector('.view.on'), out = []; if (!v) return '';
+    var bw = v.querySelector('#blw .bw'); if (vis(bw)) { var c = bw.cloneNode(true); c.querySelectorAll('.msg,label,.bn').forEach(function (e) { e.remove(); }); return Array.prototype.map.call(c.children, function (e) { return e.textContent; }).join('. ').replace(/[^\x20-\x7E°–—’Ω½¼]/g, '').slice(0, 1800); }
     ['#fdiag', '#fdone', '#rf-faults', '#ch-faults', '#faults'].forEach(function (q) { var e = v.querySelector(q); if (vis(e)) out.push(e.innerText); });
     if (!out.length) { var s = v.querySelector('.step.active'); if (vis(s)) out.push(s.innerText.replace('Yes — next', '').replace('No — stops here', '') + '. Tap yes, or no.'); }
     if (!out.length) v.querySelectorAll('.ck').forEach(function (e) { if (vis(e) && !e.querySelector('input').checked) out.push(e.innerText); });
