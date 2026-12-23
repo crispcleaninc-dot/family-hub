@@ -1,0 +1,31 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.4.1+cpu
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Start with homework. Check off each assignment after you turn it in.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:17<00:00, 257.79s/it]100%|██████████| 1/1 [04:17<00:00, 257.79s/it]
+s3 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   It started under a picture online. Two girls I barely knew decided I was the problem. Comments turned into messages, messages turned into I know where you stay. 
+gen_text 0 Sign back in and open the Launch tab. There are ten steps. Step one, the name, is yours.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:42<00:00, 282.90s/it]100%|██████████| 1/1 [04:42<00:00, 282.90s/it]
+f4 ok
