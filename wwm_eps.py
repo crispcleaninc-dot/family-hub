@@ -131,7 +131,7 @@ ser_eps6.MOTION.update({
 
 # ======== The religious crowd, then and now: Pharisees, Sadducees, Bereans, Hypocrites (Dec 23 2026) ========
 # Minis (~3 min). Each pairs a first-century scene with a modern-day one. Deep-dive (15 min) versions build on these pictures later.
-PHARISEE = "a first-century Pharisee, a bearded Jewish man in fine white and blue robes with a prayer shawl with long tassels and a small black leather scripture box strapped to his forehead"
+PHARISEE = "a first-century Pharisee, a bearded Jewish man in fine white and blue robes with a prayer shawl with long tassels and a small black leather scripture box strapped to his forehead, long woven sleeves covering his wrists, no wristwatch, no jewelry"
 JESUS = "a man in a simple off-white robe and brown mantle, shown from behind or in profile, face not clearly visible"
 ser_eps6.CHARS.update({'pharisee': [PHARISEE]})
 V1 = VOLD('Judea in the first century')
@@ -161,10 +161,10 @@ ep('wwm108', 'wwm', 8, T('The Pharisees'), [
 ], {
  'w8_a': f"{DEVIL} standing behind a tall stack of ancient scrolls and rule books in a dim stone hall, smirking at the camera" + VUNSEEN,
  'w8_b': f"{PHARISEE} standing in the stone courts of the temple in Jerusalem, holding a scroll, crowds passing" + V1,
- 'w8_c': f"{PHARISEE} standing on a busy street corner with his arms raised in prayer while people stop and stare" + V1,
- 'w8_d': f"close-up of {PHARISEE} adjusting the large leather scripture box on his forehead in a bronze mirror" + V1,
+ 'w8_c': f"{PHARISEE} standing on a dusty stone street corner of ancient Jerusalem with his arms raised in prayer while townspeople in robes and head coverings stop and stare, stone houses, no modern buildings" + V1,
+ 'w8_d': f"close-up of {PHARISEE}, sleeves covering his wrists, adjusting the large leather scripture box on his forehead in a bronze mirror" + V1,
  'w8_e': f"{DARIUS} kneeling at the altar with his eyes closed while holding up his phone to film himself praying, people watching from the pews" + CHURCH,
- 'w8_f': f"{PHARISEE} carefully counting tiny sprigs of mint and cumin seeds on a stone table, while a poor widow and a hungry child wait ignored behind him" + V1,
+ 'w8_f': f"{PHARISEE} carefully counting tiny sprigs of mint and cumin seeds on a stone table, while a poor widow in a ragged mantle and a hungry child wait ignored behind him, everyone in ancient robes, no modern objects" + V1,
  'w8_g': f"{PHARISEE} standing tall in the temple court, chin raised, praying loudly with his eyes open, looking down at a man behind him" + V1,
  'w8_h': "a humble tax collector in a plain grey robe standing far back by a temple pillar, head bowed, beating his chest, tears on his face" + V1,
  'w8_i': f"{DEVILC} leaning on his serpent cane in the shadows of a temple pillar, smiling with satisfaction" + VUNSEEN,
@@ -200,12 +200,12 @@ ep('wwm109', 'wwm', 9, T('The Sadducees'), [
  'w9_d': "the high priest in a jeweled breastplate and turban seated in the stone council hall, Sadducee priests and temple guards standing around him" + V1,
  'w9_e': f"a smug Sadducee priest counting off seven fingers as he questions {JESUS} in the temple court, a crowd listening" + V1,
  'w9_f': f"{JESUS} answering the Sadducees calmly in the temple court, one hand raised, the priests stunned, crowd leaning in" + V1,
- 'w9_g': f"{MOSES} as a younger shepherd kneeling barefoot before a bush burning with fire that does not consume it, in the desert" + VBIB,
+ 'w9_g': f"a younger Hebrew shepherd with a dark beard in a woven wool robe, kneeling barefoot with his sandals beside him, before a small thorny desert bush wrapped in bright flame yet its green leaves unburned, rocky mountainside" + VBIB,
  'w9_h': f"{DARIUS} at a coffee shop table shrugging and shaking his head while a friend holds a Bible across from him" + HOME.replace('home at night', 'coffee shop by day'),
  'w9_i': f"{DEVILC} watching from behind a dark glass window, leaning on his serpent cane, a cold smile" + VUNSEEN,
- 'w9_j': "the apostle Paul, a bearded man in a simple wool robe, writing a letter by oil lamp in a stone room, intense and earnest" + VOLD('first century Ephesus'),
+ 'w9_j': "the apostle Paul, a bearded man in a simple wool robe with long sleeves covering his wrists, no wristwatch, writing on a parchment scroll with a reed pen by oil lamp in a stone room, intense and earnest" + VOLD('first century Ephesus'),
  'w9_k': "an empty stone tomb at dawn with the round stone rolled away and folded linen inside, golden sunlight pouring out, two women in mantles looking in with wonder" + VOLD('a garden outside Jerusalem in the first century'),
- 'w9_l': f"{JADE} on her porch at sunrise looking up at the sky with a hopeful smile, Bible held to her chest" + HOME.replace('at night', 'at sunrise'),
+ 'w9_l': f"{JADE} on her front porch at sunrise looking up at the sky with a hopeful smile, a plain black book with no lettering held closed against her chest, trees behind her, no cars" + HOME.replace('at night', 'at sunrise'),
 })
 
 ep('wwm110', 'wwm', 10, T('The Bereans'), [
