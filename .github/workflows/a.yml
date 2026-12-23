@@ -18,4 +18,4 @@ jobs:
           json.dump(R,open('out/asr.json','w'))
           P
           git config user.name v2; git config user.email noreply@anthropic.com
-          git checkout --orphan ff-asr-out && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin ff-asr-out
+          git checkout --orphan ff-asr-out && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin ff-asr-out
