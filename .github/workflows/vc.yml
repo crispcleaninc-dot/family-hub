@@ -1,0 +1,35 @@
+name: ff-vc
+on: { push: { branches: [ff-vc] } }
+permissions: { contents: write }
+jobs:
+  vc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -y -q ffmpeg libsndfile1
+          git clone -q --depth 1 https://github.com/Plachtaa/seed-vc /tmp/sv; cd /tmp/sv
+          pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -viE '^(--|torch|torchvision|torchaudio|gradio|sounddevice|FreeSimpleGUI|triton)' requirements.txt > r.txt; pip install -q -r r.txt || true
+          mkdir -p $GITHUB_WORKSPACE/out
+          for f in $GITHUB_WORKSPACE/in/*.wav; do b=$(basename $f .wav); mkdir -p /tmp/o_$b; python inference.py --source $f --target $GITHUB_WORKSPACE/her.wav --output /tmp/o_$b --diffusion-steps 40 --length-adjust 1.0 --inference-cfg-rate 0.7 --f0-condition False --fp16 False > $GITHUB_WORKSPACE/out/$b.log 2>&1 || true; w=$(ls /tmp/o_$b/*.wav 2>/dev/null | head -1); [ -n "$w" ] && cp "$w" $GITHUB_WORKSPACE/out/$b.wav; done
+      - run: |
+          pip install -q "av<14" faster-whisper || true
+          python - <<'P' || true
+          import json
+          from faster_whisper import WhisperModel
+          import librosa
+          m=WhisperModel('small.en',device='cpu',compute_type='int8'); R={}
+          for n,f in (('src','in/t1.wav'),('vc','out/t1.wav')):
+              try:
+                  x,_=librosa.load(f,sr=16000); s,_=m.transcribe(x,word_timestamps=True); R[n]=[[round(w.start,2),round(w.end,2),w.word.strip()] for g in s for w in g.words]
+              except Exception as e: R[n]=repr(e)
+          json.dump(R,open('out/asr.json','w'))
+          P
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          mkdir -p out; date > out/done.txt; git checkout --orphan ff-vc-out && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin ff-vc-out
