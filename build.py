@@ -130,6 +130,22 @@ def concat(parts, out):
 R = [r for r in json.load(open(CC + '/tools/share_data.json'))['reels']
      if os.path.exists('%s/assets/reels%s/%d.mp3' % (CC, '-founder' if r.get('founder') else '', r['i'])) or os.path.exists('%s/assets/reels/%d.mp3' % (CC, r['i']))]
 mus = json.load(open(CC + '/assets/streamsafe/streamsafe.json'))['tracks']
+CALM = ['that-zen-moment.mp3', 'perspectives.mp3', 'immersed.mp3', 'heart-of-nowhere.mp3', 'adding-the-sun.mp3']
+def calm_bed(v, out, t):
+    """Voice video v -> out with a calm bed under it, ducked under speech. Tracks crossfade and carry on from block to block."""
+    fs, L, k = [], 0.0, ST.get('calm', 0)
+    while L < t + 6:
+        n = CALM[k % len(CALM)]; k += 1; p = os.path.join(WD, 'calm_' + n[:-4] + '.wav')
+        if not os.path.exists(p):
+            run(['ffmpeg', '-y', '-v', 'error', '-i', '%s/assets/streamsafe/%s' % (CC, n), '-af', 'loudnorm=I=-24:TP=-3:LRA=9,aresample=48000', '-ac', '2', p])
+        fs.append(p); L += dur(p) - (5 if len(fs) > 1 else 0)
+    ST['calm'] = k % len(CALM); a = ['ffmpeg', '-y', '-v', 'error', '-i', v]
+    for p in fs: a += ['-i', p]
+    g, cur = '', '[1:a]'
+    for i in range(2, len(fs) + 1): g += '%s[%d:a]acrossfade=d=5:c1=qsin:c2=qsin[x%d];' % (cur, i, i); cur = '[x%d]' % i
+    g += '%satrim=0:%.2f,afade=t=in:d=2,afade=t=out:st=%.2f:d=4[b];' % (cur, t, max(0.1, t - 4))
+    g += '[0:a]asplit[s][k];[b][k]sidechaincompress=threshold=0.02:ratio=3:attack=60:release=700:knee=4[bd];[s][bd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.85:level=0[a]'
+    run(a + ['-filter_complex', g, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, out]); return out
 def reels_block(name, target):
     parts, t, k = [], 0.0, ST['reel']
     while t < target:
@@ -139,9 +155,9 @@ def reels_block(name, target):
         png = os.path.join(WD, 'r%d.png' % r['i']); reel_card(r, png); secs = round(dur(v) + 3.2, 2)
         o = os.path.join(WD, '%s_%03d.mp4' % (name, len(parts))); still(png, secs, o, v); parts.append(o); t += secs
     ST['reel'] = k % len(R); raw = os.path.join(WD, name + '_raw.mp4'); concat(parts, raw)
-    # Dec 21 2026: NO music bed under the voices (she hates the music that was playing under the lives).
-    out = raw
-    return out, t
+    # Dec 23 2026, her rule: Wisdom Reels are never read without background music. Calm tracks only (no drums),
+    # turned down automatically while the voice is speaking.
+    out = calm_bed(raw, os.path.join(WD, name + '.mp4'), t); return out, t
 
 ADS = [
  ("Like · Subscribe · Ring the bell", "If this Word is blessing you this morning, stop right now and tap Like. Then hit Subscribe. S, U, B, S, C, R, I, B, E. And tap the bell so you never miss the morning Word."),
@@ -207,7 +223,7 @@ title_card(os.path.join(WD, 'intro.png'), 'Community Covenant', 'You are not alo
 intro = os.path.join(WD, "intro.mp4"); still(os.path.join(WD, 'intro.png'), 5, intro)
 ID = dur(intro)
 # Dec 22 2026: her order for the morning: Wisdom Reels first, then the complete series movies with our short stories
-# and films, a little music at the end. No music at the start.
+# and films, a little music at the end.
 FR = [r for r in R if r.get('founder') and os.path.exists('%s/assets/reels-founder/%d.mp3' % (CC, r['i']))]
 hk = ST.get('hook', 0); hook_parts = []
 for j in range(2 if FR else 0):
@@ -215,11 +231,13 @@ for j in range(2 if FR else 0):
     png = os.path.join(WD, 'hook%d.png' % j); reel_card(r, png); o = os.path.join(WD, 'hook%d.mp4' % j)
     still(png, round(dur(v) + 2.5, 2), o, v, 0.3); hook_parts.append(o)
 ST['hook'] = (hk + 2) % max(1, len(FR))
+# Dec 23 2026, her rule: the music we created plays at the beginning and at the end.
+seg(opening_music(os.path.join(WD, 'intro.png'), 30), 'Opening music')
 if hook_parts:
-    hook = os.path.join(WD, 'hook.mp4'); concat(hook_parts, hook); seg(hook, 'Opening Word')
+    hook = os.path.join(WD, 'hook.mp4'); concat(hook_parts, hook); hook = calm_bed(hook, os.path.join(WD, 'hook_m.mp4'), dur(hook)); seg(hook, 'Opening Word')
 seg(intro, 'Welcome · Community Covenant')
 import movies
-# 1) Wisdom Reels first (her voices, no music under them), about 25 minutes after the opening Word.
+# 1) Wisdom Reels first (her voices, calm music under them), about 25 minutes after the opening Word.
 B, tb = reels_block('reelsA', 25 * 60); seg(B, 'Wisdom Reels')
 # 2) Complete series movies (every part back to back, part cards between, no breaks inside a movie), each followed by
 #    one or two of our short stories/films. Newest aired series episodes (The Unseen War, Auntie Bisi, The Broken Hedge)
