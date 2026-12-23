@@ -96,6 +96,22 @@ def reel_t(r):
     shown, said = ref_names(r['ref'])
     return dict(hook=g('hook'), thought=g('thought'), think=g('think'), topic=TR.get('topic:' + (r.get('topic') or ''), ''),
                 verse=verse(r), ref=shown, said=said, ver=VER[0])
+CALM = ['that-zen-moment.mp3', 'perspectives.mp3', 'immersed.mp3', 'heart-of-nowhere.mp3', 'adding-the-sun.mp3']
+def calm_bed(v, out, t):
+    """Voice video v -> out with a calm bed under it, ducked under speech. Tracks crossfade and carry on from block to block."""
+    fs, L, k = [], 0.0, POS.get('calm', DAY.toordinal())
+    while L < t + 6:
+        n = CALM[k % len(CALM)]; k += 1; p = os.path.join(WD, 'calm_' + n[:-4] + '.wav')
+        if not os.path.exists(p):
+            run(['ffmpeg', '-y', '-v', 'error', '-i', '%s/assets/streamsafe/%s' % (CC, n), '-af', 'loudnorm=I=-24:TP=-3:LRA=9,aresample=48000', '-ac', '2', p])
+        fs.append(p); L += dur(p) - (5 if len(fs) > 1 else 0)
+    POS['calm'] = k % len(CALM); a = ['ffmpeg', '-y', '-v', 'error', '-i', v]
+    for p in fs: a += ['-i', p]
+    g, cur = '', '[1:a]'
+    for i in range(2, len(fs) + 1): g += '%s[%d:a]acrossfade=d=5:c1=qsin:c2=qsin[x%d];' % (cur, i, i); cur = '[x%d]' % i
+    g += '%satrim=0:%.2f,afade=t=in:d=2,afade=t=out:st=%.2f:d=4[b];' % (cur, t, max(0.1, t - 4))
+    g += '[0:a]asplit[s][k];[b][k]sidechaincompress=threshold=0.02:ratio=3:attack=60:release=700:knee=4[bd];[s][bd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.85:level=0[a]'
+    run(a + ['-filter_complex', g, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, out]); return out
 def reels_block(name, target):
     parts, t = [], 0.0
     while t < target:
@@ -110,8 +126,8 @@ def reels_block(name, target):
         secs = round(dur(mp3) + 3.0, 2); o = os.path.join(WD, '%s_%03d.mp4' % (name, len(parts)))
         still(png, secs, o, mp3); parts.append(o); t += secs
     raw = os.path.join(WD, name + '_raw.mp4'); concat(parts, raw)
-    # Dec 21 2026: NO music bed under the voices (she hates the music that was playing under the lives).
-    out = raw
+    # Dec 23 2026, her rule: Wisdom Reels are never read without background music (calm, ducked under the voice).
+    out = calm_bed(raw, os.path.join(WD, name + '.mp4'), t)
     return out, t
 # ---- subscribe breaks
 def ad_card(title, path, key):
