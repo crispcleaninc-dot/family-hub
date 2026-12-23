@@ -2,12 +2,13 @@ name: live-build
 on:
   push:
     branches: [live-build]
+  workflow_dispatch:   # started every day by daily-programs.yml on main
 permissions:
   contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -23,6 +24,13 @@ jobs:
           for id in $(python3 -c "import json;print(' '.join(sorted({p for v in json.load(open('photosets.json')).values() for p in v})))"); do
             curl -sfL -o photos/$id.jpg "https://images.unsplash.com/$id?auto=format&fit=crop&q=80&w=1600&fm=jpg"
           done; ls photos | wc -l
+      - name: Pick dates (daily run = tomorrow, 3 English programs; skip any already built)
+        if: github.event_name != 'push'
+        run: |
+          T=$(TZ=America/New_York date -d tomorrow +%F); : > req.txt
+          for s in "" _b _c; do
+            git ls-remote --exit-code --heads origin "live-out-$T$s" >/dev/null || echo "$T$s" >> req.txt
+          done; echo "building:"; cat req.txt
       - run: |
           for D in $(cat req.txt); do
             python3 build.py ${D:0:10} cc
