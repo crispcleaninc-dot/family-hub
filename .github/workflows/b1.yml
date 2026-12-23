@@ -1,0 +1,41 @@
+name: reel-film1
+permissions:
+  contents: write
+jobs:
+  f5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+        - ep: ydu
+          k: en0
+          p: 0
+          np: 3
+        - ep: ydu
+          k: en0
+          p: 1
+          np: 3
+        - ep: ydu
+          k: en0
+          p: 2
+          np: 3
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+    - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
+    - if: always()
+      run: 'git config user.name "v2"; git config user.email "noreply@anthropic.com"
+
+        git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
+
+        '
+'on':
+  push:
+    branches:
+    - reel-film1
