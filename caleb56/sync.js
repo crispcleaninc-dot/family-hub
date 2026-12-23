@@ -10,10 +10,10 @@
   var BACKEND = 'https://script.google.com/macros/s/AKfycbzs6GRRlaUWHeIrAx3PGGT9y_S5X2n9TeoLWHdt4OEeuofmkJytbKTcnF2D-rLbqBMwMA/exec';
   var DBN = 'caleb56-offline', VER = 1;
   var READS = ['boot', 'list', 'publicList', 'publicProfile', 'getProfile', 'getSettings', 'emailSettings', 'galleryData', 'scPhotos', 'scStats', 'scNext',
-    'wholeAthleteHero', 'weightSummary', 'weeklyReport', 'spainInfo', 'spainAdmin', 'opAll', 'ctPublic', 'ctAll', 'ideaList', 'socialGet', 'contentSources', 'upcoming', 'frPublic', 'frGet'];
+    'wholeAthleteHero', 'weightSummary', 'weeklyReport', 'spainInfo', 'spainAdmin', 'opAll', 'ctPublic', 'ctAll', 'ideaList', 'socialGet', 'contentSources', 'upcoming', 'frPublic', 'frGet', 'riStatus'];
   var WRITES = ['add', 'update', 'delete', 'publicAdd', 'spainPledge', 'spainSave', 'spainMark', 'opSave', 'opSettings', 'opUpload', 'saveProfile', 'saveSettings',
     'saveEmailSettings', 'socialSave', 'ctSave', 'ctSaveSettings', 'ctEnter', 'ctSponsorUp', 'ctLeadAdd', 'ctScore', 'iqLog', 'modSet', 'modDelete',
-    'scSaveGraphic', 'galleryUpload'];
+    'scSaveGraphic', 'galleryUpload', 'riReplied'];
   // after a write, which saved read best shows the new state
   var MIRROR = { spainPledge: 'spainInfo', spainSave: 'spainAdmin', spainMark: 'spainAdmin', opSave: 'opAll', opSettings: 'opAll', opUpload: 'opAll',
     ctSave: 'ctAll', ctSaveSettings: 'ctAll', ctLeadAdd: 'ctAll', ctScore: 'ctAll', ctEnter: 'ctPublic', ctSponsorUp: 'ctPublic', socialSave: 'socialGet',

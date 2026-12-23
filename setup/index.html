@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your setup list</title>
+<meta property="og:title" content="Your setup list">
+<meta property="og:description" content="Tap your name. Do your steps. Check them off.">
+<meta name="theme-color" content="#1B2951">
+<link rel="icon" href="../hub-icon-192.png">
+<link rel="apple-touch-icon" href="../hub-apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2951;--gold:#C9A961;--gold-soft:#efe2bf;--paper:#FAF7F0;--card:#fff;--ink:#1c1917;--muted:#5f584e;--line:#e2d8c2;--ok:#15803d;--ok-soft:#dcfce7;--link:#1B2951;--me:#1B2951;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--paper:#0f1424;--card:#18203a;--ink:#f4efe4;--muted:#c2baab;--line:#33406a;--ok:#4ade80;--ok-soft:#123a24;--gold-soft:#3a3220;--link:#e3c67f}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.5 Nunito,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.2;text-wrap:balance}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 60px}
+.hide{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--navy);color:#fff;padding:26px 16px 22px}.top>div{max-width:680px;margin:0 auto}
+.top h1{font-size:30px}.top p{margin:8px 0 0}.due{color:#f0d694;font-weight:900}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.pick button{min-height:104px;border:0;border-radius:18px;background:var(--c);color:#fff;font:800 24px Fraunces,Georgia,serif;cursor:pointer;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.pick small{font:700 15px Nunito,sans-serif}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0;display:flex;align-items:center;gap:12px}
+.bar .t{flex:1;min-width:0}.track{height:10px;border-radius:9px;background:var(--line);overflow:hidden}.track i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:0;border-radius:13px;background:var(--navy);color:#fff;font-weight:900;padding:10px 16px;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:#1B2951}.btn.line{background:none;color:var(--ink);border:2px solid var(--line)}
+h2.day{font-size:22px;margin:28px 0 10px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.task summary{list-style:none;display:flex;gap:12px;align-items:center;padding:14px;cursor:pointer;min-height:64px}.task summary::-webkit-details-marker{display:none}
+.num{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);font-weight:900}
+.done .num{background:var(--ok-soft);color:var(--ok)}.done h3{color:var(--muted)}
+.task h3{font-size:18px}.tag{display:inline-block;font-weight:800;font-size:14px;margin:4px 8px 0 0;color:var(--muted)}
+.tag.m{color:var(--ink);background:var(--gold-soft);border-radius:8px;padding:1px 8px}
+.in{padding:0 14px 16px}.in p{margin:0 0 8px}.in ol{margin:0 0 14px;padding-left:24px}.in li{margin:8px 0}
+code{background:var(--gold-soft);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+video{width:100%;max-height:70vh;border-radius:14px;background:#000;margin:0 0 12px;display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:20px}.box h2{font-size:20px;margin-bottom:6px}.box p{margin:0 0 12px}
+input[type=password]{width:140px;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:13px;background:var(--paper);font-size:18px}
+#say{min-height:24px;font-weight:800;margin-top:10px}
+ul.rules{margin:0;padding-left:22px}ul.rules li{margin:6px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="../samsung-guard.js"></script>
+</head>
+<body>
+<div class="top"><div><h1 id="title">Tap your name</h1><p id="sub">Do your steps and check them off. <span class="due">Everything is due Thursday, December 24.</span></p></div></div>
+<main class="wrap">
+  <div id="home"><div class="pick" id="pick"></div></div>
+  <div id="list" class="hide">
+    <div class="bar"><button class="btn line" id="back" type="button">Back</button><div class="t"><b id="count"></b><div class="track"><i id="fill"></i></div></div></div>
+    <div id="tasks"></div>
+    <div class="box"><h2>Show Mom</h2><p>Text her what you finished today and tomorrow.</p><a class="btn gold" id="sms" href="#">Text Mom my list</a>
+      <div id="syncBox" style="margin-top:16px"><p>Your progress can also show on Mom's School & Chores page. Type your School & Chores PIN once.</p>
+      <form class="row" id="pinForm"><input type="password" inputmode="numeric" id="pin" aria-label="School and Chores PIN" autocomplete="off"><button class="btn" type="submit">Connect</button></form></div>
+      <div id="say" role="status"></div></div>
+    <div class="box"><h2>Rules</h2><ul class="rules"><li>Mom types her own passwords, PINs and keys.</li><li>Don't pay, buy, sign or approve anything.</li><li>If a screen looks different from the steps, take a picture and ask Mom.</li><li>A task marked "Pays" is on the extra-money board. Claim it in School & Chores first so you get paid.</li></ul></div>
+  </div>
+</main>
+<script src="../school/config.js"></script>
+<script src="tasks.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, D = window.SETUP, me = null, timer = null, busy = false, again = false;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var mem = {};
+  function doneMap(k) { if (mem[k]) return mem[k]; try { mem[k] = JSON.parse(get('setup_done_' + k) || '{}'); } catch (e) { mem[k] = {}; } return mem[k]; }
+  function nDone(k) { var d = doneMap(k); return D.kids[k].tasks.filter(function (t) { return d[t.id]; }).length; }
+  function plain(h) { var x = document.createElement('div'); x.innerHTML = h; return x.textContent; }
+  function say(t) { $('say').textContent = t; }
+
+  function home() {
+    me = null; $('home').classList.remove('hide'); $('list').classList.add('hide'); $('title').textContent = 'Tap your name';
+    $('pick').innerHTML = Object.keys(D.kids).map(function (k) { return '<button type="button" style="--c:' + D.kids[k].color + '" data-k="' + k + '">' + k + '<small>' + nDone(k) + ' of ' + D.kids[k].tasks.length + ' done</small></button>'; }).join('');
+    $('pick').querySelectorAll('button').forEach(function (b) { b.onclick = function () { location.hash = b.dataset.k; }; });
+  }
+  function bodyOf(t) {
+    var v = t.video && D.videos[t.video];
+    return '<div class="in"><p>' + t.why + '</p>' + (v ? '<video controls playsinline preload="metadata" poster="' + v[1].replace('.mp4', '.jpg') + '" src="' + v[1] + '" aria-label="' + v[0] + '" onerror="this.style.display=\'none\'"></video>' : '') +
+      '<ol>' + t.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol><div class="row">' +
+      (t.link ? '<a class="btn gold" href="' + t.link[1] + '" target="_blank" rel="noopener">' + t.link[0] + '</a>' : '') +
+      '<button class="btn" type="button" data-done="' + t.id + '"></button>' + ('speechSynthesis' in window ? '<button class="btn line" type="button" data-read="' + t.id + '">Read it to me</button>' : '') + '</div></div>';
+  }
+  function open(k) {
+    me = k; var kid = D.kids[k]; $('home').classList.add('hide'); $('list').classList.remove('hide');
+    $('title').textContent = k + '\u2019s list'; say(''); $('pin').value = '';
+    var n = 0, h = '<p style="margin:16px 0 0">' + kid.intro + '</p>';
+    [['today', 'Today, Wednesday'], ['tomorrow', 'Tomorrow, Thursday']].forEach(function (d) {
+      h += '<h2 class="day">' + d[1] + '</h2>' + kid.tasks.filter(function (t) { return t.day === d[0]; }).map(function (t) { n++;
+        return '<details class="task" id="t-' + t.id + '"><summary><span class="num" data-n="' + n + '">' + n + '</span><div><h3>' + t.title + '</h3>' + (t.mom ? '<span class="tag m">With Mom</span>' : '') + (t.video ? '<span class="tag">Has a video</span>' : '') + (t.pay ? '<span class="tag">Pays</span>' : '') + '</div></summary>' + bodyOf(t) + '</details>'; }).join('');
+    });
+    $('tasks').innerHTML = h;
+    $('tasks').querySelectorAll('[data-done]').forEach(function (b) { b.onclick = function () { var m = doneMap(me), id = b.dataset.done; if (m[id]) delete m[id]; else m[id] = 1; put('setup_done_' + me, JSON.stringify(m)); paint(); if (m[id]) { var el = $('t-' + id); el.open = false; el.querySelector('summary').focus(); } queue(); }; });
+    $('tasks').querySelectorAll('[data-read]').forEach(function (b) { b.onclick = function () {
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+      var t = kid.tasks.filter(function (x) { return x.id === b.dataset.read; })[0];
+      [t.title].concat(t.steps.map(function (s, i) { return 'Step ' + (i + 1) + '. ' + plain(s); })).forEach(function (s) { var u = new SpeechSynthesisUtterance(s); u.rate = .92; speechSynthesis.speak(u); }); }; });
+    paint(); $('syncBox').classList.toggle('hide', !!get('setup_pin_' + k)); window.scrollTo(0, 0);
+  }
+  function paint() {
+    var kid = D.kids[me], m = doneMap(me), n = nDone(me), all = kid.tasks.length;
+    kid.tasks.forEach(function (t) { var el = $('t-' + t.id), s = el.querySelector('.num'); el.classList.toggle('done', !!m[t.id]); s.textContent = m[t.id] ? '\u2713' : s.dataset.n; s.setAttribute('aria-label', m[t.id] ? 'Done' : 'Step ' + s.dataset.n); el.querySelector('[data-done]').textContent = m[t.id] ? 'Not done yet' : 'I did this'; });
+    $('count').textContent = n + ' of ' + all + ' done'; $('fill').style.width = Math.round(100 * n / all) + '%';
+    var left = kid.tasks.filter(function (t) { return !m[t.id]; }).map(function (t) { return t.title; }), did = kid.tasks.filter(function (t) { return m[t.id]; }).map(function (t) { return t.title; });
+    $('sms').href = 'sms:?&body=' + encodeURIComponent('Mom, this is ' + me + '. I finished ' + n + ' of ' + all + '.' + (did.length ? '\nDone: ' + did.join('; ') + '.' : '') + (left.length ? '\nStill to do: ' + left.join('; ') + '.' : ''));
+  }
+  /* One line per child on School & Chores ("Setup list: 3 of 8 done"), so Mom sees it there. Goes through the same private PIN relay. */
+  function relay(pin, action, x) { return fetch(window.SCHOOL_RELAY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action, pin: pin }, x || {})) }).then(function (r) { return r.json(); }); }
+  function queue() { clearTimeout(timer); if (get('setup_pin_' + me)) timer = setTimeout(function () { send(me); }, 1500); }
+  async function send(k) {
+    if (busy) { again = true; return; } busy = true;
+    try {
+      var pin = get('setup_pin_' + k), r = await relay(pin, 'get');
+      if (!r.ok) throw new Error(r.error === 'bad_pin' ? 'That PIN did not work.' : 'Could not reach Mom\u2019s page.');
+      if (r.role !== 'kid' || r.kid !== k) throw new Error('That PIN is not ' + k + '\u2019s.');
+      var n = nDone(k), all = D.kids[k].tasks.length, title = 'Setup list: ' + n + ' of ' + all + ' done';
+      var old = (r.data.added || []).filter(function (h) { return /^Setup list:/.test(h.title); });
+      if (!(old.length === 1 && old[0].title === title)) {
+        var a = await relay(pin, 'addHw', { title: title, cls: 'Mom\u2019s list', due: D.due }); if (!a.ok) throw new Error('Not saved. Try again.');
+        var mine = a.added.filter(function (h) { return h.title === title; }).pop();
+        for (var i = 0; i < old.length; i++) await relay(pin, 'delHw', { id: old[i].id });
+        if (n === all && mine) await relay(pin, 'doneHw', { id: mine.id, done: true });
+      }
+      say('Mom can see your progress.'); if (me === k) $('syncBox').classList.add('hide');
+    } catch (e) { if (/PIN/.test(e.message)) { try { localStorage.removeItem('setup_pin_' + k); } catch (x) {} $('syncBox').classList.remove('hide'); say(e.message); } else say('No connection. Your checks are saved on this phone.'); }
+    busy = false; if (again) { again = false; send(k); }
+  }
+  $('pinForm').onsubmit = function (e) { e.preventDefault(); var p = $('pin').value.trim(); if (!p) return; put('setup_pin_' + me, p); $('pin').value = ''; say('Connecting...'); send(me); };
+  $('back').onclick = function () { location.hash = ''; };
+  function route() { if ('speechSynthesis' in window) speechSynthesis.cancel(); var h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if (h === 'carrie') h = 'carey'; var k = Object.keys(D.kids).filter(function (x) { return x.toLowerCase() === h; })[0]; if (k) open(k); else home(); }
+  window.addEventListener('hashchange', route); route();
+})();
+</script>
+</body>
+</html>
