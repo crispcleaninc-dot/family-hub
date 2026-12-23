@@ -38,5 +38,5 @@ jobs:
             git config --global user.name "Claude"; git config --global user.email "noreply@anthropic.com"
             ( cd out && git init -q -b live-out-$D && git add -A && git commit -qm "live program $D" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" live-out-$D ) 
             rm -rf out/.git work program.mp4
-            git add state.json && git commit -qm "state after $D" && git push -q origin HEAD:live-build
+            git add state.json && git commit -qm "state after $D [skip ci]" && for i in 1 2 3; do git pull -q --rebase origin live-build && git push -q origin HEAD:live-build && break; sleep 10; done || echo "state not saved after $D (build kept)"
           done
