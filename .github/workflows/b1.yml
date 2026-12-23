@@ -1,5 +1,5 @@
-name: wwm-s3
-on: { push: { branches: [wwm-s3] } }
+name: wwm-rel
+on: { push: { branches: [wwm-rel] } }
 permissions: { contents: write }
 jobs:
   f5:
