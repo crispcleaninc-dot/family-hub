@@ -1,0 +1,2 @@
+w4_d fail0 No GPU was available after 60s. Authenticate with a Hugging Face token to get a higher priority in ZeroGPU queues - https://huggingface.co/settings/to
+w4_d ok schnell
