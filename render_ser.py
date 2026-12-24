@@ -59,7 +59,7 @@ t = 0.3; voice = []; caps = []; segs = []; cur = None; s0 = 0.0; last_shot = Non
 for r in rows:
     lid, shot, spk = r[0], r[1], r[2]; text = en(r); ref = r[3][2:] if isinstance(r[3], str) else None
     a = load(f'{B}/voice/{LG}_{lid}.wav', f'{lid}'); d = len(a) / SR
-    seg_id = 'TITLE' if lid == 'n0' else 'END' if lid == 'n9' else shot
+    seg_id = 'TITLE' if lid == 'n0' else 'END' if (lid == 'n9' and S['series'] not in ('wwm', 'mtx')) else shot
     if seg_id != cur:
         if cur is not None: t += 0.3; segs.append((cur, s0, t))
         cur = seg_id; s0 = t
