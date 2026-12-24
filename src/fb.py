@@ -1,6 +1,7 @@
 import cards as C, subprocess, json, sys, re
 from PIL import Image, ImageDraw, ImageFont
 W,H=1080,1920; P=lambda s:ImageFont.truetype(C.POPM,s); new=lambda:Image.new('RGBA',(W,H),(0,0,0,0))
+import os; AO=os.environ.get('AO')
 class Film:
     def __init__(s,k,E):
         s.k,s.E=k,E; s.T=[0]
@@ -59,7 +60,12 @@ class Film:
         g.append(''.join(f'[m{i}]' for i in range(len(music)))+f'amix=inputs={len(music)}:normalize=0:duration=longest,apad=whole_dur={s.END},atrim=0:{s.END}[mus]')
         g.append('[amb]asplit[am1][am2];[nar]asplit[na1][na2];[am2]highpass=f=200[k1];[na2][k1]amix=inputs=2:normalize=0[key];[mus][key]sidechaincompress=threshold=0.03:ratio=5:attack=40:release=600[mud]')
         g.append(f'[na1][am1][mud]amix=inputs=3:normalize=0:duration=first,atrim=0:{s.END},afade=t=out:st={s.END-1.5}:d=1.5,alimiter=limit=0.89:level=0[aout]')
+        if AO:
+            g=[x for x in g if not re.match(r'\[(\d+:v|s|v|c|o)',x)]
         open(f'g{s.k}.txt','w').write(re.sub(r'(?<![0-9])\.(?=[0-9])','0.',';\n'.join(g)))
         cmd+=['-filter_complex_script',f'g{s.k}.txt','-map','[vout]','-map','[aout]','-t',str(s.END),'-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart',f'tmp{s.k}.mp4']
+        if AO:
+            i=cmd.index('-map'); cmd=cmd[:i]+['-map','[aout]','-t',str(s.END),'-c:a','pcm_s16le',f'ao{s.k}.wav']
+            subprocess.run(cmd,check=True); subprocess.run(['ffmpeg','-y','-v','error','-i',out,'-i',f'ao{s.k}.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',f'tmp{s.k}.mp4'],check=True); subprocess.run(['mv',f'tmp{s.k}.mp4',out],check=True); return
         subprocess.run(cmd,check=True); subprocess.run(['mv',f'tmp{s.k}.mp4',out],check=True)
 CTA='/home/claude/ydv/en_n6.wav'

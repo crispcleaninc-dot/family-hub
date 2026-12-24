@@ -6,4 +6,5 @@ import subprocess,os
 os.makedirs('pcm',exist_ok=True)
 for q,p in list(wv.items()):
     o=f'pcm/{f}_{l}_{q}.wav'; subprocess.run(['ffmpeg','-y','-v','error','-i',p,'-ac','1','-ar','48000','-c:a','pcm_s16le',o],check=True); wv[q]=o
+wv['cta']=f'cta_{l}.wav'
 make(f'{f}{l}',f,l,SECS[f],f'{OUT[f]}_{l.upper()}_v1.mp4',wv,W)
