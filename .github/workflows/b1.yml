@@ -14,7 +14,7 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm104", "s": "w4_b"}, {"ep": "wwm104", "s": "w4_e"}, {"ep": "wwm104", "s": "w4_f"}, {"ep": "wwm104", "s": "w4_g"}, {"ep": "wwm105", "s": "w5_b"}, {"ep": "wwm105", "s": "w5_l"}, {"ep": "wwm106", "s": "w6_c"}, {"ep": "wwm106", "s": "w6_d"}, {"ep": "wwm107", "s": "w7_b"}, {"ep": "wwm107", "s": "w7_c"}, {"ep": "wwm107", "s": "w7_g"}, {"ep": "wwm107", "s": "w7_l"}]} }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm104", "s": "w4_b"}, {"ep": "wwm104", "s": "w4_e"}, {"ep": "wwm104", "s": "w4_f"}, {"ep": "wwm104", "s": "w4_g"}, {"ep": "wwm105", "s": "w5_b"}, {"ep": "wwm105", "s": "w5_d"}, {"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm105", "s": "w5_l"}, {"ep": "wwm106", "s": "w6_c"}, {"ep": "wwm106", "s": "w6_d"}, {"ep": "wwm107", "s": "w7_b"}, {"ep": "wwm107", "s": "w7_c"}, {"ep": "wwm107", "s": "w7_g"}, {"ep": "wwm107", "s": "w7_l"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: true
@@ -28,7 +28,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm104", "s": "w4_b"}, {"ep": "wwm104", "s": "w4_e"}, {"ep": "wwm104", "s": "w4_f"}, {"ep": "wwm104", "s": "w4_g"}, {"ep": "wwm105", "s": "w5_b"}, {"ep": "wwm105", "s": "w5_l"}, {"ep": "wwm106", "s": "w6_c"}, {"ep": "wwm106", "s": "w6_d"}, {"ep": "wwm107", "s": "w7_b"}, {"ep": "wwm107", "s": "w7_c"}, {"ep": "wwm107", "s": "w7_g"}, {"ep": "wwm107", "s": "w7_l"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm104", "s": "w4_b"}, {"ep": "wwm104", "s": "w4_e"}, {"ep": "wwm104", "s": "w4_f"}, {"ep": "wwm104", "s": "w4_g"}, {"ep": "wwm105", "s": "w5_b"}, {"ep": "wwm105", "s": "w5_d"}, {"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm105", "s": "w5_l"}, {"ep": "wwm106", "s": "w6_c"}, {"ep": "wwm106", "s": "w6_d"}, {"ep": "wwm107", "s": "w7_b"}, {"ep": "wwm107", "s": "w7_c"}, {"ep": "wwm107", "s": "w7_g"}, {"ep": "wwm107", "s": "w7_l"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
