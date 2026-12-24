@@ -1,0 +1,22 @@
+name: reel-ml
+on: { push: { branches: [reel-ml] } }
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, max-parallel: 18, matrix: {"include": [{"f": "f1", "l": "es"}, {"f": "f1", "l": "fr"}, {"f": "f1", "l": "sw"}, {"f": "f2", "l": "es"}, {"f": "f2", "l": "fr"}, {"f": "f2", "l": "sw"}, {"f": "f3", "l": "es"}, {"f": "f3", "l": "fr"}, {"f": "f3", "l": "sw"}, {"f": "f4", "l": "es"}, {"f": "f4", "l": "fr"}, {"f": "f4", "l": "sw"}, {"f": "f5", "l": "es"}, {"f": "f5", "l": "fr"}, {"f": "f5", "l": "sw"}, {"f": "cta", "l": "es"}, {"f": "cta", "l": "fr"}, {"f": "cta", "l": "sw"}]} }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q ffmpeg libsndfile1; pip install -q edge-tts; F=${{ matrix.f }} L=${{ matrix.l }} python gen/tts.py
+      - run: |
+          git clone -q --depth 1 https://github.com/Plachtaa/seed-vc /tmp/sv; cd /tmp/sv
+          pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -viE '^(--|torch|torchvision|torchaudio|gradio|sounddevice|FreeSimpleGUI|triton)' requirements.txt > r.txt; pip install -q -r r.txt || true
+          for f in $GITHUB_WORKSPACE/out/*.wav; do b=$(basename $f .wav); case $b in d*) continue;; esac; mkdir -p /tmp/o_$b; python inference.py --source $f --target $GITHUB_WORKSPACE/her.wav --output /tmp/o_$b --diffusion-steps 30 --length-adjust 1.0 --inference-cfg-rate 0.7 --f0-condition False --fp16 False > /tmp/$b.log 2>&1 || tail -5 /tmp/$b.log; w=$(ls /tmp/o_$b/*.wav 2>/dev/null | head -1); [ -n "$w" ] && cp "$w" $GITHUB_WORKSPACE/out/vc_$b.wav; done
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          mkdir -p out; date > out/done.txt; B=rml-${{ matrix.f }}-${{ matrix.l }}; git checkout --orphan $B && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin $B
