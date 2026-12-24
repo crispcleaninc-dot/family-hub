@@ -1,11 +1,11 @@
-name: ts-ep1
-on: { push: { branches: [ts-ep1] } }
+name: ts-ep1b
+on: { push: { branches: [ts-ep1b] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "ts1", "k": "en0", "p": 0, "np": 9}, {"ep": "ts1", "k": "en0", "p": 1, "np": 9}, {"ep": "ts1", "k": "en0", "p": 2, "np": 9}, {"ep": "ts1", "k": "en0", "p": 3, "np": 9}, {"ep": "ts1", "k": "en0", "p": 4, "np": 9}, {"ep": "ts1", "k": "en0", "p": 5, "np": 9}, {"ep": "ts1", "k": "en0", "p": 6, "np": 9}, {"ep": "ts1", "k": "en0", "p": 7, "np": 9}, {"ep": "ts1", "k": "en0", "p": 8, "np": 9}]} }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "ts1b", "k": "en0", "p": 0, "np": 4}, {"ep": "ts1b", "k": "en0", "p": 1, "np": 4}, {"ep": "ts1b", "k": "en0", "p": 2, "np": 4}, {"ep": "ts1b", "k": "en0", "p": 3, "np": 4}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -16,31 +16,3 @@ jobs:
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
-  img:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ts1", "s": "p1"}, {"ep": "ts1", "s": "p2"}, {"ep": "ts1", "s": "p3"}, {"ep": "ts1", "s": "p4"}, {"ep": "ts1", "s": "p5"}, {"ep": "ts1", "s": "p6"}, {"ep": "ts1", "s": "p7"}, {"ep": "ts1", "s": "p8"}, {"ep": "ts1", "s": "q2"}, {"ep": "ts1", "s": "q3"}, {"ep": "ts1", "s": "q4"}, {"ep": "ts1", "s": "q5"}, {"ep": "ts1", "s": "q6"}, {"ep": "ts1", "s": "q7"}, {"ep": "ts1", "s": "r1"}, {"ep": "ts1", "s": "r2"}, {"ep": "ts1", "s": "r3"}, {"ep": "ts1", "s": "r4"}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - run: mkdir -p ep/refs
-      - run: pip install -q gradio_client pillow; SEED=2626 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-img-${{ matrix.s }}
-  i2v:
-    needs: img
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 4, matrix: {"include": [{"ep": "ts1", "s": "p1"}, {"ep": "ts1", "s": "p2"}, {"ep": "ts1", "s": "p3"}, {"ep": "ts1", "s": "p4"}, {"ep": "ts1", "s": "p5"}, {"ep": "ts1", "s": "p6"}, {"ep": "ts1", "s": "p7"}, {"ep": "ts1", "s": "p8"}, {"ep": "ts1", "s": "q2"}, {"ep": "ts1", "s": "q3"}, {"ep": "ts1", "s": "q4"}, {"ep": "ts1", "s": "q5"}, {"ep": "ts1", "s": "q6"}, {"ep": "ts1", "s": "q7"}, {"ep": "ts1", "s": "r1"}, {"ep": "ts1", "s": "r2"}, {"ep": "ts1", "s": "r3"}, {"ep": "ts1", "s": "r4"}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: |
-          mkdir -p img; git fetch -q origin b2-${{ matrix.ep }}-img-${{ matrix.s }} && git archive FETCH_HEAD out | tar -x -C img --strip-components=1 || true
-          pip install -q gradio_client; EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/i2v.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-mot-${{ matrix.s }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-mot-${{ matrix.s }}
