@@ -1,11 +1,11 @@
-name: ff-ep3
-on: { push: { branches: [ff-ep3] } }
+name: ff-ep4
+on: { push: { branches: [ff-ep4] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "ff3", "k": "en0", "p": 0, "np": 8}, {"ep": "ff3", "k": "en0", "p": 1, "np": 8}, {"ep": "ff3", "k": "en0", "p": 2, "np": 8}, {"ep": "ff3", "k": "en0", "p": 3, "np": 8}, {"ep": "ff3", "k": "en0", "p": 4, "np": 8}, {"ep": "ff3", "k": "en0", "p": 5, "np": 8}, {"ep": "ff3", "k": "en0", "p": 6, "np": 8}, {"ep": "ff3", "k": "en0", "p": 7, "np": 8}]} }
+    strategy: { fail-fast: false, max-parallel: 14, matrix: {"include": [{"ep": "ff4", "k": "en0", "p": 0, "np": 27}, {"ep": "ff4", "k": "en0", "p": 1, "np": 27}, {"ep": "ff4", "k": "en0", "p": 2, "np": 27}, {"ep": "ff4", "k": "en0", "p": 3, "np": 27}, {"ep": "ff4", "k": "en0", "p": 4, "np": 27}, {"ep": "ff4", "k": "en0", "p": 5, "np": 27}, {"ep": "ff4", "k": "en0", "p": 6, "np": 27}, {"ep": "ff4", "k": "en0", "p": 7, "np": 27}, {"ep": "ff4", "k": "en0", "p": 8, "np": 27}, {"ep": "ff4", "k": "en0", "p": 9, "np": 27}, {"ep": "ff4", "k": "en0", "p": 10, "np": 27}, {"ep": "ff4", "k": "en0", "p": 11, "np": 27}, {"ep": "ff4", "k": "en0", "p": 12, "np": 27}, {"ep": "ff4", "k": "en0", "p": 13, "np": 27}, {"ep": "ff4", "k": "en0", "p": 14, "np": 27}, {"ep": "ff4", "k": "en0", "p": 15, "np": 27}, {"ep": "ff4", "k": "en0", "p": 16, "np": 27}, {"ep": "ff4", "k": "en0", "p": 17, "np": 27}, {"ep": "ff4", "k": "en0", "p": 18, "np": 27}, {"ep": "ff4", "k": "en0", "p": 19, "np": 27}, {"ep": "ff4", "k": "en0", "p": 20, "np": 27}, {"ep": "ff4", "k": "en0", "p": 21, "np": 27}, {"ep": "ff4", "k": "en0", "p": 22, "np": 27}, {"ep": "ff4", "k": "en0", "p": 23, "np": 27}, {"ep": "ff4", "k": "en0", "p": 24, "np": 27}, {"ep": "ff4", "k": "en0", "p": 25, "np": 27}, {"ep": "ff4", "k": "en0", "p": 26, "np": 27}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +18,7 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 5, matrix: {"include": [{"ep": "ff3", "s": "pf1"}, {"ep": "ff3", "s": "pf2"}, {"ep": "ff3", "s": "pf3"}, {"ep": "ff3", "s": "pf4"}, {"ep": "ff3", "s": "pf5"}, {"ep": "ff3", "s": "bp1"}, {"ep": "ff3", "s": "bp2"}, {"ep": "ff3", "s": "bp3"}, {"ep": "ff3", "s": "bp4"}, {"ep": "ff3", "s": "bp5"}, {"ep": "ff3", "s": "bp6"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff4", "s": "wa1"}, {"ep": "ff4", "s": "wa2"}, {"ep": "ff4", "s": "wa3"}, {"ep": "ff4", "s": "wa4"}, {"ep": "ff4", "s": "wa5"}, {"ep": "ff4", "s": "wa6"}, {"ep": "ff4", "s": "jo1"}, {"ep": "ff4", "s": "jo2"}, {"ep": "ff4", "s": "jo3"}, {"ep": "ff4", "s": "jo4"}, {"ep": "ff4", "s": "jo5"}, {"ep": "ff4", "s": "da1"}, {"ep": "ff4", "s": "da2"}, {"ep": "ff4", "s": "da3"}, {"ep": "ff4", "s": "da4"}, {"ep": "ff4", "s": "da5"}, {"ep": "ff4", "s": "da6"}, {"ep": "ff4", "s": "ma1"}, {"ep": "ff4", "s": "ma2"}, {"ep": "ff4", "s": "ma3"}, {"ep": "ff4", "s": "ma4"}, {"ep": "ff4", "s": "ma5"}, {"ep": "ff4", "s": "za1"}, {"ep": "ff4", "s": "za2"}, {"ep": "ff4", "s": "za3"}, {"ep": "ff4", "s": "za4"}, {"ep": "ff4", "s": "za5"}, {"ep": "ff4", "s": "za6"}, {"ep": "ff4", "s": "mo1"}, {"ep": "ff4", "s": "mo2"}, {"ep": "ff4", "s": "mo3"}, {"ep": "ff4", "s": "mo4"}, {"ep": "ff4", "s": "mo5"}, {"ep": "ff4", "s": "dv1"}, {"ep": "ff4", "s": "dv2"}, {"ep": "ff4", "s": "dv3"}, {"ep": "ff4", "s": "dv4"}, {"ep": "ff4", "s": "dv5"}, {"ep": "ff4", "s": "dv6"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p ep/refs
@@ -32,7 +32,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 4, matrix: {"include": [{"ep": "ff3", "s": "pf1"}, {"ep": "ff3", "s": "pf2"}, {"ep": "ff3", "s": "pf3"}, {"ep": "ff3", "s": "pf4"}, {"ep": "ff3", "s": "pf5"}, {"ep": "ff3", "s": "bp1"}, {"ep": "ff3", "s": "bp2"}, {"ep": "ff3", "s": "bp3"}, {"ep": "ff3", "s": "bp4"}, {"ep": "ff3", "s": "bp5"}, {"ep": "ff3", "s": "bp6"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff4", "s": "wa1"}, {"ep": "ff4", "s": "wa2"}, {"ep": "ff4", "s": "wa3"}, {"ep": "ff4", "s": "wa4"}, {"ep": "ff4", "s": "wa5"}, {"ep": "ff4", "s": "wa6"}, {"ep": "ff4", "s": "jo1"}, {"ep": "ff4", "s": "jo2"}, {"ep": "ff4", "s": "jo3"}, {"ep": "ff4", "s": "jo4"}, {"ep": "ff4", "s": "jo5"}, {"ep": "ff4", "s": "da1"}, {"ep": "ff4", "s": "da2"}, {"ep": "ff4", "s": "da3"}, {"ep": "ff4", "s": "da4"}, {"ep": "ff4", "s": "da5"}, {"ep": "ff4", "s": "da6"}, {"ep": "ff4", "s": "ma1"}, {"ep": "ff4", "s": "ma2"}, {"ep": "ff4", "s": "ma3"}, {"ep": "ff4", "s": "ma4"}, {"ep": "ff4", "s": "ma5"}, {"ep": "ff4", "s": "za1"}, {"ep": "ff4", "s": "za2"}, {"ep": "ff4", "s": "za3"}, {"ep": "ff4", "s": "za4"}, {"ep": "ff4", "s": "za5"}, {"ep": "ff4", "s": "za6"}, {"ep": "ff4", "s": "mo1"}, {"ep": "ff4", "s": "mo2"}, {"ep": "ff4", "s": "mo3"}, {"ep": "ff4", "s": "mo4"}, {"ep": "ff4", "s": "mo5"}, {"ep": "ff4", "s": "dv1"}, {"ep": "ff4", "s": "dv2"}, {"ep": "ff4", "s": "dv3"}, {"ep": "ff4", "s": "dv4"}, {"ep": "ff4", "s": "dv5"}, {"ep": "ff4", "s": "dv6"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
