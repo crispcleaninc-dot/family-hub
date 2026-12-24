@@ -1,10 +1,10 @@
-name: wwm-fix4
-on: { push: { branches: [wwm-fix4] } }
+name: wwm-fix5
+on: { push: { branches: [wwm-fix5] } }
 permissions: { contents: write }
 jobs:
   edge:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm104", "l": "en"}, {"ep": "wwm105", "l": "en"}, {"ep": "wwm106", "l": "en"}, {"ep": "wwm107", "l": "en"}]} }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm105", "l": "en"}, {"ep": "wwm107", "l": "en"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
@@ -14,11 +14,11 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm104", "s": "w4_b"}, {"ep": "wwm104", "s": "w4_e"}, {"ep": "wwm104", "s": "w4_f"}, {"ep": "wwm104", "s": "w4_g"}, {"ep": "wwm105", "s": "w5_b"}, {"ep": "wwm105", "s": "w5_d"}, {"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm105", "s": "w5_l"}, {"ep": "wwm106", "s": "w6_c"}, {"ep": "wwm106", "s": "w6_d"}, {"ep": "wwm107", "s": "w7_b"}, {"ep": "wwm107", "s": "w7_c"}, {"ep": "wwm107", "s": "w7_g"}, {"ep": "wwm107", "s": "w7_l"}]} }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm107", "s": "w7_g"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: true
-      - run: pip install -q gradio_client pillow; SEED=7373 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
+      - run: pip install -q gradio_client pillow; SEED=8181 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -28,7 +28,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm104", "s": "w4_b"}, {"ep": "wwm104", "s": "w4_e"}, {"ep": "wwm104", "s": "w4_f"}, {"ep": "wwm104", "s": "w4_g"}, {"ep": "wwm105", "s": "w5_b"}, {"ep": "wwm105", "s": "w5_d"}, {"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm105", "s": "w5_l"}, {"ep": "wwm106", "s": "w6_c"}, {"ep": "wwm106", "s": "w6_d"}, {"ep": "wwm107", "s": "w7_b"}, {"ep": "wwm107", "s": "w7_c"}, {"ep": "wwm107", "s": "w7_g"}, {"ep": "wwm107", "s": "w7_l"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm107", "s": "w7_g"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
