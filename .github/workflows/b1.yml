@@ -1,14 +1,38 @@
-name: wwm-fix3
-on: { push: { branches: [wwm-fix3] } }
+name: wwm-rel3
+on: { push: { branches: [wwm-rel3] } }
 permissions: { contents: write }
 jobs:
-  img:
+  f5:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 5, matrix: {"include": [{"ep": "wwm110", "s": "w10_h"}, {"ep": "wwm111", "s": "w11_b"}, {"ep": "wwm111", "s": "w11_c"}, {"ep": "wwm111", "s": "w11_d"}]} }
+    timeout-minutes: 140
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm104", "k": "en0", "p": 0, "np": 2}, {"ep": "wwm104", "k": "en0", "p": 1, "np": 2}, {"ep": "wwm105", "k": "en0", "p": 0, "np": 2}, {"ep": "wwm105", "k": "en0", "p": 1, "np": 2}, {"ep": "wwm106", "k": "en0", "p": 0, "np": 2}, {"ep": "wwm106", "k": "en0", "p": 1, "np": 2}, {"ep": "wwm107", "k": "en0", "p": 0, "np": 2}, {"ep": "wwm107", "k": "en0", "p": 1, "np": 2}]} }
     steps:
       - uses: actions/checkout@v4
-      - run: git fetch -q origin b2-wwm-s3-refs && git archive FETCH_HEAD out | tar -x -C /tmp && cp -n /tmp/out/*.webp ep/refs/ || true
-      - run: pip install -q gradio_client pillow; SEED=5151 EP=${{ matrix.ep }} SID=${{ matrix.s }} ROUNDS=3 python3 ep/img6.py || true
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
+  edge:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm104", "l": "en"}, {"ep": "wwm105", "l": "en"}, {"ep": "wwm106", "l": "en"}, {"ep": "wwm107", "l": "en"}]} }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
+  img:
+    runs-on: ubuntu-latest
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm104", "s": "w4_a"}, {"ep": "wwm104", "s": "w4_b"}, {"ep": "wwm104", "s": "w4_c"}, {"ep": "wwm104", "s": "w4_d"}, {"ep": "wwm104", "s": "w4_e"}, {"ep": "wwm104", "s": "w4_f"}, {"ep": "wwm104", "s": "w4_g"}, {"ep": "wwm104", "s": "w4_h"}, {"ep": "wwm104", "s": "w4_i"}, {"ep": "wwm104", "s": "w4_j"}, {"ep": "wwm104", "s": "w4_k"}, {"ep": "wwm104", "s": "w4_l"}, {"ep": "wwm105", "s": "w5_a"}, {"ep": "wwm105", "s": "w5_b"}, {"ep": "wwm105", "s": "w5_c"}, {"ep": "wwm105", "s": "w5_d"}, {"ep": "wwm105", "s": "w5_e"}, {"ep": "wwm105", "s": "w5_f"}, {"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm105", "s": "w5_h"}, {"ep": "wwm105", "s": "w5_i"}, {"ep": "wwm105", "s": "w5_j"}, {"ep": "wwm105", "s": "w5_l"}, {"ep": "wwm106", "s": "w6_a"}, {"ep": "wwm106", "s": "w6_b"}, {"ep": "wwm106", "s": "w6_c"}, {"ep": "wwm106", "s": "w6_d"}, {"ep": "wwm106", "s": "w6_e"}, {"ep": "wwm106", "s": "w6_f"}, {"ep": "wwm106", "s": "w6_g"}, {"ep": "wwm106", "s": "w6_h"}, {"ep": "wwm106", "s": "w6_i"}, {"ep": "wwm106", "s": "w6_j"}, {"ep": "wwm106", "s": "w6_l"}, {"ep": "wwm107", "s": "w7_a"}, {"ep": "wwm107", "s": "w7_b"}, {"ep": "wwm107", "s": "w7_c"}, {"ep": "wwm107", "s": "w7_d"}, {"ep": "wwm107", "s": "w7_e"}, {"ep": "wwm107", "s": "w7_f"}, {"ep": "wwm107", "s": "w7_g"}, {"ep": "wwm107", "s": "w7_h"}, {"ep": "wwm107", "s": "w7_i"}, {"ep": "wwm107", "s": "w7_j"}, {"ep": "wwm107", "s": "w7_l"}]} }
+    steps:
+      - uses: actions/checkout@v4
+      - run: true
+      - run: pip install -q gradio_client pillow; SEED=2626 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -18,7 +42,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm110", "s": "w10_h"}, {"ep": "wwm111", "s": "w11_b"}, {"ep": "wwm111", "s": "w11_c"}, {"ep": "wwm111", "s": "w11_d"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm104", "s": "w4_a"}, {"ep": "wwm104", "s": "w4_b"}, {"ep": "wwm104", "s": "w4_c"}, {"ep": "wwm104", "s": "w4_d"}, {"ep": "wwm104", "s": "w4_e"}, {"ep": "wwm104", "s": "w4_f"}, {"ep": "wwm104", "s": "w4_g"}, {"ep": "wwm104", "s": "w4_h"}, {"ep": "wwm104", "s": "w4_i"}, {"ep": "wwm104", "s": "w4_j"}, {"ep": "wwm104", "s": "w4_k"}, {"ep": "wwm104", "s": "w4_l"}, {"ep": "wwm105", "s": "w5_a"}, {"ep": "wwm105", "s": "w5_b"}, {"ep": "wwm105", "s": "w5_c"}, {"ep": "wwm105", "s": "w5_d"}, {"ep": "wwm105", "s": "w5_e"}, {"ep": "wwm105", "s": "w5_f"}, {"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm105", "s": "w5_h"}, {"ep": "wwm105", "s": "w5_i"}, {"ep": "wwm105", "s": "w5_j"}, {"ep": "wwm105", "s": "w5_l"}, {"ep": "wwm106", "s": "w6_a"}, {"ep": "wwm106", "s": "w6_b"}, {"ep": "wwm106", "s": "w6_c"}, {"ep": "wwm106", "s": "w6_d"}, {"ep": "wwm106", "s": "w6_e"}, {"ep": "wwm106", "s": "w6_f"}, {"ep": "wwm106", "s": "w6_g"}, {"ep": "wwm106", "s": "w6_h"}, {"ep": "wwm106", "s": "w6_i"}, {"ep": "wwm106", "s": "w6_j"}, {"ep": "wwm106", "s": "w6_l"}, {"ep": "wwm107", "s": "w7_a"}, {"ep": "wwm107", "s": "w7_b"}, {"ep": "wwm107", "s": "w7_c"}, {"ep": "wwm107", "s": "w7_d"}, {"ep": "wwm107", "s": "w7_e"}, {"ep": "wwm107", "s": "w7_f"}, {"ep": "wwm107", "s": "w7_g"}, {"ep": "wwm107", "s": "w7_h"}, {"ep": "wwm107", "s": "w7_i"}, {"ep": "wwm107", "s": "w7_j"}, {"ep": "wwm107", "s": "w7_l"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
