@@ -18,7 +18,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm110", "s": "w10_b"}, {"ep": "wwm110", "s": "w10_d"}, {"ep": "wwm110", "s": "w10_h"}, {"ep": "wwm110", "s": "w10_i"}, {"ep": "wwm111", "s": "w11_b"}, {"ep": "wwm111", "s": "w11_c"}, {"ep": "wwm111", "s": "w11_d"}, {"ep": "wwm111", "s": "w11_f"}, {"ep": "wwm111", "s": "w11_h"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm110", "s": "w10_b"}, {"ep": "wwm110", "s": "w10_d"}, {"ep": "wwm110", "s": "w10_h"}, {"ep": "wwm110", "s": "w10_i"}, {"ep": "wwm111", "s": "w11_b"}, {"ep": "wwm111", "s": "w11_c"}, {"ep": "wwm111", "s": "w11_d"}, {"ep": "wwm111", "s": "w11_f"}, {"ep": "wwm111", "s": "w11_h"}, {"ep": "wwm110", "s": "w10_g"}, {"ep": "wwm110", "s": "w10_l"}, {"ep": "wwm111", "s": "w11_e"}, {"ep": "wwm111", "s": "w11_g"}, {"ep": "wwm111", "s": "w11_k"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
