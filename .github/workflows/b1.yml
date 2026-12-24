@@ -1,28 +1,14 @@
-name: ff-ep4
-on: { push: { branches: [ff-ep4] } }
+name: ff-ep4b
+on: { push: { branches: [ff-ep4b] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 14, matrix: {"include": [{"ep": "ff4", "k": "en0", "p": 0, "np": 27}, {"ep": "ff4", "k": "en0", "p": 1, "np": 27}, {"ep": "ff4", "k": "en0", "p": 2, "np": 27}, {"ep": "ff4", "k": "en0", "p": 3, "np": 27}, {"ep": "ff4", "k": "en0", "p": 4, "np": 27}, {"ep": "ff4", "k": "en0", "p": 5, "np": 27}, {"ep": "ff4", "k": "en0", "p": 6, "np": 27}, {"ep": "ff4", "k": "en0", "p": 7, "np": 27}, {"ep": "ff4", "k": "en0", "p": 8, "np": 27}, {"ep": "ff4", "k": "en0", "p": 9, "np": 27}, {"ep": "ff4", "k": "en0", "p": 10, "np": 27}, {"ep": "ff4", "k": "en0", "p": 11, "np": 27}, {"ep": "ff4", "k": "en0", "p": 12, "np": 27}, {"ep": "ff4", "k": "en0", "p": 13, "np": 27}, {"ep": "ff4", "k": "en0", "p": 14, "np": 27}, {"ep": "ff4", "k": "en0", "p": 15, "np": 27}, {"ep": "ff4", "k": "en0", "p": 16, "np": 27}, {"ep": "ff4", "k": "en0", "p": 17, "np": 27}, {"ep": "ff4", "k": "en0", "p": 18, "np": 27}, {"ep": "ff4", "k": "en0", "p": 19, "np": 27}, {"ep": "ff4", "k": "en0", "p": 20, "np": 27}, {"ep": "ff4", "k": "en0", "p": 21, "np": 27}, {"ep": "ff4", "k": "en0", "p": 22, "np": 27}, {"ep": "ff4", "k": "en0", "p": 23, "np": 27}, {"ep": "ff4", "k": "en0", "p": 24, "np": 27}, {"ep": "ff4", "k": "en0", "p": 25, "np": 27}, {"ep": "ff4", "k": "en0", "p": 26, "np": 27}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff4", "s": "wa1"}, {"ep": "ff4", "s": "wa2"}, {"ep": "ff4", "s": "wa3"}, {"ep": "ff4", "s": "wa4"}, {"ep": "ff4", "s": "wa5"}, {"ep": "ff4", "s": "wa6"}, {"ep": "ff4", "s": "jo1"}, {"ep": "ff4", "s": "jo2"}, {"ep": "ff4", "s": "jo3"}, {"ep": "ff4", "s": "jo4"}, {"ep": "ff4", "s": "jo5"}, {"ep": "ff4", "s": "da1"}, {"ep": "ff4", "s": "da2"}, {"ep": "ff4", "s": "da3"}, {"ep": "ff4", "s": "da4"}, {"ep": "ff4", "s": "da5"}, {"ep": "ff4", "s": "da6"}, {"ep": "ff4", "s": "ma1"}, {"ep": "ff4", "s": "ma2"}, {"ep": "ff4", "s": "ma3"}, {"ep": "ff4", "s": "ma4"}, {"ep": "ff4", "s": "ma5"}, {"ep": "ff4", "s": "za1"}, {"ep": "ff4", "s": "za2"}, {"ep": "ff4", "s": "za3"}, {"ep": "ff4", "s": "za4"}, {"ep": "ff4", "s": "za5"}, {"ep": "ff4", "s": "za6"}, {"ep": "ff4", "s": "mo1"}, {"ep": "ff4", "s": "mo2"}, {"ep": "ff4", "s": "mo3"}, {"ep": "ff4", "s": "mo4"}, {"ep": "ff4", "s": "mo5"}, {"ep": "ff4", "s": "dv1"}, {"ep": "ff4", "s": "dv2"}, {"ep": "ff4", "s": "dv3"}, {"ep": "ff4", "s": "dv4"}, {"ep": "ff4", "s": "dv5"}, {"ep": "ff4", "s": "dv6"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff4b", "s": "jo2"}, {"ep": "ff4b", "s": "jo5"}, {"ep": "ff4b", "s": "wa2"}, {"ep": "ff4b", "s": "wa5"}, {"ep": "ff4b", "s": "za2"}, {"ep": "ff4b", "s": "kd7"}, {"ep": "ff4b", "s": "dv1"}, {"ep": "ff4b", "s": "dv5"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p ep/refs
-      - run: pip install -q gradio_client pillow; SEED=2626 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
+      - run: pip install -q gradio_client pillow; SEED=91 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -32,7 +18,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff4", "s": "wa1"}, {"ep": "ff4", "s": "wa2"}, {"ep": "ff4", "s": "wa3"}, {"ep": "ff4", "s": "wa4"}, {"ep": "ff4", "s": "wa5"}, {"ep": "ff4", "s": "wa6"}, {"ep": "ff4", "s": "jo1"}, {"ep": "ff4", "s": "jo2"}, {"ep": "ff4", "s": "jo3"}, {"ep": "ff4", "s": "jo4"}, {"ep": "ff4", "s": "jo5"}, {"ep": "ff4", "s": "da1"}, {"ep": "ff4", "s": "da2"}, {"ep": "ff4", "s": "da3"}, {"ep": "ff4", "s": "da4"}, {"ep": "ff4", "s": "da5"}, {"ep": "ff4", "s": "da6"}, {"ep": "ff4", "s": "ma1"}, {"ep": "ff4", "s": "ma2"}, {"ep": "ff4", "s": "ma3"}, {"ep": "ff4", "s": "ma4"}, {"ep": "ff4", "s": "ma5"}, {"ep": "ff4", "s": "za1"}, {"ep": "ff4", "s": "za2"}, {"ep": "ff4", "s": "za3"}, {"ep": "ff4", "s": "za4"}, {"ep": "ff4", "s": "za5"}, {"ep": "ff4", "s": "za6"}, {"ep": "ff4", "s": "mo1"}, {"ep": "ff4", "s": "mo2"}, {"ep": "ff4", "s": "mo3"}, {"ep": "ff4", "s": "mo4"}, {"ep": "ff4", "s": "mo5"}, {"ep": "ff4", "s": "dv1"}, {"ep": "ff4", "s": "dv2"}, {"ep": "ff4", "s": "dv3"}, {"ep": "ff4", "s": "dv4"}, {"ep": "ff4", "s": "dv5"}, {"ep": "ff4", "s": "dv6"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff4b", "s": "jo2"}, {"ep": "ff4b", "s": "jo5"}, {"ep": "ff4b", "s": "wa2"}, {"ep": "ff4b", "s": "wa5"}, {"ep": "ff4b", "s": "za2"}, {"ep": "ff4b", "s": "kd7"}, {"ep": "ff4b", "s": "dv1"}, {"ep": "ff4b", "s": "dv5"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
