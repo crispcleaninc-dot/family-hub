@@ -1,11 +1,11 @@
-name: ff-ep2
-on: { push: { branches: [ff-ep2] } }
+name: ff-ep2c
+on: { push: { branches: [ff-ep2c] } }
 permissions: { contents: write }
 jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "ff2", "k": "en0", "p": 0, "np": 17}, {"ep": "ff2", "k": "en0", "p": 1, "np": 17}, {"ep": "ff2", "k": "en0", "p": 2, "np": 17}, {"ep": "ff2", "k": "en0", "p": 3, "np": 17}, {"ep": "ff2", "k": "en0", "p": 4, "np": 17}, {"ep": "ff2", "k": "en0", "p": 5, "np": 17}, {"ep": "ff2", "k": "en0", "p": 6, "np": 17}, {"ep": "ff2", "k": "en0", "p": 7, "np": 17}, {"ep": "ff2", "k": "en0", "p": 8, "np": 17}, {"ep": "ff2", "k": "en0", "p": 9, "np": 17}, {"ep": "ff2", "k": "en0", "p": 10, "np": 17}, {"ep": "ff2", "k": "en0", "p": 11, "np": 17}, {"ep": "ff2", "k": "en0", "p": 12, "np": 17}, {"ep": "ff2", "k": "en0", "p": 13, "np": 17}, {"ep": "ff2", "k": "en0", "p": 14, "np": 17}, {"ep": "ff2", "k": "en0", "p": 15, "np": 17}, {"ep": "ff2", "k": "en0", "p": 16, "np": 17}]} }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "ff2c", "k": "en0", "p": 0, "np": 3}, {"ep": "ff2c", "k": "en0", "p": 1, "np": 3}, {"ep": "ff2c", "k": "en0", "p": 2, "np": 3}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +18,7 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 5, matrix: {"include": [{"ep": "ff2", "s": "na1"}, {"ep": "ff2", "s": "na2"}, {"ep": "ff2", "s": "na3"}, {"ep": "ff2", "s": "gb1"}, {"ep": "ff2", "s": "gb2"}, {"ep": "ff2", "s": "gb3"}, {"ep": "ff2", "s": "gb4"}, {"ep": "ff2", "s": "to1"}, {"ep": "ff2", "s": "to2"}, {"ep": "ff2", "s": "to3"}, {"ep": "ff2", "s": "to4"}, {"ep": "ff2", "s": "nb1"}, {"ep": "ff2", "s": "nb2"}, {"ep": "ff2", "s": "nb3"}, {"ep": "ff2", "s": "nb4"}, {"ep": "ff2", "s": "nb5"}, {"ep": "ff2", "s": "nb6"}, {"ep": "ff2", "s": "fr1"}, {"ep": "ff2", "s": "fr2"}, {"ep": "ff2", "s": "fr3"}, {"ep": "ff2", "s": "ta1"}, {"ep": "ff2", "s": "ta2"}, {"ep": "ff2", "s": "gi1"}, {"ep": "ff2", "s": "gi2"}, {"ep": "ff2", "s": "gi3"}]} }
+    strategy: { fail-fast: false, max-parallel: 5, matrix: {"include": [{"ep": "ff2c", "s": "je1"}, {"ep": "ff2c", "s": "je2"}, {"ep": "ff2c", "s": "je3"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p ep/refs
@@ -32,7 +32,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 4, matrix: {"include": [{"ep": "ff2", "s": "na1"}, {"ep": "ff2", "s": "na2"}, {"ep": "ff2", "s": "na3"}, {"ep": "ff2", "s": "gb1"}, {"ep": "ff2", "s": "gb2"}, {"ep": "ff2", "s": "gb3"}, {"ep": "ff2", "s": "gb4"}, {"ep": "ff2", "s": "to1"}, {"ep": "ff2", "s": "to2"}, {"ep": "ff2", "s": "to3"}, {"ep": "ff2", "s": "to4"}, {"ep": "ff2", "s": "nb1"}, {"ep": "ff2", "s": "nb2"}, {"ep": "ff2", "s": "nb3"}, {"ep": "ff2", "s": "nb4"}, {"ep": "ff2", "s": "nb5"}, {"ep": "ff2", "s": "nb6"}, {"ep": "ff2", "s": "fr1"}, {"ep": "ff2", "s": "fr2"}, {"ep": "ff2", "s": "fr3"}, {"ep": "ff2", "s": "ta1"}, {"ep": "ff2", "s": "ta2"}, {"ep": "ff2", "s": "gi1"}, {"ep": "ff2", "s": "gi2"}, {"ep": "ff2", "s": "gi3"}]} }
+    strategy: { fail-fast: false, max-parallel: 4, matrix: {"include": [{"ep": "ff2c", "s": "je1"}, {"ep": "ff2c", "s": "je2"}, {"ep": "ff2c", "s": "je3"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
