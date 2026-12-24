@@ -1,56 +1,13 @@
-name: ff-kids1
-on: { push: { branches: [ff-kids1] } }
+name: ff-kids1k
+on: { push: { branches: [ff-kids1k] } }
 permissions: { contents: write }
 jobs:
-  f5:
-    runs-on: ubuntu-latest
-    timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 14, matrix: {"include": [{"ep": "ffk", "k": "en0", "p": 0, "np": 5}, {"ep": "ffk", "k": "en0", "p": 1, "np": 5}, {"ep": "ffk", "k": "en0", "p": 2, "np": 5}, {"ep": "ffk", "k": "en0", "p": 3, "np": 5}, {"ep": "ffk", "k": "en0", "p": 4, "np": 5}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: git fetch -q --depth 1 origin gvg-av2 && mkdir -p /tmp/cr && git archive FETCH_HEAD in/caleb_ref.wav | tar -x -C /tmp/cr
-      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5k.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
-  img:
-    runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ffk", "s": "kd1"}, {"ep": "ffk", "s": "kd2"}, {"ep": "ffk", "s": "kd3"}, {"ep": "ffk", "s": "kd4"}, {"ep": "ffk", "s": "kd5"}, {"ep": "ffk", "s": "kd6"}, {"ep": "ffk", "s": "kd7"}, {"ep": "ffk", "s": "kd8"}, {"ep": "ffk", "s": "kd9"}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - run: mkdir -p ep/refs
-      - run: pip install -q gradio_client pillow; SEED=2626 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-img-${{ matrix.s }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-img-${{ matrix.s }}
-  i2v:
-    needs: img
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ffk", "s": "kd1"}, {"ep": "ffk", "s": "kd2"}, {"ep": "ffk", "s": "kd3"}, {"ep": "ffk", "s": "kd4"}, {"ep": "ffk", "s": "kd5"}, {"ep": "ffk", "s": "kd6"}, {"ep": "ffk", "s": "kd7"}, {"ep": "ffk", "s": "kd8"}, {"ep": "ffk", "s": "kd9"}]} }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11' }
-      - run: |
-          mkdir -p img; git fetch -q origin b2-${{ matrix.ep }}-img-${{ matrix.s }} && git archive FETCH_HEAD out | tar -x -C img --strip-components=1 || true
-          pip install -q gradio_client; EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/i2v.py || true
-      - if: always()
-        run: |
-          git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-mot-${{ matrix.s }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-mot-${{ matrix.s }}
   kid:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          pip install -q edge-tts; mkdir -p out
+          sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; pip install -q edge-tts; mkdir -p out
           python3 - <<'P'
           import json,subprocess
           for k,w,t in json.load(open('ep/ffk/lines3.json')):
