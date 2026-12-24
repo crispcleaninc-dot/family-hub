@@ -1,4 +1,4 @@
-name: reel-film1
+name: reel-film23
 permissions:
   contents: write
 jobs:
@@ -10,18 +10,54 @@ jobs:
       max-parallel: 20
       matrix:
         include:
-        - ep: ydu
+        - ep: jm2
           k: en0
           p: 0
-          np: 3
-        - ep: ydu
+          np: 6
+        - ep: jm2
           k: en0
           p: 1
-          np: 3
-        - ep: ydu
+          np: 6
+        - ep: jm2
           k: en0
           p: 2
-          np: 3
+          np: 6
+        - ep: jm2
+          k: en0
+          p: 3
+          np: 6
+        - ep: jm2
+          k: en0
+          p: 4
+          np: 6
+        - ep: jm2
+          k: en0
+          p: 5
+          np: 6
+        - ep: wd1
+          k: en0
+          p: 0
+          np: 6
+        - ep: wd1
+          k: en0
+          p: 1
+          np: 6
+        - ep: wd1
+          k: en0
+          p: 2
+          np: 6
+        - ep: wd1
+          k: en0
+          p: 3
+          np: 6
+        - ep: wd1
+          k: en0
+          p: 4
+          np: 6
+        - ep: wd1
+          k: en0
+          p: 5
+          np: 6
     steps:
     - uses: actions/checkout@v4
     - uses: actions/setup-python@v5
@@ -38,4 +74,4 @@ jobs:
 'on':
   push:
     branches:
-    - reel-film1
+    - reel-film23
