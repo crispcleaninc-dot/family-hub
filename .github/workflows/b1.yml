@@ -1,10 +1,24 @@
-name: wwm-fix5
-on: { push: { branches: [wwm-fix5] } }
+name: cts-1
+on: { push: { branches: [cts-1] } }
 permissions: { contents: write }
 jobs:
+  f5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "cts201", "k": "en0", "p": 0, "np": 2}, {"ep": "cts201", "k": "en0", "p": 1, "np": 2}, {"ep": "cts202", "k": "en0", "p": 0, "np": 2}, {"ep": "cts202", "k": "en0", "p": 1, "np": 2}, {"ep": "cts203", "k": "en0", "p": 0, "np": 2}, {"ep": "cts203", "k": "en0", "p": 1, "np": 2}, {"ep": "cts204", "k": "en0", "p": 0, "np": 2}, {"ep": "cts204", "k": "en0", "p": 1, "np": 2}, {"ep": "cts205", "k": "en0", "p": 0, "np": 2}, {"ep": "cts205", "k": "en0", "p": 1, "np": 2}, {"ep": "cts206", "k": "en0", "p": 0, "np": 2}, {"ep": "cts206", "k": "en0", "p": 1, "np": 2}, {"ep": "cts207", "k": "en0", "p": 0, "np": 2}, {"ep": "cts207", "k": "en0", "p": 1, "np": 2}, {"ep": "cts208", "k": "en0", "p": 0, "np": 2}, {"ep": "cts208", "k": "en0", "p": 1, "np": 2}]} }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} python3 ep/f5.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
   edge:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "wwm105", "l": "en"}, {"ep": "wwm107", "l": "en"}]} }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "cts201", "l": "en"}, {"ep": "cts202", "l": "en"}, {"ep": "cts203", "l": "en"}, {"ep": "cts204", "l": "en"}, {"ep": "cts205", "l": "en"}, {"ep": "cts206", "l": "en"}, {"ep": "cts207", "l": "en"}, {"ep": "cts208", "l": "en"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
@@ -14,11 +28,11 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm107", "s": "w7_g"}]} }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "cts201", "s": "c1_a"}, {"ep": "cts201", "s": "c1_b"}, {"ep": "cts201", "s": "c1_c"}, {"ep": "cts201", "s": "c1_d"}, {"ep": "cts201", "s": "c1_e"}, {"ep": "cts201", "s": "c1_f"}, {"ep": "cts201", "s": "c1_g"}, {"ep": "cts201", "s": "c1_h"}, {"ep": "cts202", "s": "c2_a"}, {"ep": "cts202", "s": "c2_b"}, {"ep": "cts202", "s": "c2_c"}, {"ep": "cts202", "s": "c2_d"}, {"ep": "cts202", "s": "c2_e"}, {"ep": "cts202", "s": "c2_f"}, {"ep": "cts202", "s": "c2_g"}, {"ep": "cts202", "s": "c2_h"}, {"ep": "cts203", "s": "c3_a"}, {"ep": "cts203", "s": "c3_b"}, {"ep": "cts203", "s": "c3_c"}, {"ep": "cts203", "s": "c3_d"}, {"ep": "cts203", "s": "c3_e"}, {"ep": "cts203", "s": "c3_f"}, {"ep": "cts203", "s": "c3_g"}, {"ep": "cts204", "s": "c4_a"}, {"ep": "cts204", "s": "c4_b"}, {"ep": "cts204", "s": "c4_c"}, {"ep": "cts204", "s": "c4_d"}, {"ep": "cts204", "s": "c4_e"}, {"ep": "cts204", "s": "c4_f"}, {"ep": "cts204", "s": "c4_g"}, {"ep": "cts205", "s": "c5_a"}, {"ep": "cts205", "s": "c5_b"}, {"ep": "cts205", "s": "c5_c"}, {"ep": "cts205", "s": "c5_d"}, {"ep": "cts205", "s": "c5_e"}, {"ep": "cts205", "s": "c5_f"}, {"ep": "cts205", "s": "c5_g"}, {"ep": "cts206", "s": "c6_a"}, {"ep": "cts206", "s": "c6_b"}, {"ep": "cts206", "s": "c6_c"}, {"ep": "cts206", "s": "c6_d"}, {"ep": "cts206", "s": "c6_e"}, {"ep": "cts206", "s": "c6_f"}, {"ep": "cts206", "s": "c6_g"}, {"ep": "cts207", "s": "c7_a"}, {"ep": "cts207", "s": "c7_b"}, {"ep": "cts207", "s": "c7_c"}, {"ep": "cts207", "s": "c7_d"}, {"ep": "cts207", "s": "c7_e"}, {"ep": "cts207", "s": "c7_f"}, {"ep": "cts207", "s": "c7_g"}, {"ep": "cts208", "s": "c8_a"}, {"ep": "cts208", "s": "c8_b"}, {"ep": "cts208", "s": "c8_c"}, {"ep": "cts208", "s": "c8_d"}, {"ep": "cts208", "s": "c8_e"}, {"ep": "cts208", "s": "c8_f"}, {"ep": "cts208", "s": "c8_g"}, {"ep": "cts208", "s": "c8_h"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: true
-      - run: pip install -q gradio_client pillow; SEED=8181 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
+      - run: pip install -q gradio_client pillow; SEED=2626 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -28,7 +42,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "wwm105", "s": "w5_g"}, {"ep": "wwm107", "s": "w7_g"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "cts201", "s": "c1_a"}, {"ep": "cts201", "s": "c1_b"}, {"ep": "cts201", "s": "c1_c"}, {"ep": "cts201", "s": "c1_d"}, {"ep": "cts201", "s": "c1_e"}, {"ep": "cts201", "s": "c1_f"}, {"ep": "cts201", "s": "c1_g"}, {"ep": "cts201", "s": "c1_h"}, {"ep": "cts202", "s": "c2_a"}, {"ep": "cts202", "s": "c2_b"}, {"ep": "cts202", "s": "c2_c"}, {"ep": "cts202", "s": "c2_d"}, {"ep": "cts202", "s": "c2_e"}, {"ep": "cts202", "s": "c2_f"}, {"ep": "cts202", "s": "c2_g"}, {"ep": "cts202", "s": "c2_h"}, {"ep": "cts203", "s": "c3_a"}, {"ep": "cts203", "s": "c3_b"}, {"ep": "cts203", "s": "c3_c"}, {"ep": "cts203", "s": "c3_d"}, {"ep": "cts203", "s": "c3_e"}, {"ep": "cts203", "s": "c3_f"}, {"ep": "cts203", "s": "c3_g"}, {"ep": "cts204", "s": "c4_a"}, {"ep": "cts204", "s": "c4_b"}, {"ep": "cts204", "s": "c4_c"}, {"ep": "cts204", "s": "c4_d"}, {"ep": "cts204", "s": "c4_e"}, {"ep": "cts204", "s": "c4_f"}, {"ep": "cts204", "s": "c4_g"}, {"ep": "cts205", "s": "c5_a"}, {"ep": "cts205", "s": "c5_b"}, {"ep": "cts205", "s": "c5_c"}, {"ep": "cts205", "s": "c5_d"}, {"ep": "cts205", "s": "c5_e"}, {"ep": "cts205", "s": "c5_f"}, {"ep": "cts205", "s": "c5_g"}, {"ep": "cts206", "s": "c6_a"}, {"ep": "cts206", "s": "c6_b"}, {"ep": "cts206", "s": "c6_c"}, {"ep": "cts206", "s": "c6_d"}, {"ep": "cts206", "s": "c6_e"}, {"ep": "cts206", "s": "c6_f"}, {"ep": "cts206", "s": "c6_g"}, {"ep": "cts207", "s": "c7_a"}, {"ep": "cts207", "s": "c7_b"}, {"ep": "cts207", "s": "c7_c"}, {"ep": "cts207", "s": "c7_d"}, {"ep": "cts207", "s": "c7_e"}, {"ep": "cts207", "s": "c7_f"}, {"ep": "cts207", "s": "c7_g"}, {"ep": "cts208", "s": "c8_a"}, {"ep": "cts208", "s": "c8_b"}, {"ep": "cts208", "s": "c8_c"}, {"ep": "cts208", "s": "c8_d"}, {"ep": "cts208", "s": "c8_e"}, {"ep": "cts208", "s": "c8_f"}, {"ep": "cts208", "s": "c8_g"}, {"ep": "cts208", "s": "c8_h"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
