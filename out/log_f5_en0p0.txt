@@ -1,0 +1,75 @@
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.4.1+cpu
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Margaret, this prayer is for you.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [05:53<00:00, 353.81s/it]100%|██████████| 1/1 [05:53<00:00, 353.81s/it]
+n0 ok 354
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 There was one woman we cared for. Strong. Strict. She did not tolerate much. Over time she let us in. Near the end she told my friend, I have been a bad person my whole life. I am not worthy. And my friend held her hand and said, God still loves you.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [18:11<00:00, 1091.28s/it]100%|██████████| 1/1 [18:11<00:00, 1091.28s/it]
+n2 ok 1091
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 So Margaret, hear me. You are worthy of His love, because He made you worthy. You are not forgotten. You are not a burden. You are His.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [10:54<00:00, 654.34s/it]100%|██████████| 1/1 [10:54<00:00, 654.34s/it]
+n4 ok 654
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Give her the peace of God, which passeth all understanding, and let it keep her heart and mind through Christ Jesus. Not the peace the world gives. Your peace. Let not her heart be troubled, neither let it be afraid.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [16:27<00:00, 987.41s/it]100%|██████████| 1/1 [16:27<00:00, 987.41s/it]
+n6 ok 987
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Clear her mind, Lord. Where there is confusion, give her understanding. Where there is fog, give her Your light. Keep her in perfect peace, because her mind is stayed on You.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [13:48<00:00, 828.95s/it]100%|██████████| 1/1 [13:48<00:00, 828.95s/it]
+n8 ok 829
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 And remind her, Father, that nothing shall separate her from Your love. Not death, nor life, nor things present, nor things to come. Yea, though she walk through the valley, she will fear no evil, for You are with her.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [16:46<00:00, 1006.06s/it]100%|██████████| 1/1 [16:46<00:00, 1006.06s/it]
+n10 ok 1006
