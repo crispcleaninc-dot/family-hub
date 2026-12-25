@@ -1,7 +1,7 @@
 """Write family-hub ep/<ep>/ inputs + workflow for a branch. usage: python3 mk_ser.py BRANCH ep1,ep2 [--noimg] [--nof5]"""
 import sys, os, json
 sys.path.insert(0, '/home/claude/war')
-import ser_eps as S, ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, cts_eps, kv, bib, w6
+import ser_eps as S, ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, cts_eps, prayer_eps, kv, bib, w6
 R = '/tmp/b4'; BR = sys.argv[1]; EPS = sys.argv[2].split(',')
 LANGI = {'en': 0, 'fr': 1, 'es': 2}
 def text(r, lang):

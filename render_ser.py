@@ -4,7 +4,7 @@ import sys, os, re, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, '/home/claude/war')
 from ser_eps import E
-import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, cts_eps
+import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, cts_eps, prayer_eps
 import kv
 ep = sys.argv[1]; S = E[ep]; LG = os.environ.get('LG', 'en')
 W6 = S['n'] >= 36 or S['series'] in ('wwm', 'mtx', 'cts')  # week 6+: animated intro, big 1-3 word center captions, one color grade, angel flashes
@@ -52,7 +52,7 @@ UNSEEN = {s for s, p in S['shots'].items() if 'unseen spiritual realm' in p}
 SKIP = set(sys.argv[sys.argv.index('--nomot') + 1].split(',')) if '--nomot' in sys.argv else set()  # shots whose motion clip drifted: use the still
 ANGELS = {s for s, p in S['shots'].items() if 'angel' in p and 'armor' in p}
 GRADE = 'eq=contrast=1.05:saturation=0.92:gamma=1.12:brightness=0.015,colorbalance=rs=0.03:bs=-0.025:rh=0.035:bh=-0.03'  # one warm cinematic grade for every shot
-def en(r): return kv.v(r[3][2:]) if isinstance(r[3], str) else r[3][0]
+def en(r): return (kv.v(r[3][2:]).replace(' Amen.', '') if S['series'] == 'cts' else kv.v(r[3][2:])) if isinstance(r[3], str) else r[3][0]  # cts: she doesn't use 'amen'
 
 # ---- timeline: n0 over the title card, n9 over the end card
 t = 0.3; voice = []; caps = []; segs = []; cur = None; s0 = 0.0; last_shot = None
