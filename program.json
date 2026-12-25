@@ -1,0 +1,618 @@
+{
+ "date": "2026-12-26",
+ "seconds": 10803.676021,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening music"
+  },
+  {
+   "at": 30.0,
+   "what": "Opening Word"
+  },
+  {
+   "at": 77.0,
+   "what": "Welcome \u00b7 Community Covenant"
+  },
+  {
+   "at": 82.0,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 1604.0,
+   "what": "Complete series \u00b7 God Sends a Deliverer"
+  },
+  {
+   "at": 1610.0,
+   "what": "God Sends a Deliverer \u00b7 Part 1 of 6 \u00b7 Othniel"
+  },
+  {
+   "at": 1741.7,
+   "what": "God Sends a Deliverer \u00b7 Part 2 of 6 \u00b7 Deborah"
+  },
+  {
+   "at": 1858.6,
+   "what": "God Sends a Deliverer \u00b7 Part 3 of 6 \u00b7 Moses"
+  },
+  {
+   "at": 1991.6,
+   "what": "God Sends a Deliverer \u00b7 Part 4 of 6 \u00b7 Esther \u00b7 For Such a Time as This"
+  },
+  {
+   "at": 2138.6,
+   "what": "God Sends a Deliverer \u00b7 Part 5 of 6 \u00b7 Jesus the Deliverer"
+  },
+  {
+   "at": 2251.2,
+   "what": "God Sends a Deliverer \u00b7 Part 6 of 6 \u00b7 The Comforter"
+  },
+  {
+   "at": 2367.2,
+   "what": "Auntie Bisi vs. the Devil \u00b7 Auntie Bisi vs. the Devil #6: Plus a Fifth \ud83d\ude02"
+  },
+  {
+   "at": 2435.4,
+   "what": "The Broken Hedge \u00b7 The Broken Hedge S1 Ep 6: Make It Right"
+  },
+  {
+   "at": 2529.2,
+   "what": "Complete series \u00b7 To God Be the Glory"
+  },
+  {
+   "at": 2535.2,
+   "what": "To God Be the Glory \u00b7 Part 1 of 6 \u00b7 Gideon \u00b7 300 Against an Army"
+  },
+  {
+   "at": 2684.3,
+   "what": "To God Be the Glory \u00b7 Part 2 of 6 \u00b7 David and Goliath"
+  },
+  {
+   "at": 2807.3,
+   "what": "To God Be the Glory \u00b7 Part 3 of 6 \u00b7 Rahab"
+  },
+  {
+   "at": 2937.2,
+   "what": "To God Be the Glory \u00b7 Part 4 of 6 \u00b7 The Singers Went First"
+  },
+  {
+   "at": 3059.1,
+   "what": "To God Be the Glory \u00b7 Part 5 of 6 \u00b7 The Boy With Five Loaves"
+  },
+  {
+   "at": 3170.5,
+   "what": "To God Be the Glory \u00b7 Part 6 of 6 \u00b7 Mary Magdalene"
+  },
+  {
+   "at": 3277.9,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 3291.7,
+   "what": "The Unseen War \u00b7 The Unseen War S1 Ep 6: What Was Taken"
+  },
+  {
+   "at": 3465.6,
+   "what": "Auntie Bisi vs. the Devil \u00b7 Auntie Bisi vs. the Devil #7: The Hot Altar \ud83d\ude02"
+  },
+  {
+   "at": 3525.6,
+   "what": "Complete series \u00b7 The Left-Handed"
+  },
+  {
+   "at": 3531.6,
+   "what": "The Left-Handed \u00b7 Part 1 of 3 \u00b7 Ehud"
+  },
+  {
+   "at": 3681.8,
+   "what": "The Left-Handed \u00b7 Part 2 of 3 \u00b7 The Archers Who Joined David"
+  },
+  {
+   "at": 3789.2,
+   "what": "The Left-Handed \u00b7 Part 3 of 3 \u00b7 The 700 Slingers"
+  },
+  {
+   "at": 3912.1,
+   "what": "The Broken Hedge \u00b7 The Broken Hedge S1 Ep 7: Fire on the Altar"
+  },
+  {
+   "at": 4010.0,
+   "what": "The Unseen War \u00b7 The Unseen War S1 Ep 7: Fire From Before The Lord"
+  },
+  {
+   "at": 4176.3,
+   "what": "Complete series \u00b7 Sharp Tongues"
+  },
+  {
+   "at": 4182.3,
+   "what": "Sharp Tongues \u00b7 Part 1 of 7 \u00b7 Episode 1"
+  },
+  {
+   "at": 4443.3,
+   "what": "Sharp Tongues \u00b7 Part 2 of 7 \u00b7 Episode 2"
+  },
+  {
+   "at": 4644.9,
+   "what": "Sharp Tongues \u00b7 Part 3 of 7 \u00b7 Episode 3"
+  },
+  {
+   "at": 4829.4,
+   "what": "Sharp Tongues \u00b7 Part 4 of 7 \u00b7 Episode 4"
+  },
+  {
+   "at": 5006.4,
+   "what": "Sharp Tongues \u00b7 Part 5 of 7 \u00b7 Episode 5"
+  },
+  {
+   "at": 5160.6,
+   "what": "Sharp Tongues \u00b7 Part 6 of 7 \u00b7 Episode 6"
+  },
+  {
+   "at": 5349.0,
+   "what": "Sharp Tongues \u00b7 Part 7 of 7 \u00b7 Episode 7"
+  },
+  {
+   "at": 5563.7,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5575.2,
+   "what": "Community Covenant Films \u00b7 My Brother Told Me"
+  },
+  {
+   "at": 5726.3,
+   "what": "Community Covenant Films \u00b7 Walking With Grandma"
+  },
+  {
+   "at": 5912.9,
+   "what": "Complete series \u00b7 Betrayed by a Church Sister"
+  },
+  {
+   "at": 5918.9,
+   "what": "Betrayed by a Church Sister \u00b7 Part 1 of 4 \u00b7 Betrayed by a Church Sister"
+  },
+  {
+   "at": 6309.6,
+   "what": "Betrayed by a Church Sister \u00b7 Part 2 of 4 \u00b7 Why Auntie Odile Ran"
+  },
+  {
+   "at": 6483.2,
+   "what": "Betrayed by a Church Sister \u00b7 Part 3 of 4 \u00b7 One Year After the Betrayal"
+  },
+  {
+   "at": 6652.6,
+   "what": "Betrayed by a Church Sister \u00b7 Part 4 of 4 \u00b7 She Betrayed Me\u2026 Now She Wants Back In"
+  },
+  {
+   "at": 6832.9,
+   "what": "Community Covenant Films \u00b7 \"God Bless\" Isn't an Apology"
+  },
+  {
+   "at": 6995.0,
+   "what": "Community Covenant Films \u00b7 The Result Came Back Bad"
+  },
+  {
+   "at": 7416.3,
+   "what": "Complete series \u00b7 Hebrew Word Study"
+  },
+  {
+   "at": 7422.3,
+   "what": "Hebrew Word Study \u00b7 Part 1 of 20 \u00b7 Bara"
+  },
+  {
+   "at": 7476.5,
+   "what": "Hebrew Word Study \u00b7 Part 2 of 20 \u00b7 Tohu va-Bohu"
+  },
+  {
+   "at": 7528.3,
+   "what": "Hebrew Word Study \u00b7 Part 3 of 20 \u00b7 Ruach"
+  },
+  {
+   "at": 7580.9,
+   "what": "Hebrew Word Study \u00b7 Part 4 of 20 \u00b7 Adam"
+  },
+  {
+   "at": 7638.7,
+   "what": "Hebrew Word Study \u00b7 Part 5 of 20 \u00b7 Ot"
+  },
+  {
+   "at": 7695.6,
+   "what": "Hebrew Word Study \u00b7 Part 6 of 20 \u00b7 Tav"
+  },
+  {
+   "at": 7763.9,
+   "what": "Hebrew Word Study \u00b7 Part 7 of 20 \u00b7 Or"
+  },
+  {
+   "at": 7817.4,
+   "what": "Hebrew Word Study \u00b7 Part 8 of 20 \u00b7 Tov"
+  },
+  {
+   "at": 7870.1,
+   "what": "Hebrew Word Study \u00b7 Part 9 of 20 \u00b7 Tselem"
+  },
+  {
+   "at": 7920.7,
+   "what": "Hebrew Word Study \u00b7 Part 10 of 20 \u00b7 Nephesh"
+  },
+  {
+   "at": 7969.2,
+   "what": "Hebrew Word Study \u00b7 Part 11 of 20 \u00b7 Ezer"
+  },
+  {
+   "at": 8020.6,
+   "what": "Hebrew Word Study \u00b7 Part 12 of 20 \u00b7 Berit"
+  },
+  {
+   "at": 8073.1,
+   "what": "Hebrew Word Study \u00b7 Part 13 of 20 \u00b7 Chesed"
+  },
+  {
+   "at": 8126.6,
+   "what": "Hebrew Word Study \u00b7 Part 14 of 20 \u00b7 Emunah"
+  },
+  {
+   "at": 8174.7,
+   "what": "Hebrew Word Study \u00b7 Part 15 of 20 \u00b7 Shalom"
+  },
+  {
+   "at": 8225.8,
+   "what": "Hebrew Word Study \u00b7 Part 16 of 20 \u00b7 Shema"
+  },
+  {
+   "at": 8277.0,
+   "what": "Hebrew Word Study \u00b7 Part 17 of 20 \u00b7 Qadosh"
+  },
+  {
+   "at": 8326.3,
+   "what": "Hebrew Word Study \u00b7 Part 18 of 20 \u00b7 Yeshuah"
+  },
+  {
+   "at": 8381.0,
+   "what": "Hebrew Word Study \u00b7 Part 19 of 20 \u00b7 Kavod"
+  },
+  {
+   "at": 8423.3,
+   "what": "Hebrew Word Study \u00b7 Part 20 of 20 \u00b7 Tikvah"
+  },
+  {
+   "at": 8471.9,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 8491.0,
+   "what": "Community Covenant Films \u00b7 She Called Me a Witch"
+  },
+  {
+   "at": 8720.7,
+   "what": "Community Covenant Films \u00b7 Neema"
+  },
+  {
+   "at": 8894.0,
+   "what": "Bible Movie \u00b7 As Ye Have Spoken: The Power of the Tongue"
+  },
+  {
+   "at": 9292.0,
+   "what": "Bible Movie \u00b7 Women of the Judges: The Palm Tree and the Tent Peg \u00b7 Whither Thou Goest"
+  },
+  {
+   "at": 10072.7,
+   "what": "Apocrypha Friday \u00b7 Tobit: Two Prayers Answered the Same Day"
+  },
+  {
+   "at": 10401.1,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 10653.6,
+   "what": "Closing music"
+  }
+ ],
+ "recap": [
+  {
+   "series": "God Sends a Deliverer",
+   "title": "Part 1 of 6 \u00b7 Othniel",
+   "ref": "v2-videos:v/out_othniel.mp4"
+  },
+  {
+   "series": "God Sends a Deliverer",
+   "title": "Part 2 of 6 \u00b7 Deborah",
+   "ref": "v2-videos:v/out_deborah.mp4"
+  },
+  {
+   "series": "God Sends a Deliverer",
+   "title": "Part 3 of 6 \u00b7 Moses",
+   "ref": "vids-b3:v/Moses_Deliverer_Ep3.mp4"
+  },
+  {
+   "series": "God Sends a Deliverer",
+   "title": "Part 4 of 6 \u00b7 Esther \u00b7 For Such a Time as This",
+   "ref": "esther-out:Esther_Deliverer_Ep4.mp4"
+  },
+  {
+   "series": "God Sends a Deliverer",
+   "title": "Part 5 of 6 \u00b7 Jesus the Deliverer",
+   "ref": "prod-out4:out_jesusdeliverer.mp4"
+  },
+  {
+   "series": "God Sends a Deliverer",
+   "title": "Part 6 of 6 \u00b7 The Comforter",
+   "ref": "prod-out5:comforter.mp4"
+  },
+  {
+   "series": "Auntie Bisi vs. the Devil",
+   "title": "Auntie Bisi vs. the Devil #6: Plus a Fifth \ud83d\ude02",
+   "ref": "vids-w1:out_com6_en.mp4"
+  },
+  {
+   "series": "The Broken Hedge",
+   "title": "The Broken Hedge S1 Ep 6: Make It Right",
+   "ref": "vids-w1:out_hed6_en.mp4"
+  },
+  {
+   "series": "To God Be the Glory",
+   "title": "Part 1 of 6 \u00b7 Gideon \u00b7 300 Against an Army",
+   "ref": "v2-videos:v/out_gideon_motion.mp4"
+  },
+  {
+   "series": "To God Be the Glory",
+   "title": "Part 2 of 6 \u00b7 David and Goliath",
+   "ref": "v2-videos:v/out_david.mp4"
+  },
+  {
+   "series": "To God Be the Glory",
+   "title": "Part 3 of 6 \u00b7 Rahab",
+   "ref": "vids-b3:v/Rahab_Glory_Ep3.mp4"
+  },
+  {
+   "series": "To God Be the Glory",
+   "title": "Part 4 of 6 \u00b7 The Singers Went First",
+   "ref": "prod-out3:out_singers.mp4"
+  },
+  {
+   "series": "To God Be the Glory",
+   "title": "Part 5 of 6 \u00b7 The Boy With Five Loaves",
+   "ref": "prod-out5:loaves.mp4"
+  },
+  {
+   "series": "To God Be the Glory",
+   "title": "Part 6 of 6 \u00b7 Mary Magdalene",
+   "ref": "prod-out5:magdalene.mp4"
+  },
+  {
+   "series": "The Unseen War",
+   "title": "The Unseen War S1 Ep 6: What Was Taken",
+   "ref": "vids-w1:out_uw6.mp4"
+  },
+  {
+   "series": "Auntie Bisi vs. the Devil",
+   "title": "Auntie Bisi vs. the Devil #7: The Hot Altar \ud83d\ude02",
+   "ref": "vids-w1:out_com7_en.mp4"
+  },
+  {
+   "series": "The Left-Handed",
+   "title": "Part 1 of 3 \u00b7 Ehud",
+   "ref": "v2-videos:v/out_ehud.mp4"
+  },
+  {
+   "series": "The Left-Handed",
+   "title": "Part 2 of 3 \u00b7 The Archers Who Joined David",
+   "ref": "v2-videos:v/out_archers.mp4"
+  },
+  {
+   "series": "The Left-Handed",
+   "title": "Part 3 of 3 \u00b7 The 700 Slingers",
+   "ref": "v2-videos:v/out_slingers.mp4"
+  },
+  {
+   "series": "The Broken Hedge",
+   "title": "The Broken Hedge S1 Ep 7: Fire on the Altar",
+   "ref": "vids-w1:out_hed7_en.mp4"
+  },
+  {
+   "series": "The Unseen War",
+   "title": "The Unseen War S1 Ep 7: Fire From Before The Lord",
+   "ref": "vids-w1:out_uw7.mp4"
+  },
+  {
+   "series": "Sharp Tongues",
+   "title": "Part 1 of 7 \u00b7 Episode 1",
+   "ref": "v2-videos:v/Sharp_Ep1.mp4"
+  },
+  {
+   "series": "Sharp Tongues",
+   "title": "Part 2 of 7 \u00b7 Episode 2",
+   "ref": "v2-videos:v/Sharp_Ep2.mp4"
+  },
+  {
+   "series": "Sharp Tongues",
+   "title": "Part 3 of 7 \u00b7 Episode 3",
+   "ref": "v2-videos:v/Sharp_Ep3.mp4"
+  },
+  {
+   "series": "Sharp Tongues",
+   "title": "Part 4 of 7 \u00b7 Episode 4",
+   "ref": "v2-videos:v/Sharp_Ep4.mp4"
+  },
+  {
+   "series": "Sharp Tongues",
+   "title": "Part 5 of 7 \u00b7 Episode 5",
+   "ref": "v2-videos:v/Sharp_Ep5.mp4"
+  },
+  {
+   "series": "Sharp Tongues",
+   "title": "Part 6 of 7 \u00b7 Episode 6",
+   "ref": "v2-videos:v/Sharp_Ep6.mp4"
+  },
+  {
+   "series": "Sharp Tongues",
+   "title": "Part 7 of 7 \u00b7 Episode 7",
+   "ref": "v2-videos:v/Sharp_Ep7.mp4"
+  },
+  {
+   "series": "Community Covenant Films",
+   "title": "My Brother Told Me",
+   "ref": "cc4-films-v2:out/f3_en.mp4"
+  },
+  {
+   "series": "Community Covenant Films",
+   "title": "Walking With Grandma",
+   "ref": "cc4-films-v2:out/f4_en.mp4"
+  },
+  {
+   "series": "Betrayed by a Church Sister",
+   "title": "Part 1 of 4 \u00b7 Betrayed by a Church Sister",
+   "ref": "en2-videos:out/africa_en.mp4"
+  },
+  {
+   "series": "Betrayed by a Church Sister",
+   "title": "Part 2 of 4 \u00b7 Why Auntie Odile Ran",
+   "ref": "afr2-films:g1_en.mp4"
+  },
+  {
+   "series": "Betrayed by a Church Sister",
+   "title": "Part 3 of 4 \u00b7 One Year After the Betrayal",
+   "ref": "afr2-films:g2_en.mp4"
+  },
+  {
+   "series": "Betrayed by a Church Sister",
+   "title": "Part 4 of 4 \u00b7 She Betrayed Me\u2026 Now She Wants Back In",
+   "ref": "afr2-films:g3_en.mp4"
+  },
+  {
+   "series": "Community Covenant Films",
+   "title": "\"God Bless\" Isn't an Apology",
+   "ref": "cc7-films:o13/f14_en.mp4"
+  },
+  {
+   "series": "Community Covenant Films",
+   "title": "The Result Came Back Bad",
+   "ref": "en2-videos:out/india_en.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 1 of 20 \u00b7 Bara",
+   "ref": "v2-videos:v/HW1_Bara.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 2 of 20 \u00b7 Tohu va-Bohu",
+   "ref": "v2-videos:v/HW2_TohuVaBohu.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 3 of 20 \u00b7 Ruach",
+   "ref": "v2-videos:v/HW3_Ruach.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 4 of 20 \u00b7 Adam",
+   "ref": "v2-videos:v/HW4_Adam.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 5 of 20 \u00b7 Ot",
+   "ref": "v2-videos:v/HW5_Ot.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 6 of 20 \u00b7 Tav",
+   "ref": "v2-videos:v/HW6_Tav_v2.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 7 of 20 \u00b7 Or",
+   "ref": "v2-videos:v/HW7_Or.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 8 of 20 \u00b7 Tov",
+   "ref": "v2-videos:v/HW8_Tov.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 9 of 20 \u00b7 Tselem",
+   "ref": "v2-videos:v/HW9_Tselem.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 10 of 20 \u00b7 Nephesh",
+   "ref": "v2-videos:v/HW10_Nephesh.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 11 of 20 \u00b7 Ezer",
+   "ref": "v2-videos:v/HW11_Ezer.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 12 of 20 \u00b7 Berit",
+   "ref": "v2-videos:v/HW12_Berit.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 13 of 20 \u00b7 Chesed",
+   "ref": "v2-videos:v/HW13_Chesed.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 14 of 20 \u00b7 Emunah",
+   "ref": "prod-out2:out_hw14.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 15 of 20 \u00b7 Shalom",
+   "ref": "prod-out:out_hw15.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 16 of 20 \u00b7 Shema",
+   "ref": "prod-out:out_hw16.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 17 of 20 \u00b7 Qadosh",
+   "ref": "prod-out2:out_hw17.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 18 of 20 \u00b7 Yeshuah",
+   "ref": "prod-out:out_hw18.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 19 of 20 \u00b7 Kavod",
+   "ref": "prod-out2:out_hw19.mp4"
+  },
+  {
+   "series": "Hebrew Word Study",
+   "title": "Part 20 of 20 \u00b7 Tikvah",
+   "ref": "prod-out:out_hw20.mp4"
+  },
+  {
+   "series": "Community Covenant Films",
+   "title": "She Called Me a Witch",
+   "ref": "v2-videos:v/out_ci_en.mp4"
+  },
+  {
+   "series": "Community Covenant Films",
+   "title": "Neema",
+   "ref": "v2-videos:v/out_neema_en.mp4"
+  },
+  {
+   "series": "Bible Movie",
+   "title": "As Ye Have Spoken: The Power of the Tongue",
+   "ref": "stream-spoken:part00+part01"
+  },
+  {
+   "series": "Bible Movie",
+   "title": "Women of the Judges: The Palm Tree and the Tent Peg \u00b7 Whither Thou Goest",
+   "ref": "stream-women:wj_00+wj_01+wj_02+wj_03+wj_04"
+  },
+  {
+   "series": "Apocrypha Friday",
+   "title": "Tobit: Two Prayers Answered the Same Day",
+   "ref": "v2-videos:v/out_tobit.mp4"
+  }
+ ],
+ "snippets": []
+}
