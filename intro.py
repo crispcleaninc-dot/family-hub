@@ -5,7 +5,7 @@ import sys, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, '/home/claude/war')
 from ser_eps import E as SE
-import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps
+import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, cts_eps
 import importlib
 WE = {}
 for m in ('war_eps', 'war_eps2', 'war_eps3', 'war_eps4', 'war_eps5', 'war_eps6'):
@@ -19,7 +19,7 @@ SW, SH, FPS, DUR = 1080, 1920, 30, float(__import__('os').environ.get('DUR', '4.
 ep = sys.argv[1]; out = sys.argv[2]; LG = sys.argv[3] if len(sys.argv) > 3 else 'en'
 S = SE.get(ep) or WE[ep]; ser = S.get('series', 'uw' if ep.startswith('uw') else ep[:3])
 g = int(''.join(c for c in ep if c.isdigit())); n = g; li = {'en': 0, 'fr': 1, 'es': 2}[LG]
-if ser in ('wwm', 'mtx'): g = n = S['n']
+if ser in ('wwm', 'mtx', 'cts'): g = n = S['n']
 if ser == 'uw':
     title = S['title'][0] if LG == 'en' else S.get('fr_es_title', (S['title'][0],) * 2)[li - 1]
     title = ' '.join(w.capitalize() if w.isupper() else w for w in title.split())
@@ -83,6 +83,10 @@ elif ser == 'mtx':
     logo = [('ALL THAT OPENETH', font(CIN, 100, 900), [(255, 240, 200), (226, 180, 90)], 6),
             ('THE MATRIX', font(CIN, 150, 900), [(255, 236, 190), (214, 160, 80), (150, 100, 40)], 8)]
     gcol = (200, 40, 40); tag = 'The firstborn belong to God'; accent = (235, 120, 90); tint = (22, 8, 6)
+elif ser == 'cts':
+    logo = [('CALLED', font(CIN, 150, 900), [(255, 240, 200), (226, 180, 90)], 8),
+            ('TO SERVE', font(CIN, 130, 900), [(255, 236, 190), (214, 160, 80), (150, 100, 40)], 8)]
+    gcol = (255, 190, 80); tag = 'What the church was called to be'; accent = (245, 205, 120); tint = (16, 12, 8)
 else:
     logo = [('AUNTIE BISI', font(BANG, 190), [(255, 228, 90), (255, 140, 20)], 6),
             ('THE DEVIL', font(BANG, 170), [(255, 110, 90), (200, 20, 20)], 6)]
@@ -110,7 +114,7 @@ TT = text_layer(title.upper() if ser == 'com' else title, font(PLAY if ser != 'c
                 stroke=5, stroke_col=(12, 8, 4), maxw=960)
 se = (g - 1) // 7 + 1; en_ = (g - 1) % 7 + 1
 chip_txt = {'en': f'SEASON {se}  •  EPISODE {en_}', 'fr': f'SAISON {se}  •  ÉPISODE {en_}', 'es': f'TEMPORADA {se}  •  EPISODIO {en_}'}[LG]
-if ser in ('com', 'wwm', 'mtx'): chip_txt = {'en': f'EPISODE {n}', 'fr': f'ÉPISODE {n}', 'es': f'EPISODIO {n}'}[LG]
+if ser in ('com', 'wwm', 'mtx', 'cts'): chip_txt = {'en': f'EPISODE {n}', 'fr': f'ÉPISODE {n}', 'es': f'EPISODIO {n}'}[LG]
 fc = font(BEBAS, 64); dd = ImageDraw.Draw(Image.new('L', (1, 1))); cw = int(dd.textlength(chip_txt, font=fc)) + 80
 CHIP = Image.new('RGBA', (cw, 96)); dc = ImageDraw.Draw(CHIP)
 dc.rounded_rectangle((2, 2, cw - 2, 94), radius=46, fill=(0, 0, 0, 170), outline=accent + (255,), width=4)

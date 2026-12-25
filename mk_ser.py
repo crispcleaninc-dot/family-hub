@@ -1,7 +1,7 @@
 """Write family-hub ep/<ep>/ inputs + workflow for a branch. usage: python3 mk_ser.py BRANCH ep1,ep2 [--noimg] [--nof5]"""
 import sys, os, json
 sys.path.insert(0, '/home/claude/war')
-import ser_eps as S, ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, kv, bib, w6
+import ser_eps as S, ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, cts_eps, kv, bib, w6
 R = '/tmp/b4'; BR = sys.argv[1]; EPS = sys.argv[2].split(',')
 LANGI = {'en': 0, 'fr': 1, 'es': 2}
 def text(r, lang):
@@ -20,7 +20,7 @@ for e in EPS:
         LIVE = 'natural expressive movement, the person gestures and reacts, hair and clothes stir, camera slowly pushes in'
         json.dump({s: ser_eps6.MOTION.get(s) or (BIBM if 'ancient Israel' in p else UNS if 'unseen spiritual realm' in p else LIVE) for s, p in d['shots'].items()},
                   open(f'{R}/ep/{e}/motion.json', 'w'), indent=0, ensure_ascii=False)
-    for lang in (('en',) if e.startswith(('wwm', 'mtx')) else ('en', 'fr', 'es')):
+    for lang in (('en',) if e.startswith(('wwm', 'mtx', 'cts')) else ('en', 'fr', 'es')):
         V = S.VOICES[lang]
         J = {r[0]: [*V[r[2]], text(r, lang)] for r in rows if not (lang == 'en' and r[2] == 'N')}
         json.dump(J, open(f'{R}/ep/{e}/edge_{lang}.json', 'w'), indent=0, ensure_ascii=False)
