@@ -30,7 +30,7 @@ ep('cts201', 'cts', 1, T('Go and Teach'), [
  'c1_c': "the apostles walking out of Jerusalem along a dusty road at dawn in wool robes and mantles, carrying staffs and scrolls, heading toward distant hills" + VJER,
  'c1_d': "the apostle Paul, a bearded man in a brown wool robe, writing a letter on a scroll by oil lamplight in a stone room" + V1C,
  'c1_e': f"{JADE} sitting on a park bench reading the Bible with a teenage girl beside her, both leaning over the page, warm afternoon light" + OUT,
- 'c1_f': "an older apostle in a grey robe placing a scroll into the hands of a young man named Timothy in a stone courtyard" + V1C,
+ 'c1_f': "an older apostle in a grey robe placing a rolled parchment scroll tied with a cord into the hands of a young man named Timothy in a stone courtyard, no book, no bound pages" + V1C,
  'c1_g': f"{DARIUS} leading a small Bible study around a kitchen table with four young adults, open Bibles and notebooks, warm lamp light" + HOME,
  'c1_h': f"{JADE} smiling at the camera with her Bible held to her chest on the porch at sunset" + OUT,
 })
@@ -92,7 +92,7 @@ ep('cts204', 'cts', 4, T('Bear One Another'), [
  'c4_b': "two Hebrew men lifting a heavy wooden beam together onto the shoulder of a tired traveler, sharing the weight on a dusty road" + V1C,
  'c4_c': f"{DARIUS} sitting quietly beside a grieving older woman on a church pew, his hand on her shoulder" + CHURCH,
  'c4_d': f"{JADE} hugging a crying young woman in a hospital hallway" + HOMEX('hospital hallway at night'),
- 'c4_e': "the apostle Paul in chains in a stone prison cell, writing a letter by a small window of light, peaceful face" + V1C,
+ 'c4_e': "the apostle Paul in chains in a stone prison cell, writing on a rolled parchment scroll with a reed pen by a small window of light, peaceful face, bare wrists, no wristwatch, no bracelets, no rings, no paper sheets" + V1C,
  'c4_f': f"{JADE} on her phone typing a message at her kitchen table, a candle lit beside her open Bible" + HOME,
  'c4_g': f"{DARIUS} and {JADE} carrying boxes into a family's new apartment, the family smiling at the door" + OUT,
 })
@@ -114,7 +114,7 @@ ep('cts205', 'cts', 5, T("Plead the Widow's Cause"), [
  'c5_d': f"{DARIUS} speaking at a community meeting podium, people listening in folding chairs" + CHURCH,
  'c5_e': "the prophet Micah standing on a hillside above a village at dusk, robes blowing in the wind" + VOLD('Judah around 700 BC'),
  'c5_f': f"{JADE} kneeling to talk with a young boy outside a school, a kind and serious look on her face" + OUT,
- 'c5_g': f"{JADE} and the older widow walking out of the office together smiling, the widow holding approved papers" + OUT,
+ 'c5_g': f"{JADE} and the older widow walking out of the office together smiling, the widow holding a closed folder against her chest, no visible writing" + OUT,
 })
 
 ep('cts206', 'cts', 6, T('Pray Without Ceasing'), [
@@ -148,7 +148,7 @@ ep('cts207', 'cts', 7, T('Equip the Saints'), [
  ('n5', 'c7_g', 'N', T("What is your gift, and how will you use it this week? " + END + ", and follow for episode eight, A City on a Hill.")),
 ], {
  'c7_a': f"{DARIUS} teaching a young man how to fix a car engine in a garage, both leaning over the open hood" + HOMEX('home garage in daylight'),
- 'c7_b': "the apostle Paul teaching a small group of men and women seated on a stone floor, scrolls open, lamplight" + V1C,
+ 'c7_b': "the apostle Paul teaching a small group of men and women seated on a stone floor, one rolled parchment scroll in his hand, lamplight, no books, no eyeglasses, no bottles" + V1C,
  'c7_c': f"{JADE} leading a cooking class in a church kitchen for teenagers, laughing" + CHURCH,
  'c7_d': "an elderly Hebrew woman weaving cloth on a loom, teaching a young girl beside her" + V1C,
  'c7_e': "a montage-like scene of a church fellowship hall where people serve in different ways, one playing piano, one handing out plates, one tutoring a child" + CHURCH,
