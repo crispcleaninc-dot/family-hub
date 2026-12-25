@@ -5,7 +5,7 @@ jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "xmas25", "k": "en0", "p": 0, "np": 6}, {"ep": "xmas25", "k": "en0", "p": 1, "np": 6}, {"ep": "xmas25", "k": "en0", "p": 2, "np": 6}, {"ep": "xmas25", "k": "en0", "p": 3, "np": 6}, {"ep": "xmas25", "k": "en0", "p": 4, "np": 6}, {"ep": "xmas25", "k": "en0", "p": 5, "np": 6}]} }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "xmas25", "k": "en0", "p": 0, "np": 3}, {"ep": "xmas25", "k": "en0", "p": 1, "np": 3}, {"ep": "xmas25", "k": "en0", "p": 2, "np": 3}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,4 +15,4 @@ jobs:
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
-          git checkout --orphan b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-f5-${{ matrix.k }}p${{ matrix.p }}
+          git checkout --orphan b2-${{ matrix.ep }}-app-${{ matrix.k }}p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-app-${{ matrix.k }}p${{ matrix.p }}
