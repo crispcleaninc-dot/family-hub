@@ -5,15 +5,26 @@ import json, os, subprocess, sys
 from f5_tts.api import F5TTS
 
 BATCH = os.environ.get("BATCH", "").strip()
-WHO_FILTER = os.environ.get("WHO", "").strip()  # if "caleb" or "mom", only generate that speaker
+WHO_FILTER = os.environ.get("WHO", "").strip()  # if "caleb"|"mom"|"charles", only generate that speaker
+MANIFEST = os.environ.get("MANIFEST", "in/skit.json").strip()  # episode manifest path
 if not BATCH:
     print("No BATCH set"); sys.exit(1)
 ids = [x.strip() for x in BATCH.split(",") if x.strip()]
 
 os.makedirs("out", exist_ok=True)
 tts = F5TTS(model="F5TTS_v1_Base")
-manifest = json.load(open("in/skit.json"))
-m = {r["id"]: r for r in manifest}
+mdata = json.load(open(MANIFEST))
+# support both shapes: list-of-records OR {"lines":[...]}
+recs = mdata["lines"] if isinstance(mdata, dict) and "lines" in mdata else mdata
+m = {r["id"]: r for r in recs}
+print(f"manifest={MANIFEST} ({len(m)} lines)", flush=True)
+
+# reference wav routing per speaker (Ep 2 adds charles)
+REF_BY_WHO = {
+    "caleb":   "in/caleb_ref.wav",
+    "charles": "in/charles_ref.wav",
+    "mom":     "in/her.wav",
+}
 
 CALEB_REF_TEXT = ""  # autotrancribed
 MOM_REF_TEXT = ""    # autotrancribed
@@ -25,7 +36,7 @@ for sid in ids:
     who = rec["who"]; text = rec["line"]
     if WHO_FILTER and who != WHO_FILTER:
         print(f"skip {sid} (who={who}, filter={WHO_FILTER})"); continue
-    ref = f"in/caleb_ref.wav" if who == "caleb" else "in/her.wav"
+    ref = REF_BY_WHO.get(who, "in/her.wav")
     raw = f"out/{sid}_{who}_raw.wav"
     final = f"out/{sid}_{who}.wav"
     if os.path.exists(final) and os.path.getsize(final) > 1000:
