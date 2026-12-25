@@ -1,0 +1,79 @@
+name: gvg-skit2
+on:
+  push:
+    branches: [gvg-skit2]
+permissions: { contents: write }
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        batch:
+          - { i: "1", b: "01,02,03,04,05,06,07,08" }
+          - { i: "2", b: "09,10,11,12,13,14,15,16" }
+          - { i: "3", b: "17,18,19,20,21,22,23,24" }
+          - { i: "4", b: "25,26,27,28,29,30" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing ffmpeg sox
+          printf 'torch==2.6.0\ntorchaudio==2.6.0\n' > c.txt
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -c c.txt f5-tts
+      - name: fetch inputs
+        run: |
+          git fetch -q origin gvg-av2
+          mkdir -p in out
+          git show origin/gvg-av2:in/caleb_ref.wav   > in/caleb_ref.wav
+          git show origin/gvg-av2:in/charles_ref.wav > in/charles_ref.wav
+          git show origin/gvg-av2:in/her.wav         > in/her.wav
+      - name: tts
+        shell: bash
+        env:
+          BATCH: "${{ matrix.batch.b }}"
+          MANIFEST: "in/skit2.json"
+        run: |
+          set +e
+          python3 gen/skit_tts.py 2>&1 | tee out/log_${{ matrix.batch.i }}.txt
+          echo "TTS step done; files:"
+          ls -la out/ || true
+      - name: commit to per-batch branch
+        if: always()
+        run: |
+          git config user.name "v3"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan gvg-skit2-tts-${{ matrix.batch.i }}
+          git rm -rqf --cached . 2>/dev/null || true
+          git add -f out/
+          git commit -qm "ep2 tts batch ${{ matrix.batch.i }}" --allow-empty
+          git push -f -q origin gvg-skit2-tts-${{ matrix.batch.i }}
+
+  consolidate:
+    needs: tts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: pull all tts branches into one
+        run: |
+          mkdir -p aud
+          for i in 1 2 3 4; do
+            git fetch -q origin gvg-skit2-tts-$i || continue
+            git archive origin/gvg-skit2-tts-$i out 2>/dev/null | tar -x -C aud --strip-components=1 || true
+          done
+          ls -la aud/ | head -50
+      - name: commit consolidated
+        if: always()
+        run: |
+          git config user.name "v3"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan gvg-skit2-tts
+          git rm -rqf --cached . 2>/dev/null || true
+          mkdir -p out && cp -r aud/* out/ 2>/dev/null || true
+          git add -f out/
+          git commit -qm "ep2 tts consolidated" --allow-empty
+          git push -f -q origin gvg-skit2-tts
