@@ -38,7 +38,7 @@ COM(43, ('The Goodly Garment', 'Le beau manteau', 'El manto muy bueno'), [
  'c43_a': D("holding up a luxurious brown leather coat with a sly smile, as if offering a great secret", LOST),
  'c43_b': B("raising one finger in warning with her eyebrows high, refusing firmly", LOST),
  'c43_c': "an Israelite man in a long-sleeved robe kneeling inside his tent at night, nervously burying a fine embroidered garment and a bar of gold in a hole in the earthen floor, lamplight" + VBIB,
- 'c43_d': B("counting off four steps on her fingers with a serious schoolteacher face", LOST),
+ 'c43_d': B("holding up four fingers of one empty hand with a serious schoolteacher face, nothing in her hands", LOST),
  'c43_e': D("clutching an empty wooden coat hanger to his chest with a pleading look", LOST),
  'c43_f': B("hanging a brown leather coat back on a rack with a satisfied nod", LOST),
 })

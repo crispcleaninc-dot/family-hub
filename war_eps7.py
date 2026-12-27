@@ -180,8 +180,8 @@ ep('uw46', 4, [
  'x4_b': f"{DRE} walking away from a warehouse loading dock in the gray winter cold, shoulders slumped, rejected" + MOD,
  'x4_c': f"{DRE} sitting on the steps of an old brick bungalow porch at night with his head down, {WALTER} sitting in a folding chair beside him" + MOD,
  'x4_d': "Joshua in bronze armor and a long-sleeved robe pointing up toward a dense forested mountain while men of the tribe of Joseph holding axes look on, iron chariots of the Canaanites gleaming in the valley below" + BIB,
- 'x4_e': f"{DRE} sweeping the checkered floor of an empty old Detroit barbershop at dawn with a push broom, soft early light through the front window" + MOD,
- 'x4_f': f"{DRE} carefully holding hair clippers for the first time, an elderly barber's wrinkled hand resting on his to guide him, {SHOP}" + MOD,
+ 'x4_e': f"{DRE} pushing a wide push broom across the checkered floor of an empty old Detroit barbershop at dawn, sweeping up hair clippings, the broom clearly in both hands, soft early light through the front window" + MOD,
+ 'x4_f': f"{DRE} carefully holding hair clippers for the first time, an elderly Black barber's wrinkled dark-skinned hand resting on his to guide him, {SHOP}" + MOD,
  'x4_g': f"{SHAME} dangling off a young man's back by one hand as he sweeps a barbershop floor, golden light rising from the floor wherever the broom has passed" + NAMED,
 }, {'x4_g': 'the shadow slips and dangles by one hand, golden light spreads across the floor with each sweep of the broom, slow push in',
     'x4_e': 'he sweeps steadily across the floor, dust drifts in the morning light, camera slowly dollies in'})
@@ -216,7 +216,7 @@ ep('uw47', 5, [
  'x5_b': f"{DRE} sitting alone behind the wheel of a black car parked across the street from a small brick church on a snowy Sunday morning" + MOD,
  'x5_c': f"{TYRESE} in Sunday clothes knocking on the driver's window of a black car parked on a snowy Detroit street, morning" + MOD,
  'x5_d': "an Israelite man in a dusty long-sleeved robe arriving out of breath at the great stone gate of an ancient city of refuge, gray-bearded elders in long robes rising from their seats at the gate to receive him" + BIB,
- 'x5_e': f"{DRE} standing at the foot of the steps of a small brick church on a snowy morning, looking up at elderly Black men in Sunday suits standing in the open doorway" + MOD,
+ 'x5_e': f"{DRE} standing at the foot of the steps of a small brick church on a snowy morning, looking up at three elderly African American men, deacons in Sunday suits, standing in the open doorway" + MOD,
  'x5_f': f"{WALTER} walking beside {DRE} down the aisle of a small Detroit church, the congregation turning to look, warm light" + MOD,
  'x5_g': f"{SHAME} stopped at the foot of snowy church steps, unable to climb, as a young man walks up into a doorway full of golden light" + NAMED,
 }, {'x5_g': 'the shadow strains forward but cannot climb the steps, the doorway light swells, the young man walks in, slow push in'})
@@ -249,10 +249,10 @@ ep('uw48', 6, [
 ], {
  'x6_a': f"{DRE} sitting in a church pew beside {PEARL}, quiet and humble, warm church light" + MOD,
  'x6_b': f"{LORNA} standing alone at a snowy Detroit bus stop at dawn after a night shift, tired and guarded" + MOD,
- 'x6_c': f"{LORNA} frozen in the doorway of a crowded dining room, staring at someone at the table, {GHOUSE}" + MOD,
- 'x6_d': f"{DRE} standing up at a crowded Sunday dinner table, speaking humbly with his hands open, {GHOUSE}" + MOD,
+ 'x6_c': f"{LORNA} frozen in the doorway of a crowded dining room, staring at someone at the table, an African American family seated around it, {GHOUSE}" + MOD,
+ 'x6_d': f"{DRE} standing up at a crowded Sunday dinner table, speaking humbly with his hands open, an African American family around the table looking up at him, {GHOUSE}" + MOD,
  'x6_e': "the tribes of Israel resting peacefully among green hills, vineyards and stone villages in golden evening light, families at their tents, shepherds with their flocks" + BIB,
- 'x6_f': f"{LORNA} pulling out a chair for {DRE} at a crowded Sunday dinner table, her face softening, warm lamplight, {GHOUSE}" + MOD,
+ 'x6_f': f"{LORNA} pulling out a chair for {DRE} at a crowded Sunday dinner table with an African American family, her face softening, warm lamplight, {GHOUSE}" + MOD,
  'x6_g': "a crowded old family dining room in the unseen realm, tall armored angels with great white wings standing shoulder to shoulder around the walls, glowing and smiling, a family eating at the table below" + UNSEEN,
 }, {'x6_g': 'the angels shimmer with soft light, wings shifting gently, the family laughs at the table, camera slowly circles the room'})
 
@@ -285,10 +285,10 @@ ep('uw49', 7, [
 ], {
  'x7_a': f"{LORNA} smiling at a crowded Sunday dinner table, {DRE} seated beside her, warm lamplight, {GHOUSE}" + MOD,
  'x7_b': f"{DRE} standing at the front door of a small house talking earnestly with {NAOMI} on a Saturday afternoon, {HOUSE}" + MOD,
- 'x7_c': "the aged Joshua with long white hair in a long-sleeved robe standing beside a great standing stone under an oak tree at Shechem, addressing the vast assembly of Israel" + BIB,
- 'x7_d': f"{DRE} in a white baptism robe rising up out of the water of a church baptistery, joyful, {TYRESE} beside him in the water, warm church light" + MOD,
+ 'x7_c': "the aged Joshua with long white hair in a long-sleeved robe standing beside a great plain rough uncarved standing stone with no writing or markings under an oak tree at Shechem, addressing the vast assembly of Israel" + BIB,
+ 'x7_d': f"{DRE} wearing a plain white baptism robe, waist-deep in the water of a church baptistery, rising up joyful and soaking wet, {TYRESE} in a plain white robe beside him with a hand on his back, warm church light" + MOD,
  'x7_e': f"{ARMOR} standing inside a small church in the unseen realm with his sword lowered and one hand over his heart, outside the open doors a shadowy robed figure dissolving into smoke on the snowy steps" + UNSEEN,
- 'x7_f': "an old Israelite elder in a long-sleeved robe sitting alone at the edge of a stone village at evening, watching young Israelites walk past him toward a carved idol on a hilltop" + BIB,
+ 'x7_f': "an old Israelite elder in a long-sleeved robe sitting alone at the edge of a stone village at evening, watching young Israelites walk past him toward a crude carved stone idol statue standing on a hilltop" + BIB,
  'x7_g': f"{DRE} sitting in a folding chair on a Detroit porch in winter with a fresh haircut, waving to young children walking home from a bus stop, {JALEN} among them, warm afternoon light" + MOD,
 }, {'x7_e': 'the shadow on the steps breaks apart into drifting smoke, the angel lowers his sword and places a hand over his heart, light swells, slow push in',
     'x7_d': 'he rises up out of the water, water streaming off, he lifts his face and laughs, camera slowly pushes in'})
