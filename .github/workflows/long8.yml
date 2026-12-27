@@ -17,11 +17,11 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow edge-tts
       - run: printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts || echo "f5 install failed"
       - run: |
-          mkdir -p fonts photos; G=https://raw.githubusercontent.com/google/fonts/main/ofl
-          curl -sfL -o fonts/serif.ttf "$G/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
-          curl -sfL -o fonts/serif_i.ttf "$G/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
-          curl -sfL -o fonts/sans.ttf "$G/sourcesans3/SourceSans3%5Bwght%5D.ttf"
-          curl -sfL -o her.wav https://raw.githubusercontent.com/crispcleaninc-dot/family-hub/v2-batch1/ep/her.wav
+          set +e; mkdir -p fonts photos; G=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -sfL --retry 6 --retry-all-errors -o fonts/serif.ttf "$G/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+          curl -sfL --retry 6 --retry-all-errors -o fonts/serif_i.ttf "$G/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
+          curl -sfL --retry 6 --retry-all-errors -o fonts/sans.ttf "$G/sourcesans3/SourceSans3%5Bwght%5D.ttf"
+          curl -sfL --retry 6 --retry-all-errors -o her.wav https://raw.githubusercontent.com/crispcleaninc-dot/family-hub/v2-batch1/ep/her.wav
           set +e; for id in $(python3 -c "import json;print(' '.join(sorted({p for v in json.load(open('long8/photosets.json')).values() for p in v})))"); do
             curl -sfL -o photos/$id.jpg "https://images.unsplash.com/$id?auto=format&fit=crop&q=80&w=1600&fm=jpg"; done; ls photos | wc -l
       - run: python3 long8/f5run.py ${{ matrix.d }} ${{ matrix.a }} || echo "voice step failed"; ls vo | wc -l
