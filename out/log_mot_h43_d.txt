@@ -1,0 +1,10 @@
+zerogpu-aoti/wan2-2-fp8da-aoti-faster fail Client error '403 Forbidden' for url 'https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space/gradio_api/file=/tmp/gradio/ed70a3fcab1afecbd8f8528c990eea04a23701ca0bd1c6bd45593506c3e6e74c/tmpub7y04m_.mp
+r3gm/wan2-2-fp8da-aoti-preview2 fail No value provided for required argument: last_image
+zerogpu-aoti/wan2-2-fp8da-aoti fail The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+linoyts/wan2-2-i2v-rCM fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+KingNish/wan2-2-fast fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+zerogpu-aoti/wan2-2-fp8da-aoti-faster fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+r3gm/wan2-2-fp8da-aoti-preview2 fail No value provided for required argument: last_image
+zerogpu-aoti/wan2-2-fp8da-aoti fail The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+linoyts/wan2-2-i2v-rCM fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+KingNish/wan2-2-fast fail You have exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
