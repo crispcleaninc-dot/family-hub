@@ -96,7 +96,7 @@ def reel_t(r):
     shown, said = ref_names(r['ref'])
     return dict(hook=g('hook'), thought=g('thought'), think=g('think'), topic=TR.get('topic:' + (r.get('topic') or ''), ''),
                 verse=verse(r), ref=shown, said=said, ver=VER[0])
-CALM = ['that-zen-moment.mp3', 'perspectives.mp3', 'immersed.mp3', 'heart-of-nowhere.mp3', 'adding-the-sun.mp3']
+CALM = ['settling-mix.mp3', 'flute-drum-birds-wind.mp3', 'hand-drum-birds-wind.mp3']  # Dec 27 2026: she disliked the old calm bed; she approved these three for under the Wisdom Reels
 def calm_bed(v, out, t):
     """Voice video v -> out with a calm bed under it, ducked under speech. Tracks crossfade and carry on from block to block."""
     fs, L, k = [], 0.0, POS.get('calm', DAY.toordinal())
