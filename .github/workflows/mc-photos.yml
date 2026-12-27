@@ -1,0 +1,12 @@
+name: mc-photos
+on: { push: { branches: [mc-photos] } }
+permissions: { contents: write }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out; for i in 1447619297994-b829cc1ab44a 1494548162494-384bba4ab999 1503676260728-1c00da094a0b 1511632765486-a01980e01a18 1523410917710-7a38d46c03a9 1529003532648-93cc0f57b7eb 1536064479547-7ee40b74b807 1542323228-002ac256e7b8 1576560665905-28b4d4ea3380 1592598015799-35c84b09394c 1611125832047-1d7ad1e8e48f 1612353318597-702ae55258cb 1623241461978-668ede250064 1641309664023-52a016965404 1651372381086-9861c9c81db5 1652262968340-b735524f9ae4 1722487631997-cf1e0f92c2c4 1763054759391-555f919e814b; do curl -sfL "https://images.unsplash.com/photo-$i?auto=format&fit=crop&q=80&w=1000&fm=jpg" -o out/$i.jpg || echo miss $i; done; ls -l out
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan mc-photos-out && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin mc-photos-out
