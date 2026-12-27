@@ -1,0 +1,45 @@
+name: tws-vo
+permissions: {contents: write}
+'on': {push: {branches: [tws-vo]}}
+jobs:
+  f5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+        - {ep: ms, k: en0, p: 0, np: 11}
+        - {ep: ms, k: en0, p: 1, np: 11}
+        - {ep: ms, k: en0, p: 2, np: 11}
+        - {ep: ms, k: en0, p: 3, np: 11}
+        - {ep: ms, k: en0, p: 4, np: 11}
+        - {ep: ms, k: en0, p: 5, np: 11}
+        - {ep: ms, k: en0, p: 6, np: 11}
+        - {ep: ms, k: en0, p: 7, np: 11}
+        - {ep: ms, k: en0, p: 8, np: 11}
+        - {ep: ms, k: en0, p: 9, np: 11}
+        - {ep: ms, k: en0, p: 10, np: 11}
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.11'}
+    - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+    - run: mkdir -p out; EP=ms K=en0 P=${{ matrix.p }} NP=11 python3 ep/f5.py > out/log_${{ matrix.p }}.txt 2>&1 || true
+    - if: always()
+      run: |
+        git config user.name v2; git config user.email noreply@anthropic.com
+        git checkout --orphan tws-vo-p${{ matrix.p }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin tws-vo-p${{ matrix.p }}
+  edge:
+    runs-on: ubuntu-latest
+    steps:
+    - run: |
+        pip install -q edge-tts; mkdir -p out
+        for v in en-KE-AsiliaNeural en-NG-EzinneNeural en-TZ-ImaniNeural; do
+          edge-tts -v $v --rate=-8% -t "Does your husband know?" --write-media out/s_$v.mp3
+          edge-tts -v $v --rate=-8% -t "He knows I was sick. And he knows I'm not anymore." --write-media out/j_$v.mp3
+        done
+        git init -q . ; git config user.name v2; git config user.email noreply@anthropic.com
+        git checkout -q --orphan tws-vo-edge; git add -f out; git commit -qm o
+        git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tws-vo-edge
