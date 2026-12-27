@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-27",
+ "angle": "night",
+ "name": "Night Prayer & Reading",
+ "book": "Leviticus 10\u201312",
+ "day": 36,
+ "seconds": 7501.059083,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 58.9,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 10\u201312 (KJV)"
+  },
+  {
+   "at": 972.0,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1053.1,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 1526.0,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 1534.0,
+   "what": "The Unseen War \u00b7 Season 2, Episode 1 \u00b7 Strange Fire"
+  },
+  {
+   "at": 1689.4,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 1763.9,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7476.0,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 8,
+   "topic": "Rest & Peace",
+   "ref": "Matthew 11:28"
+  },
+  {
+   "i": 7,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 34:18"
+  },
+  {
+   "i": 9,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 3:5-6"
+  },
+  {
+   "i": 22,
+   "topic": "Health & Body",
+   "ref": "1 Corinthians 6:19"
+  },
+  {
+   "i": 97,
+   "topic": "Family & Parenting",
+   "ref": "Proverbs 22:6"
+  },
+  {
+   "i": 39,
+   "topic": "Money & Provision",
+   "ref": "Matthew 6:33"
+  },
+  {
+   "i": 0,
+   "topic": "Identity & Worth",
+   "ref": "Zephaniah 3:17"
+  },
+  {
+   "i": 130,
+   "topic": "Prayer",
+   "ref": "Matthew 7:7"
+  },
+  {
+   "i": 1,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 41:10"
+  },
+  {
+   "i": 25,
+   "topic": "Breaking Free",
+   "ref": "Romans 12:2"
+  },
+  {
+   "i": 13,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 46:10"
+  },
+  {
+   "i": 17,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 30:5"
+  },
+  {
+   "i": 28,
+   "topic": "Wisdom & Choices",
+   "ref": "James 1:5"
+  },
+  {
+   "i": 141,
+   "topic": "Health & Body",
+   "ref": "3 John 1:2"
+  },
+  {
+   "i": 98,
+   "topic": "Family & Parenting",
+   "ref": "Psalm 127:3"
+  },
+  {
+   "i": 85,
+   "topic": "Money & Provision",
+   "ref": "Philippians 4:19"
+  }
+ ],
+ "modern": [
+  "The Unseen War \u00b7 Season 2, Episode 1 \u00b7 Strange Fire"
+ ],
+ "music": [
+  "mana-two-part-1.mp3",
+  "slow-jam.mp3",
+  "settling-mix.mp3",
+  "kumasi-groove.mp3",
+  "canon-in-d-for-two-harps.mp3",
+  "flute-drum-birds-wind.mp3",
+  "bittersweet.mp3",
+  "savannah-sketch.mp3",
+  "almost-new.mp3",
+  "hand-drum-birds-wind.mp3",
+  "fresh-air.mp3",
+  "deuces.mp3",
+  "string-impromptu-number-1.mp3",
+  "cipher.mp3"
+ ],
+ "her_voice": [
+  "Good evening, family, and welcome to Nig",
+  "Let's hear the Word before we rest. Here",
+  "Here's what we just read, before we pray",
+  "Some quiet Wisdom Reels for tonight, tie",
+  "One modern-day story before we pray.",
+  "Father, as this day ends, we come near t",
+  "Where our fire has been strange, forgive",
+  "Make us holy, because You are holy. Watc",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Right after the fire fell, Nadab and Abihu, two of Aaron's s",
+  "Moses said, God will be sanctified in them that come near Hi",
+  "Their cousins carried them out of the camp, and Aaron and hi",
+  "God told Aaron: no wine or strong drink when you go into the",
+  "Chapter eleven lists what Israel may eat: animals that chew ",
+  "Chapter twelve is about a mother after childbirth. Her days ",
+  "And Aaron held his peace. Here's a word about rest and peace",
+  "Aaron lost two sons in one day, and he held his peace. This ",
+  "No wine before the holy work, so they could tell holy from u",
+  "Chapter eleven is about what goes into the body. Here's a wo",
+  "Chapter twelve is about a mother and her new baby. Here's a ",
+  "If she could not bring a lamb, two doves were enough. Here's",
+  "Be ye holy, for I am holy. God made you to be set apart. Her",
+  "Coming near to God matters. Here's a word about prayer.",
+  "Aaron's hardest day came right after his greatest day. Here'",
+  "God brought them up out of Egypt to be their God. Here's a w",
+  "Be still tonight, and know that He is God. Here's a reel on ",
+  "God told Aaron's family not to tear their clothes. Grief is ",
+  "Put a difference between clean and unclean. This reel is abo",
+  "God cared what His people ate. He cares about your body too.",
+  "A new mother brought her offering after her child was born. ",
+  "Mary brought the poor family's offering for Jesus. Here's a ",
+  "So what does strange fire look like in a life today? Here's ",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
