@@ -12,9 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         batch:
-          # v2 batch 5 ran out of time at 90 min cap after generating 8 of 10 Charles WAVs (02,04,06,11,15,17,21,23).
-          # Finish with lines 26 and 29 only.
-          - { i: "6", b: "26,29", who: "charles" }
+          # v3: regen ALL 10 Charles lines using Caleb's clean reference + pitch shift down 4 semitones.
+          # The real-voice F5-TTS clone from Charles's reading clip came out garbled.
+          # Split into two parallel 5-line jobs to stay well under the 90-min cap.
+          - { i: "7a", b: "02,04,06,11,15", who: "charles" }
+          - { i: "7b", b: "17,21,23,26,29", who: "charles" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,8 +64,8 @@ jobs:
       - name: pull all tts branches into one
         run: |
           mkdir -p aud
-          # v2: iterate 1..6 — batches 1-4 hold Caleb/Mom WAVs; 5 has 8 real-voice Charles WAVs; 6 adds Charles 26 and 29.
-          for i in 1 2 3 4 5 6; do
+          # v3: iterate 1..4 (Caleb/Mom) then 7a 7b (Charles, Caleb-ref + pitch shift). 5 and 6 (real-voice garbled Charles) are superseded.
+          for i in 1 2 3 4 7a 7b; do
             git fetch -q origin gvg-skit2-tts-$i || continue
             git archive origin/gvg-skit2-tts-$i out 2>/dev/null | tar -x -C aud --strip-components=1 || true
           done

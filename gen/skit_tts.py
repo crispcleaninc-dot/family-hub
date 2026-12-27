@@ -45,12 +45,21 @@ for sid in ids:
     try:
         # seed: derive numeric offset from sid (handles non-numeric like "28b")
         seed_off = sum(ord(c) * (i+1) for i, c in enumerate(sid))
-        tts.infer(ref_file=ref, ref_text="", gen_text=text, speed=1.0,
+        # v3: for Charles, use Caleb's clean reference then pitch-shift the output
+        # down 4 semitones to deepen. The real-voice clone from Charles's reading
+        # clip came out garbled; this gives clean articulation + deeper register.
+        gen_ref = "in/caleb_ref.wav" if who == "charles" else ref
+        tts.infer(ref_file=gen_ref, ref_text="", gen_text=text, speed=1.0,
                   nfe_step=48, cfg_strength=2.2, seed=1234 + seed_off,
                   remove_silence=False, file_wave=raw)
-        # v6: removed pitch shift — rely on reference voice's natural depth,
-        # and speed=1.0 (was 0.95) so Caleb isn't dragging
-        os.rename(raw, final)
+        if who == "charles":
+            # pitch down 4 semitones: 2^(-4/12) = 0.7937, atempo back = 1.26
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw,
+                            "-af", "asetrate=24000*0.7937,aresample=24000,atempo=1.26",
+                            final], check=True)
+            os.remove(raw)
+        else:
+            os.rename(raw, final)
         print(f"{sid} ok ({os.path.getsize(final)}B)", flush=True)
     except Exception as e:
         print(f"{sid} FAIL: {e!s}", flush=True)
