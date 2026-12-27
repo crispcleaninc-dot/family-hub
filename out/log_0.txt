@@ -1,0 +1,50 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+Converting audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Welcome to Crisp Cares. I'm going to show you how our care portal works, from your first visit to the forms you send in each month.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [10:04<00:00, 604.62s/it]100%|██████████| 1/1 [10:04<00:00, 604.62s/it]
+01 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 If you were hurt in a car accident, fill in the accident section. Add your auto insurance and claim number, your adjuster, your attorney if you have one, your doctors, and your disability slip. Fill in what you have. We help you find the rest.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [16:54<00:00, 1014.91s/it]100%|██████████| 1/1 [16:54<00:00, 1014.91s/it]
+05 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Request consultation lets you choose a phone call, a video call, a home visit, or a hospital visit, on the day and time that works for you. Our team confirms it with you personally.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [13:36<00:00, 816.04s/it]100%|██████████| 1/1 [13:36<00:00, 816.04s/it]
+09 ok
+Converting audio...
+Using cached preprocessed reference audio...
+Using custom reference text...
+
+ref_text   I know that room. I sat in it at seventeen. Nobody asked me what happened, not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Your information stays private, and it is used only to coordinate your care. This portal is not for emergencies. In an emergency, call nine one one. Questions? Call or text us at two four eight, four zero three, eight nine eight two. We are here for you.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [18:09<00:00, 1089.05s/it]100%|██████████| 1/1 [18:09<00:00, 1089.05s/it]
+13 ok
