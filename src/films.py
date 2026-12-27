@@ -11,6 +11,33 @@ def ident():
 def join(a,out):
     run(['ffmpeg','-v','error','-y','-i',f'../{a}.mp4','-i','../Community_Covenant_Productions_logo.mp4','-filter_complex','[0:v]setsar=1[a];[1:v]setsar=1[b];[a][0:a][b][1:a]concat=n=2:v=1:a=1[v][o]','-map','[v]','-map','[o]','-c:v','libx264','-preset','veryfast','-crf','20','-c:a','aac','-b:a','160k','-movflags','+faststart',f'../{out}.mp4']);print(out,dur(f'../{out}.mp4'),os.path.getsize(f'../{out}.mp4')>>20)
 M6=os.environ.get('M6','m6a')
+def why():
+    film('why',[
+    ('m1','Not everything dressed like a sheep belongs to the flock.',None,.5,[('w3',0,.5,.5,1)]),
+    ('m2',"Beware of false prophets, which come to you in sheep's clothing, but inwardly they are ravening wolves.",'MATTHEW 7:15  KJV',.5,[('w3',3.6,.5,.5,1)]),
+    ('m3','That is why we do Faith and Findings. We take what people are saying, and we hold it up to the Word.',None,.4,[('h',0.1,0,0,1.1),('n3',2.5,0,0,1)]),
+    ('m4',"You don't have to take my word for it. Read it for yourself.",None,.4,[('w1',5.4,.5,.55,1)]),
+    ('m5','And Community Covenant? That one started with love. And with a loss.',None,.6,[('w5',.2,.5,.52,1)]),
+    (M6,'My cousin Zipporah was a poet. She wrote about flowers that grow in the shade, flowers that get stepped on, and still want to live.',None,.5,[('h',5.6,0,0,.42),('n1',.6,0,0,1)]),
+    ('m7','And she ended that poem with these words. “I am the unbreakable change.”','“THE WORLD IS FULL OF WOES”  ·  ZIPPORAH CYARS',.4,[('n1',6.6,0,0,1)]),
+    ('m8','So we built a place where nobody has to sit in the dark by themselves.',None,.6,[('n4',4.6,0,0,1)]),
+    ('m9',"Keep pushing one more day. Don't give up in God. You are not alone.",None,.4,[('n6',4,0,0,1)]),
+    ('m10','And if tonight is heavy, call or text 988. Somebody will answer.',None,.5,[('w5',5.2,.5,.55,1)])],
+    ['cs1','cs3','cs4'],(('FAITH & FINDINGS  ·  COMMUNITY COVENANT',['Why We','Do This'],900,124),0.35,.36),
+    end('WOVEN TOGETHER WITH THOSE NEXT TO US',['Community','Covenant'],['covenant.crispusmundo.com','Faith and Findings Forum on Facebook','SUB','Need someone now? Call or text 988 (U.S.)']),('n9',1,0,0),6.5)
+def why3():
+    film('why3',[
+    ('m1','Not everything dressed like a sheep belongs to the flock.',None,.5,[('w3',0,.5,.5,1)]),
+    ('m2',"Beware of false prophets, which come to you in sheep's clothing, but inwardly they are ravening wolves.",'MATTHEW 7:15  KJV',.5,[('w3',3.6,.5,.5,1)]),
+    ('m3','That is why we do Faith and Findings. We take what people are saying, and we hold it up to the Word.',None,.4,[('h',0.1,0,0,1.1),('n3',2.5,0,0,1)]),
+    ('m4',"You don't have to take my word for it. Read it for yourself.",None,.4,[('w1',5.4,.5,.55,1)]),
+    ('m5','And Community Covenant? That one started with love. And with a loss.',None,.6,[('w5',.2,.5,.52,1)]),
+    (M6,'My cousin Zipporah was a poet. She wrote about flowers that grow in the shade, flowers that get stepped on, and still want to live.',None,.5,[('h',5.6,0,0,.42),('n1',.6,0,0,1)]),
+    ('m7','And she ended that poem with these words. “I am the unbreakable change.”','“THE WORLD IS FULL OF WOES”  ·  ZIPPORAH CYARS',.4,[('n1',6.6,0,0,1)]),
+    ('m8','So we built a place where nobody has to sit in the dark by themselves.',None,.6,[('n4',4.6,0,0,1)]),
+    ('n9',"Read it with us. Pray with us. Don't give up in God. You are not alone.",None,.4,[('n9',3.2,0,0,1)])],
+    ['cs1','cs3','cs4'],(('FAITH & FINDINGS  ·  COMMUNITY COVENANT',['Why We','Do This'],900,124),0.35,.36),
+    end('WOVEN TOGETHER WITH THOSE NEXT TO US',['Community','Covenant'],['covenant.crispusmundo.com','Faith and Findings Forum on Facebook','SUB']),('n9',1,0,0),6.5)
 def why2():
     film('why2',[
     ('m1','Not everything dressed like a sheep belongs to the flock.',None,.5,[('w3',0,.5,.5,1)]),
