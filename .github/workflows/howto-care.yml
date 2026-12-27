@@ -1,0 +1,18 @@
+name: howto-care
+on: { push: { branches: [howto-care] } }
+permissions: { contents: write }
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { part: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.6.0\ntorchaudio==2.6.0\n' > c.txt && pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
+      - run: mkdir -p out; python3 gen/tts.py ${{ matrix.part }} 4 > out/log_${{ matrix.part }}.txt 2>&1 || true
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          git checkout --orphan howto-care-tts-${{ matrix.part }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin howto-care-tts-${{ matrix.part }}
