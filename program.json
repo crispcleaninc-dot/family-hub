@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-28",
+ "angle": "morning",
+ "name": "Morning Word",
+ "book": "Leviticus 13\u201314",
+ "day": 37,
+ "seconds": 7516.797021,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 60.2,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 13\u201314 (KJV)"
+  },
+  {
+   "at": 1525.1,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1613.8,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 2123.1,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 2131.7,
+   "what": "The Unseen War \u00b7 Season 2, Episode 2 \u00b7 Outside The Camp"
+  },
+  {
+   "at": 2283.9,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 2349.7,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7491.8,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 3,
+   "topic": "Fresh Start",
+   "ref": "Lamentations 3:22-23"
+  },
+  {
+   "i": 7,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 34:18"
+  },
+  {
+   "i": 5,
+   "topic": "Friendship & Community",
+   "ref": "Ecclesiastes 4:9-10"
+  },
+  {
+   "i": 4,
+   "topic": "Waiting & Patience",
+   "ref": "Isaiah 40:31"
+  },
+  {
+   "i": 22,
+   "topic": "Health & Body",
+   "ref": "1 Corinthians 6:19"
+  },
+  {
+   "i": 25,
+   "topic": "Breaking Free",
+   "ref": "Romans 12:2"
+  },
+  {
+   "i": 224,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:13"
+  },
+  {
+   "i": 39,
+   "topic": "Money & Provision",
+   "ref": "Matthew 6:33"
+  },
+  {
+   "i": 0,
+   "topic": "Identity & Worth",
+   "ref": "Zephaniah 3:17"
+  },
+  {
+   "i": 1,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 41:10"
+  },
+  {
+   "i": 130,
+   "topic": "Prayer",
+   "ref": "Matthew 7:7"
+  },
+  {
+   "i": 114,
+   "topic": "Forgiveness",
+   "ref": "Ephesians 4:32"
+  },
+  {
+   "i": 97,
+   "topic": "Family & Parenting",
+   "ref": "Proverbs 22:6"
+  },
+  {
+   "i": 36,
+   "topic": "Fresh Start",
+   "ref": "2 Corinthians 5:17"
+  },
+  {
+   "i": 17,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 30:5"
+  },
+  {
+   "i": 24,
+   "topic": "Friendship & Community",
+   "ref": "Hebrews 10:24"
+  }
+ ],
+ "modern": [
+  "The Unseen War \u00b7 Season 2, Episode 2 \u00b7 Outside The Camp"
+ ],
+ "music": [
+  "settling-mix.mp3",
+  "kumasi-groove.mp3",
+  "canon-in-d-for-two-harps.mp3",
+  "flute-drum-birds-wind.mp3",
+  "bittersweet.mp3",
+  "savannah-sketch.mp3",
+  "almost-new.mp3",
+  "hand-drum-birds-wind.mp3",
+  "fresh-air.mp3",
+  "deuces.mp3",
+  "string-impromptu-number-1.mp3",
+  "cipher.mp3",
+  "mana-two-part-1.mp3",
+  "slow-jam.mp3"
+ ],
+ "her_voice": [
+  "Good morning, family, and welcome to the",
+  "Let's start the day in the Word. Here is",
+  "That was Leviticus 13\u201314. So what just h",
+  "Now, Wisdom Reels that speak right to to",
+  "Now, the modern-day take on today's read",
+  "Father, thank You for this new morning a",
+  "Like the priest who went out of the camp",
+  "Make us clean, and set us free like that",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "First, God shows Moses and Aaron how the priest is to look a",
+  "If it is deeper than the skin and the hair has turned white,",
+  "The leper tears his clothes, covers his lip and cries, Uncle",
+  "Then chapter fourteen turns the story around. On the day of ",
+  "Two birds, cedar wood, scarlet and hyssop. One bird is kille",
+  "The healed man washes, waits seven more days, and on the eig",
+  "Last of all, God gives a law for a plague in a house: scrape",
+  "The living bird flew free into the open field. Here's a word",
+  "The leper waited outside the camp for his healing. This reel",
+  "The leper lived alone, outside the camp. Nobody was made to ",
+  "Seven days, and then seven more. The priest made the man wai",
+  "Leviticus thirteen is about a body that needed healing. Here",
+  "The plague in the house had to be scraped out of the walls. ",
+  "The priest walked out to the man nobody would touch. Here's ",
+  "God made room for the poor man: two doves, such as he is abl",
+  "The leper called himself unclean, but God had the last word.",
+  "Living outside the camp was a hard season. Here's strength f",
+  "Lord, if thou wilt, thou canst make me clean. That's a praye",
+  "Blood on the ear, the thumb and the toe: cleansed from head ",
+  "Leviticus fourteen ends by cleansing a whole house. Here's a",
+  "On the eighth day, the healed man walked back into the camp.",
+  "God wrote a whole ceremony for the day a man was healed. Her",
+  "The priest went out to the one who was left outside. Here's ",
+  "Now, what does a man shut outside the camp look like today? ",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
