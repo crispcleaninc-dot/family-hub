@@ -1,0 +1,593 @@
+{
+ "angles": {
+  "morning": {
+   "name": "Morning Word",
+   "reels": 16,
+   "recap": "short",
+   "modern": [
+    "uw"
+   ],
+   "q": "a",
+   "prayer": "morning",
+   "target": 7500,
+   "topics_extra": [
+    "Morning Prayers",
+    "Fresh Start"
+   ]
+  },
+  "readalong": {
+   "name": "Read Along",
+   "reels": 16,
+   "recap": "short",
+   "modern": [
+    "hed"
+   ],
+   "q": "b",
+   "prayer": "day",
+   "target": 7500,
+   "topics_extra": [
+    "Prayer"
+   ]
+  },
+  "deepdive": {
+   "name": "Deep Dive",
+   "reels": 16,
+   "recap": "deep",
+   "modern": [
+    "uw",
+    "hed"
+   ],
+   "q": "c",
+   "prayer": "day",
+   "target": 7800,
+   "topics_extra": [
+    "Wisdom & Choices"
+   ]
+  },
+  "reels": {
+   "name": "Wisdom Reels for Today's Reading",
+   "reels": 40,
+   "recap": "short",
+   "modern": [
+    "com"
+   ],
+   "q": "a",
+   "prayer": "day",
+   "target": 8100,
+   "topics_extra": []
+  },
+  "modern": {
+   "name": "Modern-Day Take + Reading",
+   "reels": 16,
+   "recap": "short",
+   "modern": [
+    "uw",
+    "hed",
+    "com"
+   ],
+   "q": "b",
+   "prayer": "day",
+   "target": 7500,
+   "topics_extra": [
+    "Strength for Hard Days"
+   ]
+  },
+  "family": {
+   "name": "Family Bible Hour",
+   "reels": 16,
+   "recap": "family",
+   "modern": [
+    "com",
+    "hed"
+   ],
+   "q": "f",
+   "prayer": "family",
+   "target": 7500,
+   "topics_extra": [
+    "Family & Parenting",
+    "Friendship & Community"
+   ]
+  },
+  "night": {
+   "name": "Night Prayer & Reading",
+   "reels": 16,
+   "recap": "short",
+   "modern": [
+    "uw"
+   ],
+   "q": "c",
+   "prayer": "night",
+   "target": 7500,
+   "topics_extra": [
+    "Sleep Prayers",
+    "Evening Prayers",
+    "Rest & Peace"
+   ]
+  }
+ },
+ "slots": {
+  "morning": "6:00 AM",
+  "readalong": "8:30 AM",
+  "deepdive": "11:00 AM",
+  "reels": "1:30 PM",
+  "modern": "4:00 PM",
+  "family": "6:30 PM",
+  "night": "11:30 PM"
+ },
+ "days": {
+  "2026-12-27": {
+   "day": 36,
+   "book": "Leviticus 10–12",
+   "spoken": "Leviticus chapters ten, eleven and twelve",
+   "reading": "vids-b5-d36:Day36_Reading_Drama.mp4",
+   "modern": {
+    "uw": [
+     "vids-w1:out_uw8.mp4",
+     "The Unseen War · Season 2, Episode 1 · Strange Fire",
+     "So what does strange fire look like in a life today? Here's The Unseen War, Strange Fire."
+    ],
+    "hed": [
+     "vids-w1:out_hed8_en.mp4",
+     "The Broken Hedge · Season 2, Episode 1 · Easy Money",
+     "Doing it your own way can look like easy money. Here's The Broken Hedge, Easy Money."
+    ],
+    "com": [
+     "vids-w1:out_com8_en.mp4",
+     "Auntie Bisi vs. the Devil · #8 · Before the Meeting",
+     "And for a little laughter before we pray, here's Auntie Bisi, Before the Meeting."
+    ]
+   },
+   "context": "Yesterday, in Leviticus seven through nine, Aaron and his sons were set apart as priests, and fire came out from before the Lord and consumed the offering on the altar.",
+   "where": "Tonight we're in Leviticus ten, eleven and twelve: the strange fire of Nadab and Abihu, clean and unclean, and a mother's offering after her baby is born.",
+   "recap": {
+    "short": [
+     "Right after the fire fell, Nadab and Abihu, two of Aaron's sons, offered strange fire, which the Lord had not commanded. Fire went out from the Lord, and they died.",
+     "Moses said, God will be sanctified in them that come near Him. And Aaron held his peace.",
+     "Their cousins carried them out of the camp, and Aaron and his other sons were told not to tear their clothes in mourning.",
+     "God told Aaron: no wine or strong drink when you go into the tabernacle, so you can tell the difference between holy and unholy, clean and unclean.",
+     "Chapter eleven lists what Israel may eat: animals that chew the cud and part the hoof, fish with fins and scales, and which birds and creeping things to leave alone. Be ye holy, for I am holy.",
+     "Chapter twelve is about a mother after childbirth. Her days of purifying, and her offering. And if she cannot afford a lamb, two turtledoves or two young pigeons. That is the very offering Mary brought for Jesus."
+    ]
+   },
+   "questions": {
+    "a": [
+     "Where have you offered God what you wanted, instead of what He asked?",
+     "What does holding your peace look like for you right now?"
+    ],
+    "b": [
+     "What helps you tell the difference between holy and unholy in your day?",
+     "What can you bring to God tonight, even if it's only two doves?"
+    ],
+    "c": [
+     "Is there any strange fire in your worship, something God never asked for?",
+     "Where do you need to hold your peace and trust Him?",
+     "What does it mean to you that God wants you holy, because He is holy?"
+    ],
+    "f": [
+     "What does it mean to obey God the way He asked, not our own way?",
+     "How can our family be different, in a good way, this week?"
+    ]
+   },
+   "prayer": {
+    "night": [
+     "Father, as this day ends, we come near to You the way You asked, not our own way.",
+     "Where our fire has been strange, forgive us. Where our hearts are grieving, help us hold our peace in You.",
+     "Make us holy, because You are holy. Watch over our homes tonight, and give us rest. In the name of the Father, thank You, Father, in advance. It's already done."
+    ],
+    "day": [
+     "Father, teach us to come near You the way You asked.",
+     "Help us know the difference between holy and unholy, and make us holy because You are holy.",
+     "Thank You that no one is too poor to come to You. In the name of the Father, thank You, Father, in advance. It's already done."
+    ],
+    "morning": [
+     "Father, thank You for this morning. Let our worship today be what You asked for, not strange fire.",
+     "Make us holy, because You are holy. In the name of the Father, thank You, Father, in advance. It's already done."
+    ],
+    "family": [
+     "Father, help our family obey You with glad hearts.",
+     "Thank You that You love every family, rich or poor. In the name of the Father, thank You, Father, in advance. It's already done."
+    ]
+   },
+   "tie": {
+    "Grief & Healing": [
+     "Aaron lost two sons in one day, and he held his peace. This reel is for anyone grieving tonight.",
+     "God told Aaron's family not to tear their clothes. Grief is real. Here's a word on healing."
+    ],
+    "Comfortable Sins": [
+     "Nadab and Abihu did it their own way. Here's a word about the things God never asked for.",
+     "Strange fire looked like worship, but God never commanded it. Here's a reel about comfortable sins."
+    ],
+    "Wisdom & Choices": [
+     "No wine before the holy work, so they could tell holy from unholy. Here's a word about wise choices.",
+     "Put a difference between clean and unclean. This reel is about wisdom."
+    ],
+    "Health & Body": [
+     "Chapter eleven is about what goes into the body. Here's a word for your health.",
+     "God cared what His people ate. He cares about your body too."
+    ],
+    "Family & Parenting": [
+     "Chapter twelve is about a mother and her new baby. Here's a word for families.",
+     "A new mother brought her offering after her child was born. This reel is for parents."
+    ],
+    "Money & Provision": [
+     "If she could not bring a lamb, two doves were enough. Here's a word about provision.",
+     "Mary brought the poor family's offering for Jesus. Here's a reel about God's provision."
+    ],
+    "Rest & Peace": [
+     "And Aaron held his peace. Here's a word about rest and peace.",
+     "Be still tonight, and know that He is God. Here's a reel on peace."
+    ],
+    "Sleep Prayers": [
+     "Lay down whatever fire you've been carrying. Here's a prayer for sleep.",
+     "Before you close your eyes, here's a prayer for rest."
+    ],
+    "Evening Prayers": [
+     "As this day ends, let's come near to God the way He asked. Here's an evening prayer.",
+     "Bring your day to Him before you sleep. Here's an evening prayer."
+    ],
+    "Identity & Worth": [
+     "Be ye holy, for I am holy. God made you to be set apart. Here's a word on who you are.",
+     "God severed Israel to be His own. Here's a reel about your worth."
+    ],
+    "Prayer": [
+     "Coming near to God matters. Here's a word about prayer.",
+     "Aaron could not speak, but God still heard. Here's a reel about prayer."
+    ],
+    "Strength for Hard Days": [
+     "Aaron's hardest day came right after his greatest day. Here's strength for hard days.",
+     "Holding your peace takes strength. This one is for your hard day."
+    ],
+    "Breaking Free": [
+     "God brought them up out of Egypt to be their God. Here's a word about breaking free.",
+     "Holy means set free from what used to own you. Here's a reel about freedom."
+    ]
+   },
+   "verses": [
+    [
+     "Leviticus 10:1-2",
+     "And Nadab and Abihu, the sons of Aaron, offered strange fire before the Lord, which he commanded them not. And there went out fire from the Lord, and devoured them."
+    ],
+    [
+     "Leviticus 10:3",
+     "I will be sanctified in them that come nigh me, and before all the people I will be glorified. And Aaron held his peace."
+    ],
+    [
+     "Leviticus 10:10",
+     "And that ye may put difference between holy and unholy, and between unclean and clean."
+    ],
+    [
+     "Leviticus 11:44",
+     "For I am the Lord your God: ye shall therefore sanctify yourselves, and ye shall be holy; for I am holy."
+    ],
+    [
+     "Leviticus 11:45",
+     "For I am the Lord that bringeth you up out of the land of Egypt, to be your God: ye shall therefore be holy, for I am holy."
+    ],
+    [
+     "Leviticus 12:8",
+     "And if she be not able to bring a lamb, then she shall bring two turtles, or two young pigeons; and she shall be clean."
+    ],
+    [
+     "Luke 2:24",
+     "And to offer a sacrifice according to that which is said in the law of the Lord, A pair of turtledoves, or two young pigeons."
+    ],
+    [
+     "1 Peter 1:15-16",
+     "But as he which hath called you is holy, so be ye holy in all manner of conversation; Because it is written, Be ye holy; for I am holy."
+    ],
+    [
+     "Psalm 4:8",
+     "I will both lay me down in peace, and sleep: for thou, Lord, only makest me dwell in safety."
+    ]
+   ],
+   "topics": [
+    "Grief & Healing",
+    "Comfortable Sins",
+    "Wisdom & Choices",
+    "Rest & Peace",
+    "Health & Body",
+    "Family & Parenting",
+    "Money & Provision",
+    "Identity & Worth",
+    "Prayer",
+    "Strength for Hard Days",
+    "Breaking Free"
+   ],
+   "build": [
+    "night"
+   ]
+  },
+  "2026-12-28": {
+   "day": 37,
+   "book": "Leviticus 13–14",
+   "spoken": "Leviticus chapters thirteen and fourteen",
+   "reading": "vids-b5-d37:Day37_Reading_Drama.mp4",
+   "modern": {
+    "uw": [
+     "vids-w1:out_uw9.mp4",
+     "The Unseen War · Season 2, Episode 2 · Outside The Camp",
+     "Now, what does a man shut outside the camp look like today? Here's The Unseen War, Outside The Camp."
+    ],
+    "hed": [
+     "vids-w1:out_hed9_en.mp4",
+     "The Broken Hedge · Season 2, Episode 2 · A Plague in the House",
+     "Leviticus fourteen ends with a plague in a house. So here's The Broken Hedge: A Plague in the House."
+    ],
+    "com": [
+     "vids-w1:out_com9_en.mp4",
+     "Auntie Bisi vs. the Devil · #9 · Plague in the House",
+     "And because joy is medicine too, here's Auntie Bisi, dealing with a plague in the house, her way."
+    ]
+   },
+   "context": "Yesterday, in Leviticus ten through twelve, Nadab and Abihu offered strange fire and died before the Lord, and God taught Israel the difference between clean and unclean.",
+   "where": "Today we're in Leviticus thirteen and fourteen: the leper, the priest who goes out of the camp to him, and the day he is declared clean and walks back home.",
+   "recap": {
+    "short": [
+     "First, God shows Moses and Aaron how the priest is to look at a sore, a scab or a bright spot on the skin.",
+     "If it is deeper than the skin and the hair has turned white, it is leprosy, and the man is unclean. If the priest is not sure, the man waits seven days, and is looked at again.",
+     "The leper tears his clothes, covers his lip and cries, Unclean, unclean. He lives alone, outside the camp.",
+     "Then chapter fourteen turns the story around. On the day of his cleansing, the priest goes out of the camp to him.",
+     "Two birds, cedar wood, scarlet and hyssop. One bird is killed over running water, and the living bird is set free into the open field.",
+     "The healed man washes, waits seven more days, and on the eighth day blood and oil are put on his right ear, his right thumb and his right big toe. And if he is poor, God accepts two doves, such as he is able to get.",
+     "Last of all, God gives a law for a plague in a house: scrape it, plaster it again, and if it comes back, the house comes down."
+    ],
+    "deep": [
+     "Leviticus thirteen opens with God speaking to Moses and Aaron together. This is not a doctor's manual. It is a priest's manual, about who can come near God's house.",
+     "The priest looks for two signs: the hair in the spot turned white, and the spot deeper than the skin. Both together mean leprosy, and the priest calls him unclean.",
+     "When the priest is not sure, he does not guess. He shuts the man up seven days, then looks again, and sometimes waits seven more. Patience is part of the law.",
+     "The chapter goes through boils that heal badly, burns, sores on the head and in the beard, even a man going bald. Bald is not unclean, the Bible says plainly. He is clean.",
+     "Here is a strange one. If the leprosy covers the whole body from head to foot and has all turned white, the priest calls him clean. When it is all out in the open, it is no longer hidden.",
+     "Then comes the hardest verse. The leper tears his clothes, bares his head, covers his upper lip and cries, Unclean, unclean. He dwells alone, outside the camp.",
+     "The chapter ends with leprosy in clothing, in wool, linen or leather. Wash it and wait. If the plague spreads, the garment is burned.",
+     "Chapter fourteen is the day of his cleansing. And notice who moves first. The man cannot come in, so the priest goes forth out of the camp to him.",
+     "Two living clean birds, cedar wood, scarlet and hyssop. One bird is killed in an earthen vessel over running water. The living bird is dipped in that blood and let loose into the open field.",
+     "The man washes his clothes, shaves, bathes, and comes into the camp, but tarries outside his own tent seven days. Home is in sight, but not yet.",
+     "On the eighth day, blood is put on the tip of his right ear, the thumb of his right hand and the great toe of his right foot, the same places Aaron and his sons were marked when they became priests.",
+     "Then oil goes on the same three places, and the rest of the oil is poured on his head.",
+     "If he is poor, God does not shut him out. One lamb, and two turtledoves or two young pigeons, such as he is able to get. The Bible says it three times.",
+     "Last, the plague in a house in Canaan. The owner tells the priest. Stones are taken out, the walls scraped and plastered again. If it comes back, the house is broken down. If not, the house is cleansed with two birds, the same way the man was."
+    ],
+    "family": [
+     "Today's story is about a man with a skin sickness called leprosy.",
+     "When the priest saw it, the man had to live outside the camp, away from his family, and call out, Unclean, so nobody would come too close.",
+     "That was lonely. But God made a way back.",
+     "When the man got better, the priest walked out to him. God didn't wait for the man to come to Him.",
+     "They used two birds. One was offered, and the other one was let go to fly free. That's a picture of the man being set free too.",
+     "After eight days, the man could go home. And if his family was poor, God said, just bring what you can."
+    ]
+   },
+   "questions": {
+    "a": [
+     "Who in your life is living outside the camp right now?",
+     "What would it look like for you to go out to them this week?"
+    ],
+    "b": [
+     "Have you ever felt shut out, or had to wait seven more days?",
+     "What does it mean to you that the priest went out first?"
+    ],
+    "c": [
+     "What do you need to bring into the open before God, instead of hiding it?",
+     "Where is God calling you back home, after a lonely season?",
+     "What is one thing in your house that needs to be scraped and plastered again?"
+    ],
+    "f": [
+     "Have you ever felt left out? Who helped you feel welcome again?",
+     "Who can our family go and check on this week?"
+    ]
+   },
+   "prayer": {
+    "morning": [
+     "Father, thank You for this new morning and for Your Word.",
+     "Like the priest who went out of the camp, You came out to us. Teach us to go out to the lonely ones today.",
+     "Make us clean, and set us free like that living bird in the open field. In the name of the Father, thank You, Father, in advance. It's already done."
+    ],
+    "day": [
+     "Father, thank You that You do not leave anyone outside the camp forever.",
+     "Wherever we feel unclean, shut out or forgotten, come out to us and call us clean.",
+     "And make us people who go out to others, the way You came to us. In the name of the Father, thank You, Father, in advance. It's already done."
+    ],
+    "family": [
+     "Father, thank You for loving every family, rich or poor.",
+     "Help us to see the people who feel left out, and to make room for them at our table.",
+     "Keep our home clean and full of Your peace. In the name of the Father, thank You, Father, in advance. It's already done."
+    ],
+    "night": [
+     "Father, as this day ends, we bring You everything we tried to hide today.",
+     "You went outside the camp for us. Tonight we rest, knowing we are not alone.",
+     "Watch over our homes, heal what is sick, and give us sweet sleep. In the name of the Father, thank You, Father, in advance. It's already done."
+    ]
+   },
+   "tie": {
+    "Grief & Healing": [
+     "The leper waited outside the camp for his healing. This reel is for anybody still waiting to be made whole.",
+     "God wrote a whole ceremony for the day a man was healed. Here's a word on healing."
+    ],
+    "Health & Body": [
+     "Leviticus thirteen is about a body that needed healing. Here's a word for your body and your health.",
+     "The priest looked closely at every spot. God cares about your body too."
+    ],
+    "Friendship & Community": [
+     "The leper lived alone, outside the camp. Nobody was made to carry it alone. Here's a reel about community.",
+     "The priest went out to the one who was left outside. Here's a word about being there for each other."
+    ],
+    "Fresh Start": [
+     "The living bird flew free into the open field. Here's a word about a fresh start.",
+     "On the eighth day, the healed man walked back into the camp. Here's a reel for your new beginning."
+    ],
+    "Waiting & Patience": [
+     "Seven days, and then seven more. The priest made the man wait. Here's a word for the waiting season.",
+     "He could see his tent, but he had to wait seven more days. This reel is for you if you're almost there."
+    ],
+    "Breaking Free": [
+     "The plague in the house had to be scraped out of the walls. Here's a word about breaking free.",
+     "One bird was set loose into the open field. This reel is about getting free."
+    ],
+    "Comfortable Sins": [
+     "If the plague came back, the whole house came down. Here's a word about the things we let stay too long.",
+     "The priest scraped the walls so the plague could not spread. This reel is about the sins we get comfortable with."
+    ],
+    "Charity": [
+     "The priest walked out to the man nobody would touch. Here's a reel about love that goes out.",
+     "If he was poor, God said, bring what you are able to get. Here's a word about giving."
+    ],
+    "Money & Provision": [
+     "God made room for the poor man: two doves, such as he is able to get. Here's a word about provision.",
+     "Nobody was too poor to be made clean. This reel is about God's provision."
+    ],
+    "Identity & Worth": [
+     "The leper called himself unclean, but God had the last word. Here's a reel about who God says you are.",
+     "Even the man outside the camp was never outside God's sight. Here's a word on your worth."
+    ],
+    "Strength for Hard Days": [
+     "Living outside the camp was a hard season. Here's strength for hard days.",
+     "Tearing his clothes and crying unclean was the lowest day of his life. This one's for your hard day."
+    ],
+    "Prayer": [
+     "Lord, if thou wilt, thou canst make me clean. That's a prayer. Here's a reel about prayer.",
+     "The leper's first step home was being brought to the priest. Here's a word about bringing it to God in prayer."
+    ],
+    "Family & Parenting": [
+     "Leviticus fourteen ends by cleansing a whole house. Here's a word for your home and family.",
+     "The healed man finally went back to his tent and his family. This reel is for families."
+    ],
+    "Forgiveness": [
+     "Blood on the ear, the thumb and the toe: cleansed from head to foot. Here's a reel about forgiveness.",
+     "The man who was called unclean was called clean again. Here's a word on forgiveness."
+    ],
+    "Morning Prayers": [
+     "Every morning is a chance to come back into the camp. Here's a morning prayer.",
+     "Start this day clean before the Lord. Here's a morning prayer."
+    ],
+    "Sleep Prayers": [
+     "The healed man rested outside his tent those seven nights. Here's a prayer for sleep.",
+     "Lay it all down tonight. Here's a prayer for rest."
+    ],
+    "Evening Prayers": [
+     "As this day closes, bring it to the priest, bring it to Jesus. Here's an evening prayer.",
+     "Before you sleep, let God look at what hurts. Here's an evening prayer."
+    ],
+    "Rest & Peace": [
+     "After the waiting came the welcome home. Here's a word about rest and peace.",
+     "God made a way back for the one outside. Rest in that. Here's a word on peace."
+    ],
+    "Wisdom & Choices": [
+     "The priest didn't guess. He looked, he waited, then he decided. Here's a word about wise choices.",
+     "Wash it, wait, and look again. Here's a reel about wisdom."
+    ]
+   },
+   "verses": [
+    [
+     "Leviticus 13:45-46",
+     "And the leper in whom the plague is, his clothes shall be rent, and his head bare, and he shall put a covering upon his upper lip, and shall cry, Unclean, unclean. He shall dwell alone; without the camp shall his habitation be."
+    ],
+    [
+     "Leviticus 14:2-3",
+     "This shall be the law of the leper in the day of his cleansing: He shall be brought unto the priest: And the priest shall go forth out of the camp."
+    ],
+    [
+     "Leviticus 14:7",
+     "And he shall sprinkle upon him that is to be cleansed from the leprosy seven times, and shall pronounce him clean, and shall let the living bird loose into the open field."
+    ],
+    [
+     "Leviticus 14:8",
+     "And after that he shall come into the camp, and shall tarry abroad out of his tent seven days."
+    ],
+    [
+     "Leviticus 14:14",
+     "And the priest shall put it upon the tip of the right ear of him that is to be cleansed, and upon the thumb of his right hand, and upon the great toe of his right foot."
+    ],
+    [
+     "Leviticus 14:22",
+     "And two turtledoves, or two young pigeons, such as he is able to get; and the one shall be a sin offering, and the other a burnt offering."
+    ],
+    [
+     "Leviticus 14:48",
+     "Then the priest shall pronounce the house clean, because the plague is healed."
+    ],
+    [
+     "Matthew 8:2-3",
+     "Lord, if thou wilt, thou canst make me clean. And Jesus put forth his hand, and touched him, saying, I will; be thou clean."
+    ],
+    [
+     "Hebrews 13:12-13",
+     "Wherefore Jesus also, that he might sanctify the people with his own blood, suffered without the gate. Let us go forth therefore unto him without the camp."
+    ]
+   ],
+   "topics": [
+    "Grief & Healing",
+    "Friendship & Community",
+    "Fresh Start",
+    "Waiting & Patience",
+    "Health & Body",
+    "Breaking Free",
+    "Comfortable Sins",
+    "Charity",
+    "Money & Provision",
+    "Identity & Worth",
+    "Strength for Hard Days",
+    "Prayer",
+    "Forgiveness",
+    "Family & Parenting"
+   ],
+   "build": [
+    "morning",
+    "readalong",
+    "deepdive",
+    "reels",
+    "modern",
+    "family",
+    "night"
+   ]
+  }
+ },
+ "lines": {
+  "welcome": {
+   "morning": "Good morning, family, and welcome to the Morning Word on Community Covenant. This is Day {day} of our Cover to Cover journey through the whole Bible. {context} {where}",
+   "readalong": "Welcome, family, to Read Along on Community Covenant. Grab your Bible or open the Community Covenant app, because today we're reading every word together. This is Day {day}. {context} {where}",
+   "deepdive": "Welcome to the Deep Dive on Community Covenant. Today we slow all the way down. This is Day {day} of Cover to Cover. {context} {where}",
+   "reels": "Welcome, family. This is Wisdom Reels for Today's Reading, on Community Covenant. First the Word, then reel after reel that speaks right to it. Day {day}. {context} {where}",
+   "modern": "Welcome to the Modern-Day Take on Community Covenant. We read the Bible, and then we ask, what does this look like on my street today? This is Day {day}. {context} {where}",
+   "family": "Welcome to Family Bible Hour on Community Covenant. Gather everybody in, the little ones too. This is Day {day} of reading the Bible together. {context} {where}",
+   "night": "Good evening, family, and welcome to Night Prayer and Reading on Community Covenant. Settle in. This is Day {day} of Cover to Cover. {context} {where}"
+  },
+  "read": {
+   "morning": "Let's start the day in the Word. Here is {spoken}, from the King James Version, every word read as written.",
+   "readalong": "The words are on the screen, so read along with me. Here is {spoken}, King James Version.",
+   "deepdive": "First, we hear the whole thing. Here is {spoken}, King James Version.",
+   "reels": "Before the reels, the Word itself. Here is {spoken}, King James Version.",
+   "modern": "Here's the Word first, the way it was written. {spoken}, King James Version.",
+   "family": "Now let's listen to the Bible story. Read along if you can. Here is {spoken}, King James Version.",
+   "night": "Let's hear the Word before we rest. Here is {spoken}, King James Version."
+  },
+  "recap": {
+   "morning": "That was {book}. So what just happened? Here it is, in story order.",
+   "readalong": "We just read {book} together. Let's walk back through what happened.",
+   "deepdive": "Now let's go back through {book}, slowly, piece by piece.",
+   "reels": "Quick recap of what we just read, and then the reels.",
+   "modern": "Before the modern-day take, here's what just happened.",
+   "family": "Let's talk about what we just heard, in simple words.",
+   "night": "Here's what we just read, before we pray."
+  },
+  "reels": {
+   "morning": "Now, Wisdom Reels that speak right to today's reading.",
+   "readalong": "Next, some Wisdom Reels chosen for today's reading.",
+   "deepdive": "Let's take what we learned into some Wisdom Reels.",
+   "reels": "Here they come. Wisdom Reels, each one tied to today's reading.",
+   "modern": "A few Wisdom Reels for today's reading, and then the modern-day take.",
+   "family": "Now some Wisdom Reels for the whole family.",
+   "night": "Some quiet Wisdom Reels for tonight, tied to what we read."
+  },
+  "modern": {
+   "morning": "Now, the modern-day take on today's reading.",
+   "readalong": "Now let's see today's reading in a story from our time.",
+   "deepdive": "Two modern-day stories for today's reading.",
+   "reels": "And now, a modern-day take.",
+   "modern": "Here it is, the modern-day take. Three stories from our time, all tied to today's reading.",
+   "family": "Now a couple of stories from our time.",
+   "night": "One modern-day story before we pray."
+  },
+  "reflect": "Let's stop and think about it. Here are a few questions to sit with. {q} Now let's pray.",
+  "music": "Thank you for reading with us. Stay a while. Here are today's key verses with gospel music. Read them slowly, and let them sink in.",
+  "invite": "If this blessed you, type Received in the comments so we know you were here. And come join us in Faith and Findings Forum on Facebook, where we read the whole Bible together, one day at a time."
+ }
+}
