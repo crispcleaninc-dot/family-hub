@@ -1,0 +1,38 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Auntie, let's be honest. The rent went up. Your knee is complaining. The neighbor's generator is loud. The landlord wants his money. Too many problems. Give up."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Problems? Joshua had a list too. Thirty-one kings. The king of Jericho. Gone. The king of Ai. Gone. The king of Jerusalem. Gone. The king of Hebron..."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Auntie, please. Can you skip to the end?"
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"With pleasure."
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Thirty-one kings. And you want me to worry about a generator? Next problem."
+],
+"d3": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"That was all of them."
+]
+}

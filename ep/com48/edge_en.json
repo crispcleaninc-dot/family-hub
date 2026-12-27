@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Auntie, look at me. I brought a thousand of my friends tonight. A thousand! And you are just one old woman with a handbag."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Just one? Let me check my math with Joshua."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"One chases a thousand. So. Who is first?"
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"It says chase! Not catch!"
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"I'm still warming up."
+]
+}

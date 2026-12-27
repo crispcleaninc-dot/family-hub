@@ -1,0 +1,44 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Auntie, you said you will serve the Lord. Fine. But nobody wrote it down. No witness. You can change your mind. Nobody will know."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"No witness? Come. Meet my witness."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"It's... a rock."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Not a rock. A witness. Joshua did the same thing."
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"As for me and my house, we will serve the Lord. You want to argue? Argue with the stone."
+],
+"d3": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Hello? ... It's not saying anything."
+],
+"b4": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"It heard everything. That's enough."
+]
+}

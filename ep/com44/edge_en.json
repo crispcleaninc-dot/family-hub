@@ -1,0 +1,32 @@
+{
+"d1": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"Auntie! It's me! Your cousin! From the village! Very, very far away. Look at my old shoes. Look at my dry bread. Just sign here. Guarantor for my small loan."
+],
+"b1": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Old shoes. Dry bread. Very far away. Hmm. I have read this story before."
+],
+"b2": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"Joshua signed without asking God. I'm asking. And my friend... your mouldy bread is still warm."
+],
+"d2": [
+"en-US-GuyNeural",
+"+6%",
+"-6Hz",
+"I aged it myself! Do you know how long that takes?"
+],
+"b3": [
+"en-NG-EzinneNeural",
+"+0%",
+"+0Hz",
+"About as long as it takes me to close this gate."
+]
+}
