@@ -85,7 +85,7 @@ ep('uw44', 2, [
                   "Anteriormente, Tyrese entregó lo que Dre había escondido. Y a las dos de la mañana, alguien me llamó llorando.")),
  ('n02', 'x2_b', ("It was Dre. Thursday night he was on my porch. Hood up. Lip split. He said the men he works for found out the bag was gone. They said he owes them for it. Tonight.",
                   "C'était Dre. Jeudi soir, il était sur mon perron. Capuche sur la tête. Lèvre fendue. Il a dit que les hommes pour qui il travaille ont appris que le sac avait disparu. Ils ont dit qu'il le leur devait. Ce soir.",
-                  "Era Dre. El jueves en la noche estaba en mi porche. Con la capucha puesta. El labio partido. Dijo que los hombres para los que trabaja se enteraron de que la maleta ya no estaba. Dijeron que se las debe. Esta noche.")),
+                  "Era Dre. El jueves en la noche estaba en mi porche. Con la capucha puesta. El labio partido. Dijo que los hombres para los que trabaja se enteraron de que la maleta ya no estaba. Dijeron que se la debe. Esta noche.")),
  't0',
  ('n03', 'x2_c', ("Marcus stood behind me in the hallway and whispered, Mom, what if it's a trick? What if he's just here to get to Tyrese? I didn't know. I honestly didn't know.",
                   "Marcus était derrière moi dans le couloir et a chuchoté : Maman, et si c'était un piège ? Et s'il était là juste pour atteindre Tyrese ? Je ne savais pas. Honnêtement, je ne savais pas.",
