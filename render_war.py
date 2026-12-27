@@ -9,7 +9,8 @@ from war_eps3 import E as E3, VREF as VREF3
 from war_eps4 import E as E4, VREF as VREF4
 from war_eps5 import E as E5, VREF as VREF5
 from war_eps6 import E as E6, VREF as VREF6
-E = {**E, **E2, **E3, **E4, **E5, **E6}
+from war_eps7 import E as E7, VREF as VREF7
+E = {**E, **E2, **E3, **E4, **E5, **E6, **E7}
 from kv import v as K
 ep = sys.argv[1]; S = E[ep]; LG = os.environ.get('LG', 'en')
 W6 = int(ep[2:]) >= 36  # week 6+: animated intro, big 1-3 word center captions, one color grade, angel flashes

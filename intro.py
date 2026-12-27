@@ -5,10 +5,10 @@ import sys, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, '/home/claude/war')
 from ser_eps import E as SE
-import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, cts_eps
+import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, ser_eps7, wwm_eps, cts_eps
 import importlib
 WE = {}
-for m in ('war_eps', 'war_eps2', 'war_eps3', 'war_eps4', 'war_eps5', 'war_eps6'):
+for m in ('war_eps', 'war_eps2', 'war_eps3', 'war_eps4', 'war_eps5', 'war_eps6', 'war_eps7'):
     try: WE.update(importlib.import_module(m).E)
     except Exception: pass
 F = __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'fonts') + '/'

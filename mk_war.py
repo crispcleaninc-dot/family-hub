@@ -5,7 +5,7 @@ import sys, os, json, importlib
 sys.path.insert(0, '/home/claude/war')
 import kv, bib
 R = '/tmp/b4'; BR = sys.argv[1]; EPS = sys.argv[2].split(',')
-MODS = ['war_eps3', 'war_eps4', 'war_eps5', 'war_eps6']
+MODS = ['war_eps3', 'war_eps4', 'war_eps5', 'war_eps6', 'war_eps7']
 import w6, war_eps6
 E, TR, VREF = {}, {}, {}
 for m in MODS:

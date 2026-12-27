@@ -2,7 +2,7 @@
 Uses the ep/<ep>/shots.json + motion.json already in the /tmp/b4 clone, the reference pictures in refs/, ROUNDS=3 retries for the free GPU quota."""
 import sys, os, json, shutil
 sys.path.insert(0, '/home/claude/war')
-import w6, war_eps6, ser_eps6
+import w6, war_eps6, ser_eps6, war_eps7, ser_eps7
 R = '/tmp/b4'; BR = sys.argv[1]; L = [x.split(':') for x in sys.argv[2].split(',')]
 NEWREF = sys.argv[sys.argv.index('--newref') + 1].split(',') if '--newref' in sys.argv else []
 CH = {**ser_eps6.CHARS, **war_eps6.CHARS}

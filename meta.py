@@ -1,8 +1,8 @@
 """Titles/descriptions/schedule for week 1 and 2 videos in en/fr/es."""
 import sys, json, datetime as dt
 sys.path.insert(0, '/home/claude/war')
-import war_eps, war_eps2, war_eps3, war_eps4, war_eps5, war_eps6, ser_eps6, ser_eps, ser_eps2, ser_eps3, ser_eps4, ser_eps5, uw_tr, uw_tr2
-UW = {**war_eps.E, **war_eps2.E, **war_eps3.E, **war_eps4.E, **war_eps5.E, **war_eps6.E}; SE = ser_eps.E
+import war_eps, war_eps2, war_eps3, war_eps4, war_eps5, war_eps6, war_eps7, ser_eps6, ser_eps7, ser_eps, ser_eps2, ser_eps3, ser_eps4, ser_eps5, uw_tr, uw_tr2
+UW = {**war_eps.E, **war_eps2.E, **war_eps3.E, **war_eps4.E, **war_eps5.E, **war_eps6.E, **war_eps7.E}; SE = ser_eps.E
 def day_of(ep):  # Cover to Cover day + date
     n = int(''.join(c for c in ep if c.isdigit()))
     d = 28 + n; return d, dt.date(2026, 12, 19) + dt.timedelta(days=n)
@@ -17,13 +17,16 @@ READ.update({64: ('Deuteronomy 17–20', 'Deutéronome 17–20', 'Deuteronomio 1
              66: ('Deuteronomy 25–27', 'Deutéronome 25–27', 'Deuteronomio 25–27'), 67: ('Deuteronomy 28–29', 'Deutéronome 28–29', 'Deuteronomio 28–29'),
              68: ('Deuteronomy 30–32', 'Deutéronome 30–32', 'Deuteronomio 30–32'), 69: ('Deuteronomy 33–34 & Joshua 1', 'Deutéronome 33–34 et Josué 1', 'Deuteronomio 33–34 y Josué 1'),
              70: ('Joshua 2–6', 'Josué 2–6', 'Josué 2–6')})
+READ.update({71: ('Joshua 7–8', 'Josué 7–8', 'Josué 7–8'), 72: ('Joshua 9–11', 'Josué 9–11', 'Josué 9–11'), 73: ('Joshua 12–14', 'Josué 12–14', 'Josué 12–14'),
+             74: ('Joshua 15–17', 'Josué 15–17', 'Josué 15–17'), 75: ('Joshua 18–20', 'Josué 18–20', 'Josué 18–20'), 76: ('Joshua 21–23', 'Josué 21–23', 'Josué 21–23'),
+             77: ('Joshua 24 & Judges 1–2', 'Josué 24 et Juges 1–2', 'Josué 24 y Jueces 1–2')})
 UWT = {  # fr, es episode titles
  'uw1': ("Pendant que j'attendais", 'Mientras esperaba'), 'uw2': ('Ne bouge pas sans Lui', 'No te muevas sin Él'), 'uw3': ('Des cœurs bien disposés', 'Corazones dispuestos'),
  'uw4': ("Sainteté à l'Éternel", 'Santidad a Jehová'), 'uw5': ('La gloire remplit la maison', 'La gloria llenó la casa'), 'uw6': ('Ce qui a été pris', 'Lo que fue tomado'),
  'uw7': ("Le feu de devant l'Éternel", 'Fuego de delante de Jehová'), 'uw8': ('Le feu étranger', 'Fuego extraño'), 'uw9': ('Hors du camp', 'Fuera del campamento'),
  'uw10': ('Le bouc émissaire', 'El chivo expiatorio'), 'uw11': ('Le rapporteur', 'El chismoso'), 'uw12': ('Mis à part', 'Apartados'), 'uw13': ('Le saint repos', 'El santo reposo'),
  'uw14': ('Le jubilé', 'El jubileo')}
-for _m in (war_eps3, war_eps4, war_eps5, war_eps6):
+for _m in (war_eps3, war_eps4, war_eps5, war_eps6, war_eps7):
     for _k, _d in _m.E.items(): UWT[_k] = _d['fr_es_title']
 TIMES = {('com', 'en'): '12:30 PM', ('uw', 'fr'): '1:00 PM', ('com', 'fr'): '1:30 PM', ('hed', 'fr'): '2:00 PM', ('hed', 'en'): '3:30 PM',
          ('uw', 'en'): '6:00 PM', ('uw', 'es'): '7:45 PM', ('com', 'es'): '8:15 PM', ('hed', 'es'): '8:45 PM'}

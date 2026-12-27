@@ -4,7 +4,7 @@ import sys, os, re, subprocess, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, '/home/claude/war')
 from ser_eps import E
-import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, wwm_eps, cts_eps, prayer_eps
+import ser_eps2, ser_eps3, ser_eps4, ser_eps5, ser_eps6, ser_eps7, wwm_eps, cts_eps, prayer_eps
 import kv
 ep = sys.argv[1]; S = E[ep]; LG = os.environ.get('LG', 'en')
 W6 = S['n'] >= 36 or S['series'] in ('wwm', 'mtx', 'cts')  # week 6+: animated intro, big 1-3 word center captions, one color grade, angel flashes
