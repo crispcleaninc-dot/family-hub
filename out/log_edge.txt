@@ -1,0 +1,10 @@
+n0 ok fr-FR-DeniseNeural
+d1 ok fr-FR-HenriNeural
+b1 fr-CH-ArianeNeural FAIL The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+b1 ok fr-FR-DeniseNeural
+v1 ok fr-FR-DeniseNeural
+b2 ok fr-CH-ArianeNeural
+d2 ok fr-FR-HenriNeural
+b3 fr-CH-ArianeNeural FAIL The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is us
+b3 ok fr-FR-DeniseNeural
+n9 ok fr-FR-DeniseNeural
