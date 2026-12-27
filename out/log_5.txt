@@ -1,0 +1,119 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+manifest=in/skit2.json (30 lines)
+[02/charles] start: 'Give me my book.'
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Converting audio...
+No reference text provided, transcribing reference audio...
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  24%|██▎       | 139/587 [00:00<00:00, 1380.42it/s]Loading weights:  47%|████▋     | 278/587 [00:00<00:00, 1321.57it/s]Loading weights:  70%|███████   | 411/587 [00:00<00:00, 1135.84it/s]Loading weights:  90%|████████▉ | 528/587 [00:00<00:00, 1119.96it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 990.43it/s] 
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 Give me my book.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [07:52<00:00, 472.34s/it]100%|██████████| 1/1 [07:52<00:00, 472.34s/it]
+02 ok (145964B)
+[04/charles] start: "I'm reading it because it said New York Bestseller on the fr"
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 I'm reading it because it said New York Bestseller on the front.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [14:50<00:00, 890.02s/it]100%|██████████| 1/1 [14:50<00:00, 890.02s/it]
+04 ok (586284B)
+[06/charles] start: "I'm trying to see why it's a New York Bestseller. That's all"
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 I'm trying to see why it's a New York Bestseller. That's all.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [14:28<00:00, 868.29s/it]100%|██████████| 1/1 [14:28<00:00, 868.29s/it]
+06 ok (559148B)
+[11/charles] start: "That's what I'm saying, bro."
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 That's what I'm saying, bro.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [09:01<00:00, 541.36s/it]100%|██████████| 1/1 [09:01<00:00, 541.36s/it]
+11 ok (256044B)
+[15/charles] start: "It's not an abomination. It's a bestseller."
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 It's not an abomination. It's a bestseller.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [12:03<00:00, 723.26s/it]100%|██████████| 1/1 [12:03<00:00, 723.26s/it]
+15 ok (393772B)
+[17/charles] start: "I'm not worshipping nobody. I'm just reading."
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 I'm not worshipping nobody. I'm just reading.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [12:10<00:00, 730.68s/it]100%|██████████| 1/1 [12:10<00:00, 730.68s/it]
+17 ok (412204B)
+[21/charles] start: 'Luke 2:11.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 Luke 2:11.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [06:47<00:00, 407.94s/it]100%|██████████| 1/1 [06:47<00:00, 407.94s/it]
+21 ok (91180B)
+[23/charles] start: "I don't know."
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 I don't know.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [07:04<00:00, 424.28s/it]100%|██████████| 1/1 [07:04<00:00, 424.28s/it]
+23 ok (118316B)
+[26/charles] start: 'Okay. I hear you.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   if you estimate the width and the length then that gives you. 
+gen_text 0 Okay. I hear you.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]
