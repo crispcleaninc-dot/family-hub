@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-28",
+ "angle": "readalong",
+ "name": "Read Along",
+ "book": "Leviticus 13\u201314",
+ "day": 37,
+ "seconds": 7523.772708,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 62.1,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 13\u201314 (KJV)"
+  },
+  {
+   "at": 1525.8,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1614.3,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 2098.6,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 2108.1,
+   "what": "The Broken Hedge \u00b7 Season 2, Episode 2 \u00b7 A Plague in the House"
+  },
+  {
+   "at": 2200.6,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 2266.6,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7498.8,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 131,
+   "topic": "Prayer",
+   "ref": "1 Thessalonians 5:17"
+  },
+  {
+   "i": 52,
+   "topic": "Grief & Healing",
+   "ref": "John 11:35"
+  },
+  {
+   "i": 34,
+   "topic": "Friendship & Community",
+   "ref": "Colossians 2:2"
+  },
+  {
+   "i": 69,
+   "topic": "Fresh Start",
+   "ref": "Isaiah 43:18-19"
+  },
+  {
+   "i": 15,
+   "topic": "Waiting & Patience",
+   "ref": "Galatians 6:9"
+  },
+  {
+   "i": 141,
+   "topic": "Health & Body",
+   "ref": "3 John 1:2"
+  },
+  {
+   "i": 108,
+   "topic": "Breaking Free",
+   "ref": "1 Corinthians 10:13"
+  },
+  {
+   "i": 225,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:3"
+  },
+  {
+   "i": 85,
+   "topic": "Money & Provision",
+   "ref": "Philippians 4:19"
+  },
+  {
+   "i": 10,
+   "topic": "Identity & Worth",
+   "ref": "Psalm 139:14"
+  },
+  {
+   "i": 11,
+   "topic": "Strength for Hard Days",
+   "ref": "Joshua 1:9"
+  },
+  {
+   "i": 115,
+   "topic": "Forgiveness",
+   "ref": "Matthew 18:22"
+  },
+  {
+   "i": 98,
+   "topic": "Family & Parenting",
+   "ref": "Psalm 127:3"
+  },
+  {
+   "i": 132,
+   "topic": "Prayer",
+   "ref": "Jeremiah 33:3"
+  },
+  {
+   "i": 53,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 147:3"
+  },
+  {
+   "i": 38,
+   "topic": "Friendship & Community",
+   "ref": "John 13:35"
+  }
+ ],
+ "modern": [
+  "The Broken Hedge \u00b7 Season 2, Episode 2 \u00b7 A Plague in the House"
+ ],
+ "music": [
+  "canon-in-d-for-two-harps.mp3",
+  "flute-drum-birds-wind.mp3",
+  "bittersweet.mp3",
+  "savannah-sketch.mp3",
+  "almost-new.mp3",
+  "hand-drum-birds-wind.mp3",
+  "fresh-air.mp3",
+  "deuces.mp3",
+  "string-impromptu-number-1.mp3",
+  "cipher.mp3",
+  "mana-two-part-1.mp3",
+  "slow-jam.mp3",
+  "settling-mix.mp3",
+  "kumasi-groove.mp3"
+ ],
+ "her_voice": [
+  "Welcome, family, to Read Along on Commun",
+  "The words are on the screen, so read alo",
+  "We just read Leviticus 13\u201314 together. L",
+  "Next, some Wisdom Reels chosen for today",
+  "Now let's see today's reading in a story",
+  "Father, thank You that You do not leave ",
+  "Wherever we feel unclean, shut out or fo",
+  "And make us people who go out to others,",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "First, God shows Moses and Aaron how the priest is to look a",
+  "If it is deeper than the skin and the hair has turned white,",
+  "The leper tears his clothes, covers his lip and cries, Uncle",
+  "Then chapter fourteen turns the story around. On the day of ",
+  "Two birds, cedar wood, scarlet and hyssop. One bird is kille",
+  "The healed man washes, waits seven more days, and on the eig",
+  "Last of all, God gives a law for a plague in a house: scrape",
+  "Lord, if thou wilt, thou canst make me clean. That's a praye",
+  "The leper waited outside the camp for his healing. This reel",
+  "The leper lived alone, outside the camp. Nobody was made to ",
+  "The living bird flew free into the open field. Here's a word",
+  "Seven days, and then seven more. The priest made the man wai",
+  "Leviticus thirteen is about a body that needed healing. Here",
+  "The plague in the house had to be scraped out of the walls. ",
+  "The priest walked out to the man nobody would touch. Here's ",
+  "God made room for the poor man: two doves, such as he is abl",
+  "The leper called himself unclean, but God had the last word.",
+  "Living outside the camp was a hard season. Here's strength f",
+  "Blood on the ear, the thumb and the toe: cleansed from head ",
+  "Leviticus fourteen ends by cleansing a whole house. Here's a",
+  "The leper's first step home was being brought to the priest.",
+  "God wrote a whole ceremony for the day a man was healed. Her",
+  "The priest went out to the one who was left outside. Here's ",
+  "Leviticus fourteen ends with a plague in a house. So here's ",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
