@@ -1,0 +1,183 @@
+{
+ "date": "2026-12-28",
+ "angle": "night",
+ "name": "Night Prayer & Reading",
+ "book": "Leviticus 13\u201314",
+ "day": 37,
+ "seconds": 7526.947021,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 59.2,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 13\u201314 (KJV)"
+  },
+  {
+   "at": 1521.7,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1607.2,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 2098.6,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 2106.5,
+   "what": "The Unseen War \u00b7 Season 2, Episode 2 \u00b7 Outside The Camp"
+  },
+  {
+   "at": 2258.8,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 2329.8,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7501.9,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 8,
+   "topic": "Rest & Peace",
+   "ref": "Matthew 11:28"
+  },
+  {
+   "i": 233,
+   "topic": "Charity",
+   "ref": "Mark 12:43"
+  },
+  {
+   "i": 174,
+   "topic": "Identity & Worth",
+   "ref": "Isaiah 49:16"
+  },
+  {
+   "i": 49,
+   "topic": "Strength for Hard Days",
+   "ref": "Proverbs 24:16"
+  },
+  {
+   "i": 149,
+   "topic": "Forgiveness",
+   "ref": "Luke 23:34"
+  },
+  {
+   "i": 13,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 46:10"
+  },
+  {
+   "i": 234,
+   "topic": "Charity",
+   "ref": "Luke 10:37"
+  },
+  {
+   "i": 175,
+   "topic": "Identity & Worth",
+   "ref": "1 John 3:1"
+  },
+  {
+   "i": 50,
+   "topic": "Strength for Hard Days",
+   "ref": "Psalm 18:2"
+  },
+  {
+   "i": 19,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 23:1-3"
+  },
+  {
+   "i": 235,
+   "topic": "Charity",
+   "ref": "Proverbs 3:27"
+  },
+  {
+   "i": 51,
+   "topic": "Strength for Hard Days",
+   "ref": "Hebrews 12:1-2"
+  },
+  {
+   "i": 64,
+   "topic": "Rest & Peace",
+   "ref": "Mark 6:31"
+  },
+  {
+   "i": 236,
+   "topic": "Charity",
+   "ref": "1 Peter 4:8"
+  },
+  {
+   "i": 189,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 40:29"
+  },
+  {
+   "i": 65,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 4:8"
+  }
+ ],
+ "modern": [
+  "The Unseen War \u00b7 Season 2, Episode 2 \u00b7 Outside The Camp"
+ ],
+ "music": [
+  "mana-two-part-1.mp3",
+  "slow-jam.mp3",
+  "settling-mix.mp3",
+  "kumasi-groove.mp3",
+  "canon-in-d-for-two-harps.mp3",
+  "flute-drum-birds-wind.mp3",
+  "bittersweet.mp3",
+  "savannah-sketch.mp3",
+  "almost-new.mp3",
+  "hand-drum-birds-wind.mp3",
+  "fresh-air.mp3",
+  "deuces.mp3",
+  "string-impromptu-number-1.mp3",
+  "cipher.mp3"
+ ],
+ "her_voice": [
+  "Good evening, family, and welcome to Nig",
+  "Let's hear the Word before we rest. Here",
+  "Here's what we just read, before we pray",
+  "Some quiet Wisdom Reels for tonight, tie",
+  "One modern-day story before we pray.",
+  "Father, as this day ends, we bring You e",
+  "You went outside the camp for us. Tonigh",
+  "Watch over our homes, heal what is sick,",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "First, God shows Moses and Aaron how the priest is to look a",
+  "If it is deeper than the skin and the hair has turned white,",
+  "The leper tears his clothes, covers his lip and cries, Uncle",
+  "Then chapter fourteen turns the story around. On the day of ",
+  "Two birds, cedar wood, scarlet and hyssop. One bird is kille",
+  "The healed man washes, waits seven more days, and on the eig",
+  "Last of all, God gives a law for a plague in a house: scrape",
+  "After the waiting came the welcome home. Here's a word about",
+  "The priest walked out to the man nobody would touch. Here's ",
+  "The leper called himself unclean, but God had the last word.",
+  "Living outside the camp was a hard season. Here's strength f",
+  "Blood on the ear, the thumb and the toe: cleansed from head ",
+  "God made a way back for the one outside. Rest in that. Here'",
+  "If he was poor, God said, bring what you are able to get. He",
+  "Even the man outside the camp was never outside God's sight.",
+  "Tearing his clothes and crying unclean was the lowest day of",
+  "Now, what does a man shut outside the camp look like today? ",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
