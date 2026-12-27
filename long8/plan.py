@@ -29,6 +29,20 @@ def all_lines(date, angle):
     for t in out:
         if t not in seen: seen.add(t); res.append((key(t), t))
     return res
+import re
+def sentences(t):
+    return [x.strip() for x in re.split(r'(?<=[.!?])\s+', t) if x.strip()]
+def f5_lines(date, angle):
+    """Her voice copy is slow on free runners (~8 min a line), so it is spent where she speaks between parts:
+    the short bridges first, then the welcome, the prayer and the invitation. Everything else uses the second narrator."""
+    X, A, P = plan(date, angle)
+    first = [P[1]['lines'][0], P[2]['lines'][0], P[3]['lines'][0], P[4]['lines'][0], P[6]['lines'][0]]
+    rest = [P[0]['lines'][0]] + P[5]['prayer'] + [P[5]['lines'][-1]]
+    out, seen = [], set()
+    for t in first + rest:
+        for s in sentences(t):
+            if s not in seen: seen.add(s); out.append((key(s), s))
+    return out
 if __name__ == '__main__':
     import sys
     for k, t in all_lines(sys.argv[1], sys.argv[2]): print(k, len(t), t[:70])

@@ -6,7 +6,7 @@ usage: python3 long8/long8.py YYYY-MM-DD angle   (needs cc/ = community-covenant
 import json, os, subprocess, sys, hashlib, textwrap, shutil
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plan import plan, key, J
+from plan import plan, key, J, sentences
 DATE, ANG = sys.argv[1], sys.argv[2]; CC = 'cc'; FH = 'https://raw.githubusercontent.com/crispcleaninc-dot/family-hub/'
 X, A, P = plan(DATE, ANG)
 W, H, FPS = 1280, 720, 30; WD = 'work'; os.makedirs(WD, exist_ok=True); FONT = 'fonts/'
@@ -79,17 +79,31 @@ def concat(parts, out):
     run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out])
 # ---- her voice copy (F5, made in the step before); edge voice only if a line failed there
 FALLBACK = []
+FALLBACK = []
 def voice(t):
-    k = key(t); p = os.path.join('vo', k + '.wav')
-    if os.path.exists(p) and os.path.getsize(p) > 20000:
-        o = os.path.join(WD, k + '.m4a')
-        if not os.path.exists(o):
-            run(['ffmpeg', '-y', '-v', 'error', '-i', p, '-af', 'highpass=f=70,loudnorm=I=-16:TP=-1.5,aresample=48000', '-ac', '2', '-c:a', 'aac', o])
-        return o
-    o = os.path.join(WD, k + '_e.mp3')
-    if not os.path.exists(o):
-        FALLBACK.append(t[:60]); run(['edge-tts', '--voice', 'en-US-AvaMultilingualNeural', '--rate=-6%', '--text', t, '--write-media', o])
-    return o
+    """Her voice copy when every sentence of the line was made in the F5 step; otherwise the second narrator."""
+    k = key(t); o = os.path.join(WD, k + '.m4a')
+    if os.path.exists(o): return o
+    ws = [os.path.join('vo', key(s) + '.wav') for s in sentences(t)]
+    if ws and all(os.path.exists(w) and os.path.getsize(w) > 20000 for w in ws):
+        lst = os.path.join(WD, k + '.txt'); gap = os.path.join(WD, 'gap.wav')
+        if not os.path.exists(gap): run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '0.3', gap])
+        parts = []
+        for w in ws:
+            c = os.path.join(WD, os.path.basename(w)[:-4] + '_c.wav')
+            if not os.path.exists(c): run(['ffmpeg', '-y', '-v', 'error', '-i', w, '-ar', '24000', '-ac', '1', c])
+            parts += [c, gap]
+        open(lst, 'w').write(''.join("file '%s'\n" % os.path.abspath(p) for p in parts[:-1]))
+        run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-af', 'highpass=f=70,loudnorm=I=-16:TP=-1.5,aresample=48000', '-ac', '2', '-c:a', 'aac', o])
+        HER.append(t[:40]); return o
+    e = os.path.join(WD, k + '_e.mp3')
+    if not os.path.exists(e):
+        FALLBACK.append(t[:60])
+        for i in range(4):
+            try: run(['edge-tts', '--voice', 'en-US-AvaMultilingualNeural', '--rate=-6%', '--text', t, '--write-media', e]); break
+            except Exception: import time; time.sleep(5)
+    run(['ffmpeg', '-y', '-v', 'error', '-i', e, '-af', 'loudnorm=I=-16:TP=-1.5,aresample=48000', '-ac', '2', '-c:a', 'aac', o]); return o
+HER = []
 # ---- music: her three approved songs under reels and voices (turned down under speech)
 CALM = ['settling-mix.mp3', 'flute-drum-birds-wind.mp3', 'hand-drum-birds-wind.mp3']
 _ck = [abs(hash(DATE + ANG)) % 3]
@@ -278,5 +292,5 @@ add(e2, 'Closing')
 concat([s[0] for s in segs], 'program.mp4')
 TT = dur('program.mp4')
 json.dump(dict(date=DATE, angle=ANG, name=A['name'], book=X['book'], day=X['day'], seconds=TT, chapters=chapters, reels=REEL_LOG,
-               modern=[X['modern'][m][1] for m in A['modern']], music=GOSPEL, voice_fallback=FALLBACK), open('program.json', 'w'), indent=1)
+               modern=[X['modern'][m][1] for m in A['modern']], music=GOSPEL, her_voice=HER, voice_fallback=FALLBACK), open('program.json', 'w'), indent=1)
 print('program', DATE, ANG, round(TT / 3600, 2), 'h', len(REELS), 'reels', 'fallback lines:', len(FALLBACK))
