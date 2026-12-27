@@ -1,0 +1,22 @@
+name: mission-asr
+permissions: {contents: write}
+'on': {push: {branches: [mission-asr]}}
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with: {python-version: '3.11'}
+    - run: pip install -q faster-whisper
+    - run: |
+        mkdir out; python3 - <<'P'
+        from faster_whisper import WhisperModel;import glob
+        m=WhisperModel('small.en',compute_type='int8');o=open('out/asr.txt','w')
+        for f in sorted(glob.glob('in/*.wav')):
+            s,_=m.transcribe(f,beam_size=5);o.write(f[6:-4]+' | '+' '.join(x.text.strip() for x in s)+'\n')
+        P
+    - run: |
+        git config user.name v2; git config user.email noreply@anthropic.com
+        git checkout --orphan mission-asr-out && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin mission-asr-out
