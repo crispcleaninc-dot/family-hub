@@ -1,10 +1,10 @@
-name: ff-ep8b
-on: { push: { branches: [ff-ep8b] } }
+name: ff-ep8c
+on: { push: { branches: [ff-ep8c] } }
 permissions: { contents: write }
 jobs:
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff8b", "s": "wt1b"}, {"ep": "ff8b", "s": "pr2b"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff8c", "s": "pr2c"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p ep/refs
@@ -18,7 +18,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff8b", "s": "wt1b"}, {"ep": "ff8b", "s": "pr2b"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "ff8c", "s": "pr2c"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
