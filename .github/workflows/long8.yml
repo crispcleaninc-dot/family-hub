@@ -1,0 +1,33 @@
+name: long8
+# Long Community Covenant programs (2-3 h) built around the day's Cover to Cover reading, one job per program.
+on: { push: { branches: [long8] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { include: [{"d": "2026-12-27", "a": "night"}, {"d": "2026-12-28", "a": "morning"}, {"d": "2026-12-28", "a": "readalong"}, {"d": "2026-12-28", "a": "deepdive"}, {"d": "2026-12-28", "a": "reels"}, {"d": "2026-12-28", "a": "modern"}, {"d": "2026-12-28", "a": "family"}, {"d": "2026-12-28", "a": "night"}] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: long8 }
+      - uses: actions/checkout@v4
+        with: { repository: crispcleaninc-dot/community-covenant, path: cc, sparse-checkout: "tools\nassets/reels\nassets/streamsafe" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow edge-tts
+      - run: printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts || echo "f5 install failed"
+      - run: |
+          mkdir -p fonts photos; G=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -sfL -o fonts/serif.ttf "$G/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+          curl -sfL -o fonts/serif_i.ttf "$G/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
+          curl -sfL -o fonts/sans.ttf "$G/sourcesans3/SourceSans3%5Bwght%5D.ttf"
+          curl -sfL -o her.wav https://raw.githubusercontent.com/crispcleaninc-dot/family-hub/v2-batch1/ep/her.wav
+          set +e; for id in $(python3 -c "import json;print(' '.join(sorted({p for v in json.load(open('long8/photosets.json')).values() for p in v})))"); do
+            curl -sfL -o photos/$id.jpg "https://images.unsplash.com/$id?auto=format&fit=crop&q=80&w=1600&fm=jpg"; done; ls photos | wc -l
+      - run: python3 long8/f5run.py ${{ matrix.d }} ${{ matrix.a }} || echo "voice step failed"; ls vo | wc -l
+      - run: python3 long8/long8.py ${{ matrix.d }} ${{ matrix.a }}
+      - run: |
+          B=long8-out-${{ matrix.d }}-${{ matrix.a }}
+          mkdir -p out && split -b 90m -d -a 2 program.mp4 out/part && cp program.json out/
+          git config --global user.name "Claude"; git config --global user.email "noreply@anthropic.com"
+          cd out && git init -q -b $B && git add -A && git commit -qm "long program ${{ matrix.d }} ${{ matrix.a }}" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" $B
