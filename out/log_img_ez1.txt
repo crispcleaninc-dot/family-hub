@@ -1,0 +1,3 @@
+ez1 fail0 You have exceeded your ZeroGPU quota (105s requested vs. 103s left). Try again in 19:30:16. Authenticate with a Hugging Face token for more quota - ht
+ez1 fail1 You have exceeded your ZeroGPU quota (105s requested vs. 103s left). Try again in 19:29:35. Authenticate with a Hugging Face token for more quota - ht
+ez1 fail2 You have exceeded your ZeroGPU quota (105s requested vs. 103s left). Try again in 19:28:55. Authenticate with a Hugging Face token for more quota - ht
