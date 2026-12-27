@@ -5,13 +5,13 @@ jobs:
   f5:
     runs-on: ubuntu-latest
     timeout-minutes: 140
-    strategy: { fail-fast: false, max-parallel: 14, matrix: {"include": [{"ep": "fk2", "k": "a", "p": 0, "np": 3}, {"ep": "fk2", "k": "a", "p": 1, "np": 3}, {"ep": "fk2", "k": "a", "p": 2, "np": 3}, {"ep": "fk2", "k": "b", "p": 0, "np": 3}, {"ep": "fk2", "k": "b", "p": 1, "np": 3}, {"ep": "fk2", "k": "b", "p": 2, "np": 3}]} }
+    strategy: { fail-fast: false, max-parallel: 14, matrix: {"include": [{"ep": "fk2", "k": "g", "p": 0, "np": 3}, {"ep": "fk2", "k": "g", "p": 1, "np": 3}, {"ep": "fk2", "k": "g", "p": 2, "np": 3}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -q; sudo apt-get install -y -q --fix-missing ffmpeg; printf 'torch==2.4.1\ntorchaudio==2.4.1\n' > c.txt && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q -c c.txt f5-tts
-      - run: git fetch -q --depth 1 origin gvg-av2 && mkdir -p /tmp/cr && git archive FETCH_HEAD in/charles_ref.wav | tar -x -C /tmp/cr
+      - run: curl -sfL -o /tmp/ph.wav https://raw.githubusercontent.com/crispcleaninc-dot/family-hub/aaf93665dd55b19c05e76fa786f1b87f9fd3ed10/in/charles_ref.wav && ls -la /tmp/ph.wav
       - run: mkdir -p out; EP=${{ matrix.ep }} K=${{ matrix.k }} P=${{ matrix.p }} NP=${{ matrix.np }} V=${{ matrix.k }} python3 ep/f5c.py > out/log_f5_${{ matrix.k }}p${{ matrix.p }}.txt 2>&1 || true
       - if: always()
         run: |
