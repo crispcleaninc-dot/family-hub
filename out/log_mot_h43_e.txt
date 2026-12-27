@@ -1,0 +1,4 @@
+zerogpu-aoti/wan2-2-fp8da-aoti-faster fail Client error '403 Forbidden' for url 'https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space/gradio_api/file=/tmp/gradio/c53f1f426bde3185160ec618d310a06c15cd1743a29f6c22438c898aca5e083f/tmpfexzuf9k.mp
+r3gm/wan2-2-fp8da-aoti-preview2 fail No value provided for required argument: last_image
+zerogpu-aoti/wan2-2-fp8da-aoti fail The current space is in the invalid state: RUNTIME_ERROR. Please contact the owner to fix this.
+ok via linoyts/wan2-2-i2v-rCM
