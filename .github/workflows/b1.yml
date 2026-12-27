@@ -1,10 +1,10 @@
-name: cts-fix1
-on: { push: { branches: [cts-fix1] } }
+name: cts-fix2
+on: { push: { branches: [cts-fix2] } }
 permissions: { contents: write }
 jobs:
   edge:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "cts201", "l": "en"}, {"ep": "cts202", "l": "en"}, {"ep": "cts204", "l": "en"}, {"ep": "cts205", "l": "en"}, {"ep": "cts207", "l": "en"}, {"ep": "cts208", "l": "en"}]} }
+    strategy: { fail-fast: false, max-parallel: 20, matrix: {"include": [{"ep": "cts207", "l": "en"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q ffmpeg >/dev/null; pip install -q edge-tts; mkdir -p out; EP=${{ matrix.ep }} LANG2=${{ matrix.l }} python3 ep/edge.py > out/log_edge.txt 2>&1 || true
@@ -14,11 +14,11 @@ jobs:
           git checkout --orphan b2-${{ matrix.ep }}-dub-${{ matrix.l }} && git rm -rq --cached . && git add -f out && git commit -qm o && git push -f origin b2-${{ matrix.ep }}-dub-${{ matrix.l }}
   img:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "cts201", "s": "c1_f"}, {"ep": "cts202", "s": "c2_c"}, {"ep": "cts204", "s": "c4_e"}, {"ep": "cts205", "s": "c5_b"}, {"ep": "cts205", "s": "c5_g"}, {"ep": "cts207", "s": "c7_b"}, {"ep": "cts208", "s": "c8_d"}, {"ep": "cts208", "s": "c8_e"}]} }
+    strategy: { fail-fast: false, max-parallel: 12, matrix: {"include": [{"ep": "cts207", "s": "c7_b"}]} }
     steps:
       - uses: actions/checkout@v4
       - run: true
-      - run: pip install -q gradio_client pillow; SEED=5151 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
+      - run: pip install -q gradio_client pillow; SEED=7272 EP=${{ matrix.ep }} SID=${{ matrix.s }} python3 ep/img6.py || true
       - if: always()
         run: |
           git config user.name "v2"; git config user.email "noreply@anthropic.com"
@@ -28,7 +28,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "cts201", "s": "c1_f"}, {"ep": "cts202", "s": "c2_c"}, {"ep": "cts204", "s": "c4_e"}, {"ep": "cts205", "s": "c5_b"}, {"ep": "cts205", "s": "c5_g"}, {"ep": "cts207", "s": "c7_b"}, {"ep": "cts208", "s": "c8_d"}, {"ep": "cts208", "s": "c8_e"}]} }
+    strategy: { fail-fast: false, max-parallel: 6, matrix: {"include": [{"ep": "cts207", "s": "c7_b"}]} }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
