@@ -1,10 +1,10 @@
 {
- "about": "Songs she approved for the lives. Opening plays alone at the start; Closing plays under the closing card. Dec 23 2026: calm tracks (CALM in build.py) play under every Wisdom Reel, turned down under the voice.",
+ "about": "Songs she approved for the lives. Opening plays alone at the start; Closing plays under the closing card. Dec 23 2026: calm tracks (CALM in build.py) play under every Wisdom Reel, turned down under the voice. Dec 27 2026: no Kevin MacLeod music anywhere (his songs drew YouTube claims); settling-mix.mp3 had two of his pieces, so it was taken out.",
  "opening": [
-  "settling-mix.mp3"
+  "flute-drum-birds-wind.mp3"
  ],
  "closing": [
-  "settling-mix.mp3",
+  "hand-drum-birds-wind.mp3",
   "flute-drum-birds-wind.mp3"
  ]
 }

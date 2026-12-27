@@ -96,7 +96,7 @@ def reel_t(r):
     shown, said = ref_names(r['ref'])
     return dict(hook=g('hook'), thought=g('thought'), think=g('think'), topic=TR.get('topic:' + (r.get('topic') or ''), ''),
                 verse=verse(r), ref=shown, said=said, ver=VER[0])
-CALM = ['settling-mix.mp3', 'flute-drum-birds-wind.mp3', 'hand-drum-birds-wind.mp3']  # Dec 27 2026: she disliked the old calm bed; she approved these three for under the Wisdom Reels
+CALM = ['flute-drum-birds-wind.mp3', 'hand-drum-birds-wind.mp3']  # Dec 27 2026: she said get Kevin MacLeod's music out of her library (his songs got YouTube claims); settling-mix.mp3 contains two of his pieces, so it is out too
 def calm_bed(v, out, t):
     """Voice video v -> out with a calm bed under it, ducked under speech. Tracks crossfade and carry on from block to block."""
     fs, L, k = [], 0.0, POS.get('calm', DAY.toordinal())
@@ -168,7 +168,7 @@ def reels_until(t_end, tag):
         A, ta = reels_block('%s%d' % (tag, k), chunk); seg(A, 'Wisdom Reels'); k += 1
 # ---- 1) welcome + reels (~45 min)
 # Dec 16 2026: her drum at the start of every program, and one of our own songs under the closing card.
-OUR_SONGS = ['flute-drum-birds-wind.mp3', 'settling-mix.mp3', 'hand-drum-birds-wind.mp3']
+OUR_SONGS = ['flute-drum-birds-wind.mp3', 'hand-drum-birds-wind.mp3']  # Dec 27 2026: no Kevin MacLeod music (settling-mix.mp3 removed)
 try: MJ = json.load(open('music.json'))  # Dec 21 2026: her approved songs (Our Music Catalog)
 except Exception: MJ = {'opening': OUR_SONGS, 'closing': OUR_SONGS}
 OUR_SONGS = MJ.get('closing') or OUR_SONGS
