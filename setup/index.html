@@ -49,13 +49,13 @@ ul.rules{margin:0;padding-left:22px}ul.rules li{margin:6px 0}
 <script src="../samsung-guard.js"></script>
 </head>
 <body>
-<div class="top"><div><h1 id="title">Tap your name</h1><p id="sub">Do your steps and check them off. <span class="due">Everything is due Thursday, December 24.</span></p></div></div>
+<div class="top"><div><h1 id="title">Tap your name</h1><p id="sub">Do your steps and check them off. <span class="due">The setup steps were due December 24. The school plan is due Sunday, January 3.</span></p></div></div>
 <main class="wrap">
   <div id="home"><div class="pick" id="pick"></div></div>
   <div id="list" class="hide">
     <div class="bar"><button class="btn line" id="back" type="button">Back</button><div class="t"><b id="count"></b><div class="track"><i id="fill"></i></div></div></div>
     <div id="tasks"></div>
-    <div class="box"><h2>Show Mom</h2><p>Text her what you finished today and tomorrow.</p><a class="btn gold" id="sms" href="#">Text Mom my list</a>
+    <div class="box"><h2>Show Mom</h2><p>Text her what you finished.</p><a class="btn gold" id="sms" href="#">Text Mom my list</a>
       <div id="syncBox" style="margin-top:16px"><p>Your progress can also show on Mom's School & Chores page. Type your School & Chores PIN once.</p>
       <form class="row" id="pinForm"><input type="password" inputmode="numeric" id="pin" aria-label="School and Chores PIN" autocomplete="off"><button class="btn" type="submit">Connect</button></form></div>
       <div id="say" role="status"></div></div>
@@ -63,7 +63,7 @@ ul.rules{margin:0;padding-left:22px}ul.rules li{margin:6px 0}
   </div>
 </main>
 <script src="../school/config.js"></script>
-<script src="tasks.js"></script>
+<script src="tasks.js?v=1227"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, D = window.SETUP, me = null, timer = null, busy = false, again = false;
@@ -91,8 +91,8 @@ ul.rules{margin:0;padding-left:22px}ul.rules li{margin:6px 0}
     me = k; var kid = D.kids[k]; $('home').classList.add('hide'); $('list').classList.remove('hide');
     $('title').textContent = k + '\u2019s list'; say(''); $('pin').value = '';
     var n = 0, h = '<p style="margin:16px 0 0">' + kid.intro + '</p>';
-    [['today', 'Today, Wednesday'], ['tomorrow', 'Tomorrow, Thursday']].forEach(function (d) {
-      h += '<h2 class="day">' + d[1] + '</h2>' + kid.tasks.filter(function (t) { return t.day === d[0]; }).map(function (t) { n++;
+    [['break', 'School plan, due Sunday, January 3'], ['today', 'Setup, part 1'], ['tomorrow', 'Setup, part 2']].forEach(function (d) {
+      if (kid.tasks.some(function (t) { return t.day === d[0]; })) h += '<h2 class="day">' + d[1] + '</h2>' + kid.tasks.filter(function (t) { return t.day === d[0]; }).map(function (t) { n++;
         return '<details class="task" id="t-' + t.id + '"><summary><span class="num" data-n="' + n + '">' + n + '</span><div><h3>' + t.title + '</h3>' + (t.mom ? '<span class="tag m">With Mom</span>' : '') + (t.video ? '<span class="tag">Has a video</span>' : '') + (t.pay ? '<span class="tag">Pays</span>' : '') + '</div></summary>' + bodyOf(t) + '</details>'; }).join('');
     });
     $('tasks').innerHTML = h;

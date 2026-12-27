@@ -1,5 +1,5 @@
 /* Kids' setup lists (Dec 23, 2026). PUBLIC file: first names and app steps only. Never put PINs, birthdays, schools or private details here.
-   Each task: id (never change once used), day 'today' | 'tomorrow', title, mom (true = do it with Mom), why, steps, link [label, url], video, pay (true = also on the extra-money board). */
+   Each task: id (never change once used), day 'today' | 'tomorrow' | 'break', title, mom (true = do it with Mom), why, steps, link [label, url], video, pay (true = also on the extra-money board). */
 (function () {
   var AOS = '../caleb56/', FND = 'https://script.google.com/macros/s/AKfycbzxnz8F3MI0EKpsSnJgETgk7LTYzI3B2CA6dB-wqYC7FXXI2Oa52kvAxVModttpuN9l/exec';
   var hub = { id: 'hub', day: 'today', title: 'Get into the Family Hub', video: 'hub',
@@ -16,7 +16,7 @@
     link: ['Open School & Chores', '../school/'] };
 
   window.SETUP = {
-    due: '2026-12-24',
+    due: '2027-01-03',
     kids: {
       Caleb: { color: '#0b3d2e', intro: 'Your list is your own apps: Athlete OS, recruiting and your foundation. It\'s all sit-down work, so take breaks.', tasks: [
         hub, school,
@@ -48,7 +48,10 @@
           steps: ['Meet with Carey and Charles. Carey brings name ideas. Charles checks if they\'re taken.', 'Pick one with Mom.', 'In the Launch tab, open step 1 and tap the Michigan business search. Search the exact name.',
             'Take a screenshot that shows nobody has it. Upload it in step 1.', 'Write 1 or 2 sentences about who you help and how.'], link: ['Open Foundation app', FND] },
         { id: 'fnd-board', day: 'tomorrow', title: 'List 3 to 5 adults for the board', why: 'Michigan needs at least 3 directors.',
-          steps: ['Write down adults Mom trusts. At least one should not be family.', 'Put why each one is a good pick.', 'Give the list to Mom. Don\'t contact anyone yet.', 'Mom does the filings, the money and the signatures.'] }
+          steps: ['Write down adults Mom trusts. At least one should not be family.', 'Put why each one is a good pick.', 'Give the list to Mom. Don\'t contact anyone yet.', 'Mom does the filings, the money and the signatures.'] },
+        { id: 'credit-list', day: 'break', title: 'Give Carey your credit list', why: 'This shows what you still need, so your senior year can be light.',
+          steps: ['Sign in to your school grades page and find your transcript or credits. If you can\'t find it, ask your counselor when school opens.', 'Write down each class you finished and the credit you got.', 'Write down the classes you\'re in now.', 'Give it to Carey for the chart.',
+            'Don\'t drop or switch any class yet. College coaches look at your core classes, so the counselor has to check the plan first.'] }
       ] },
       Charles: { color: '#1B2951', intro: 'You\'re on the computer. Do the parts marked "with Mom" while she\'s sitting next to you.', tasks: [
         hub, school,
@@ -66,7 +69,9 @@
         { id: 'names', day: 'tomorrow', title: 'Check Caleb\'s foundation names', pay: true, why: 'He can\'t use a name somebody else has.',
           steps: ['Get the 5 name ideas from Carey.', 'Search each one on Google and on Michigan\'s business name search.', 'Cross off any that are taken. Give Caleb the ones that are left.'], link: ['Michigan name search', 'https://cofs.lara.state.mi.us/SearchApi/Search/Search'] },
         { id: 'voice', day: 'tomorrow', title: 'Record your lines for the debate video', mom: true, why: 'Episode 2 of Generation vs. Generation needs your real voice.',
-          steps: ['Ask Mom for the script. If it isn\'t ready, read any page she picks for about 60 seconds.', 'Go to a quiet room. Turn off fans and the TV.', 'Record with your phone\'s voice recorder. Read each line twice.', 'Send the recording to Mom.'] }
+          steps: ['Ask Mom for the script. If it isn\'t ready, read any page she picks for about 60 seconds.', 'Go to a quiet room. Turn off fans and the TV.', 'Record with your phone\'s voice recorder. Read each line twice.', 'Send the recording to Mom.'] },
+        { id: 'credit-classes', day: 'break', title: 'Give Carey your class list', why: 'She is making a high school credit plan for you, her and Caleb.',
+          steps: ['Write down every class you have this year and your grade in each.', 'Put a star by any math, science or language class that might count for high school.', 'Write 3 things you might want to study or do for work.', 'Write 1 class you think you could test out of.', 'Give it to Carey.'] }
       ] },
       Carey: { color: '#7a2e52', intro: 'You\'re the tester and the designer. Write down what works and what doesn\'t.', tasks: [
         hub, school,
@@ -80,7 +85,17 @@
         { id: 'japanese', day: 'tomorrow', title: 'Check your Japanese app', why: 'Mom is planning an upgrade and wants your ideas.',
           steps: ['Open your Japanese app from the Family Hub.', 'Do one lesson.', 'Write 3 things you want added or fixed. Give them to Mom.'], link: ['Open Family Hub', '../'] },
         { id: 'mommy', day: 'tomorrow', title: 'Test Mommy Is Human Too with Ezekiel', pay: true, why: 'Families will use this app, so it has to work.',
-          steps: ['Open the app. Try <b>Coloring book</b>, <b>Make it move</b>, <b>Story makers</b> and <b>Talk with the family</b>.', 'Write down what was fun, what was confusing and what broke.', 'Don\'t buy anything or type any payment info.'], link: ['Open the app', '../mommy/'] }
+          steps: ['Open the app. Try <b>Coloring book</b>, <b>Make it move</b>, <b>Story makers</b> and <b>Talk with the family</b>.', 'Write down what was fun, what was confusing and what broke.', 'Don\'t buy anything or type any payment info.'], link: ['Open the app', '../mommy/'] },
+        { id: 'credit-chart', day: 'break', title: 'Make the credit chart for all 3 of you', why: 'You, Charles and Caleb each need a plan, so senior year can be light and nobody comes up short.',
+          steps: ['Make 3 pages: Caleb, Charles and Carey.', 'On each page make 4 rows: 9th, 10th, 11th and 12th grade.',
+            'Add the credits needed to graduate: English 4, Math 4, Science 3, Social Studies 3, World Language 2, Arts 1, Health half, Personal Fitness half, Electives 4. That is 22. The counselor will tell us if your year is different.',
+            'Get Caleb\'s credit list from him. Mark what he already has.', 'Get Charles\'s class list. Add yours too. Circle any class that might count for high school, like Algebra 1 or a world language.', 'Give all 3 pages to Mom.'] },
+        { id: 'credit-email', day: 'break', title: 'Get the counselor emails ready', mom: true, why: 'The counselors decide what counts. Mom has to be the one who sends it.',
+          steps: ['Write one email for Caleb\'s counselor and one for yours and Charles\'s.', 'Ask: How many credits does each of us have now?', 'Ask: Which classes can we <b>test out</b> of, and when is the sign-up deadline?',
+            'Ask: Which middle school classes count for high school credit?', 'Ask: Can we take free college classes (dual enrollment) or online classes, and when do we sign up?', 'Ask: What is the least a senior can take and still graduate, play sports and get into college?', 'Show Mom. She reads it and sends it.'] },
+        { id: 'credit-call', day: 'break', title: 'Make the question sheet for Graduation Alliance', mom: true, why: 'Mom asked them for information and they may call. She does the talking. You write down the answers.',
+          steps: ['Write these questions and leave room for answers.', 'Do you work with our school district?', 'Is this for students who are doing fine in school, or only students who left or fell behind?', 'Would a student have to leave their school to join?',
+            'Could they still play school sports?', 'Do the classes count for NCAA?', 'Whose name is on the diploma?', 'Put the sheet by Mom. <b>Nobody signs up, and nobody gives out information, until Mom says so.</b>'] }
       ] },
       Ezekiel: { color: '#8a4b12', intro: 'Tap Read it to me on any step and it will read it out loud.', tasks: [
         hub, school,
