@@ -1,0 +1,108 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Download Vocos from huggingface charactr/vocos-mel-24khz
+
+vocab :  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/f5_tts/infer/examples/vocab.txt
+token :  custom
+model :  /home/runner/.cache/huggingface/hub/models--SWivid--F5-TTS/snapshots/84e5a410d9cead4de2f847e7c9369a6440bdfaca/F5TTS_v1_Base/model_1250000.safetensors 
+
+manifest=in/skit2.json (30 lines)
+[17/charles] start: "I'm not worshipping nobody. I'm just reading."
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Converting audio...
+No reference text provided, transcribing reference audio...
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  21%|██        | 124/587 [00:00<00:00, 1238.45it/s]Loading weights:  42%|████▏     | 248/587 [00:00<00:00, 1075.97it/s]Loading weights:  61%|██████    | 357/587 [00:00<00:00, 990.00it/s] Loading weights:  78%|███████▊  | 458/587 [00:00<00:00, 890.36it/s]Loading weights:  94%|█████████▎| 549/587 [00:00<00:00, 755.93it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 826.99it/s]
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+[transformers] Passing `generation_config` together with generation-related arguments=({'suppress_tokens', 'begin_suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 I'm not worshipping nobody. I'm just reading.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:56<00:00, 296.57s/it]100%|██████████| 1/1 [04:56<00:00, 296.57s/it]
+17 ok (129580B)
+[18/mom] start: 'Acts 19:19. When they got saved, they burned the books. Publ'
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+Converting audio...
+No reference text provided, transcribing reference audio...
+
+ref_text   I know they're wrong. I sat in it at 17. Nobody asked me what happened. Not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Acts 19:19. When they got saved, they burned the books. Publicly.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [06:48<00:00, 408.24s/it]100%|██████████| 1/1 [06:48<00:00, 408.24s/it]
+18 ok (205868B)
+[19/caleb] start: 'Charles, real quick.'
+[transformers] Using `chunk_length_s` is very experimental with seq2seq models. The results will not necessarily be entirely accurate and will have caveats. More information: https://github.com/huggingface/transformers/pull/20104. Ignore this warning with pipeline(..., ignore_warning=True). To use Whisper for long-form transcription, use rather the model's `generate` method directly as the model relies on its own chunking mechanism (cf. Whisper original paper, section 3.8. Long-form Transcription).
+Converting audio...
+No reference text provided, transcribing reference audio...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Charles, real quick.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:51<00:00, 231.54s/it]100%|██████████| 1/1 [03:51<00:00, 231.54s/it]
+19 ok (56876B)
+[20/caleb] start: "What's your favorite verse?"
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 What's your favorite verse?
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:02<00:00, 242.70s/it]100%|██████████| 1/1 [04:02<00:00, 242.70s/it]
+20 ok (77356B)
+[21/charles] start: 'Luke 2:11.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 Luke 2:11.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:34<00:00, 214.76s/it]100%|██████████| 1/1 [03:34<00:00, 214.76s/it]
+21 ok (28204B)
+[22/caleb] start: 'What does it say?'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 What does it say?
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:47<00:00, 227.62s/it]100%|██████████| 1/1 [03:47<00:00, 227.62s/it]
+22 ok (48172B)
+[23/charles] start: "I don't know."
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   So demons definitely understand sarcasm. They understand a lot more than we do. Then why do you keep talking to that game?. 
+gen_text 0 I don't know.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [03:51<00:00, 231.57s/it]100%|██████████| 1/1 [03:51<00:00, 231.57s/it]
+23 ok (36908B)
+[24/mom] start: 'Mm-hmm.'
+Converting audio...
+Using cached preprocessed reference audio...
+Using cached reference text...
+
+ref_text   I know they're wrong. I sat in it at 17. Nobody asked me what happened. Not the police, not the prosecutor, not even the lawyer I paid. 
+gen_text 0 Mm-hmm.
+
+
+Generating audio in 1 batches...
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [04:53<00:00, 293.73s/it]100%|██████████| 1/1 [04:53<00:00, 293.73s/it]
+24 ok (73260B)
