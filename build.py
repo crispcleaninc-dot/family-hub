@@ -130,7 +130,7 @@ def concat(parts, out):
 R = [r for r in json.load(open(CC + '/tools/share_data.json'))['reels']
      if os.path.exists('%s/assets/reels%s/%d.mp3' % (CC, '-founder' if r.get('founder') else '', r['i'])) or os.path.exists('%s/assets/reels/%d.mp3' % (CC, r['i']))]
 mus = json.load(open(CC + '/assets/streamsafe/streamsafe.json'))['tracks']
-CALM = ['that-zen-moment.mp3', 'perspectives.mp3', 'immersed.mp3', 'heart-of-nowhere.mp3', 'adding-the-sun.mp3']
+CALM = ['settling-mix.mp3', 'flute-drum-birds-wind.mp3', 'hand-drum-birds-wind.mp3']  # Dec 27 2026: she disliked the old calm bed; she approved these three for under the Wisdom Reels
 def calm_bed(v, out, t):
     """Voice video v -> out with a calm bed under it, ducked under speech. Tracks crossfade and carry on from block to block."""
     fs, L, k = [], 0.0, ST.get('calm', 0)
