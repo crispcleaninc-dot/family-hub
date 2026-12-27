@@ -1,0 +1,44 @@
+name: mc-howto
+on: { push: { branches: [mc-howto] } }
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { l: [sw, en, fr, es] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - run: |
+          cat > g.py <<'PYEND'
+          V={'sw':'sw-KE-ZuriNeural','en':'en-US-AvaNeural','fr':'fr-FR-DeniseNeural','es':'es-MX-DaliaNeural'}
+          T={
+          'sw':['Habari. Huhitaji laptop, na huhitaji kujaza fomu ndefu. Nitakuonyesha.','Fungua kiungo hiki kwenye simu yako. Kisha bonyeza, Zungumza nasi.','Kwanza, gusa picha ya kitu unachohitaji.','Pili, bonyeza kitufe na uzungumze kwa lugha yako. Tuambie unahitaji nini, pesa kiasi gani, mwisho ni tarehe gani, nani alipwe, na unaishi wapi.','Ukimaliza kuzungumza, bonyeza tena ili kuacha kurekodi. Kisha bonyeza, Endelea.','Tatu, andika jina lako na barua pepe yako.','Nne, weka alama kwenye kisanduku cha kwanza, kisha bonyeza, Tuma.','Weka tarehe yako ya kuzaliwa, tengeneza nenosiri, na ujiunge. Ni bure.','Mwisho, fungua barua pepe yako na ubonyeze kitufe cha kuthibitisha. Hapo ombi lako litafika kwa timu yetu.','Ukikwama, usijali. Tutumie ujumbe, nasi tutakujazia.'],
+          'en':["Hello. You don't need a laptop, and you don't need to fill out a long form. Let me show you.",'Open the link on your phone. Then tap, Just talk to us.','First, tap the picture of what you need.','Second, tap the button and talk, in your own language. Tell us what you need, how much money, by what date, who must be paid, and where you live.','When you finish talking, tap again to stop recording. Then tap, Next.','Third, write your name and your email.','Fourth, check the first box, then tap, Send.',"Put in your date of birth, make a password, and join. It's free.",'Last, open your email and tap the button to verify. Then your request goes to our team.',"If you get stuck, don't worry. Send us a message, and we will fill it out for you."],
+          'fr':["Bonjour. Vous n'avez pas besoin d'ordinateur, ni de remplir un long formulaire. Je vous montre.",'Ouvrez le lien sur votre téléphone. Puis touchez, Parlez-nous.',"D'abord, touchez l'image de ce dont vous avez besoin.",'Ensuite, appuyez sur le bouton et parlez dans votre langue. Dites-nous ce dont vous avez besoin, combien, pour quelle date, qui doit être payé, et où vous habitez.',"Quand vous avez fini, touchez encore pour arrêter. Puis touchez, Suivant.",'Troisièmement, écrivez votre nom et votre e-mail.','Quatrièmement, cochez la première case, puis touchez, Envoyer.',"Mettez votre date de naissance, créez un mot de passe, et inscrivez-vous. C'est gratuit.",'Enfin, ouvrez votre e-mail et touchez le bouton pour confirmer. Votre demande arrive alors à notre équipe.','Si vous êtes bloqué, pas de souci. Envoyez-nous un message, et nous le remplirons pour vous.'],
+          'es':['Hola. No necesita una computadora, ni llenar un formulario largo. Le muestro.','Abra el enlace en su teléfono. Luego toque, Háblenos.','Primero, toque la foto de lo que necesita.','Segundo, toque el botón y hable en su idioma. Díganos qué necesita, cuánto dinero, para qué fecha, a quién hay que pagar, y dónde vive.','Cuando termine, toque otra vez para parar. Luego toque, Siguiente.','Tercero, escriba su nombre y su correo electrónico.','Cuarto, marque la primera casilla y toque, Enviar.','Ponga su fecha de nacimiento, cree una contraseña y únase. Es gratis.','Por último, abra su correo y toque el botón para confirmar. Así su solicitud llega a nuestro equipo.','Si se atora, no se preocupe. Envíenos un mensaje y lo llenamos por usted.']}
+
+          import os,asyncio,subprocess,edge_tts
+          L=os.environ['L'];os.makedirs('out',exist_ok=True)
+          async def main():
+              for i,t in enumerate(T[L]):
+                  for k in range(5):
+                      try:
+                          await edge_tts.Communicate(t,V[L],rate='-10%').save('t.mp3')
+                          if os.path.getsize('t.mp3')>3000:break
+                      except Exception as e:print(repr(e)[:200]);await asyncio.sleep(3)
+                  subprocess.run(['ffmpeg','-y','-v','error','-i','t.mp3','-ar','24000','-ac','1',f'out/n{i}.wav'],check=True)
+          asyncio.run(main())
+
+          PYEND
+          sudo apt-get update -q; sudo apt-get install -y -q ffmpeg libsndfile1; pip install -q edge-tts; L=${{ matrix.l }} python g.py
+      - run: |
+          git clone -q --depth 1 https://github.com/Plachtaa/seed-vc /tmp/sv; cd /tmp/sv
+          pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -viE '^(--|torch|torchvision|torchaudio|gradio|sounddevice|FreeSimpleGUI|triton)' requirements.txt > r.txt; pip install -q -r r.txt || true
+          for f in $GITHUB_WORKSPACE/out/n*.wav; do b=$(basename $f .wav); mkdir -p /tmp/o_$b; python inference.py --source $f --target $GITHUB_WORKSPACE/her.wav --output /tmp/o_$b --diffusion-steps 30 --length-adjust 1.0 --inference-cfg-rate 0.7 --f0-condition False --fp16 False > /tmp/$b.log 2>&1 || tail -5 /tmp/$b.log; w=$(ls /tmp/o_$b/*.wav 2>/dev/null | head -1); [ -n "$w" ] && cp "$w" $GITHUB_WORKSPACE/out/vc_$b.wav; done
+      - if: always()
+        run: |
+          git config user.name "v2"; git config user.email "noreply@anthropic.com"
+          mkdir -p out; date > out/done.txt; B=mc-howto-${{ matrix.l }}; git checkout --orphan $B && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -f origin $B
