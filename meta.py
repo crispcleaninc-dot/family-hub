@@ -64,6 +64,6 @@ def item(ep, lang):
     return dict(ep=ep, lang=lang, series=s, day=d, date=str(date), time=TIMES[(s, lang)], title=t, desc=desc,
                 file=(f'out_{ep}.mp4' if s == 'uw' and lang == 'en' else f'out_{ep}_{lang}.mp4'))
 if __name__ == '__main__':
-    eps = [f'uw{i}' for i in range(1, 43)] + [f'com{i}' for i in range(1, 43)] + [f'hed{i}' for i in range(1, 43)]
+    eps = [f'uw{i}' for i in range(1, 50)] + [f'com{i}' for i in range(1, 50)] + [f'hed{i}' for i in range(1, 50)]
     M = [item(e, l) for e in eps for l in ('en', 'fr', 'es')]
     json.dump(M, open('/home/claude/war/meta.json', 'w'), indent=1, ensure_ascii=False); print(len(M)); print(M[0]['title']); print(M[50]['title'])
