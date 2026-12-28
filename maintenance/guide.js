@@ -62,7 +62,7 @@
     parts: ['Thermometer', 'Small flat screwdriver', 'Small adjustable wrench', 'Bucket and rags'] }, [
     ['Check first', 'Put a bucket under the drain and look for loose or wet joints', 'Fix a loose drain before you run water.', '', B],
     ['Check first', 'Write down the temperature now, with the handle all the way hot', 'Run it 2 minutes, then hold the thermometer in the stream.', '', A],
-    ['Turn it up', 'Pop the plastic cap off the valve', 'Slide a small flat screwdriver into the slot at the base of the cap and lift gently.', 'thermostatic mixing valve under sink adjust temperature', B, 'tmvcap'],
+    ['Turn it up', 'Pop the plastic cap off the valve', 'Slide a small flat screwdriver into the slot at the base of the cap and lift gently.', 'thermostatic mixing valve under sink adjust temperature', B, 'phValve'],
     ['Turn it up', 'If there is a locknut, loosen it two turns', 'Some models have one and some do not.', '', B],
     ['Turn it up', 'Turn the flat sides of the stem left (counterclockwise), a quarter turn', 'Left is hotter. Right is cooler. Don’t force it.', '', B, 'tmvturn'],
     ['Turn it up', 'Wait one minute, read the thermometer, and repeat until it reads 110', 'Too hot? Turn it right.', '', A],
@@ -76,6 +76,44 @@
   ASK.plumb_not_hot = { q: { where: '', t: 'Run hot water at another faucet or the tub for 2 minutes. Is it hot there?',
     a: [['Yes, only this sink is not hot', { tpl: 'plumb_not_hot', say: 'Then the valve under this sink is the likely cause.' }],
         ['No, nothing gets hot', { tpl: 'plumb_not_hot', stop: 'The problem is the water heater or the hot supply, not this sink. Leave the valve alone and tell your supervisor.' }]] } };
+
+  /* added Dec 28, 2026: ceiling light bulbs, with photos */
+  var C = 'At the ceiling', SW = 'At the switch', BX = 'At the breaker box';
+  add('elec_bulb', { cat: 'elec', n: 'Ceiling light bulb: which one and how to change it', pri: 'R', ver: 1,
+    safety: 'Switch off and let the bulb cool 10 minutes. Use a step stool, never a tub, toilet or counter. Burn marks, bare wires, buzzing or water in the light: stop and tell your supervisor.',
+    tip: 'Match the old bulb: same base, same shape, and no more watts than the label in the light allows.',
+    parts: ['Matching bulb', 'Step stool', 'Tape for the switch'] }, [
+    ['Get ready', 'Turn the switch off and put tape over it', 'Wait 10 minutes for the bulb to cool.', '', SW],
+    ['Take it out', 'Hold the bulb by its edge and turn it left', 'Screw kind: keep turning until it comes out. Two-pin kind: push up a little, turn left until it stops, then pull down.', 'how to change recessed ceiling light bulb', C, 'bulbout'],
+    ['Match it', 'Look at the bottom of the old bulb', 'Screw base or two pins? The new one has to be the same.', '', C, 'bases'],
+    ['Match it', 'Two pins: use a GU10 bulb', 'If the light is on a dimmer, get one marked dimmable. This box says non-dimmable.', '', '', 'phGu10'],
+    ['Match it', 'Screw base and a wide face: use a BR30 or BR40 LED', 'Measure the face: BR30 is about 3 3/4 inches across and BR40 is about 5. In a bathroom, get one marked for damp locations.', '', '', 'bulbface'],
+    ['Match it', 'Do not use an appliance bulb in the ceiling', 'It may screw in, but it is far too dim. It is for things like a fridge or range hood.', '', '', 'phAppl'],
+    ['Put it in', 'Put the new bulb in and turn it right', 'Screw kind: stop when snug. Two-pin kind: push up, then turn until it stops.', '', C],
+    ['Finish', 'Take the tape off and turn the switch on', 'Still dark? Try a bulb you know works, then check the breaker. If it is still dark, tell your supervisor.', '', SW],
+    ['Finish', 'Write the bulb type in the note', 'So the next person brings the right one.', '']
+  ]);
+  KIT.elec_bulb = [['Step stool', 'tool'], ['Tape for the switch', 'tool']];
+  PHOTO.elec_bulb = 'the light with the switch off, the old bulb, and the writing on its base';
+
+  add('elec_ledtrim', { cat: 'elec', n: 'One-piece LED ceiling light: swap it', pri: 'R', ver: 1,
+    safety: 'Turn the breaker off, not just the switch, and test that the light is dead. Bare wires, burn marks or no plug-in connector: stop and tell your supervisor.',
+    tip: 'There is no bulb to change in this kind. The ring, cover and light are one piece.',
+    parts: ['Matching LED light (measure the hole)', 'Step stool', 'Voltage tester'] }, [
+    ['Power off', 'Turn the light on, then turn off breakers until it goes out', 'Dead already? Use a tester and ask for help finding the breaker.', '', BX],
+    ['Power off', 'Put a note on the breaker so nobody turns it back on', '', '', BX],
+    ['Take it down', 'Hold both sides of the ring and pull straight down, slowly', 'Springs or clips hold it. Keep your fingers clear of them.', 'how to remove LED recessed retrofit light', C, 'ledtrim'],
+    ['Take it down', 'Unplug or unscrew the connector', 'Most have a plug, or a piece that screws into the old bulb socket. Only bare wires? Stop and tell your supervisor.', '', C],
+    ['Match it', 'Read the label on the back', 'Write down the size, watts and color number, like 2700K.', '', ''],
+    ['Put it up', 'Connect the new one, tuck the wire up, and push the ring flat', 'Squeeze the springs into their slots first.', 'install LED retrofit recessed light 6 inch', C],
+    ['Finish', 'Breaker on, then try the switch', '', '', BX]
+  ]);
+  KIT.elec_ledtrim = [['Matching LED light', 'tool'], ['Step stool', 'tool'], ['Voltage tester', 'tool']];
+  PHOTO.elec_ledtrim = 'the light with the switch off, and the label on the back';
+  ASK.elec_bulb = ASK.elec_ledtrim = { q: { where: C, t: 'Switch off, let it cool, then look up. What do you see?', pic: 'phCeil',
+    a: [['A rounded bulb with a gap around it', { tpl: 'elec_bulb', say: 'This is a regular bulb. You can change just the bulb.' }],
+        ['A flat, smooth cover joined to the ring', { tpl: 'elec_ledtrim', say: 'This is a one-piece LED. The whole light gets swapped, with the breaker off.' }],
+        ['Burn marks, bare wires or water', { tpl: 'elec_bulb', stop: 'Leave the switch off and do not touch the light. Turn off the breaker if you can do it safely, and tell your supervisor now.' }]] } };
 
   add('door_blinds', { cat: 'door', n: 'Blinds swap / broken blinds', pri: 'R', ver: 1,
     safety: 'Use a step stool, not the window sill. Cords can strangle a child: keep them tied up high and never leave a loose loop.',
@@ -123,7 +161,7 @@
   var other = TPL.other_custom; delete TPL.other_custom; TPL.other_custom = other; /* keep "Something else" last */
 
   /* everyday words people say, so search finds the right guide */
-  KW = { plumb_not_hot: 'hot water not hot enough warm lukewarm cold temperature mixing valve scald tempering sink faucet turn up', plumb_popup: 'sink stopper stick rod knob pull pop up popup drain missing piece plug lift bathroom', plumb_push_drain: 'push drain click clicker sink stopper press', plumb_drain_cap: 'drain cover grid cap missing sink', plumb_slow_drain: 'slow clog clogged hair backed up draining standing water sink', tub_stopper: 'tub bathtub toe plug stopper', plumb_leak: 'leak leaking drip dripping faucet water under sink wet', plumb_toilet: 'toilet running clogged overflow commode flush', plumb_disposal_dw: 'disposal garbage humming jammed dishwasher backs up',
+  KW = { elec_bulb: 'bulb lightbulb ceiling light recessed can lamp out dark burned change replace gu10 br30 flood bathroom', elec_ledtrim: 'led ceiling light recessed flat round one piece disk retrofit', plumb_not_hot: 'hot water not hot enough warm lukewarm cold temperature mixing valve scald tempering sink faucet turn up', plumb_popup: 'sink stopper stick rod knob pull pop up popup drain missing piece plug lift bathroom', plumb_push_drain: 'push drain click clicker sink stopper press', plumb_drain_cap: 'drain cover grid cap missing sink', plumb_slow_drain: 'slow clog clogged hair backed up draining standing water sink', tub_stopper: 'tub bathtub toe plug stopper', plumb_leak: 'leak leaking drip dripping faucet water under sink wet', plumb_toilet: 'toilet running clogged overflow commode flush', plumb_disposal_dw: 'disposal garbage humming jammed dishwasher backs up',
     door_blinds: 'blinds blind window shade slats cord swap', floor_vinyl: 'vinyl floor flooring tile plank glue lifting', door_deadbolt: 'deadbolt dead bolt lock dremel strike plate key', door_sticks: 'door sticks rubs swollen shave tight close', door_lock: 'door latch lock window screen handle', door_weatherstrip: 'draft weatherstrip seal door',
     elec_outlet_spark: 'spark burn outlet plug smoke shock', elec_gfci: 'outlet dead no power gfci reset breaker', elec_light: 'light bulb switch fixture dark lamp', hvac_noheat: 'no heat cold furnace heater thermostat blowing cold', appl_fridge: 'fridge refrigerator freezer warm not cold', appl_dw_leak: 'dishwasher leaking not draining', appl_micro_filter: 'microwave screen filter', safe_chirp: 'smoke detector chirp chirping beep beeping carbon monoxide alarm battery', grounds_snow: 'snow ice salt shovel slippery', grounds_trash: 'trash garbage room litter dumpster debris', grounds_inspect: 'grounds walk lights gates sidewalk', walk_movein: 'move in movein walk through turn ready make ready', tools_check: 'tools supplies inventory', part_replace: 'missing broken part piece replace' };
   var FIELD = [['AC not cooling / warm air', 'ac', 'ac air conditioner conditioning not cooling warm hot condenser freon refrigerant gauges iced'], ['Furnace step-by-step (gas furnace)', 'fn', 'furnace gas igniter flame pilot inducer no heat blower limit'], ['Walk-in, cooler or freezer warm', 'rf', 'walkin walk-in cooler freezer reach-in refrigeration compressor evaporator warm gauges'], ['Thermostat and wiring', 'ts', 'thermostat wire wiring transformer capacitor contactor terminal compressor ohm']];
@@ -138,7 +176,7 @@
   }
   /* voice notes that say "sink stopper" or "blinds" should not become a tub or lock job */
   var oldGuess = window.guessTpl;
-  window.guessTpl = function (t) { var l = t.toLowerCase(); if (/blind/.test(l)) return 'door_blinds'; if (/(water|sink|faucet|tap).*(not|isn.?t|never|won.?t|barely).*(hot|warm)|no hot water|mixing valve|lukewarm/.test(l) && !/leak/.test(l)) return 'plumb_not_hot'; if (/dead ?bolt/.test(l)) return 'door_deadbolt'; if (/vinyl/.test(l)) return 'floor_vinyl'; if (/stopper|pop.?up/.test(l) && !/tub/.test(l)) return 'plumb_popup'; return oldGuess(t); };
+  window.guessTpl = function (t) { var l = t.toLowerCase(); if (/blind/.test(l)) return 'door_blinds'; if (/(water|sink|faucet|tap).*(not|isn.?t|never|won.?t|barely).*(hot|warm)|no hot water|mixing valve|lukewarm/.test(l) && !/leak/.test(l)) return 'plumb_not_hot'; if (/bulb|recessed|ceiling light/.test(l)) return 'elec_bulb'; if (/dead ?bolt/.test(l)) return 'door_deadbolt'; if (/vinyl/.test(l)) return 'floor_vinyl'; if (/stopper|pop.?up/.test(l) && !/tub/.test(l)) return 'plumb_popup'; return oldGuess(t); };
 
   /* ---------- 2) pictures (drawn, so they work offline) ---------- */
   var O = '#e06500', G = '#8d99a4', K = '#444';
@@ -163,6 +201,7 @@
   function two(a, la, b, lb) { return '<div class="g2"><figure>' + a + '<figcaption>' + la + '</figcaption></figure><figure>' + b + '<figcaption>' + lb + '</figcaption></figure></div>'; }
   var bg = '<rect width="400" height="230" fill="#f8efe6"/>';
   var win = '<rect width="400" height="230" fill="#eef3f5"/><rect x="50" y="30" width="300" height="195" fill="#d7ebf7" stroke="#333" stroke-width="3"/>';
+  function ph(f, alt) { return '<img src="img/' + f + '.jpg" alt="' + alt + '" style="display:block;width:100%;height:auto">'; }
   var PIC = {
     faucet: function () { return sink({ x: '<circle cx="289" cy="90" r="30" fill="none" stroke="#d00000" stroke-width="6"/>' + tx(262, 48, 'Look here') }); },
     base: function () { return sink({ p: 'rn', old: 1 }); }, base2: function () { return sink({ nohole: 1, x: '<circle cx="180" cy="235" r="46" fill="none" stroke="#d00000" stroke-width="6"/>' + tx(236, 240, 'Look here') }); },
@@ -180,6 +219,14 @@
     blind1: function () { return svg(win + '<rect x="54" y="34" width="292" height="16" fill="' + G + '"/>' + [54, 60, 66, 72, 78].map(function (y) { return ln(58, y, 342, y, '#fff', 4); }).join('') + ln(320, 50, 320, 100, '#666', 3) + ar(200, 190, 200, 112), 230); },
     blind2: function () { return svg(win + '<rect x="54" y="34" width="292" height="16" fill="' + G + '"/><rect x="44" y="26" width="26" height="32" fill="' + O + '" stroke="#333"/><rect x="330" y="26" width="26" height="32" fill="' + O + '" stroke="#333"/>' + ar(57, 120, 57, 74) + ar(343, 120, 343, 74) + tx(200, 150, 'A bracket door at each end', 'middle'), 230); },
     vinyl: function () { return svg(bg + [0, 1, 2].map(function (r) { return [0, 1, 2].map(function (c) { var on = r === 0 && c === 0; return '<rect x="' + (50 + c * 100) + '" y="' + (40 + r * 50) + '" width="100" height="50" fill="' + (on ? O : '#fff') + '" stroke="#333" stroke-width="2"/>' + tx(100 + c * 100, 71 + r * 50, r * 3 + c + 1, 'middle'); }).join(''); }).join('') + tx(200, 215, 'Start at the straight edge, then work out', 'middle'), 230); },
+    phGu10: function () { return ph('gu10', 'Box of GU10 bulbs. The drawing shows two pins.'); },
+    phAppl: function () { return ph('appl25', 'Two boxes of 25 watt appliance bulbs'); },
+    phCeil: function () { return ph('ceiling', 'Two round lights set into a ceiling'); },
+    phValve: function () { return ph('valve', 'Brass mixing valve with a green cap under a sink') + PIC.tmvcap(); },
+    bases: function () { return svg(bg + '<path d="M50 40H170L140 105H80Z" fill="#fff" stroke="#333" stroke-width="3"/><rect x="88" y="105" width="44" height="50" fill="' + G + '" stroke="#333" stroke-width="2"/>' + ln(88, 120, 132, 114, K, 3) + ln(88, 134, 132, 128, K, 3) + ln(88, 148, 132, 142, K, 3) + '<path d="M230 40H350L320 105H260Z" fill="#fff" stroke="#333" stroke-width="3"/><rect x="262" y="105" width="56" height="28" fill="#fff" stroke="#333" stroke-width="2"/><rect x="270" y="133" width="12" height="24" fill="' + O + '" stroke="#333"/><rect x="298" y="133" width="12" height="24" fill="' + O + '" stroke="#333"/>' + tx(110, 192, 'Screw base', 'middle') + tx(290, 192, 'Two pins, GU10', 'middle'), 230); },
+    bulbface: function () { return svg(bg + '<circle cx="115" cy="95" r="56" fill="#fffbe6" stroke="#333" stroke-width="3"/><circle cx="285" cy="95" r="75" fill="#fffbe6" stroke="#333" stroke-width="3"/>' + tx(115, 92, 'BR30', 'middle') + tx(115, 114, '3 3/4 in', 'middle') + tx(285, 92, 'BR40', 'middle') + tx(285, 114, '5 in', 'middle') + tx(200, 205, 'Measure straight across the face', 'middle'), 230); },
+    bulbout: function () { return svg('<rect width="400" height="230" fill="#f8efe6"/><path d="M0 0H400V60H290V30H110V60H0Z" fill="#cfcfcf" stroke="#333" stroke-width="2"/><rect x="182" y="30" width="36" height="24" fill="' + G + '" stroke="#333"/><path d="M182 54H218L258 105Q200 135 142 105Z" fill="#fffbe6" stroke="#333" stroke-width="3"/><path d="M265 135Q200 175 135 135" fill="none" stroke="#d00000" stroke-width="6"/>' + ar(145, 142, 122, 124) + tx(200, 192, 'From below, turn left to loosen', 'middle') + tx(20, 48, 'Ceiling'), 230); },
+    ledtrim: function () { return svg('<rect width="400" height="230" fill="#f8efe6"/><path d="M0 0H400V50H300V10H100V50H0Z" fill="#cfcfcf" stroke="#333" stroke-width="2"/><rect x="90" y="92" width="220" height="16" rx="6" fill="#fff" stroke="#333" stroke-width="3"/><path d="M140 92L120 40M260 92L280 40" stroke="' + O + '" stroke-width="5" fill="none"/>' + ln(200, 92, 200, 12, K, 4) + tx(208, 60, 'Plug') + tx(108, 74, 'Spring', 'end') + ar(130, 118, 130, 160) + ar(270, 118, 270, 160) + tx(200, 200, 'Pull straight down, both sides', 'middle'), 230); },
     tmvcap: function () { return svg(bg + '<rect x="172" y="50" width="56" height="50" fill="#c79a5b" stroke="#333" stroke-width="2"/><rect x="110" y="96" width="180" height="40" fill="#c79a5b" stroke="#333" stroke-width="2"/><rect x="168" y="136" width="64" height="40" rx="6" fill="#0a8f4a" stroke="#333" stroke-width="2"/>' + tx(100, 122, 'Hot, H', 'end') + tx(300, 122, 'Cold, C') + tx(200, 36, 'To the faucet', 'middle') + ar(320, 190, 246, 160) + tx(200, 214, 'Pop this cap off', 'middle'), 230); },
     tmvturn: function () { return svg(bg + '<circle cx="200" cy="112" r="50" fill="#c79a5b" stroke="#333" stroke-width="2"/><rect x="180" y="82" width="40" height="60" fill="' + G + '" stroke="#333" stroke-width="3"/><path d="M262 78A72 72 0 0 0 150 60" fill="none" stroke="#d00000" stroke-width="6"/>' + ar(152, 58, 134, 82) + tx(70, 118, 'Left: hotter', 'middle') + tx(330, 118, 'Right: cooler', 'middle') + tx(200, 206, 'Facing the end of the stem', 'middle'), 230); },
     bolt: function () { return svg(bg + '<rect x="0" y="0" width="190" height="230" fill="#c9b199"/><rect x="212" y="0" width="188" height="230" fill="#e6dccf"/><rect x="100" y="92" width="112" height="36" fill="' + G + '" stroke="#333" stroke-width="2"/><path d="M212 40H226V102H212Z M212 142H226V190H212Z" fill="#666"/><rect x="212" y="92" width="14" height="10" fill="' + O + '"/>' + tx(95, 30, 'Door', 'middle') + tx(310, 30, 'Frame', 'middle') + tx(150, 82, 'Bolt', 'middle') + ar(300, 97, 244, 97) + tx(308, 102, 'Rubs here') + tx(240, 180, 'Metal plate'), 230); }
