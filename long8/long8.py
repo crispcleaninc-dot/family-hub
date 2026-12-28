@@ -105,8 +105,8 @@ def voice(t):
     run(['ffmpeg', '-y', '-v', 'error', '-i', e, '-af', 'loudnorm=I=-16:TP=-1.5,aresample=48000', '-ac', '2', '-c:a', 'aac', o]); return o
 HER = []
 # ---- music: her three approved songs under reels and voices (turned down under speech)
-CALM = ['settling-mix.mp3', 'flute-drum-birds-wind.mp3', 'hand-drum-birds-wind.mp3']
-_ck = [abs(hash(DATE + ANG)) % 3]
+CALM = [n for n in ['settling-mix.mp3', 'flute-drum-birds-wind.mp3', 'hand-drum-birds-wind.mp3'] if os.path.exists('%s/assets/streamsafe/%s' % (CC, n))]  # only tracks still in the repo (Kevin MacLeod files deleted Dec 27)
+_ck = [abs(hash(DATE + ANG)) % len(CALM)]
 def track_wav(n, lufs):
     p = os.path.join(WD, 'm_%s_%d.wav' % (n[:-4], -lufs))
     if not os.path.exists(p):
@@ -121,7 +121,7 @@ def bed_audio(names, t, lufs, xf=5):
 def calm_bed(v, out):
     t = dur(v); fs = []; L = 0.0
     while L < t + 6:
-        n = CALM[_ck[0] % 3]; _ck[0] += 1; p = track_wav(n, -24); fs.append(p); L += dur(p) - (5 if len(fs) > 1 else 0)
+        n = CALM[_ck[0] % len(CALM)]; _ck[0] += 1; p = track_wav(n, -24); fs.append(p); L += dur(p) - (5 if len(fs) > 1 else 0)
     a = ['ffmpeg', '-y', '-v', 'error', '-i', v]
     for p in fs: a += ['-i', p]
     g, cur = '', '[1:a]'
@@ -146,7 +146,7 @@ def voiced_block(pieces, label):
     raw = nm('blk_raw.mp4'); concat(pieces, raw); out = calm_bed(raw, nm('blk.mp4')); add(out, label)
 # opening: her approved song alone under the program title
 png = nm('open.png'); card(png, 'open', 'Community Covenant · ' + A['name'], X['book'], 'Cover to Cover · Day %d of 365 · King James Version' % X['day'], 'covenant.crispusmundo.com')
-op = nm('open.mp4'); still(png, 20, op); mus = track_wav('settling-mix.mp3', -18); o2 = nm('open_m.mp4')
+op = nm('open.mp4'); still(png, 20, op); mus = track_wav(CALM[0], -18); o2 = nm('open_m.mp4')
 run(['ffmpeg', '-y', '-v', 'error', '-i', op, '-i', mus, '-filter_complex', '[1:a]atrim=0:20,afade=t=in:d=1.5,afade=t=out:st=16:d=4[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, '-t', '20', o2])
 add(o2, 'Opening')
 # 1 Welcome
@@ -260,7 +260,8 @@ p = P[6]; png = nm('mu.png'); card(png, 'mu', 'Part 7 of 7 · ' + A['name'], "To
 raw = nm('mu_raw.mp4'); concat([spoken(png, p['lines'][0], 2.0)], raw); add(calm_bed(raw, nm('mu_b.mp4')), "Part 7 · Today's key verses with gospel music")
 GOSPEL = ['settling-mix.mp3', 'kumasi-groove.mp3', 'canon-in-d-for-two-harps.mp3', 'flute-drum-birds-wind.mp3', 'bittersweet.mp3', 'savannah-sketch.mp3',
           'almost-new.mp3', 'hand-drum-birds-wind.mp3', 'fresh-air.mp3', 'deuces.mp3', 'string-impromptu-number-1.mp3', 'cipher.mp3', 'mana-two-part-1.mp3', 'slow-jam.mp3']
-k0 = list(J['angles']).index(ANG) * 2; GOSPEL = GOSPEL[k0:] + GOSPEL[:k0]
+GOSPEL = [g for g in GOSPEL if os.path.exists('%s/assets/streamsafe/%s' % (CC, g))] or CALM
+k0 = list(J['angles']).index(ANG) * 2 % len(GOSPEL); GOSPEL = GOSPEL[k0:] + GOSPEL[:k0]
 END = 25.0; left = max(600.0, A['target'] - T() - END)
 if os.environ.get('QUICK'): left = 70.0
 VS = X['verses']; imgs = []
@@ -286,7 +287,7 @@ sv = nm('slides.mp4')
 run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-i', mwav, '-vf', 'fps=%d,format=yuv420p' % FPS, '-tune', 'stillimage', *VENC, *AENC, '-t', '%.2f' % (n * per), sv])
 add(sv)
 png = nm('end.png'); card(png, 'end', 'Thank you for reading with us', 'Community Covenant', 'Comment "Received" · Join Faith and Findings Forum on Facebook · Subscribe @CommunityCovenantApp · New programs all day, every day', 'covenant.crispusmundo.com')
-eo = nm('end.mp4'); still(png, END, eo); e2 = nm('end_m.mp4'); mus = track_wav('flute-drum-birds-wind.mp3', -18)
+eo = nm('end.mp4'); still(png, END, eo); e2 = nm('end_m.mp4'); mus = track_wav(CALM[-1], -18)
 run(['ffmpeg', '-y', '-v', 'error', '-i', eo, '-i', mus, '-filter_complex', '[1:a]atrim=0:%.1f,afade=t=in:d=2,afade=t=out:st=%.1f:d=5[a]' % (END, END - 5), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', *AENC, '-t', '%.1f' % END, e2])
 add(e2, 'Closing')
 concat([s[0] for s in segs], 'program.mp4')
