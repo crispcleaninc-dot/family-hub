@@ -6,7 +6,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 355
-    strategy: { fail-fast: false, max-parallel: 8, matrix: { include: [{"d": "2026-12-27", "a": "night"}, {"d": "2026-12-28", "a": "morning"}, {"d": "2026-12-28", "a": "readalong"}, {"d": "2026-12-28", "a": "deepdive"}, {"d": "2026-12-28", "a": "reels"}, {"d": "2026-12-28", "a": "modern"}, {"d": "2026-12-28", "a": "family"}, {"d": "2026-12-28", "a": "night"}] } }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { include: [{"d": "2026-12-29", "a": "morning"}, {"d": "2026-12-29", "a": "readalong"}, {"d": "2026-12-29", "a": "deepdive"}, {"d": "2026-12-29", "a": "reels"}, {"d": "2026-12-29", "a": "modern"}, {"d": "2026-12-29", "a": "family"}, {"d": "2026-12-29", "a": "night"}] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: long8 }
