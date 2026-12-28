@@ -1,0 +1,178 @@
+{
+ "date": "2026-12-29",
+ "angle": "readalong",
+ "name": "Read Along",
+ "book": "Leviticus 15\u201316",
+ "day": 38,
+ "seconds": 7504.274333,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 64.6,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 15\u201316 (KJV)"
+  },
+  {
+   "at": 992.0,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1086.6,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 1573.5,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 1582.9,
+   "what": "The Broken Hedge \u00b7 Season 2, Episode 3 \u00b7 Atonement"
+  },
+  {
+   "at": 1665.8,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 1737.1,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7479.3,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 131,
+   "topic": "Prayer",
+   "ref": "1 Thessalonians 5:17"
+  },
+  {
+   "i": 116,
+   "topic": "Forgiveness",
+   "ref": "Romans 12:19"
+  },
+  {
+   "i": 109,
+   "topic": "Breaking Free",
+   "ref": "John 8:36"
+  },
+  {
+   "i": 17,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 30:5"
+  },
+  {
+   "i": 10,
+   "topic": "Identity & Worth",
+   "ref": "Psalm 139:14"
+  },
+  {
+   "i": 69,
+   "topic": "Fresh Start",
+   "ref": "Isaiah 43:18-19"
+  },
+  {
+   "i": 13,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 46:10"
+  },
+  {
+   "i": 141,
+   "topic": "Health & Body",
+   "ref": "3 John 1:2"
+  },
+  {
+   "i": 98,
+   "topic": "Family & Parenting",
+   "ref": "Psalm 127:3"
+  },
+  {
+   "i": 11,
+   "topic": "Strength for Hard Days",
+   "ref": "Joshua 1:9"
+  },
+  {
+   "i": 15,
+   "topic": "Waiting & Patience",
+   "ref": "Galatians 6:9"
+  },
+  {
+   "i": 85,
+   "topic": "Money & Provision",
+   "ref": "Philippians 4:19"
+  },
+  {
+   "i": 225,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:3"
+  },
+  {
+   "i": 132,
+   "topic": "Prayer",
+   "ref": "Jeremiah 33:3"
+  },
+  {
+   "i": 117,
+   "topic": "Forgiveness",
+   "ref": "Matthew 5:44"
+  },
+  {
+   "i": 110,
+   "topic": "Breaking Free",
+   "ref": "James 4:7"
+  }
+ ],
+ "modern": [
+  "The Broken Hedge \u00b7 Season 2, Episode 3 \u00b7 Atonement"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Welcome, family, to Read Along on Commun",
+  "The words are on the screen, so read alo",
+  "We just read Leviticus 15\u201316 together. L",
+  "Next, some Wisdom Reels chosen for today",
+  "Now let's see today's reading in a story",
+  "Father, thank You for making a way for u",
+  "We lay our hands on what we've carried, ",
+  "Thank You that Jesus went behind the vei",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter fifteen gives the law for when a man or a woman was ",
+  "The reason is in verse thirty one: so that they die not in t",
+  "Chapter sixteen begins after the death of Aaron's two sons. ",
+  "Once a year, on the Day of Atonement, Aaron washes, puts on ",
+  "Then two goats. Aaron casts lots. One goat is for the Lord, ",
+  "The other goat is the scapegoat. Aaron lays both hands on it",
+  "On that day, God says, the priest shall make an atonement fo",
+  "Aaron went in with a cloud of incense, and incense is a pict",
+  "Aaron confessed every sin over the live goat, and it was car",
+  "The scapegoat walked into the wilderness and never came back",
+  "The woman with the issue of blood lived under this law for t",
+  "Unclean was never the last word. God called His people clean",
+  "After the Day of Atonement, Israel started the year clean. H",
+  "God called the Day of Atonement a sabbath of rest. Here's a ",
+  "Leviticus fifteen is about the body, plainly. God cares abou",
+  "Aaron made atonement for himself and for his house first. He",
+  "Twelve years unclean, and she still pressed through the crow",
+  "Wash, and be unclean until the evening. Some things just tak",
+  "Two turtledoves, or two young pigeons. God made the way back",
+  "Aaron carried the whole nation's burden before God. Here's a",
+  "The high priest prayed for himself, his house and the whole ",
+  "As far as the east is from the west, so far hath He removed ",
+  "What God sends away, you don't have to go back and get. This",
+  "Once a year, the priest cried out for mercy over the whole h",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
