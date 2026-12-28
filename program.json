@@ -1,0 +1,308 @@
+{
+ "date": "2026-12-29",
+ "angle": "reels",
+ "name": "Wisdom Reels for Today's Reading",
+ "book": "Leviticus 15\u201316",
+ "day": 38,
+ "seconds": 8105.387688,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 64.6,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 15\u201316 (KJV)"
+  },
+  {
+   "at": 990.8,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1083.3,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 2303.4,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 2310.8,
+   "what": "Auntie Bisi vs. the Devil \u00b7 #10 \u00b7 Send Him to the Wilderness"
+  },
+  {
+   "at": 2389.8,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 2458.2,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 8080.4,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 147,
+   "topic": "Forgiveness",
+   "ref": "Mark 11:25"
+  },
+  {
+   "i": 112,
+   "topic": "Breaking Free",
+   "ref": "Galatians 5:1"
+  },
+  {
+   "i": 53,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 147:3"
+  },
+  {
+   "i": 59,
+   "topic": "Identity & Worth",
+   "ref": "Jeremiah 1:5"
+  },
+  {
+   "i": 134,
+   "topic": "Prayer",
+   "ref": "Matthew 6:6"
+  },
+  {
+   "i": 71,
+   "topic": "Fresh Start",
+   "ref": "Psalm 103:12"
+  },
+  {
+   "i": 64,
+   "topic": "Rest & Peace",
+   "ref": "Mark 6:31"
+  },
+  {
+   "i": 143,
+   "topic": "Health & Body",
+   "ref": "1 Corinthians 9:27"
+  },
+  {
+   "i": 100,
+   "topic": "Family & Parenting",
+   "ref": "Joshua 24:15"
+  },
+  {
+   "i": 18,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 43:2"
+  },
+  {
+   "i": 75,
+   "topic": "Waiting & Patience",
+   "ref": "Psalm 27:14"
+  },
+  {
+   "i": 87,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 13:11"
+  },
+  {
+   "i": 227,
+   "topic": "Charity",
+   "ref": "Matthew 6:3-4"
+  },
+  {
+   "i": 148,
+   "topic": "Forgiveness",
+   "ref": "Micah 7:19"
+  },
+  {
+   "i": 113,
+   "topic": "Breaking Free",
+   "ref": "2 Timothy 2:22"
+  },
+  {
+   "i": 54,
+   "topic": "Grief & Healing",
+   "ref": "Matthew 5:4"
+  },
+  {
+   "i": 60,
+   "topic": "Identity & Worth",
+   "ref": "Ephesians 2:10"
+  },
+  {
+   "i": 135,
+   "topic": "Prayer",
+   "ref": "James 5:16"
+  },
+  {
+   "i": 72,
+   "topic": "Fresh Start",
+   "ref": "Romans 8:1"
+  },
+  {
+   "i": 65,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 4:8"
+  },
+  {
+   "i": 144,
+   "topic": "Health & Body",
+   "ref": "Proverbs 12:25"
+  },
+  {
+   "i": 101,
+   "topic": "Family & Parenting",
+   "ref": "Exodus 20:12"
+  },
+  {
+   "i": 26,
+   "topic": "Strength for Hard Days",
+   "ref": "Philippians 4:13"
+  },
+  {
+   "i": 76,
+   "topic": "Waiting & Patience",
+   "ref": "Ecclesiastes 3:11"
+  },
+  {
+   "i": 88,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 11:25"
+  },
+  {
+   "i": 228,
+   "topic": "Charity",
+   "ref": "2 Corinthians 9:7"
+  },
+  {
+   "i": 149,
+   "topic": "Forgiveness",
+   "ref": "Luke 23:34"
+  },
+  {
+   "i": 176,
+   "topic": "Breaking Free",
+   "ref": "Psalm 40:2"
+  },
+  {
+   "i": 55,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 56:8"
+  },
+  {
+   "i": 61,
+   "topic": "Identity & Worth",
+   "ref": "Romans 5:8"
+  },
+  {
+   "i": 163,
+   "topic": "Prayer",
+   "ref": "Psalm 5:3"
+  },
+  {
+   "i": 73,
+   "topic": "Fresh Start",
+   "ref": "Philippians 1:6"
+  },
+  {
+   "i": 66,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 121:3"
+  },
+  {
+   "i": 145,
+   "topic": "Health & Body",
+   "ref": "2 Corinthians 4:16"
+  },
+  {
+   "i": 102,
+   "topic": "Family & Parenting",
+   "ref": "Deuteronomy 6:7"
+  },
+  {
+   "i": 27,
+   "topic": "Strength for Hard Days",
+   "ref": "Psalm 121:1-2"
+  },
+  {
+   "i": 77,
+   "topic": "Waiting & Patience",
+   "ref": "2 Peter 3:9"
+  },
+  {
+   "i": 89,
+   "topic": "Money & Provision",
+   "ref": "Hebrews 13:5"
+  },
+  {
+   "i": 229,
+   "topic": "Charity",
+   "ref": "Proverbs 19:17"
+  },
+  {
+   "i": 177,
+   "topic": "Breaking Free",
+   "ref": "2 Corinthians 3:17"
+  }
+ ],
+ "modern": [
+  "Auntie Bisi vs. the Devil \u00b7 #10 \u00b7 Send Him to the Wilderness"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Welcome, family. This is Wisdom Reels fo",
+  "Before the reels, the Word itself. Here ",
+  "Quick recap of what we just read, and th",
+  "Here they come. Wisdom Reels, each one t",
+  "And now, a modern-day take.",
+  "Father, thank You for making a way for u",
+  "We lay our hands on what we've carried, ",
+  "Thank You that Jesus went behind the vei",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter fifteen gives the law for when a man or a woman was ",
+  "The reason is in verse thirty one: so that they die not in t",
+  "Chapter sixteen begins after the death of Aaron's two sons. ",
+  "Once a year, on the Day of Atonement, Aaron washes, puts on ",
+  "Then two goats. Aaron casts lots. One goat is for the Lord, ",
+  "The other goat is the scapegoat. Aaron lays both hands on it",
+  "On that day, God says, the priest shall make an atonement fo",
+  "Aaron confessed every sin over the live goat, and it was car",
+  "The scapegoat walked into the wilderness and never came back",
+  "The woman with the issue of blood lived under this law for t",
+  "Unclean was never the last word. God called His people clean",
+  "Aaron went in with a cloud of incense, and incense is a pict",
+  "After the Day of Atonement, Israel started the year clean. H",
+  "God called the Day of Atonement a sabbath of rest. Here's a ",
+  "Leviticus fifteen is about the body, plainly. God cares abou",
+  "Aaron made atonement for himself and for his house first. He",
+  "Twelve years unclean, and she still pressed through the crow",
+  "Wash, and be unclean until the evening. Some things just tak",
+  "Two turtledoves, or two young pigeons. God made the way back",
+  "Aaron carried the whole nation's burden before God. Here's a",
+  "As far as the east is from the west, so far hath He removed ",
+  "What God sends away, you don't have to go back and get. This",
+  "Chapter sixteen starts after Aaron lost his two sons. This r",
+  "Jesus called the unclean woman Daughter. Here's a word on yo",
+  "The high priest prayed for himself, his house and the whole ",
+  "On the eighth day they were clean again. Here's a reel for y",
+  "When the sins are carried away, the heart can rest. Here's a",
+  "Wash, wait, and be clean. Here's a reel about caring for the",
+  "One day a year, the whole nation came together for mercy. Th",
+  "Aaron had just buried two sons and still had to stand before",
+  "Seven days counted, then the eighth day came. This reel is f",
+  "Nobody was too poor to be made clean. This reel is about God",
+  "The scapegoat bore what was not its own. Here's a word about",
+  "And for a little laughter, here's Auntie Bisi, sending the d",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
