@@ -105,8 +105,8 @@ ep('uw44', 2, [
                   "Dos carros negros pasaron por nuestra calle a las tres. Bajaron la velocidad. Y siguieron de largo. Llegó la mañana. Dre estaba dormido en mi sillón con los zapatos puestos.")),
  ('n09', 'x2_g', CTA(44)),
 ], {
- 'x2_a': f"{TYRESE} walking out of an old brick Detroit police station into gray winter light beside {WALTER}, both relieved" + MOD,
- 'x2_b': f"{DRE} with a split lip and his hood up standing on the porch of a small Detroit house at night under the porch light, frightened" + MOD,
+ 'x2_a': f"{WALTER} walking out of an old brick Detroit police station into gray winter light, relieved, beside him a tall heavyset African American with dark brown skin teenage boy in a red varsity jacket" + MOD,
+ 'x2_b': f"{DRE} with a split lip and his hood up standing on the porch of a small Detroit house at night, his frightened face brightly lit by a yellow porch light" + MOD,
  'x2_c': f"{MARCUS} standing in a dim hallway at night, whispering anxiously, looking toward the front door, {HOUSE}" + MOD,
  'x2_d': "Joshua in bronze armor and a long-sleeved robe standing on a hill above the valley of Ajalon, the sun blazing motionless over Gibeon and a pale moon over the valley, armies clashing far below" + BIB,
  'x2_e': f"{DRE} with his head bowed at a kitchen table at night, {NAOMI} across from him praying with her eyes closed, {HOUSE}" + MOD,
@@ -142,11 +142,11 @@ ep('uw45', 3, [
  ('n09', 'x3_g', CTA(45)),
 ], {
  'x3_a': f"{NAOMI} laying a blanket over {DRE} asleep on a couch in the early morning, gentle, dawn light, {HOUSE}" + MOD,
- 'x3_b': f"{WALTER} setting his coffee mug down firmly on a kitchen table in the morning, decided, family members around him mid-discussion, {HOUSE}" + MOD,
+ 'x3_b': f"{WALTER} setting his coffee mug down firmly on a kitchen table in the morning, decided, {HOUSE}, the other people at the table all African American with dark brown skin" + MOD,
  'x3_c': f"{PEARL} looking sharply over her gold-rimmed glasses across a kitchen table, half amused and half worried, morning light, {GHOUSE}" + MOD,
  'x3_d': "the aged Caleb, eighty-five years old with a long white beard, in bronze armor over a long-sleeved robe, standing before Joshua and pointing toward a great rugged mountain with walled cities on its heights" + BIB,
  'x3_e': f"{WALTER} with a hand on the shoulder of {DRE} who sits in a barber chair, {SHOP}" + MOD,
- 'x3_f': f"{SHAME} clinging to the back of a young man sitting in a barber chair, beside him {WALTER} glowing with a soft golden armor of light" + NAMED,
+ 'x3_f': f"{WALTER} standing beside a barber chair glowing with a soft golden armor of light, in the chair a young African American with dark brown skin man with short braids, and clinging to the young man's back {SHAME}, its face hidden in the darkness of its hood" + NAMED,
  'x3_g': f"{DRE} looking into a barbershop mirror with a fresh haircut and tears in his eyes, {WALTER} smiling behind him, {SHOP}" + MOD,
 }, {'x3_f': "the shadow tightens its grip on the young man's shoulders, the old man's golden light grows brighter, smoke curls back, slow push in"})
 
@@ -178,10 +178,10 @@ ep('uw46', 4, [
 ], {
  'x4_a': f"{DRE} sitting in a barber chair with a fresh haircut, quietly hopeful, {SHOP}" + MOD,
  'x4_b': f"{DRE} walking away from a warehouse loading dock in the gray winter cold, shoulders slumped, rejected" + MOD,
- 'x4_c': f"{DRE} sitting on the steps of an old brick bungalow porch at night with his head down, {WALTER} sitting in a folding chair beside him" + MOD,
+ 'x4_c': f"{WALTER} sitting in a folding chair on the porch of an old brick bungalow at night, beside him on the steps a young African American with dark brown skin man with short braids in a black puffer jacket, head down" + MOD,
  'x4_d': "Joshua in bronze armor and a long-sleeved robe pointing up toward a dense forested mountain while men of the tribe of Joseph holding axes look on, iron chariots of the Canaanites gleaming in the valley below" + BIB,
  'x4_e': f"{DRE} pushing a wide push broom across the checkered floor of an empty old Detroit barbershop at dawn, sweeping up hair clippings, the broom clearly in both hands, soft early light through the front window" + MOD,
- 'x4_f': f"{DRE} carefully holding hair clippers for the first time, an elderly Black barber's wrinkled dark-skinned hand resting on his to guide him, {SHOP}" + MOD,
+ 'x4_f': f"{DRE} carefully holding hair clippers for the first time, concentrating, learning, {SHOP}" + MOD,
  'x4_g': f"{SHAME} dangling off a young man's back by one hand as he sweeps a barbershop floor, golden light rising from the floor wherever the broom has passed" + NAMED,
 }, {'x4_g': 'the shadow slips and dangles by one hand, golden light spreads across the floor with each sweep of the broom, slow push in',
     'x4_e': 'he sweeps steadily across the floor, dust drifts in the morning light, camera slowly dollies in'})
@@ -216,7 +216,7 @@ ep('uw47', 5, [
  'x5_b': f"{DRE} sitting alone behind the wheel of a black car parked across the street from a small brick church on a snowy Sunday morning" + MOD,
  'x5_c': f"{TYRESE} in Sunday clothes knocking on the driver's window of a black car parked on a snowy Detroit street, morning" + MOD,
  'x5_d': "an Israelite man in a dusty long-sleeved robe arriving out of breath at the great stone gate of an ancient city of refuge, gray-bearded elders in long robes rising from their seats at the gate to receive him" + BIB,
- 'x5_e': f"{DRE} standing at the foot of the steps of a small brick church on a snowy morning, looking up at three elderly African American men, deacons in Sunday suits, standing in the open doorway" + MOD,
+ 'x5_e': f"{DRE} standing at the foot of the steps of a small brick church on a snowy morning, looking up toward the open doorway, warm light spilling out around the dark silhouettes of three elderly deacons" + MOD,
  'x5_f': f"{WALTER} walking beside {DRE} down the aisle of a small Detroit church, the congregation turning to look, warm light" + MOD,
  'x5_g': f"{SHAME} stopped at the foot of snowy church steps, unable to climb, as a young man walks up into a doorway full of golden light" + NAMED,
 }, {'x5_g': 'the shadow strains forward but cannot climb the steps, the doorway light swells, the young man walks in, slow push in'})
@@ -247,12 +247,12 @@ ep('uw48', 6, [
                   "En lo invisible, Marcus dijo que los ángeles de los porches estaban todos en el comedor de Papá. Parados alrededor de las paredes. Hombro con hombro. Y todos estaban sonriendo.")),
  ('n09', 'x6_g', CTA(48)),
 ], {
- 'x6_a': f"{DRE} sitting in a church pew beside {PEARL}, quiet and humble, warm church light" + MOD,
+ 'x6_a': f"{PEARL} sitting in a church pew, warm church light, beside her a young African American with dark brown skin man with short braids in a black puffer jacket, quiet and humble" + MOD,
  'x6_b': f"{LORNA} standing alone at a snowy Detroit bus stop at dawn after a night shift, tired and guarded" + MOD,
- 'x6_c': f"{LORNA} frozen in the doorway of a crowded dining room, staring at someone at the table, an African American family seated around it, {GHOUSE}" + MOD,
- 'x6_d': f"{DRE} standing up at a crowded Sunday dinner table, speaking humbly with his hands open, an African American family around the table looking up at him, {GHOUSE}" + MOD,
+ 'x6_c': f"{LORNA} frozen in the doorway of a dining room, staring at someone, warm lamplight, {GHOUSE}" + MOD,
+ 'x6_d': f"{DRE} standing up at a Sunday dinner table, speaking humbly with his hands open, {GHOUSE}, everyone at the table African American with dark brown skin" + MOD,
  'x6_e': "the tribes of Israel resting peacefully among green hills, vineyards and stone villages in golden evening light, families at their tents, shepherds with their flocks" + BIB,
- 'x6_f': f"{LORNA} pulling out a chair for {DRE} at a crowded Sunday dinner table with an African American family, her face softening, warm lamplight, {GHOUSE}" + MOD,
+ 'x6_f': f"{LORNA} pulling out a chair for {DRE} at a Sunday dinner table, her face softening, warm lamplight, {GHOUSE}, everyone at the table African American with dark brown skin" + MOD,
  'x6_g': "a crowded old family dining room in the unseen realm, tall armored angels with great white wings standing shoulder to shoulder around the walls, glowing and smiling, a family eating at the table below" + UNSEEN,
 }, {'x6_g': 'the angels shimmer with soft light, wings shifting gently, the family laughs at the table, camera slowly circles the room'})
 
@@ -286,7 +286,7 @@ ep('uw49', 7, [
  'x7_a': f"{LORNA} smiling at a crowded Sunday dinner table, {DRE} seated beside her, warm lamplight, {GHOUSE}" + MOD,
  'x7_b': f"{DRE} standing at the front door of a small house talking earnestly with {NAOMI} on a Saturday afternoon, {HOUSE}" + MOD,
  'x7_c': "the aged Joshua with long white hair in a long-sleeved robe standing beside a great plain rough uncarved standing stone with no writing or markings under an oak tree at Shechem, addressing the vast assembly of Israel" + BIB,
- 'x7_d': f"{DRE} wearing a plain white baptism robe, waist-deep in the water of a church baptistery, rising up joyful and soaking wet, {TYRESE} in a plain white robe beside him with a hand on his back, warm church light" + MOD,
+ 'x7_d': f"{DRE} wearing a plain white baptism robe, waist-deep in the water of a church baptistery, rising up joyful and soaking wet, beside him a tall heavyset African American with dark brown skin teenage boy in a plain white robe, warm church light" + MOD,
  'x7_e': f"{ARMOR} standing inside a small church in the unseen realm with his sword lowered and one hand over his heart, outside the open doors a shadowy robed figure dissolving into smoke on the snowy steps" + UNSEEN,
  'x7_f': "an old Israelite elder in a long-sleeved robe sitting alone at the edge of a stone village at evening, watching young Israelites walk past him toward a crude carved stone idol statue standing on a hilltop" + BIB,
  'x7_g': f"{DRE} sitting in a folding chair on a Detroit porch in winter with a fresh haircut, waving to young children walking home from a bus stop, {JALEN} among them, warm afternoon light" + MOD,
