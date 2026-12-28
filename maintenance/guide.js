@@ -99,11 +99,12 @@
   add('elec_ledtrim', { cat: 'elec', n: 'One-piece LED ceiling light: swap it', pri: 'R', ver: 1,
     safety: 'Turn the breaker off, not just the switch, and test that the light is dead. Bare wires, burn marks or no plug-in connector: stop and tell your supervisor.',
     tip: 'There is no bulb to change in this kind. The ring, cover and light are one piece.',
-    parts: ['Matching LED light (measure the hole)', 'Step stool', 'Voltage tester'] }, [
+    parts: ['Matching LED light (measure the hole)', 'Step stool', 'Voltage tester', 'Utility knife'] }, [
     ['Power off', 'Turn the light on, then turn off breakers until it goes out', 'Dead already? Use a tester and ask for help finding the breaker.', '', BX],
     ['Power off', 'Put a note on the breaker so nobody turns it back on', '', '', BX],
-    ['Take it down', 'Hold both sides of the ring and pull straight down, slowly', 'Springs or clips hold it. Keep your fingers clear of them.', 'how to remove LED recessed retrofit light', C, 'ledtrim'],
-    ['Take it down', 'Unplug or unscrew the connector', 'Most have a plug, or a piece that screws into the old bulb socket. Only bare wires? Stop and tell your supervisor.', '', C],
+    ['Take it down', 'Check that it looks like this: a flat cover joined to the ring', 'If paint or caulk seals the edge, cut around it lightly with a utility knife.', '', C, 'phLed'],
+    ['Take it down', 'Hold both sides of the ring and pull straight down, slowly', 'Springs or clips hold most of them. Keep your fingers clear. Won’t pull down? Turn the whole ring left about a quarter turn. Don’t pry it.', 'how to remove LED recessed retrofit light', C, 'ledtrim'],
+    ['Take it down', 'Unplug or unscrew the connector', 'Hold the light so it does not hang by the wires. Most have a plug, or a piece that screws into the old bulb socket. Wires joined with wire nuts, or bare wires? Stop and tell your supervisor.', '', C],
     ['Match it', 'Read the label on the back', 'Write down the size, watts and color number, like 2700K.', '', ''],
     ['Put it up', 'Connect the new one, tuck the wire up, and push the ring flat', 'Squeeze the springs into their slots first.', 'install LED retrofit recessed light 6 inch', C],
     ['Finish', 'Breaker on, then try the switch', '', '', BX]
@@ -221,6 +222,7 @@
     vinyl: function () { return svg(bg + [0, 1, 2].map(function (r) { return [0, 1, 2].map(function (c) { var on = r === 0 && c === 0; return '<rect x="' + (50 + c * 100) + '" y="' + (40 + r * 50) + '" width="100" height="50" fill="' + (on ? O : '#fff') + '" stroke="#333" stroke-width="2"/>' + tx(100 + c * 100, 71 + r * 50, r * 3 + c + 1, 'middle'); }).join(''); }).join('') + tx(200, 215, 'Start at the straight edge, then work out', 'middle'), 230); },
     phGu10: function () { return ph('gu10', 'Box of GU10 bulbs. The drawing shows two pins.'); },
     phAppl: function () { return ph('appl25', 'Two boxes of 25 watt appliance bulbs'); },
+    phLed: function () { return ph('ledlight', 'One-piece LED ceiling light, turned off'); },
     phCeil: function () { return ph('ceiling', 'Two round lights set into a ceiling'); },
     phValve: function () { return ph('valve', 'Brass mixing valve with a green cap under a sink') + PIC.tmvcap(); },
     bases: function () { return svg(bg + '<path d="M50 40H170L140 105H80Z" fill="#fff" stroke="#333" stroke-width="3"/><rect x="88" y="105" width="44" height="50" fill="' + G + '" stroke="#333" stroke-width="2"/>' + ln(88, 120, 132, 114, K, 3) + ln(88, 134, 132, 128, K, 3) + ln(88, 148, 132, 142, K, 3) + '<path d="M230 40H350L320 105H260Z" fill="#fff" stroke="#333" stroke-width="3"/><rect x="262" y="105" width="56" height="28" fill="#fff" stroke="#333" stroke-width="2"/><rect x="270" y="133" width="12" height="24" fill="' + O + '" stroke="#333"/><rect x="298" y="133" width="12" height="24" fill="' + O + '" stroke="#333"/>' + tx(110, 192, 'Screw base', 'middle') + tx(290, 192, 'Two pins, GU10', 'middle'), 230); },
