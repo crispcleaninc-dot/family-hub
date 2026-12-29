@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-30",
+ "angle": "readalong",
+ "name": "Read Along",
+ "book": "Leviticus 17\u201319",
+ "day": 39,
+ "seconds": 7524.237333,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 68.6,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 17\u201319 (KJV)"
+  },
+  {
+   "at": 1035.8,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1136.2,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 1655.2,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 1664.6,
+   "what": "The Broken Hedge \u00b7 Season 2, Episode 4 \u00b7 Deal Not Falsely"
+  },
+  {
+   "at": 1746.7,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 1817.1,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7499.2,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 131,
+   "topic": "Prayer",
+   "ref": "1 Thessalonians 5:17"
+  },
+  {
+   "i": 34,
+   "topic": "Friendship & Community",
+   "ref": "Colossians 2:2"
+  },
+  {
+   "i": 226,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:4-5"
+  },
+  {
+   "i": 85,
+   "topic": "Money & Provision",
+   "ref": "Philippians 4:19"
+  },
+  {
+   "i": 98,
+   "topic": "Family & Parenting",
+   "ref": "Psalm 127:3"
+  },
+  {
+   "i": 115,
+   "topic": "Forgiveness",
+   "ref": "Matthew 18:22"
+  },
+  {
+   "i": 10,
+   "topic": "Identity & Worth",
+   "ref": "Psalm 139:14"
+  },
+  {
+   "i": 108,
+   "topic": "Breaking Free",
+   "ref": "1 Corinthians 10:13"
+  },
+  {
+   "i": 28,
+   "topic": "Wisdom & Choices",
+   "ref": "James 1:5"
+  },
+  {
+   "i": 11,
+   "topic": "Strength for Hard Days",
+   "ref": "Joshua 1:9"
+  },
+  {
+   "i": 69,
+   "topic": "Fresh Start",
+   "ref": "Isaiah 43:18-19"
+  },
+  {
+   "i": 13,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 46:10"
+  },
+  {
+   "i": 141,
+   "topic": "Health & Body",
+   "ref": "3 John 1:2"
+  },
+  {
+   "i": 132,
+   "topic": "Prayer",
+   "ref": "Jeremiah 33:3"
+  },
+  {
+   "i": 38,
+   "topic": "Friendship & Community",
+   "ref": "John 13:35"
+  },
+  {
+   "i": 227,
+   "topic": "Charity",
+   "ref": "Matthew 6:3-4"
+  }
+ ],
+ "modern": [
+  "The Broken Hedge \u00b7 Season 2, Episode 4 \u00b7 Deal Not Falsely"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Welcome, family, to Read Along on Commun",
+  "The words are on the screen, so read alo",
+  "We just read Leviticus 17\u201319 together. L",
+  "Next, some Wisdom Reels chosen for today",
+  "Now let's see today's reading in a story",
+  "Father, thank You for the blood that mak",
+  "Make us holy where we live, at home, at ",
+  "Teach us to love our neighbor and the st",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter seventeen says every offering must be brought to the",
+  "And God says, do not eat the blood, because the life of the ",
+  "Chapter eighteen begins, after the doings of the land of Egy",
+  "God sets clear limits for families and for the marriage bed,",
+  "Chapter nineteen opens, Ye shall be holy: for I the Lord you",
+  "Honor your mother and father. Keep the sabbath. Leave the co",
+  "Don't curse the deaf or trip the blind. Don't go up and down",
+  "And in the middle of it all, verse eighteen: thou shalt love",
+  "Every offering came to God's door, not the open field. Here'",
+  "Thou shalt love thy neighbour as thyself. Here's a reel abou",
+  "Leave the gleanings of thy vineyard for the poor and the str",
+  "Just balances, just weights, and the worker paid the same da",
+  "Ye shall fear every man his mother, and his father. Here's a",
+  "Thou shalt not avenge, nor bear any grudge, Leviticus ninete",
+  "I am the Lord your God, He says again and again in chapter n",
+  "After the doings of the land of Egypt, shall ye not do. Here",
+  "Chapter nineteen is wisdom for everyday choices: honest weig",
+  "God told His people to protect the deaf, the blind, the poor",
+  "God brought His people out of Egypt and told them not to bri",
+  "Ye shall keep my sabbaths, God says in chapter nineteen. Her",
+  "The life of the flesh is in the blood. God cares about the l",
+  "Ye shall be holy, for I am holy. Here's a reel about prayer ",
+  "Thou shalt not go up and down as a talebearer. Here's a word",
+  "The stranger shall be unto you as one born among you, and th",
+  "Ye shall not deal falsely, neither lie one to another. Here'",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
