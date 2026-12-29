@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-30",
+ "angle": "morning",
+ "name": "Morning Word",
+ "book": "Leviticus 17\u201319",
+ "day": 39,
+ "seconds": 7516.457333,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 66.6,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 17\u201319 (KJV)"
+  },
+  {
+   "at": 1035.1,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1135.7,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 1663.1,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 1671.7,
+   "what": "The Unseen War \u00b7 Season 2, Episode 4 \u00b7 Talebearer"
+  },
+  {
+   "at": 1830.5,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 1899.3,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7491.4,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 3,
+   "topic": "Fresh Start",
+   "ref": "Lamentations 3:22-23"
+  },
+  {
+   "i": 5,
+   "topic": "Friendship & Community",
+   "ref": "Ecclesiastes 4:9-10"
+  },
+  {
+   "i": 224,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:13"
+  },
+  {
+   "i": 39,
+   "topic": "Money & Provision",
+   "ref": "Matthew 6:33"
+  },
+  {
+   "i": 97,
+   "topic": "Family & Parenting",
+   "ref": "Proverbs 22:6"
+  },
+  {
+   "i": 114,
+   "topic": "Forgiveness",
+   "ref": "Ephesians 4:32"
+  },
+  {
+   "i": 0,
+   "topic": "Identity & Worth",
+   "ref": "Zephaniah 3:17"
+  },
+  {
+   "i": 25,
+   "topic": "Breaking Free",
+   "ref": "Romans 12:2"
+  },
+  {
+   "i": 9,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 3:5-6"
+  },
+  {
+   "i": 130,
+   "topic": "Prayer",
+   "ref": "Matthew 7:7"
+  },
+  {
+   "i": 1,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 41:10"
+  },
+  {
+   "i": 8,
+   "topic": "Rest & Peace",
+   "ref": "Matthew 11:28"
+  },
+  {
+   "i": 22,
+   "topic": "Health & Body",
+   "ref": "1 Corinthians 6:19"
+  },
+  {
+   "i": 36,
+   "topic": "Fresh Start",
+   "ref": "2 Corinthians 5:17"
+  },
+  {
+   "i": 24,
+   "topic": "Friendship & Community",
+   "ref": "Hebrews 10:24"
+  },
+  {
+   "i": 225,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:3"
+  }
+ ],
+ "modern": [
+  "The Unseen War \u00b7 Season 2, Episode 4 \u00b7 Talebearer"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Good morning, family, and welcome to the",
+  "Let's start the day in the Word. Here is",
+  "That was Leviticus 17\u201319. So what just h",
+  "Now, Wisdom Reels that speak right to to",
+  "Now, the modern-day take on today's read",
+  "Father, thank You for this new morning. ",
+  "Help us love our neighbor as ourselves t",
+  "Let what we do today look like You, not ",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter seventeen says every offering must be brought to the",
+  "And God says, do not eat the blood, because the life of the ",
+  "Chapter eighteen begins, after the doings of the land of Egy",
+  "God sets clear limits for families and for the marriage bed,",
+  "Chapter nineteen opens, Ye shall be holy: for I the Lord you",
+  "Honor your mother and father. Keep the sabbath. Leave the co",
+  "Don't curse the deaf or trip the blind. Don't go up and down",
+  "And in the middle of it all, verse eighteen: thou shalt love",
+  "God brought His people out of Egypt and told them not to bri",
+  "Thou shalt love thy neighbour as thyself. Here's a reel abou",
+  "Leave the gleanings of thy vineyard for the poor and the str",
+  "Just balances, just weights, and the worker paid the same da",
+  "Ye shall fear every man his mother, and his father. Here's a",
+  "Thou shalt not avenge, nor bear any grudge, Leviticus ninete",
+  "I am the Lord your God, He says again and again in chapter n",
+  "After the doings of the land of Egypt, shall ye not do. Here",
+  "Chapter nineteen is wisdom for everyday choices: honest weig",
+  "Every offering came to God's door, not the open field. Here'",
+  "God told His people to protect the deaf, the blind, the poor",
+  "Ye shall keep my sabbaths, God says in chapter nineteen. Her",
+  "The life of the flesh is in the blood. God cares about the l",
+  "Holiness starts today, in small, everyday things. Here's a r",
+  "Thou shalt not go up and down as a talebearer. Here's a word",
+  "The stranger shall be unto you as one born among you, and th",
+  "So what does a whisper do in the unseen? Here's The Unseen W",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
