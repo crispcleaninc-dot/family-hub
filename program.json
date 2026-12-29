@@ -1,0 +1,309 @@
+{
+ "date": "2026-12-30",
+ "angle": "reels",
+ "name": "Wisdom Reels for Today's Reading",
+ "book": "Leviticus 17\u201319",
+ "day": 39,
+ "seconds": 8118.366333,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 68.6,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 17\u201319 (KJV)"
+  },
+  {
+   "at": 1034.6,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1132.9,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 2351.0,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 2358.4,
+   "what": "Auntie Bisi vs. the Devil \u00b7 #11 \u00b7 Rise Up"
+  },
+  {
+   "at": 2430.1,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 2501.2,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 8093.3,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 105,
+   "topic": "Friendship & Community",
+   "ref": "Proverbs 18:24"
+  },
+  {
+   "i": 230,
+   "topic": "Charity",
+   "ref": "1 John 3:18"
+  },
+  {
+   "i": 87,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 13:11"
+  },
+  {
+   "i": 100,
+   "topic": "Family & Parenting",
+   "ref": "Joshua 24:15"
+  },
+  {
+   "i": 117,
+   "topic": "Forgiveness",
+   "ref": "Matthew 5:44"
+  },
+  {
+   "i": 59,
+   "topic": "Identity & Worth",
+   "ref": "Jeremiah 1:5"
+  },
+  {
+   "i": 110,
+   "topic": "Breaking Free",
+   "ref": "James 4:7"
+  },
+  {
+   "i": 120,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 15:22"
+  },
+  {
+   "i": 134,
+   "topic": "Prayer",
+   "ref": "Matthew 6:6"
+  },
+  {
+   "i": 18,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 43:2"
+  },
+  {
+   "i": 71,
+   "topic": "Fresh Start",
+   "ref": "Psalm 103:12"
+  },
+  {
+   "i": 64,
+   "topic": "Rest & Peace",
+   "ref": "Mark 6:31"
+  },
+  {
+   "i": 143,
+   "topic": "Health & Body",
+   "ref": "1 Corinthians 9:27"
+  },
+  {
+   "i": 106,
+   "topic": "Friendship & Community",
+   "ref": "Matthew 18:20"
+  },
+  {
+   "i": 231,
+   "topic": "Charity",
+   "ref": "James 2:15-16"
+  },
+  {
+   "i": 88,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 11:25"
+  },
+  {
+   "i": 101,
+   "topic": "Family & Parenting",
+   "ref": "Exodus 20:12"
+  },
+  {
+   "i": 118,
+   "topic": "Forgiveness",
+   "ref": "Isaiah 43:25"
+  },
+  {
+   "i": 60,
+   "topic": "Identity & Worth",
+   "ref": "Ephesians 2:10"
+  },
+  {
+   "i": 111,
+   "topic": "Breaking Free",
+   "ref": "1 John 1:9"
+  },
+  {
+   "i": 121,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 13:20"
+  },
+  {
+   "i": 135,
+   "topic": "Prayer",
+   "ref": "James 5:16"
+  },
+  {
+   "i": 26,
+   "topic": "Strength for Hard Days",
+   "ref": "Philippians 4:13"
+  },
+  {
+   "i": 72,
+   "topic": "Fresh Start",
+   "ref": "Romans 8:1"
+  },
+  {
+   "i": 65,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 4:8"
+  },
+  {
+   "i": 144,
+   "topic": "Health & Body",
+   "ref": "Proverbs 12:25"
+  },
+  {
+   "i": 107,
+   "topic": "Friendship & Community",
+   "ref": "Romans 12:15"
+  },
+  {
+   "i": 232,
+   "topic": "Charity",
+   "ref": "Matthew 25:40"
+  },
+  {
+   "i": 89,
+   "topic": "Money & Provision",
+   "ref": "Hebrews 13:5"
+  },
+  {
+   "i": 102,
+   "topic": "Family & Parenting",
+   "ref": "Deuteronomy 6:7"
+  },
+  {
+   "i": 146,
+   "topic": "Forgiveness",
+   "ref": "Colossians 3:13"
+  },
+  {
+   "i": 61,
+   "topic": "Identity & Worth",
+   "ref": "Romans 5:8"
+  },
+  {
+   "i": 112,
+   "topic": "Breaking Free",
+   "ref": "Galatians 5:1"
+  },
+  {
+   "i": 122,
+   "topic": "Wisdom & Choices",
+   "ref": "James 1:19"
+  },
+  {
+   "i": 163,
+   "topic": "Prayer",
+   "ref": "Psalm 5:3"
+  },
+  {
+   "i": 27,
+   "topic": "Strength for Hard Days",
+   "ref": "Psalm 121:1-2"
+  },
+  {
+   "i": 73,
+   "topic": "Fresh Start",
+   "ref": "Philippians 1:6"
+  },
+  {
+   "i": 66,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 121:3"
+  },
+  {
+   "i": 145,
+   "topic": "Health & Body",
+   "ref": "2 Corinthians 4:16"
+  },
+  {
+   "i": 184,
+   "topic": "Friendship & Community",
+   "ref": "John 15:13"
+  }
+ ],
+ "modern": [
+  "Auntie Bisi vs. the Devil \u00b7 #11 \u00b7 Rise Up"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Welcome, family. This is Wisdom Reels fo",
+  "Before the reels, the Word itself. Here ",
+  "Quick recap of what we just read, and th",
+  "Here they come. Wisdom Reels, each one t",
+  "And now, a modern-day take.",
+  "Father, thank You for the blood that mak",
+  "Make us holy where we live, at home, at ",
+  "Teach us to love our neighbor and the st",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter seventeen says every offering must be brought to the",
+  "And God says, do not eat the blood, because the life of the ",
+  "Chapter eighteen begins, after the doings of the land of Egy",
+  "God sets clear limits for families and for the marriage bed,",
+  "Chapter nineteen opens, Ye shall be holy: for I the Lord you",
+  "Honor your mother and father. Keep the sabbath. Leave the co",
+  "Don't curse the deaf or trip the blind. Don't go up and down",
+  "And in the middle of it all, verse eighteen: thou shalt love",
+  "Thou shalt love thy neighbour as thyself. Here's a reel abou",
+  "Leave the gleanings of thy vineyard for the poor and the str",
+  "Just balances, just weights, and the worker paid the same da",
+  "Ye shall fear every man his mother, and his father. Here's a",
+  "Thou shalt not avenge, nor bear any grudge, Leviticus ninete",
+  "I am the Lord your God, He says again and again in chapter n",
+  "After the doings of the land of Egypt, shall ye not do. Here",
+  "Chapter nineteen is wisdom for everyday choices: honest weig",
+  "Every offering came to God's door, not the open field. Here'",
+  "God told His people to protect the deaf, the blind, the poor",
+  "God brought His people out of Egypt and told them not to bri",
+  "Ye shall keep my sabbaths, God says in chapter nineteen. Her",
+  "The life of the flesh is in the blood. God cares about the l",
+  "Thou shalt not go up and down as a talebearer. Here's a word",
+  "The stranger shall be unto you as one born among you, and th",
+  "When you reap your field, leave the corners for the poor. He",
+  "Chapter eighteen protects the family from being torn apart f",
+  "The life is in the blood, and the blood makes atonement for ",
+  "God said, you are not Egypt and you are not Canaan, you are ",
+  "God drew a line around His people so they wouldn't live like",
+  "Not the doings of Egypt, not the doings of Canaan. Here's a ",
+  "Ye shall be holy, for I am holy. Here's a reel about prayer ",
+  "I am the Lord, He said, over and over. Here's a reel for str",
+  "Holiness starts today, in small, everyday things. Here's a r",
+  "Don't hold a grudge into the night. Here's a reel about peac",
+  "Ye shall be holy, body and soul. Here's a reel about caring ",
+  "And for a little laughter, here's Auntie Bisi, telling the d",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
