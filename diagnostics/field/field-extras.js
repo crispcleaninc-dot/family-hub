@@ -1,6 +1,6 @@
 /* Crispus Diagnostics — GitHub additions to the Field app (added Nov 27, 2026). Nothing above was changed.
    1) Mundo log connection card (status, link, readings waiting on this phone)
-   2) Fill Job Info from a workplace (e.g. the My workplace sign-in set up in Property Maintenance & Grounds)
+   2) Fill Job Info from a workplace (e.g. the sign-in set up in Property Maintenance & Grounds)
    3) Job Info stays filled between visits + "New job" button (keeps the technician)
    4) Device job register: every reading saved from this phone is listed on Job Info
    5) Nav button to Property Maintenance & Grounds, install + offline */

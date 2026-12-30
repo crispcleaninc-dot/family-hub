@@ -196,7 +196,7 @@ h3{font-size:.98rem;margin:12px 0 4px}
     <div class="card">
       <h2>Technician</h2>
       <label>Your name (shows on reports)</label><input id="techName" placeholder="Name">
-      <label>Supervisor / who you report to (name only)</label><input id="supName" placeholder="e.g. supervisor">
+      <label>Supervisor / who you report to (name only)</label><input id="supName" placeholder="e.g. first name or title">
     </div>
     <div class="card">
       <h2>Full HVAC diagnostics</h2>
@@ -356,7 +356,7 @@ var TPL={
    ['','Report to supervisor','','']
   ]},
  plumb_toilet:{cat:'plumb',n:'Toilet running / clogged / leaking',pri:'U',
-  tip:'My workplace: the toilet snake is in the mechanical room behind the office.',
+  tip:'At my property: the toilet snake is in the mechanical room behind the office.',
   steps:[
    ['','Shut the supply valve if it is overflowing','',''],
    ['','Clogged: flange plunger, then closet auger','','how to use toilet auger'],
@@ -461,7 +461,7 @@ var TPL={
    ['','Report to supervisor','','']
   ]},
  plumb_drain_cap:{cat:'plumb',n:'Sink drain cover / stopper missing',pri:'R',
-  tip:'My workplace: labeled stoppers are in the main supply in the maintenance room downstairs in the garage (one stainless, one plastic).',
+  tip:'At my property: labeled stoppers are in the main supply in the maintenance room downstairs in the garage (one stainless, one plastic).',
   steps:[
    ['','Check the type: pop-up stopper (rod in back) or push / grid cover','','bathroom sink pop up stopper types'],
    ['','Get a matching one from stock or a vacant unit (note which unit)','',''],
@@ -469,13 +469,13 @@ var TPL={
    ['','Test: closes and holds water, opens and drains','',''],
    ['','Report to supervisor','','']
   ]},
- plumb_slow_drain:{cat:'plumb',n:'Bathroom sink draining slowly / clogged',pri:'R',ver:3,
-  tip:'My workplace way (from supervisor): start from ABOVE — push the stopper up, unscrew its top cap, and pull the hair out with a straightened paper clip with a small hook on the end (paper clips are at office desk). supervisor says that is the easiest. Only if it is still slow: bucket under the sink, pull the P-trap and the pop-up assembly, clear the hair, reinstall. There is no small sink snake in the shop.',
+ plumb_slow_drain:{cat:'plumb',n:'Bathroom sink draining slowly / clogged',pri:'R',ver:4,
+  tip:'Property way: start from ABOVE — push the stopper up, unscrew its top cap, and pull the hair out with a straightened paper clip with a small hook on the end (paper clips are at the office desk). That is usually the easiest. Only if it is still slow: bucket under the sink, pull the P-trap and the pop-up assembly, clear the hair, reinstall. There is no small sink snake in the shop.',
   safety:'Gloves on. If any chemical drain cleaner was already used, warn — the water can burn skin and eyes. Do not mix drain cleaners.',
   parts:['Paper clip (office desk)','Gloves','Small bucket + rags','Channel-lock pliers','Slip-joint washers (if old ones are cracked)','Replacement pop-up stopper'],
   steps:[
    ['Get ready','Ask: was any drain cleaner poured in?','If yes: gloves and eye protection.',''],
-   ['Get ready','Get a paper clip from office desk; straighten it and bend a small hook on the end','',''],
+   ['Get ready','Get a paper clip from the office desk; straighten it and bend a small hook on the end','',''],
    ['From above (easiest)','Push the stopper up and unscrew the top cap of the stopper','Turn the cap counter-clockwise by hand.','how to unscrew bathroom sink stopper cap'],
    ['From above (easiest)','Fish the hair out of the drain with the paper-clip hook','Pull up slowly; wipe it on a paper towel and go again until nothing comes up.','how to clean bathroom sink drain hair paper clip'],
    ['From above (easiest)','Screw the cap back on; run water 1 minute — does it drain fast?','If yes, skip to Finish.',''],
@@ -483,7 +483,7 @@ var TPL={
    ['If still slow','Loosen the pivot rod nut, pull the pop-up assembly out, clear the hair','',''],
    ['If still slow','Put the pop-up and pivot rod back; put the P-trap back (washers in, hand-tight + quarter turn)','','how to adjust bathroom sink pop up stopper'],
    ['If still slow','Run water 1 minute; dry paper towel on the joints — no drips','',''],
-   ['Finish','Wipe the sink and cabinet; report to supervisor','Tap Share update or Close work order.','']
+   ['Finish','Wipe the sink and cabinet; report to your supervisor','Tap Share update or Close work order.','']
   ]},
  tub_stopper:{cat:'plumb',n:'Bathtub stopper won’t plug / loose (toe-touch)',pri:'R',
   tip:'A toe-touch (push-pull) stopper screws onto a post in the drain. If pressing it with your heel does not hold water, it is usually loose, missing its post, or the seal is worn.',
@@ -498,20 +498,20 @@ var TPL={
    ['','Fill a few inches of water and test it holds 5 minutes, then drains','',''],
    ['','Report','Tap Share update.','']
   ]},
- door_sticks:{cat:'door',n:'Door sticks / won’t close without forcing',pri:'R',ver:2,
-  tip:'Bathroom doors often swell from moisture and rub the frame at opposite corners (top on one side, bottom on the other) — that usually means the door is sagging on its hinges, so tighten hinges first. Send supervisor photos and ask before shaving or taking the door off.',
+ door_sticks:{cat:'door',n:'Door sticks / won’t close without forcing',pri:'R',ver:3,
+  tip:'Bathroom doors often swell from moisture and rub the frame at opposite corners (top on one side, bottom on the other) — that usually means the door is sagging on its hinges, so tighten hinges first. Send your supervisor photos and ask before shaving or taking the door off.',
   parts:['Screwdriver','3" hinge screws','Shims (cardboard / hinge shims)','Wood plane / power planer','Sandpaper','Primer + paint for the cut edge','Pencil / chalk'],
   steps:[
    ['Find it','Close it slowly and mark where it rubs (top corner, latch side, bottom)','Shiny worn paint shows the spot. Note if it rubs at opposite corners.','how to fix a door that sticks'],
-   ['Find it','Take photos of the rub spots and the hinges; send them to supervisor','Ask: tighten hinges, shim, take the door off, or shave?',''],
+   ['Find it','Take photos of the rub spots and the hinges; send them to your supervisor','Ask: tighten hinges, shim, take the door off, or shave?',''],
    ['Easy fix','Tighten all hinge screws (door side and frame side) with the screwdriver','',''],
    ['Easy fix','Top hinge: swap one short screw for a 3" screw into the stud','Pulls the door up and away from the latch side.','fix sagging door 3 inch hinge screw'],
    ['Easy fix','Still rubs? Shim a hinge or adjust the strike plate','','how to shim a door hinge'],
    ['Easy fix','Check if it closes now without forcing','If yes, skip to Finish.',''],
-   ['Shave it (only if supervisor OKs)','Mark the rub line, take the door off (pop hinge pins), plane to the line in small passes','','how to plane a door that sticks'],
-   ['Shave it (only if supervisor OKs)','Sand, then prime/paint the bare edge so it doesn’t swell again','',''],
-   ['Shave it (only if supervisor OKs)','Rehang; check even gap and that it latches','',''],
-   ['Finish','Door opens, closes and latches without forcing; report to supervisor','Tap Share update.','']
+   ['Shave it (only if your supervisor OKs)','Mark the rub line, take the door off (pop hinge pins), plane to the line in small passes','','how to plane a door that sticks'],
+   ['Shave it (only if your supervisor OKs)','Sand, then prime/paint the bare edge so it doesn’t swell again','',''],
+   ['Shave it (only if your supervisor OKs)','Rehang; check even gap and that it latches','',''],
+   ['Finish','Door opens, closes and latches without forcing; report to your supervisor','Tap Share update.','']
   ]},
  other_custom:{cat:'other',n:'Something else (I’ll add steps)',pri:'R',steps:[['','Look at the problem and write what you see','',''],['','Report to supervisor','','']]}
 };
@@ -533,7 +533,11 @@ function loadDB(){
   d=d||{};
   d.orders=d.orders||[]; d.key=d.key||{}; d.pins=d.pins||{}; d.seq=d.seq||{}; d.tech=d.tech||''; d.sup=d.sup||''; d.pin=d.pin||''; d.profiles=d.profiles||[]; d.cust=d.cust||{}; d.ver=2;
   if(!d.profiles.length) d.profiles.push({id:'own',name:'My own customers',kind:'customer',company:'Crisp Cares Environmental Services',site:'',addr:'',tech:d.tech||'',role:'Technician',sup:'',empId:'',pri:'',dueToday:false,shareUnit:false,needPin:false});
-  if(!d.profiles.some(function(x){return x.id==='work-tc';})) d.profiles.push({id:'work-tc',name:'My workplace',kind:'property',company:'',site:'My workplace',addr:'',tech:'Ciarne Cyars',role:'Maintenance',sup:'supervisor',empId:'',pri:'',dueToday:true,shareUnit:false,needPin:true});
+  /* Workplace names are typed in on the phone only and never kept in this public code. */
+  if(!d.pfPlain){ d.pfOld=[];
+    d.profiles.forEach(function(x){ if(/-tc$/.test(x.id)){ d.pfOld.push(JSON.parse(JSON.stringify(x))); if(d.sup&&d.sup===x.sup) d.sup='Service manager'; x.name='My workplace'; x.company=''; x.site='My workplace'; x.addr=''; x.sup='Service manager'; } });
+    d.pfPlain=1; }
+  if(!d.profiles.some(function(x){return x.id==='work'||/-tc$/.test(x.id);})) d.profiles.push({id:'work',name:'My workplace',kind:'property',company:'',site:'My workplace',addr:'',tech:'Ciarne Cyars',role:'Maintenance',sup:'Service manager',empId:'',pri:'',dueToday:true,shareUnit:false,needPin:true});
   return d;
 }
 function save(){
@@ -950,7 +954,7 @@ $('pfImpGo').onclick=function(){ var t=($('pfImpTxt').value||'').trim().replace(
   var mp=t.match(/profile=([A-Za-z0-9_\-+\/=]+)/), ma=t.match(/add=([A-Za-z0-9_\-+\/=]+)/), pid='';
   if(!mp&&!ma){ toast('That doesn\u2019t look like a setup link'); return; }
   if(mp && importProfile(mp[1])){ try{ pid=b64j(mp[1]).id; }catch(e){} }
-  if(ma){ var keep=active; if(pid) active=pid; else if(!active) active='work-tc'; importOrders(ma[1],true); active=keep; }
+  if(ma){ var keep=active; if(pid) active=pid; else if(!active){ db.profiles.forEach(function(x){ if(!active&&x.kind==='property') active=x.id; }); } importOrders(ma[1],true); active=keep; }
   $('pfImpTxt').value=''; renderLogin(); };
 
 /* ---- voice typing ---- */
