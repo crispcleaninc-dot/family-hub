@@ -1,0 +1,180 @@
+{
+ "date": "2026-12-31",
+ "angle": "readalong",
+ "name": "Read Along",
+ "book": "Leviticus 20\u201322",
+ "day": 40,
+ "seconds": 7500.594354,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 73.8,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 20\u201322 (KJV)"
+  },
+  {
+   "at": 1084.7,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1184.6,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 1673.7,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 1683.1,
+   "what": "The Broken Hedge \u00b7 Season 2, Episode 5 \u00b7 Be Ye Holy"
+  },
+  {
+   "at": 1777.0,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 1853.5,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7475.6,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 131,
+   "topic": "Prayer",
+   "ref": "1 Thessalonians 5:17"
+  },
+  {
+   "i": 58,
+   "topic": "Identity & Worth",
+   "ref": "1 Peter 2:9"
+  },
+  {
+   "i": 109,
+   "topic": "Breaking Free",
+   "ref": "John 8:36"
+  },
+  {
+   "i": 98,
+   "topic": "Family & Parenting",
+   "ref": "Psalm 127:3"
+  },
+  {
+   "i": 115,
+   "topic": "Forgiveness",
+   "ref": "Matthew 18:22"
+  },
+  {
+   "i": 28,
+   "topic": "Wisdom & Choices",
+   "ref": "James 1:5"
+  },
+  {
+   "i": 85,
+   "topic": "Money & Provision",
+   "ref": "Philippians 4:19"
+  },
+  {
+   "i": 225,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:3"
+  },
+  {
+   "i": 17,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 30:5"
+  },
+  {
+   "i": 11,
+   "topic": "Strength for Hard Days",
+   "ref": "Joshua 1:9"
+  },
+  {
+   "i": 69,
+   "topic": "Fresh Start",
+   "ref": "Isaiah 43:18-19"
+  },
+  {
+   "i": 13,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 46:10"
+  },
+  {
+   "i": 141,
+   "topic": "Health & Body",
+   "ref": "3 John 1:2"
+  },
+  {
+   "i": 132,
+   "topic": "Prayer",
+   "ref": "Jeremiah 33:3"
+  },
+  {
+   "i": 59,
+   "topic": "Identity & Worth",
+   "ref": "Jeremiah 1:5"
+  },
+  {
+   "i": 110,
+   "topic": "Breaking Free",
+   "ref": "James 4:7"
+  }
+ ],
+ "modern": [
+  "The Broken Hedge \u00b7 Season 2, Episode 5 \u00b7 Be Ye Holy"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Welcome, family, to Read Along on Commun",
+  "The words are on the screen, so read alo",
+  "We just read Leviticus 20\u201322 together. L",
+  "Next, some Wisdom Reels chosen for today",
+  "Now let's see today's reading in a story",
+  "Father, You said, I am the Lord which sa",
+  "Pull us away from every false voice and ",
+  "Thank You for the Lamb without blemish w",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter twenty starts with Molech. Anyone who gave a child t",
+  "God also warns against turning to familiar spirits and wizar",
+  "Then He says, Sanctify yourselves therefore, and be ye holy:",
+  "God lists the sins that break a family and the marriage bed ",
+  "Chapter twenty ends with the heart of it: I have severed you",
+  "Chapter twenty-one turns to the priests. They are to be holy",
+  "A priest with a blemish could still eat the bread of his God",
+  "Chapter twenty-two says the holy things must be handled by c",
+  "And it closes, Neither shall ye profane my holy name; but I ",
+  "I will be hallowed, God says. Here's a reel about prayer tha",
+  "I have severed you from other people, that ye should be mine",
+  "Ye shall not walk in the manners of the nation, which I cast",
+  "Leviticus twenty starts by protecting children from Molech, ",
+  "The priest with a blemish still ate the bread of his God. He",
+  "Put difference between clean and unclean, God said. Here's a",
+  "God asked for offerings without blemish, not leftovers. Here",
+  "The freewill offering had to be perfect to be accepted. Here",
+  "Even the priests had to grieve in a holy way. Here's a word ",
+  "Keep my statutes and do them, God said, over and over. Here'",
+  "I am the Lord which hallow you, that brought you out of the ",
+  "The unclean priest waited until evening, washed, and then ca",
+  "Sanctify yourselves, and be ye holy. That includes the body ",
+  "Instead of the medium, go to the Lord. Here's a word about p",
+  "You are not just set apart from something. You are set apart",
+  "God set His face against Molech and every familiar spirit. T",
+  "Sanctify yourselves therefore, and be ye holy. Here's The Br",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
