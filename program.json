@@ -1,0 +1,310 @@
+{
+ "date": "2026-12-31",
+ "angle": "reels",
+ "name": "Wisdom Reels for Today's Reading",
+ "book": "Leviticus 20\u201322",
+ "day": 40,
+ "seconds": 8121.455729,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 73.9,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 20\u201322 (KJV)"
+  },
+  {
+   "at": 1083.6,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1181.4,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 2414.3,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 2421.6,
+   "what": "Auntie Bisi vs. the Devil \u00b7 #12 \u00b7 Delete the App"
+  },
+  {
+   "at": 2490.4,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 2564.3,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 8096.4,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 62,
+   "topic": "Identity & Worth",
+   "ref": "Isaiah 43:1"
+  },
+  {
+   "i": 113,
+   "topic": "Breaking Free",
+   "ref": "2 Timothy 2:22"
+  },
+  {
+   "i": 100,
+   "topic": "Family & Parenting",
+   "ref": "Joshua 24:15"
+  },
+  {
+   "i": 117,
+   "topic": "Forgiveness",
+   "ref": "Matthew 5:44"
+  },
+  {
+   "i": 134,
+   "topic": "Prayer",
+   "ref": "Matthew 6:6"
+  },
+  {
+   "i": 120,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 15:22"
+  },
+  {
+   "i": 87,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 13:11"
+  },
+  {
+   "i": 227,
+   "topic": "Charity",
+   "ref": "Matthew 6:3-4"
+  },
+  {
+   "i": 53,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 147:3"
+  },
+  {
+   "i": 18,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 43:2"
+  },
+  {
+   "i": 71,
+   "topic": "Fresh Start",
+   "ref": "Psalm 103:12"
+  },
+  {
+   "i": 64,
+   "topic": "Rest & Peace",
+   "ref": "Mark 6:31"
+  },
+  {
+   "i": 143,
+   "topic": "Health & Body",
+   "ref": "1 Corinthians 9:27"
+  },
+  {
+   "i": 63,
+   "topic": "Identity & Worth",
+   "ref": "Romans 8:38-39"
+  },
+  {
+   "i": 176,
+   "topic": "Breaking Free",
+   "ref": "Psalm 40:2"
+  },
+  {
+   "i": 101,
+   "topic": "Family & Parenting",
+   "ref": "Exodus 20:12"
+  },
+  {
+   "i": 118,
+   "topic": "Forgiveness",
+   "ref": "Isaiah 43:25"
+  },
+  {
+   "i": 135,
+   "topic": "Prayer",
+   "ref": "James 5:16"
+  },
+  {
+   "i": 121,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 13:20"
+  },
+  {
+   "i": 88,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 11:25"
+  },
+  {
+   "i": 228,
+   "topic": "Charity",
+   "ref": "2 Corinthians 9:7"
+  },
+  {
+   "i": 54,
+   "topic": "Grief & Healing",
+   "ref": "Matthew 5:4"
+  },
+  {
+   "i": 26,
+   "topic": "Strength for Hard Days",
+   "ref": "Philippians 4:13"
+  },
+  {
+   "i": 72,
+   "topic": "Fresh Start",
+   "ref": "Romans 8:1"
+  },
+  {
+   "i": 65,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 4:8"
+  },
+  {
+   "i": 144,
+   "topic": "Health & Body",
+   "ref": "Proverbs 12:25"
+  },
+  {
+   "i": 174,
+   "topic": "Identity & Worth",
+   "ref": "Isaiah 49:16"
+  },
+  {
+   "i": 177,
+   "topic": "Breaking Free",
+   "ref": "2 Corinthians 3:17"
+  },
+  {
+   "i": 102,
+   "topic": "Family & Parenting",
+   "ref": "Deuteronomy 6:7"
+  },
+  {
+   "i": 146,
+   "topic": "Forgiveness",
+   "ref": "Colossians 3:13"
+  },
+  {
+   "i": 163,
+   "topic": "Prayer",
+   "ref": "Psalm 5:3"
+  },
+  {
+   "i": 122,
+   "topic": "Wisdom & Choices",
+   "ref": "James 1:19"
+  },
+  {
+   "i": 89,
+   "topic": "Money & Provision",
+   "ref": "Hebrews 13:5"
+  },
+  {
+   "i": 229,
+   "topic": "Charity",
+   "ref": "Proverbs 19:17"
+  },
+  {
+   "i": 55,
+   "topic": "Grief & Healing",
+   "ref": "Psalm 56:8"
+  },
+  {
+   "i": 27,
+   "topic": "Strength for Hard Days",
+   "ref": "Psalm 121:1-2"
+  },
+  {
+   "i": 73,
+   "topic": "Fresh Start",
+   "ref": "Philippians 1:6"
+  },
+  {
+   "i": 66,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 121:3"
+  },
+  {
+   "i": 145,
+   "topic": "Health & Body",
+   "ref": "2 Corinthians 4:16"
+  },
+  {
+   "i": 175,
+   "topic": "Identity & Worth",
+   "ref": "1 John 3:1"
+  }
+ ],
+ "modern": [
+  "Auntie Bisi vs. the Devil \u00b7 #12 \u00b7 Delete the App"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Welcome, family. This is Wisdom Reels fo",
+  "Before the reels, the Word itself. Here ",
+  "Quick recap of what we just read, and th",
+  "Here they come. Wisdom Reels, each one t",
+  "And now, a modern-day take.",
+  "Father, You said, I am the Lord which sa",
+  "Pull us away from every false voice and ",
+  "Thank You for the Lamb without blemish w",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter twenty starts with Molech. Anyone who gave a child t",
+  "God also warns against turning to familiar spirits and wizar",
+  "Then He says, Sanctify yourselves therefore, and be ye holy:",
+  "God lists the sins that break a family and the marriage bed ",
+  "Chapter twenty ends with the heart of it: I have severed you",
+  "Chapter twenty-one turns to the priests. They are to be holy",
+  "A priest with a blemish could still eat the bread of his God",
+  "Chapter twenty-two says the holy things must be handled by c",
+  "And it closes, Neither shall ye profane my holy name; but I ",
+  "I have severed you from other people, that ye should be mine",
+  "Ye shall not walk in the manners of the nation, which I cast",
+  "Leviticus twenty starts by protecting children from Molech, ",
+  "The priest with a blemish still ate the bread of his God. He",
+  "I will be hallowed, God says. Here's a reel about prayer tha",
+  "Put difference between clean and unclean, God said. Here's a",
+  "God asked for offerings without blemish, not leftovers. Here",
+  "The freewill offering had to be perfect to be accepted. Here",
+  "Even the priests had to grieve in a holy way. Here's a word ",
+  "Keep my statutes and do them, God said, over and over. Here'",
+  "I am the Lord which hallow you, that brought you out of the ",
+  "The unclean priest waited until evening, washed, and then ca",
+  "Sanctify yourselves, and be ye holy. That includes the body ",
+  "You are not just set apart from something. You are set apart",
+  "God set His face against Molech and every familiar spirit. T",
+  "God guarded the family and the marriage bed with holy lines.",
+  "Hebrews calls Jesus a lamb without blemish and without spot.",
+  "Instead of the medium, go to the Lord. Here's a word about p",
+  "Not the manners of the nations, but the statutes of God. Her",
+  "The priests ate the bread of their God, and God provided for",
+  "God fed even the priest who could not serve at the altar. He",
+  "The priest with a blemish was still fed from God's own table",
+  "Being set apart can feel lonely. Here's a word for the hard ",
+  "As this year closes, God still says, be ye holy. Here's a wo",
+  "You belong to God. Rest in that. Here's a word on peace.",
+  "God wanted clean hands at His holy things. Here's a reel abo",
+  "And for a little laughter, here's Auntie Bisi, showing the d",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
