@@ -1,0 +1,175 @@
+{
+ "date": "2027-01-01",
+ "angle": "night",
+ "name": "Night Prayer & Reading",
+ "book": "Leviticus 23\u201324",
+ "day": 41,
+ "seconds": 7511.743708,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 72.3,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 23\u201324 (KJV)"
+  },
+  {
+   "at": 887.3,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1000.0,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 1513.7,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 1521.7,
+   "what": "The Unseen War \u00b7 Season 2, Episode 6 \u00b7 Holy Rest"
+  },
+  {
+   "at": 1666.1,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 1744.6,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7486.7,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 235,
+   "topic": "Charity",
+   "ref": "Proverbs 3:27"
+  },
+  {
+   "i": 175,
+   "topic": "Identity & Worth",
+   "ref": "1 John 3:1"
+  },
+  {
+   "i": 184,
+   "topic": "Friendship & Community",
+   "ref": "John 15:13"
+  },
+  {
+   "i": 49,
+   "topic": "Strength for Hard Days",
+   "ref": "Proverbs 24:16"
+  },
+  {
+   "i": 180,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 2:6"
+  },
+  {
+   "i": 236,
+   "topic": "Charity",
+   "ref": "1 Peter 4:8"
+  },
+  {
+   "i": 185,
+   "topic": "Friendship & Community",
+   "ref": "Proverbs 17:17"
+  },
+  {
+   "i": 50,
+   "topic": "Strength for Hard Days",
+   "ref": "Psalm 18:2"
+  },
+  {
+   "i": 181,
+   "topic": "Wisdom & Choices",
+   "ref": "Psalm 32:8"
+  },
+  {
+   "i": 237,
+   "topic": "Charity",
+   "ref": "Acts 20:35"
+  },
+  {
+   "i": 51,
+   "topic": "Strength for Hard Days",
+   "ref": "Hebrews 12:1-2"
+  },
+  {
+   "i": 238,
+   "topic": "Charity",
+   "ref": "Isaiah 58:7"
+  },
+  {
+   "i": 189,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 40:29"
+  },
+  {
+   "i": 239,
+   "topic": "Charity",
+   "ref": "Colossians 3:14"
+  },
+  {
+   "i": 190,
+   "topic": "Strength for Hard Days",
+   "ref": "Psalm 42:11"
+  },
+  {
+   "i": 2,
+   "topic": "Gratitude & Joy",
+   "ref": "Psalm 19:1"
+  }
+ ],
+ "modern": [
+  "The Unseen War \u00b7 Season 2, Episode 6 \u00b7 Holy Rest"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Good evening, family, and welcome to Nig",
+  "Let's hear the Word before we rest. Here",
+  "Here's what we just read, before we pray",
+  "Some quiet Wisdom Reels for tonight, tie",
+  "One modern-day story before we pray.",
+  "Father, as the first day of this new yea",
+  "Like the lamp in Your house, burn in us ",
+  "Give us peaceful sleep. In the name of t",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter twenty-three opens with God saying, these are my fea",
+  "First comes the Sabbath: six days of work, and the seventh d",
+  "Then Passover in the first month, and seven days of unleaven",
+  "When they reaped their first harvest, they brought the first",
+  "Fifty days later came the feast we know as Pentecost, with t",
+  "And God added, when you reap, leave the corners of your fiel",
+  "In the seventh month came the blowing of trumpets, then the ",
+  "Then the Feast of Tabernacles: seven days of living in booth",
+  "Chapter twenty-four turns to the tabernacle: pure olive oil ",
+  "Then a man, the son of an Israelite mother and an Egyptian f",
+  "And the chapter closes with one law for everyone: Ye shall h",
+  "Leave the corners of your field for the poor and the strange",
+  "Twelve loaves, one for every tribe, always before the Lord. ",
+  "The whole nation came together for the feasts, as one people",
+  "The Feast of Tabernacles remembered the hard years in the wi",
+  "Firstfruits or leftovers, every harvest was a choice. Here's",
+  "God put caring for the poor right in the middle of His holy ",
+  "One law for the stranger and for one of your own country. He",
+  "The lamp burned from evening until morning, all through the ",
+  "The blasphemer's words in one angry moment changed everythin",
+  "So what does holy rest look like in the unseen? Here's The U",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
