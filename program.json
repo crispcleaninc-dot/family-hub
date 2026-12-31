@@ -1,0 +1,63 @@
+{
+ "lang": "sw",
+ "date": "2027-01-01",
+ "seconds": 7219.068063,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening music (approved song)"
+  },
+  {
+   "at": 35.0,
+   "what": "Welcome"
+  },
+  {
+   "at": 51.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 1514.8,
+   "what": "Recap"
+  },
+  {
+   "at": 1519.8,
+   "what": "Cover to Cover Shorts"
+  },
+  {
+   "at": 1978.7,
+   "what": "Cover to Cover Day 16"
+  },
+  {
+   "at": 2730.9,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 2744.0,
+   "what": "Cover to Cover Day 17"
+  },
+  {
+   "at": 3776.4,
+   "what": "Cover to Cover Day 18"
+  },
+  {
+   "at": 4688.8,
+   "what": "Cover to Cover Day 19"
+  },
+  {
+   "at": 5840.1,
+   "what": "Subscribe break"
+  },
+  {
+   "at": 5853.5,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 5920.7,
+   "what": "Wisdom Reels"
+  },
+  {
+   "at": 7194.0,
+   "what": "Closing"
+  }
+ ]
+}
