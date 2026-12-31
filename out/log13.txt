@@ -1,0 +1,46 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+WARNING:transformers.integrations.sdpa_attention:`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+loaded PerthNet (Implicit) at step 250,000
+b2f999f6bf_0 2.44 75
+b2f999f6bf_1 2.56 103
+72bd090456_0 3.8 139
+72bd090456_1 3.52 171
+05827e9d97_0 0.76 187
+05827e9d97_1 1.52 207
+f9cce32b29_0 7.32 263
+f9cce32b29_1 7.08 318
+2882a0da19_0 8.44 383
+2882a0da19_1 7.92 444
+a17599b1c7_0 3.04 473
+a17599b1c7_1 2.76 501
+d8d08a4d3f_0 4.36 540
+d8d08a4d3f_1 4.44 579
+47636702b0_0 2.16 604
+47636702b0_1 2.52 633
+b4cf994a2e_0 0.96 651
+b4cf994a2e_1 0.84 668
+31b97851a9_0 4.24 709
+31b97851a9_1 4.24 750
+cf3ac13b55_0 4.56 794
+cf3ac13b55_1 4.52 837
+7c8e1871df_0 5.72 888
+7c8e1871df_1 5.76 938
+36ec4d40ce_0 2.44 965
+36ec4d40ce_1 1.8 987
+9580d1607a_0 2.52 1016
+9580d1607a_1 2.12 1041
+bb3f9e44fc_0 2.84 1072
+bb3f9e44fc_1 2.48 1101
+9e1c0cb04c_0 4.32 1142
+9e1c0cb04c_1 3.88 1180
+68e51cfb5d_0 2.16 1207
+68e51cfb5d_1 1.52 1228
+c006494e14_0 0.92 1246
+c006494e14_1 0.92 1263
+fccd8b2bbe_0 3.64 1299
+fccd8b2bbe_1 3.28 1332
