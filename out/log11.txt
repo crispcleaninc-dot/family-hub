@@ -1,0 +1,48 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+WARNING:transformers.integrations.sdpa_attention:`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+loaded PerthNet (Implicit) at step 250,000
+555712b7a5_0 8.44 85
+555712b7a5_1 8.6 122
+7b83b875a3_0 2.64 137
+7b83b875a3_1 2.84 154
+8dc402f6fc_0 4.96 178
+8dc402f6fc_1 4.88 201
+bb6b78e83d_0 5.52 226
+bb6b78e83d_1 5.48 252
+1f631d00f7_0 4.6 275
+1f631d00f7_1 3.96 295
+f6e8f1b31a_0 4.0 316
+f6e8f1b31a_1 3.6 335
+e46472e037_0 5.64 361
+e46472e037_1 4.96 384
+4c61a31dc5_0 2.04 398
+4c61a31dc5_1 2.12 412
+f42a3256e6_0 1.12 423
+f42a3256e6_1 1.32 435
+511a86b1c2_0 2.08 449
+511a86b1c2_1 1.48 461
+0f7064516a_0 4.28 482
+0f7064516a_1 4.64 505
+8a185abcb2_0 2.16 519
+8a185abcb2_1 1.68 532
+48357dc94c_0 2.24 547
+48357dc94c_1 3.32 565
+908853e7c4_0 3.12 582
+908853e7c4_1 3.2 600
+100e8e22b3_0 3.6 619
+100e8e22b3_1 3.28 637
+1c184275ba_0 3.28 654
+1c184275ba_1 3.72 674
+9036a2b466_0 1.56 686
+9036a2b466_1 1.52 698
+af4363c7f3_0 1.2 710
+af4363c7f3_1 1.68 722
+fdf797e355_0 3.32 740
+fdf797e355_1 3.28 758
+bbdb3735f9_0 3.28 776
+bbdb3735f9_1 3.56 794
