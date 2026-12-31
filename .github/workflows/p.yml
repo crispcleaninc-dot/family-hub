@@ -1,0 +1,21 @@
+name: nye-clips
+on: { push: { branches: [nye-clips] } }
+permissions: { contents: write }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { s: [a,b,c,d,e,f,g,h,i,j] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          pip install -q gradio_client pillow; mkdir -p img out
+          EP=nyep SID=${{ matrix.s }} python3 ep/img.py || true
+          cp out/${{ matrix.s }}.webp img/ || true
+          EP=nyep SID=${{ matrix.s }} python3 ep/i2v.py || true
+      - if: always()
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout -q --orphan nye-clips-${{ matrix.s }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -qf origin nye-clips-${{ matrix.s }}
