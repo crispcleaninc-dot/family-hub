@@ -1,0 +1,19 @@
+name: nye-musicb
+on: { push: { branches: [nye-musicb] } }
+permissions: { contents: write }
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy: { fail-fast: false, matrix: { k: [14,15,16,17,18,19,20,21,22,23,24,25] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get install -y -q ffmpeg && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==4.44.2 "numpy<2" scipy soundfile demucs
+      - run: K=${{ matrix.k }} timeout 60m python3 m.py
+      - run: python3 -m demucs --two-stems=vocals -n htdemucs -o sep out/*.wav && python3 -c "import soundfile as s,numpy as n,glob;v=s.read(glob.glob('sep/htdemucs/*/vocals.wav')[0])[0];o=s.read(glob.glob('sep/htdemucs/*/no_vocals.wav')[0])[0];open('out/voc.txt','w').write(str(20*n.log10(n.sqrt((v**2).mean())/n.sqrt((o**2).mean()))))" || true
+      - if: always()
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          mkdir -p out; date > out/done.txt; git checkout -q --orphan nye-musicb-${{ matrix.k }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -qf origin nye-musicb-${{ matrix.k }}
