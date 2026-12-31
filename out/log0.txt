@@ -1,0 +1,58 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+WARNING:transformers.integrations.sdpa_attention:`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+loaded PerthNet (Implicit) at step 250,000
+300ca0a64c_0 4.76 92
+300ca0a64c_1 4.08 138
+363ca11483_0 4.28 186
+363ca11483_1 4.64 235
+a87b05e42d_0 2.96 272
+a87b05e42d_1 3.36 312
+d3b42f91f6_0 3.92 356
+d3b42f91f6_1 3.88 400
+659cf79f24_0 3.88 443
+659cf79f24_1 4.6 493
+9176c218d5_0 4.76 543
+9176c218d5_1 4.88 595
+c9fb6f13ee_0 2.8 631
+c9fb6f13ee_1 3.0 668
+49be82b2bc_0 3.76 711
+49be82b2bc_1 4.4 758
+7cf39a7f50_0 3.52 799
+7cf39a7f50_1 3.92 843
+56a9e4c200_0 2.16 873
+56a9e4c200_1 2.04 903
+76f641274e_0 5.96 962
+76f641274e_1 6.64 1026
+a524afb35e_0 2.16 1057
+a524afb35e_1 2.0 1086
+753f4980e7_0 5.16 1140
+753f4980e7_1 4.08 1185
+6e59b4f283_0 2.16 1215
+6e59b4f283_1 2.44 1248
+5e6dfa75f5_0 3.28 1287
+5e6dfa75f5_1 2.88 1322
+240191161f_0 2.08 1352
+240191161f_1 2.24 1384
+151e44092d_0 4.08 1429
+151e44092d_1 3.16 1468
+516fbf87af_0 4.12 1514
+516fbf87af_1 3.8 1558
+8e755a2951_0 1.6 1585
+8e755a2951_1 1.68 1613
+e1029ee4e1_0 1.48 1639
+e1029ee4e1_1 0.84 1661
+count0 2.12 1692
+count1 1.84 1720
+count2 1.16 1743
+count3 0.56 1763
+count4 0.8 1784
+count5 1.04 1806
+count6 0.72 1826
+count7 0.56 1845
+count8 0.56 1864
+count9 1.36 1889
