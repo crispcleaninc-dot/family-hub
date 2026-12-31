@@ -1,0 +1,38 @@
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+Downloading: "https://github.com/explosion/spacy-pkuseg/releases/download/v0.0.26/spacy_ontonotes.zip" to /home/runner/.pkuseg/spacy_ontonotes.zip
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+The following generation flags are not valid and may be ignored: ['output_attentions']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+WARNING:transformers.generation.configuration_utils:The following generation flags are not valid and may be ignored: ['output_attentions']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+loaded PerthNet (Implicit) at step 250,000
+g00_0 5.96 109
+g00_1 4.52 157
+g01_0 2.88 192
+g01_1 2.56 225
+g02_0 2.92 261
+g02_1 3.28 298
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(True), alignment_repetition=tensor(False), token_repetition=True
+g03_0 2.92 333
+g03_1 2.52 364
+g04_0 3.4 402
+g04_1 3.4 439
+g05_0 2.64 471
+g05_1 2.96 506
+g06_0 1.28 529
+g06_1 1.6 554
+g07_0 2.32 585
+g07_1 2.32 614
+g08_0 7.32 687
+g08_1 2.92 723
+g09_0 4.44 773
+WARNING:chatterbox.models.t3.inference.alignment_stream_analyzer:forcing EOS token, long_tail=tensor(False), alignment_repetition=tensor(False), token_repetition=True
+g09_1 3.76 815
+g10_0 5.24 870
+g10_1 4.24 919
+g11_0 3.16 959
+g11_1 2.04 989
+g12_0 6.32 1054
+g12_1 6.0 1116
+g13_0 2.24 1147
+g13_1 2.56 1181
