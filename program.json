@@ -1,0 +1,182 @@
+{
+ "date": "2027-01-01",
+ "angle": "morning",
+ "name": "Morning Word",
+ "book": "Leviticus 23\u201324",
+ "day": 41,
+ "seconds": 7523.422333,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 73.3,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 23\u201324 (KJV)"
+  },
+  {
+   "at": 890.8,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1006.6,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 1532.9,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 1541.5,
+   "what": "The Unseen War \u00b7 Season 2, Episode 6 \u00b7 Holy Rest"
+  },
+  {
+   "at": 1685.9,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 1756.3,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7498.4,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 3,
+   "topic": "Fresh Start",
+   "ref": "Lamentations 3:22-23"
+  },
+  {
+   "i": 8,
+   "topic": "Rest & Peace",
+   "ref": "Matthew 11:28"
+  },
+  {
+   "i": 224,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:13"
+  },
+  {
+   "i": 39,
+   "topic": "Money & Provision",
+   "ref": "Matthew 6:33"
+  },
+  {
+   "i": 130,
+   "topic": "Prayer",
+   "ref": "Matthew 7:7"
+  },
+  {
+   "i": 114,
+   "topic": "Forgiveness",
+   "ref": "Ephesians 4:32"
+  },
+  {
+   "i": 25,
+   "topic": "Breaking Free",
+   "ref": "Romans 12:2"
+  },
+  {
+   "i": 97,
+   "topic": "Family & Parenting",
+   "ref": "Proverbs 22:6"
+  },
+  {
+   "i": 0,
+   "topic": "Identity & Worth",
+   "ref": "Zephaniah 3:17"
+  },
+  {
+   "i": 4,
+   "topic": "Waiting & Patience",
+   "ref": "Isaiah 40:31"
+  },
+  {
+   "i": 5,
+   "topic": "Friendship & Community",
+   "ref": "Ecclesiastes 4:9-10"
+  },
+  {
+   "i": 1,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 41:10"
+  },
+  {
+   "i": 9,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 3:5-6"
+  },
+  {
+   "i": 36,
+   "topic": "Fresh Start",
+   "ref": "2 Corinthians 5:17"
+  },
+  {
+   "i": 13,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 46:10"
+  },
+  {
+   "i": 225,
+   "topic": "Charity",
+   "ref": "1 Corinthians 13:3"
+  }
+ ],
+ "modern": [
+  "The Unseen War \u00b7 Season 2, Episode 6 \u00b7 Holy Rest"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Good morning, family, and welcome to the",
+  "Let's start the day in the Word. Here is",
+  "That was Leviticus 23\u201324. So what just h",
+  "Now, Wisdom Reels that speak right to to",
+  "Now, the modern-day take on today's read",
+  "Father, thank You for the first morning ",
+  "Let our lamp burn continually today. Fil",
+  "We set this year before You. In the name",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter twenty-three opens with God saying, these are my fea",
+  "First comes the Sabbath: six days of work, and the seventh d",
+  "Then Passover in the first month, and seven days of unleaven",
+  "When they reaped their first harvest, they brought the first",
+  "Fifty days later came the feast we know as Pentecost, with t",
+  "And God added, when you reap, leave the corners of your fiel",
+  "In the seventh month came the blowing of trumpets, then the ",
+  "Then the Feast of Tabernacles: seven days of living in booth",
+  "Chapter twenty-four turns to the tabernacle: pure olive oil ",
+  "Then a man, the son of an Israelite mother and an Egyptian f",
+  "And the chapter closes with one law for everyone: Ye shall h",
+  "God started His people's year with Passover and a fresh star",
+  "The seventh day is the sabbath of rest. Here's a reel about ",
+  "Leave the corners of your field for the poor and the strange",
+  "Firstfruits: God gets the first of the harvest, and He provi",
+  "These are my feasts, God said. They were appointments to mee",
+  "The Day of Atonement was God's appointed day to make His peo",
+  "Passover was the night God broke Egypt's hold on His people.",
+  "They lived in booths so their generations would know what Go",
+  "Twelve loaves, one for every tribe, always before the Lord. ",
+  "They counted fifty days, seven full Sabbaths, from firstfrui",
+  "The whole nation came together for the feasts, as one people",
+  "The Feast of Tabernacles remembered the hard years in the wi",
+  "Firstfruits or leftovers, every harvest was a choice. Here's",
+  "The firstfruits went to God first. Start this year the same ",
+  "God told them, ye shall do no servile work therein. Here's a",
+  "God put caring for the poor right in the middle of His holy ",
+  "So what does holy rest look like in the unseen? Here's The U",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
