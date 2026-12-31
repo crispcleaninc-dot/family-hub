@@ -1,0 +1,44 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+WARNING:transformers.integrations.sdpa_attention:`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+loaded PerthNet (Implicit) at step 250,000
+be33050cba_4 2.56 66
+be33050cba_5 1.88 87
+be33050cba_6 2.4 111
+be33050cba_7 2.68 137
+49752a732b_4 3.04 164
+49752a732b_5 3.04 191
+49752a732b_6 3.36 221
+49752a732b_7 3.44 251
+25f03e028a_4 2.56 275
+25f03e028a_5 2.4 299
+25f03e028a_6 2.24 322
+25f03e028a_7 4.08 356
+fbaad8295e_4 1.64 375
+fbaad8295e_5 1.28 392
+fbaad8295e_6 1.64 411
+fbaad8295e_7 1.32 429
+bfc3c54217_4 1.88 450
+bfc3c54217_5 1.48 468
+bfc3c54217_6 2.08 491
+bfc3c54217_7 1.72 511
+b5bcba049c_4 2.2 534
+b5bcba049c_5 1.84 554
+b5bcba049c_6 2.08 575
+b5bcba049c_7 2.4 599
+cd6d8e7500_4 1.44 617
+cd6d8e7500_5 1.52 636
+cd6d8e7500_6 1.44 654
+cd6d8e7500_7 1.76 675
+fccd8b2bbe_4 3.6 706
+fccd8b2bbe_5 3.72 738
+fccd8b2bbe_6 3.64 769
+fccd8b2bbe_7 3.4 800
+c0b3e7768b_4 1.36 818
+c0b3e7768b_5 1.4 836
+c0b3e7768b_6 1.28 854
+c0b3e7768b_7 1.64 873
