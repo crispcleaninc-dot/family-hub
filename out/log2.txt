@@ -1,0 +1,48 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+WARNING:transformers.integrations.sdpa_attention:`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+loaded PerthNet (Implicit) at step 250,000
+212b4e98e8_0 6.16 104
+212b4e98e8_1 5.92 166
+97220509cc_0 3.44 208
+97220509cc_1 3.8 254
+626dd6e28e_0 3.48 297
+626dd6e28e_1 3.0 336
+f4276eaff7_0 4.6 388
+f4276eaff7_1 4.96 444
+4155a46041_0 2.04 475
+4155a46041_1 1.56 502
+827f9ba97a_0 3.24 542
+827f9ba97a_1 3.28 583
+bb8bdff4fa_0 6.2 647
+bb8bdff4fa_1 5.56 706
+2649524103_0 4.0 752
+2649524103_1 3.88 798
+ea9f4cbc0a_0 2.72 835
+ea9f4cbc0a_1 3.2 876
+3e4974f793_0 2.6 911
+3e4974f793_1 2.88 948
+2dee31e050_0 2.96 986
+2dee31e050_1 2.56 1021
+7d6451b6b6_0 8.16 1099
+7d6451b6b6_1 8.12 1178
+7807d3819b_0 2.48 1212
+7807d3819b_1 2.32 1245
+0c720fe9af_0 3.0 1284
+0c720fe9af_1 2.76 1320
+0a485e6e11_0 3.08 1360
+0a485e6e11_1 2.96 1398
+e0b099b0b1_0 2.16 1431
+e0b099b0b1_1 2.4 1464
+3de716fa86_0 2.64 1501
+3de716fa86_1 3.2 1541
+3945fb7a30_0 3.28 1582
+3945fb7a30_1 2.88 1620
+577f092674_0 1.56 1648
+577f092674_1 1.72 1677
+bc5b290f31_0 1.68 1705
+bc5b290f31_1 1.04 1729
