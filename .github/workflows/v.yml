@@ -4,14 +4,17 @@ permissions: { contents: write }
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 100
+    strategy: { fail-fast: false, matrix: { i: [g,0,1,2,3,4,5,6,7,8,9,10,11,12,13] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip install -q chatterbox-tts
-      - run: python3 cb.py test 2>&1 | grep -v "it/s" | tee log.txt; mkdir -p out; cp log.txt out/
+      - run: |
+          mkdir -p out
+          if [ "${{ matrix.i }}" = g ]; then python3 cb.py greet 2>&1 | grep -v "it/s" | tee log.txt; else python3 cb.py all ${{ matrix.i }} 14 2>&1 | grep -v "it/s" | tee log.txt; fi; cp log.txt out/log${{ matrix.i }}.txt
       - if: always()
         run: |
           git config user.name Claude; git config user.email noreply@anthropic.com
-          git checkout -q --orphan nye-cb-test && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -qf origin nye-cb-test
+          git checkout -q --orphan nye-cb-${{ matrix.i }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -qf origin nye-cb-${{ matrix.i }}
