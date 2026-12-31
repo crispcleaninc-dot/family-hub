@@ -1,0 +1,48 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+WARNING:transformers.integrations.sdpa_attention:`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+loaded PerthNet (Implicit) at step 250,000
+075d361e7c_0 5.32 107
+075d361e7c_1 4.92 168
+e77f4c04ca_0 2.44 206
+e77f4c04ca_1 2.8 247
+7e5ef634bb_0 6.44 320
+7e5ef634bb_1 6.68 396
+0dfe7cee8b_0 6.84 474
+0dfe7cee8b_1 6.0 542
+cd42c3d2fb_0 2.28 579
+cd42c3d2fb_1 1.56 610
+7ba574ee3c_0 2.52 649
+7ba574ee3c_1 2.44 687
+18b4088950_0 5.96 757
+18b4088950_1 6.84 833
+5e81f36121_0 4.16 886
+5e81f36121_1 3.88 937
+c318cd04aa_0 7.64 1023
+c318cd04aa_1 7.64 1109
+f2e4da4eba_0 5.08 1171
+f2e4da4eba_1 5.6 1237
+95100ce0ac_0 2.0 1271
+95100ce0ac_1 1.96 1305
+49d8eba107_0 10.2 1415
+49d8eba107_1 9.52 1519
+6c8a39fc6a_0 1.52 1550
+6c8a39fc6a_1 1.8 1582
+80989ec35d_0 2.84 1625
+80989ec35d_1 2.8 1666
+b67a49e105_0 2.64 1706
+b67a49e105_1 2.56 1745
+472da68ab2_0 2.24 1781
+472da68ab2_1 1.96 1814
+cb01ec5611_0 3.32 1860
+cb01ec5611_1 4.08 1913
+454cb442b0_0 2.8 1954
+454cb442b0_1 2.24 1991
+b51e5bab77_0 0.88 2015
+b51e5bab77_1 1.16 2042
+62af634d55_0 1.08 2069
+62af634d55_1 1.16 2096
