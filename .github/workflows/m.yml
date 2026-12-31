@@ -5,13 +5,13 @@ jobs:
   m:
     runs-on: ubuntu-latest
     timeout-minutes: 110
-    strategy: { fail-fast: false, matrix: { k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19] } }
+    strategy: { fail-fast: false, matrix: { k: [0,1,2,3,4,5,6,7,8,9,11,12,13] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: sudo apt-get install -y -q ffmpeg && pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers==4.44.2 "numpy<2" scipy soundfile demucs
-      - run: K=${{ matrix.k }} timeout 95m python3 m.py
+      - run: K=${{ matrix.k }} timeout 60m python3 m.py
       - run: python3 -m demucs --two-stems=vocals -n htdemucs -o sep out/*.wav && python3 -c "import soundfile as s,numpy as n,glob;v=s.read(glob.glob('sep/htdemucs/*/vocals.wav')[0])[0];o=s.read(glob.glob('sep/htdemucs/*/no_vocals.wav')[0])[0];open('out/voc.txt','w').write(str(20*n.log10(n.sqrt((v**2).mean())/n.sqrt((o**2).mean()))))" || true
       - if: always()
         run: |

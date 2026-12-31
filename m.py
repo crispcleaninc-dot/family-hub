@@ -27,7 +27,7 @@ os.makedirs('out',exist_ok=True); torch.manual_seed(900+k)
 def save(a): wf.write('out/m%02d.wav'%k,sr,(np.clip(a,-1,1)*32767).astype(np.int16))
 a=m.generate(**pr(text=[P],padding=True,return_tensors='pt'),do_sample=True,guidance_scale=3.5,max_new_tokens=1480)[0,0].numpy(); save(a); step=time.time()-t0; print('first',step,flush=True)
 ctx=8*sr
-while time.time()-t0+step*1.3<85*60 and len(a)<sr*118:
+while time.time()-t0+step*1.3<42*60 and len(a)<sr*92:
     i=pr(audio=a[-ctx:],sampling_rate=sr,text=[P],padding=True,return_tensors='pt')
     b=m.generate(**i,do_sample=True,guidance_scale=3.5,max_new_tokens=1080)[0,0].numpy(); new=b[ctx:]
     f=int(.05*sr); r=np.linspace(0,1,f); x=b[ctx-f:ctx]*r+a[-f:]*(1-r); a=np.concatenate([a[:-f],x,new]); save(a); print(len(a)/sr,time.time()-t0,flush=True)
