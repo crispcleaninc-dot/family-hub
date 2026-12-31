@@ -1,0 +1,194 @@
+{
+ "date": "2027-01-01",
+ "angle": "modern",
+ "name": "Modern-Day Take + Reading",
+ "book": "Leviticus 23\u201324",
+ "day": 41,
+ "seconds": 7508.709354,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 73.8,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 23\u201324 (KJV)"
+  },
+  {
+   "at": 889.0,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1002.7,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 1521.4,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 1533.5,
+   "what": "The Unseen War \u00b7 Season 2, Episode 6 \u00b7 Holy Rest"
+  },
+  {
+   "at": 1677.9,
+   "what": "The Broken Hedge \u00b7 Season 2, Episode 6 \u00b7 The Lamp"
+  },
+  {
+   "at": 1768.2,
+   "what": "Auntie Bisi vs. the Devil \u00b7 #13 \u00b7 Leave the Corners"
+  },
+  {
+   "at": 1844.4,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 1921.6,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 7483.7,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 46,
+   "topic": "Strength for Hard Days",
+   "ref": "2 Corinthians 4:8-9"
+  },
+  {
+   "i": 231,
+   "topic": "Charity",
+   "ref": "James 2:15-16"
+  },
+  {
+   "i": 90,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 22:7"
+  },
+  {
+   "i": 164,
+   "topic": "Prayer",
+   "ref": "Luke 18:1"
+  },
+  {
+   "i": 147,
+   "topic": "Forgiveness",
+   "ref": "Mark 11:25"
+  },
+  {
+   "i": 113,
+   "topic": "Breaking Free",
+   "ref": "2 Timothy 2:22"
+  },
+  {
+   "i": 160,
+   "topic": "Family & Parenting",
+   "ref": "Psalm 68:6"
+  },
+  {
+   "i": 62,
+   "topic": "Identity & Worth",
+   "ref": "Isaiah 43:1"
+  },
+  {
+   "i": 78,
+   "topic": "Waiting & Patience",
+   "ref": "1 Corinthians 3:6"
+  },
+  {
+   "i": 105,
+   "topic": "Friendship & Community",
+   "ref": "Proverbs 18:24"
+  },
+  {
+   "i": 123,
+   "topic": "Wisdom & Choices",
+   "ref": "Psalm 119:105"
+  },
+  {
+   "i": 47,
+   "topic": "Strength for Hard Days",
+   "ref": "2 Corinthians 12:9"
+  },
+  {
+   "i": 232,
+   "topic": "Charity",
+   "ref": "Matthew 25:40"
+  },
+  {
+   "i": 170,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 3:9-10"
+  },
+  {
+   "i": 165,
+   "topic": "Prayer",
+   "ref": "Psalm 145:18"
+  },
+  {
+   "i": 148,
+   "topic": "Forgiveness",
+   "ref": "Micah 7:19"
+  }
+ ],
+ "modern": [
+  "The Unseen War \u00b7 Season 2, Episode 6 \u00b7 Holy Rest",
+  "The Broken Hedge \u00b7 Season 2, Episode 6 \u00b7 The Lamp",
+  "Auntie Bisi vs. the Devil \u00b7 #13 \u00b7 Leave the Corners"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Welcome to the Modern-Day Take on Commun",
+  "Here's the Word first, the way it was wr",
+  "Before the modern-day take, here's what ",
+  "A few Wisdom Reels for today's reading, ",
+  "Here it is, the modern-day take. Three s",
+  "Father, You put Your feasts on the calen",
+  "Christ our passover was sacrificed for u",
+  "Keep our lamp burning, and keep Your nam",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter twenty-three opens with God saying, these are my fea",
+  "First comes the Sabbath: six days of work, and the seventh d",
+  "Then Passover in the first month, and seven days of unleaven",
+  "When they reaped their first harvest, they brought the first",
+  "Fifty days later came the feast we know as Pentecost, with t",
+  "And God added, when you reap, leave the corners of your fiel",
+  "In the seventh month came the blowing of trumpets, then the ",
+  "Then the Feast of Tabernacles: seven days of living in booth",
+  "Chapter twenty-four turns to the tabernacle: pure olive oil ",
+  "Then a man, the son of an Israelite mother and an Egyptian f",
+  "And the chapter closes with one law for everyone: Ye shall h",
+  "The Feast of Tabernacles remembered the hard years in the wi",
+  "Leave the corners of your field for the poor and the strange",
+  "Firstfruits: God gets the first of the harvest, and He provi",
+  "These are my feasts, God said. They were appointments to mee",
+  "The Day of Atonement was God's appointed day to make His peo",
+  "Passover was the night God broke Egypt's hold on His people.",
+  "They lived in booths so their generations would know what Go",
+  "Twelve loaves, one for every tribe, always before the Lord. ",
+  "They counted fifty days, seven full Sabbaths, from firstfrui",
+  "The whole nation came together for the feasts, as one people",
+  "Firstfruits or leftovers, every harvest was a choice. Here's",
+  "The lamp burned from evening until morning, all through the ",
+  "God put caring for the poor right in the middle of His holy ",
+  "Twelve loaves always on God's table. Here's a reel about pro",
+  "Let the lamp burn continually. Here's a word about praying w",
+  "Christ our passover is sacrificed for us. Here's a word on f",
+  "So what does holy rest look like in the unseen? Here's The U",
+  "God said, let the lamp burn continually. Here's The Broken H",
+  "And for a little laughter, here's Auntie Bisi, reminding the",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
