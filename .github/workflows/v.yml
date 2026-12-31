@@ -1,0 +1,23 @@
+name: nye-voice2
+on: { push: { branches: [nye-voice2] } }
+permissions: { contents: write }
+jobs:
+  vc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { i: [0,1,2,3,4,5] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.10' }
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -y -q ffmpeg libsndfile1; pip install -q edge-tts; python src.py ${{ matrix.i }} 6
+          git clone -q --depth 1 https://github.com/Plachtaa/seed-vc /tmp/sv; cd /tmp/sv
+          pip install -q torch==2.4.0 torchaudio==2.4.0 torchvision==0.19.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -viE '^(--|torch|torchvision|torchaudio|gradio|sounddevice|FreeSimpleGUI|triton)' requirements.txt > r.txt; pip install -q -r r.txt || true
+          mkdir -p /tmp/o; python inference.py --source $GITHUB_WORKSPACE/src.wav --target $GITHUB_WORKSPACE/her.wav --output /tmp/o --diffusion-steps 30 --length-adjust 1.0 --inference-cfg-rate 0.7 --f0-condition False --fp16 False > $GITHUB_WORKSPACE/out/vc/log${{ matrix.i }}.txt 2>&1 || true
+          cp /tmp/o/*.wav $GITHUB_WORKSPACE/out/vc/vc${{ matrix.i }}.wav
+      - if: always()
+        run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          mkdir -p out; date > out/done.txt; git checkout -q --orphan nye-voice2-v${{ matrix.i }} && git rm -rfq --cached . && git add -f out && git commit -qm o && git push -qf origin nye-voice2-v${{ matrix.i }}
