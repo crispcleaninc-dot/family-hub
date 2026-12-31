@@ -1,0 +1,312 @@
+{
+ "date": "2027-01-01",
+ "angle": "reels",
+ "name": "Wisdom Reels for Today's Reading",
+ "book": "Leviticus 23\u201324",
+ "day": 41,
+ "seconds": 8111.917354,
+ "chapters": [
+  {
+   "at": 0,
+   "what": "Opening"
+  },
+  {
+   "at": 20.0,
+   "what": "Part 1 \u00b7 Welcome \u00b7 where we are in the Bible"
+  },
+  {
+   "at": 75.2,
+   "what": "Part 2 \u00b7 Today's Reading \u00b7 Leviticus 23\u201324 (KJV)"
+  },
+  {
+   "at": 890.2,
+   "what": "Part 3 \u00b7 What just happened"
+  },
+  {
+   "at": 1003.7,
+   "what": "Part 4 \u00b7 Wisdom Reels for today's reading"
+  },
+  {
+   "at": 2214.6,
+   "what": "Part 5 \u00b7 The modern-day take"
+  },
+  {
+   "at": 2222.0,
+   "what": "Auntie Bisi vs. the Devil \u00b7 #13 \u00b7 Leave the Corners"
+  },
+  {
+   "at": 2298.2,
+   "what": "Part 6 \u00b7 Reflect, pray and respond"
+  },
+  {
+   "at": 2374.8,
+   "what": "Part 7 \u00b7 Today's key verses with gospel music"
+  },
+  {
+   "at": 8086.9,
+   "what": "Closing"
+  }
+ ],
+ "reels": [
+  {
+   "i": 67,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 116:7"
+  },
+  {
+   "i": 73,
+   "topic": "Fresh Start",
+   "ref": "Philippians 1:6"
+  },
+  {
+   "i": 228,
+   "topic": "Charity",
+   "ref": "2 Corinthians 9:7"
+  },
+  {
+   "i": 87,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 13:11"
+  },
+  {
+   "i": 134,
+   "topic": "Prayer",
+   "ref": "Matthew 6:6"
+  },
+  {
+   "i": 117,
+   "topic": "Forgiveness",
+   "ref": "Matthew 5:44"
+  },
+  {
+   "i": 110,
+   "topic": "Breaking Free",
+   "ref": "James 4:7"
+  },
+  {
+   "i": 100,
+   "topic": "Family & Parenting",
+   "ref": "Joshua 24:15"
+  },
+  {
+   "i": 59,
+   "topic": "Identity & Worth",
+   "ref": "Jeremiah 1:5"
+  },
+  {
+   "i": 75,
+   "topic": "Waiting & Patience",
+   "ref": "Psalm 27:14"
+  },
+  {
+   "i": 38,
+   "topic": "Friendship & Community",
+   "ref": "John 13:35"
+  },
+  {
+   "i": 18,
+   "topic": "Strength for Hard Days",
+   "ref": "Isaiah 43:2"
+  },
+  {
+   "i": 120,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 15:22"
+  },
+  {
+   "i": 68,
+   "topic": "Rest & Peace",
+   "ref": "Isaiah 30:15"
+  },
+  {
+   "i": 166,
+   "topic": "Fresh Start",
+   "ref": "Psalm 51:10"
+  },
+  {
+   "i": 229,
+   "topic": "Charity",
+   "ref": "Proverbs 19:17"
+  },
+  {
+   "i": 88,
+   "topic": "Money & Provision",
+   "ref": "Proverbs 11:25"
+  },
+  {
+   "i": 135,
+   "topic": "Prayer",
+   "ref": "James 5:16"
+  },
+  {
+   "i": 118,
+   "topic": "Forgiveness",
+   "ref": "Isaiah 43:25"
+  },
+  {
+   "i": 111,
+   "topic": "Breaking Free",
+   "ref": "1 John 1:9"
+  },
+  {
+   "i": 101,
+   "topic": "Family & Parenting",
+   "ref": "Exodus 20:12"
+  },
+  {
+   "i": 60,
+   "topic": "Identity & Worth",
+   "ref": "Ephesians 2:10"
+  },
+  {
+   "i": 76,
+   "topic": "Waiting & Patience",
+   "ref": "Ecclesiastes 3:11"
+  },
+  {
+   "i": 103,
+   "topic": "Friendship & Community",
+   "ref": "Proverbs 27:17"
+  },
+  {
+   "i": 26,
+   "topic": "Strength for Hard Days",
+   "ref": "Philippians 4:13"
+  },
+  {
+   "i": 121,
+   "topic": "Wisdom & Choices",
+   "ref": "Proverbs 13:20"
+  },
+  {
+   "i": 178,
+   "topic": "Rest & Peace",
+   "ref": "Exodus 33:14"
+  },
+  {
+   "i": 167,
+   "topic": "Fresh Start",
+   "ref": "Joel 2:25"
+  },
+  {
+   "i": 230,
+   "topic": "Charity",
+   "ref": "1 John 3:18"
+  },
+  {
+   "i": 89,
+   "topic": "Money & Provision",
+   "ref": "Hebrews 13:5"
+  },
+  {
+   "i": 163,
+   "topic": "Prayer",
+   "ref": "Psalm 5:3"
+  },
+  {
+   "i": 146,
+   "topic": "Forgiveness",
+   "ref": "Colossians 3:13"
+  },
+  {
+   "i": 112,
+   "topic": "Breaking Free",
+   "ref": "Galatians 5:1"
+  },
+  {
+   "i": 102,
+   "topic": "Family & Parenting",
+   "ref": "Deuteronomy 6:7"
+  },
+  {
+   "i": 61,
+   "topic": "Identity & Worth",
+   "ref": "Romans 5:8"
+  },
+  {
+   "i": 77,
+   "topic": "Waiting & Patience",
+   "ref": "2 Peter 3:9"
+  },
+  {
+   "i": 104,
+   "topic": "Friendship & Community",
+   "ref": "Galatians 6:2"
+  },
+  {
+   "i": 27,
+   "topic": "Strength for Hard Days",
+   "ref": "Psalm 121:1-2"
+  },
+  {
+   "i": 122,
+   "topic": "Wisdom & Choices",
+   "ref": "James 1:19"
+  },
+  {
+   "i": 179,
+   "topic": "Rest & Peace",
+   "ref": "Psalm 91:1"
+  }
+ ],
+ "modern": [
+  "Auntie Bisi vs. the Devil \u00b7 #13 \u00b7 Leave the Corners"
+ ],
+ "music": [
+  "flute-drum-birds-wind.mp3",
+  "hand-drum-birds-wind.mp3"
+ ],
+ "her_voice": [
+  "Welcome, family. This is Wisdom Reels fo",
+  "Before the reels, the Word itself. Here ",
+  "Quick recap of what we just read, and th",
+  "Here they come. Wisdom Reels, each one t",
+  "And now, a modern-day take.",
+  "Father, You put Your feasts on the calen",
+  "Christ our passover was sacrificed for u",
+  "Keep our lamp burning, and keep Your nam",
+  "If this blessed you, type Received in th",
+  "Thank you for reading with us. Stay a wh"
+ ],
+ "voice_fallback": [
+  "Chapter twenty-three opens with God saying, these are my fea",
+  "First comes the Sabbath: six days of work, and the seventh d",
+  "Then Passover in the first month, and seven days of unleaven",
+  "When they reaped their first harvest, they brought the first",
+  "Fifty days later came the feast we know as Pentecost, with t",
+  "And God added, when you reap, leave the corners of your fiel",
+  "In the seventh month came the blowing of trumpets, then the ",
+  "Then the Feast of Tabernacles: seven days of living in booth",
+  "Chapter twenty-four turns to the tabernacle: pure olive oil ",
+  "Then a man, the son of an Israelite mother and an Egyptian f",
+  "And the chapter closes with one law for everyone: Ye shall h",
+  "The seventh day is the sabbath of rest. Here's a reel about ",
+  "God started His people's year with Passover and a fresh star",
+  "Leave the corners of your field for the poor and the strange",
+  "Firstfruits: God gets the first of the harvest, and He provi",
+  "These are my feasts, God said. They were appointments to mee",
+  "The Day of Atonement was God's appointed day to make His peo",
+  "Passover was the night God broke Egypt's hold on His people.",
+  "They lived in booths so their generations would know what Go",
+  "Twelve loaves, one for every tribe, always before the Lord. ",
+  "They counted fifty days, seven full Sabbaths, from firstfrui",
+  "The whole nation came together for the feasts, as one people",
+  "The Feast of Tabernacles remembered the hard years in the wi",
+  "Firstfruits or leftovers, every harvest was a choice. Here's",
+  "God told them, ye shall do no servile work therein. Here's a",
+  "The firstfruits went to God first. Start this year the same ",
+  "God put caring for the poor right in the middle of His holy ",
+  "Twelve loaves always on God's table. Here's a reel about pro",
+  "Let the lamp burn continually. Here's a word about praying w",
+  "Christ our passover is sacrificed for us. Here's a word on f",
+  "Purge out the old leaven, Paul said. This reel is about gett",
+  "The feasts were family times, in all your dwellings. Here's ",
+  "One law for the stranger and the native born. In God's house",
+  "When the blasphemer was put in ward, Israel waited until the",
+  "One law for the stranger and for one of your own country. He",
+  "The lamp burned from evening until morning, all through the ",
+  "The blasphemer's words in one angry moment changed everythin",
+  "And for a little laughter, here's Auntie Bisi, reminding the",
+  "Let's stop and think about it. Here are a few questions to s"
+ ]
+}
