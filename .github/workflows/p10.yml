@@ -1,0 +1,23 @@
+name: nye-p10
+on: { push: { branches: [nye-p10] } }
+permissions: { contents: write, actions: read }
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { k: ['10','11'] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: S2, merge-multiple: true, run-id: 53079956111, github-token: "${{ github.token }}" }
+      - run: |
+          which ffmpeg || { sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; } >/dev/null
+          for z in $(seq 60); do git clone -q --depth 1 -b nye-au2 https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} au && break; rm -rf au; sleep 8; done
+          cat au/au.* > a.m4a; N=$(python3 -c "import json;print(len(json.load(open('plan.json'))['V'])-1)")
+          for i in $(seq -f %03g 0 $N); do [ -f S2/$i.mp4 ] || { echo miss $i; exit 1; }; echo "file 'S2/$i.mp4'"; done > l.txt
+          ffmpeg -y -v error -f concat -safe 0 -i l.txt -i a.m4a -map 0:v -map 1:a -c copy -fflags +bitexact -movflags +faststart party.mp4
+          mkdir o; split -n 20 -d party.mp4 /tmp/party.; sha256sum party.mp4 | tee o/info.txt; stat -c %s party.mp4 >> o/info.txt; ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 party.mp4 >> o/info.txt
+          cp /tmp/party.${{ matrix.k }} o/
+          if [ "${{ matrix.k }}" = 00 ]; then for t in 20 60 900 2000 3475 3481 5000 7081 9000 10800; do ffmpeg -y -v error -ss $t -i party.mp4 -frames:v 1 -vf scale=420:-1 o/f$(printf %05d $t).jpg; done; fi
+          cd o; git init -q -b nye-pq-${{ matrix.k }} .; git config user.name Claude; git config user.email noreply@anthropic.com; git config http.postBuffer 200000000
+          git add -A; git commit -qm part; for z in 1 2 3; do git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} nye-pq-${{ matrix.k }} && break; sleep 5; done
