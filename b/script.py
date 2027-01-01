@@ -1,0 +1,195 @@
+# Fresh Anointing Party: every spoken line. Program second 0 = 11:02:00 PM Eastern.
+# seg: (id, start_second, title, [items]); item = ('s', text) spoken | ('v', text, ref) verse | ('w', secs, text) wait with text on screen
+ET,CT,MT=3480,7080,10680
+P=lambda m,s=0:m*60+s
+CL="In the name of the Father, thank You, Father, in advance. It's already done."
+SEG=[
+('open',0,'Welcome',[
+ ('s',"It's New Year's Eve! And this is the Fresh Anointing Party!"),
+ ('s',"If you're in Puerto Rico, the Dominican Republic, Trinidad, or Barbados, it's already twenty twenty-seven where you are. Happy New Year!"),
+ ('s',"Nairobi, Lagos, London, you beat all of us to it. Happy New Year to you too!"),
+ ('s',"So turn it up! Way up! Get everybody in the room, and let's go!"),
+ ('v',"This is the day which the Lord hath made; we will rejoice and be glad in it.","Psalm 118:24"),
+ ('s',"We've got music. We've got games. We've got prayers you can take home and use every single day."),
+ ('s',"And we're not counting down once. We're doing it three times! Eastern! Central! And Mountain!"),
+ ('s',"Where you watching from? Drop your city in the comments. Let's go!")]),
+('oil',P(8),'What Is Fresh Oil?',[
+ ('s',"David was the youngest. He was out back with the sheep. They forgot to even invite him in!"),
+ ('s',"But the oil came looking for him anyway."),
+ ('v',"Then Samuel took the horn of oil, and anointed him in the midst of his brethren: and the Spirit of the Lord came upon David from that day forward.","1 Samuel 16:13"),
+ ('s',"Did you catch that? From that day forward! Not one night. From that day forward!"),
+ ('v',"I shall be anointed with fresh oil.","Psalm 92:10"),
+ ('s',"Fresh! Not last year's oil. You're walking into this year brand new!"),
+ ('s',"Type the word fresh if you're ready for it!")]),
+('g1',P(14),'Finish the Verse',[
+ ('s',"It's game time! This one is called Finish the Verse."),
+ ('s',"I start it. You finish it. Say it loud before the clock runs out! Ready? Go!"),
+ ('s',"Number one. The Lord is my shepherd."),('w',7,"The Lord is my shepherd; ..."),('s',"I shall not want! Psalm twenty-three."),
+ ('s',"Number two. I can do all things."),('w',7,"I can do all things ..."),('s',"Through Christ which strengtheneth me! Philippians four, thirteen."),
+ ('s',"Number three. Make a joyful noise."),('w',7,"Make a joyful noise ..."),('s',"Unto the Lord, all ye lands! Psalm one hundred."),
+ ('s',"Number four. The joy of the Lord."),('w',7,"The joy of the Lord ..."),('s',"Is your strength! Nehemiah eight, ten."),
+ ('s',"Last one, and it's for tonight. Weeping may endure for a night."),('w',8,"Weeping may endure for a night, ..."),('s',"But joy cometh in the morning! Psalm thirty, verse five."),
+ ('s',"How many did you get? Drop your score in the comments!")]),
+('p1',P(23),'Pray It Yourself: Thank, Ask, Go',[
+ ('s',"Okay, quick! I've got something for you, and you get to keep it."),
+ ('s',"If you can talk, you can pray. It's that easy."),
+ ('s',"Here's one with three parts. Thank. Ask. Go."),
+ ('s',"Part one. Thank. Say, Thank You, Father, for. Then name one good thing. Go ahead, say yours."),('w',12,"Thank You, Father, for ______."),
+ ('s',"Part two. Ask. Say, Father, help me with. And name one thing. Just one."),('w',12,"Father, help me with ______."),
+ ('s',"Part three. Go. Say, Today, I will. And name one thing you'll do."),('w',12,"Today, I will ______."),
+ ('s',"That's it! You just prayed! Thank, ask, go!"),
+ ('s',"It takes one minute. You can do it in the car, at the sink, or before your feet hit the floor."),
+ ('s',"And here's how I like to close mine. "+CL)]),
+('g2',P(33),'Who Am I?',[
+ ('s',"Round two! This game is called, Who Am I?"),
+ ('s',"I give you the clue. You give me the name. Fastest one in the comments wins!"),
+ ('s',"I built a very big boat, and there was no water in sight. Who am I?"),('w',7,"I built a very big boat, and there was no water in sight."),('s',"It's Noah! Noah built it!"),
+ ('s',"I danced before the Lord with all my might. Who am I?"),('w',7,"I danced before the Lord with all my might."),('s',"David! And we're dancing tonight, too!"),
+ ('s',"I hid the spies on my roof, and a red cord saved my family. Who am I?"),('w',7,"I hid the spies on my roof. A scarlet cord saved my family."),('s',"It's Rahab! She saved her family!"),
+ ('s',"I prayed at midnight, and I sang, and the jail doors flew open. There were two of us. Who are we?"),('w',8,"We prayed and sang at midnight, and the prison doors opened."),('s',"Paul and Silas! That was the first midnight praise party!"),
+ ('s',"I climbed a tree just to see Jesus. Who am I?"),('w',7,"I climbed up into a sycomore tree to see Jesus."),('s',"Zacchaeus! And Jesus went home with him that same day.")]),
+('word',P(43),'One Word for 2027',[
+ ('s',"Time to pick your word! One word for all of twenty twenty-seven."),
+ ('s',"They're about to fly across the screen. When one jumps out at you, that's yours!"),
+ ('s',"Grab a screenshot, and put your word in the comments!"),
+ ('s',"Joy. Peace. Bold. Healed. Open doors. Overflow. You pick!"),
+ ('v',"Behold, I will do a new thing; now it shall spring forth; shall ye not know it?","Isaiah 43:19")]),
+('oil2',P(50),'Bring Your Oil',[
+ ('s',"Who brought their oil? Go get it! Olive oil from the kitchen is just fine. No oil? You're still in this!"),
+ ('s',"Pray this one over yourself. I say it, you say it. Loud!"),
+ ('s',"Father, thank You for fresh oil."),('w',5,"Father, thank You for fresh oil."),
+ ('s',"Thank You for a fresh mind."),('w',4,"Thank You for a fresh mind."),
+ ('s',"Thank You for fresh strength."),('w',4,"Thank You for fresh strength."),
+ ('s',"Thank You for joy in my house."),('w',4,"Thank You for joy in my house."),
+ ('s',CL),
+ ('s',"Eastern time, you are minutes away! Go get everybody! Go, go, go!")]),
+('m1',ET-75,'Midnight Eastern',[
+ ('s',"Eastern time, this is it! Detroit, New York, Atlanta, Toronto, Jamaica, Haiti, the Bahamas, everybody up on your feet!"),
+ ('s',"Get your phones up! Get your hands up! And count it down with me!")]),
+('n1',ET,'Happy New Year!',[
+ ('s',"Happy New Year! Happy New Year! It's twenty twenty-seven!"),
+ ('v',"The Lord bless thee, and keep thee: The Lord make his face shine upon thee, and be gracious unto thee: The Lord lift up his countenance upon thee, and give thee peace.","Numbers 6:24-26"),
+ ('s',"Received! Say it! Received! Now dance your way into it!")]),
+('w2',ET+P(6),'Hour Two: Hello, Central!',[
+ ('s',"You thought we were done? Oh, no! Hour two! Let's go!"),
+ ('s',"Central time, you're next! Chicago, Houston, New Orleans, Memphis, Dallas, Mexico City, let me see you in the comments."),
+ ('s',"Just got here? You're right on time. We're about to do it all over again!"),
+ ('v',"Thou crownest the year with thy goodness; and thy paths drop fatness.","Psalm 65:11"),
+ ('s',"So put your crown on, and turn the music up!")]),
+('thx',ET+P(13),'Three Good Things',[
+ ('s',"Put three fingers up! Three good things from last year. Go!"),
+ ('s',"One. Somebody who made you laugh."),('w',7,"1. Somebody who made you laugh"),
+ ('s',"Two. Something you thought you wouldn't get through, and you got through it."),('w',8,"2. Something you got through"),
+ ('s',"Three. One thing you learned."),('w',7,"3. One thing you learned"),
+ ('v',"The Lord hath done great things for us; whereof we are glad.","Psalm 126:3"),
+ ('s',"Look at that! God was good to you!")]),
+('g3',ET+P(21),'True or False: Bible Edition',[
+ ('s',"Game time again! True or false. Bible edition."),
+ ('s',"Hands up for true! Hands down for false! Here we go!"),
+ ('s',"True or false. The Bible says Eve ate an apple."),('w',6,"The Bible says Eve ate an apple."),('s',"False! It only says fruit. Go read Genesis three."),
+ ('s',"True or false. A donkey talked in the Bible."),('w',6,"A donkey talked in the Bible."),('s',"True! Numbers, chapter twenty-two!"),
+ ('s',"True or false. The Bible says three wise men came to see Jesus."),('w',6,"The Bible says three wise men came to see Jesus."),('s',"False! It names three gifts. It never says how many wise men. Matthew two."),
+ ('s',"True or false. Jesus's first miracle was at a party."),('w',6,"Jesus's first miracle was at a party."),('s',"True! A wedding in Cana. John, chapter two. Jesus showed up to the celebration!"),
+ ('s',"True or false. The shortest verse in the King James Bible is, Jesus wept."),('w',6,"The shortest verse in the King James Bible is \"Jesus wept.\""),('s',"True! John eleven, thirty-five. How did you do? Tell me your score.")]),
+('p2',ET+P(31),'Pocket Prayers',[
+ ('s',"Pocket prayers! One breath each. That's all it takes."),
+ ('s',"Grab the one you need, and keep it. Say it with me!"),
+ ('s',"For the morning. Father, thank You for waking me up. Walk with me today."),('w',7,"MORNING: Father, thank You for waking me up. Walk with me today."),
+ ('s',"For your money. Father, teach me to use well what You put in my hands."),('w',7,"MONEY: Father, teach me to use well what You put in my hands."),
+ ('s',"For your family. Father, cover my house with peace, and let love be loud in here."),('w',7,"FAMILY: Father, cover my house with peace. Let love be loud in here."),
+ ('s',"For your body. Father, thank You for strength. Help me take care of what You made."),('w',7,"BODY: Father, thank You for strength. Help me take care of what You made."),
+ ('s',"For when you're worried. Father, this one is Yours. I'm giving it to You."),('w',7,"WORRY: Father, this one is Yours. I'm giving it to You."),
+ ('s',"Screenshot your favorite. That's your prayer. Nobody has to pray it for you."),
+ ('v',"Rejoice in the Lord alway: and again I say, Rejoice.","Philippians 4:4")]),
+('g4',ET+P(41),'Party Challenge',[
+ ('s',"Alright, party challenge! You've got thirty seconds for each one."),
+ ('s',"Challenge one. Text somebody right now, and write, God was good to us."),('w',30,"Text somebody: \"God was good to us.\""),
+ ('s',"Challenge two! Everybody up! Show me your best praise dance!"),('w',30,"Your best praise dance. Go!"),
+ ('s',"Challenge three. Tell somebody in the room one thing you love about them."),('w',30,"Tell somebody one thing you love about them."),
+ ('s',"By yourself tonight? Say it to the mirror! I mean it!"),
+ ('s',"Now that's a party!")]),
+('dec',ET+P(50),'Say It With Me',[
+ ('s',"Let's talk to this new year! Say it after me, and say it loud!"),
+ ('s',"This year, I have peace."),('w',4,"This year, I have peace."),
+ ('s',"This year, I have joy."),('w',4,"This year, I have joy."),
+ ('s',"This year, I finish what I start."),('w',4,"This year, I finish what I start."),
+ ('s',"This year, I am not alone."),('w',4,"This year, I am not alone."),
+ ('s',"This year, I walk in fresh oil."),('w',4,"This year, I walk in fresh oil."),
+ ('s',CL),
+ ('s',"Central time, get ready. Your midnight is coming up!")]),
+('m2',CT-75,'Midnight Central',[
+ ('s',"Central time, it's your turn! Chicago, Houston, New Orleans, Memphis, Saint Louis, Mexico City, Belize, Guatemala, on your feet!"),
+ ('s',"Eastern, don't you sit down. Help them count!")]),
+('n2',CT,'Happy New Year, Central!',[
+ ('s',"Happy New Year, Central time! Welcome to twenty twenty-seven!"),
+ ('v',"Now the God of hope fill you with all joy and peace in believing, that ye may abound in hope, through the power of the Holy Ghost.","Romans 15:13"),
+ ('s',"Received! Type it, shout it, and dance!")]),
+('w3',CT+P(6),'Hour Three: Hello, Mountain!',[
+ ('s',"Hour three! Who is still up? Make some noise!"),
+ ('s',"Mountain time, you're next. Denver, Phoenix, Albuquerque, Salt Lake City, El Paso, Calgary. Say hello in the comments."),
+ ('s',"West Coast, stay right there. I've got a countdown with your name on it!"),
+ ('v',"Thou wilt shew me the path of life: in thy presence is fulness of joy; at thy right hand there are pleasures for evermore.","Psalm 16:11")]),
+('g5',CT+P(14),'Picture This',[
+ ('s',"New game! I'll show you three pictures. You name the Bible story."),
+ ('s',"Picture number one. What story is this?"),('w',9,"PIC:whale"),('s',"Jonah! Three days in the great fish."),
+ ('s',"Picture number two. What story is this?"),('w',9,"PIC:lion"),('s',"Daniel in the lions' den!"),
+ ('s',"Picture number three. What story is this?"),('w',9,"PIC:sling"),('s',"David and Goliath! One stone."),
+ ('s',"Picture number four. What story is this?"),('w',9,"PIC:bread"),('s',"Five loaves and two fish. Everybody ate, and they had baskets left over."),
+ ('s',"And here's the last one."),('w',9,"PIC:tomb"),('s',"The empty tomb! He is risen. That's why we can celebrate anything at all.")]),
+('p3',CT+P(24),'Pray a Psalm',[
+ ('s',"Want the easiest prayer ever? Let the Bible give you the words!"),
+ ('s',"Psalm twenty-three. Watch it turn into yours. Say it after me!"),
+ ('s',"Lord, You are my shepherd. I have what I need."),('w',6,"Lord, You are my shepherd. I have what I need."),
+ ('s',"You lead me beside still waters. Thank You for rest."),('w',6,"You lead me beside still waters. Thank You for rest."),
+ ('s',"You restore my soul."),('w',5,"You restore my soul."),
+ ('s',"You anoint my head with oil. My cup runs over."),('w',6,"You anoint my head with oil. My cup runs over."),
+ ('s',"Goodness and mercy are following me, all the days of my life."),('w',6,"Goodness and mercy are following me all the days of my life."),
+ ('s',"You can do that with any Psalm. Read a line, and say it back like it's yours. Because it is!"),
+ ('s',CL)]),
+('g6',CT+P(34),'Finish the Verse, Round Two',[
+ ('s',"Finish the Verse, round two! These are harder, so they count double!"),
+ ('s',"Trust in the Lord with all thine heart."),('w',8,"Trust in the Lord with all thine heart; ..."),('s',"And lean not unto thine own understanding! Proverbs three, five."),
+ ('s',"They that wait upon the Lord."),('w',8,"They that wait upon the Lord ..."),('s',"Shall renew their strength! Isaiah forty, thirty-one."),
+ ('s',"Let every thing that hath breath."),('w',8,"Let every thing that hath breath ..."),('s',"Praise the Lord! Psalm one hundred fifty."),
+ ('s',"Old things are passed away."),('w',8,"Old things are passed away; ..."),('s',"Behold, all things are become new! Second Corinthians five, seventeen."),
+ ('s',"If you got all four, you are the champion of the Fresh Anointing Party!")]),
+('plan',CT+P(43),'Your First Seven Days',[
+ ('s',"Now let's keep this fire going. Your first seven days. Easy!"),
+ ('s',"One minute of prayer. Thank, ask, go."),
+ ('s',"One chapter of the Bible. Read it, or press play and let it read to you."),
+ ('s',"One kind thing for one person."),
+ ('s',"One minute. One chapter. One kind thing. That's it!"),
+ ('s',"We read the Bible together every day in Faith and Findings Forum, and in the Community Covenant app. Jump right in with today's reading!"),
+ ('s',"Who's doing the seven days with me? Type, I'm in!")]),
+('joy',CT+P(51),'One Last Dance',[
+ ('v',"The Lord thy God in the midst of thee is mighty; he will save, he will rejoice over thee with joy; he will rest in his love, he will joy over thee with singing.","Zephaniah 3:17"),
+ ('s',"God sings over you! So come on, let's make some noise!"),
+ ('s',"Mountain time, a few more minutes! Everybody else, one last dance!")]),
+('m3',MT-75,'Midnight Mountain',[
+ ('s',"Mountain time, here we go! Denver, Phoenix, Santa Fe, Salt Lake City, El Paso, Calgary, Edmonton, stand up!"),
+ ('s',"Everybody, one more time. Count it with me!")]),
+('n3',MT,'Happy New Year, Mountain!',[
+ ('s',"Happy New Year, Mountain time! We made it! All of us!"),
+ ('v',"Arise, shine; for thy light is come, and the glory of the Lord is risen upon thee.","Isaiah 60:1"),
+ ('s',"Received! We received it!")]),
+('bye',MT+100,'Good Night, and Happy New Year',[
+ ('s',"Pacific, Alaska, Hawaii, and anybody watching later, this last countdown is yours."),
+ ('s',"Pause it when the big clock comes up. Press play when your own clock says eleven fifty-nine."),
+ ('s',"To everybody who sang, danced, prayed, and stayed up with us, thank you!"),
+ ('s',"Take the prayers with you. Take the joy with you. And take the fresh oil with you."),
+ ('s',"Happy New Year, everybody! Good night!")]),
+]
+# separate one-minute countdown for the West Coast and replays starts at LAST (computed by the builder)
+LAST_LINES=["Happy New Year! Welcome to twenty twenty-seven! Go and walk in fresh oil!"]
+COUNT=["Ten!","Nine!","Eight!","Seven!","Six!","Five!","Four!","Three!","Two!","One!"]
+import hashlib
+def key(t): return hashlib.md5(t.encode()).hexdigest()[:10]
+def lines():
+    out=[]
+    for s in SEG:
+        for it in s[3]:
+            if it[0] in 'sv' and it[1] not in out: out.append(it[1])
+    return out+[l for l in LAST_LINES if l not in out]
+if __name__=='__main__':
+    L=lines(); print(len(L),'lines',sum(len(l.split()) for l in L),'words'); 
+    b=' '.join(L).lower(); assert 'amen' not in b.split() and 'LORD' not in ' '.join(L)

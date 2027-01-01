@@ -1,0 +1,31 @@
+name: nye-render
+on: { push: { branches: [nye-render] } }
+permissions: { contents: write }
+jobs:
+  seg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { k: [0,1,2,3,4,5,6,7,8,9,10,11,12,13] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q; sudo apt-get install -y -q ffmpeg; cat ovp.* | tar x; python3 render3.py part ${{ matrix.k }} 14
+      - uses: actions/upload-artifact@v4
+        with: { name: "s${{ matrix.k }}", path: "S2/[0-9][0-9][0-9].mp4", compression-level: 0 }
+  join:
+    needs: seg
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: S2, merge-multiple: true }
+      - run: |
+          sudo apt-get update -q; sudo apt-get install -y -q ffmpeg
+          cat au.* > a.m4a; for i in $(seq -f %03g 0 58); do [ -f S2/$i.mp4 ] || exit 1; echo "file 'S2/$i.mp4'"; done > l.txt
+          ffmpeg -y -v error -f concat -safe 0 -i l.txt -i a.m4a -map 0:v -map 1:a -c copy -movflags +faststart party.mp4
+          ffprobe -v error -show_entries stream=codec_type,duration:format=size -of csv=p=0 party.mp4 | tee info.txt; sha256sum party.mp4 >> info.txt
+          mkdir o; split -b 90m -d party.mp4 o/party.; cp info.txt o/
+          for t in 20 60 700 1385 2700 3475 3481 4800 7081 8540 9200 10812 10890; do ffmpeg -y -v error -ss $t -i party.mp4 -frames:v 1 -vf scale=640:-1 o/f$(printf %05d $t).jpg; done
+          git config user.name Claude; git config user.email noreply@anthropic.com; git config http.postBuffer 524288000
+          cd o; git init -q -b nye-party2 .; git config user.name Claude; git config user.email noreply@anthropic.com
+          git add info.txt *.jpg; for p in party.*; do git add $p; done; git commit -qm "party"; git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} nye-party2
